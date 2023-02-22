@@ -1,0 +1,44 @@
+---
+title: Phd Thesis
+subtitle: \pgfornament[width=7.5em]{88}
+author: "Lars Franke"
+date: October 2023
+
+lang: en
+fontsize: 12pt
+#fontfamily: CormorantGaramond
+documentclass: scrreprt
+classoption:
+  - twoside
+  #- DIV=15
+  - BCOR=12mm
+top-level-division: chapter
+toc: true
+toc-depth: 1
+lof: false
+secnumdepth: 1
+colorlinks: true # TODO: only in digital mode
+hyperrefoptions:
+- linktoc=all
+# crossref custumization
+figPrefix: ["Fig.", "Figs."]
+eqnPrefix: ["Eq.", "Eqns."]
+tblPrefix: ["Tbl.", "Tbls."]
+secPrefix: ["Section", "Sections"]
+autoEqnLabels: true
+autoSectionLabels: true
+linkReferences: true
+nameInLink: true
+# citeproc customization
+cref: true
+bibliography: references.yaml
+citation-style: apa.csl
+reference-section-title: Bibliography
+# custum headers
+header-includes:
+  #- \input{inc/header}
+  - \usepackage{pgfornament} # for titlepage
+  - \usepackage{bbold}
+  - \usepackage{tikz}
+  - \usetikzlibrary{matrix,decorations.pathreplacing,calc,positioning,fit}
+---
