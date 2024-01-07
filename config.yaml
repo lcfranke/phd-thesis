@@ -34,11 +34,4 @@ cref: true
 bibliography: references.yaml
 citation-style: apa.csl
 reference-section-title: Bibliography
-# custum headers
-header-includes:
-  #- \input{inc/header}
-  - \usepackage{pgfornament} # for titlepage
-  - \usepackage{bbold}
-  - \usepackage{tikz}
-  - \usetikzlibrary{matrix,decorations.pathreplacing,calc,positioning,fit}
 ---

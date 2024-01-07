@@ -1,0 +1,10 @@
+# Classical criticality on compressible lattices
+* note about iteration and going from general to specific, from simple to complex/theories of increasing complexity
+* note on non perturbative correction to bulk modulus for $\alpha > 0$
+    - bulk modulus can still vanish for $\alpha < 0$ if $K_0$ is small, etc.
+
+## Fisher's hidden variable theory
+* Thermodynamics
+
+## Larkin-Pikin instability
+* Integrating out phonons, first order transition

@@ -1,4 +1,4 @@
-target = -t latex
+target = -t latex --include-in-header inc/header.tex
 #filters = -F pandoc-plot -F pandoc-crossref -F pandoc-citeproc
 #draft_filters = -F pandoc-crossref -F pandoc-citeproc
 filters = -F pandoc-crossref
