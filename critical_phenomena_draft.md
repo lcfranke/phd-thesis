@@ -18,7 +18,7 @@ Fluctuations do change the macroscopic properties of the system.
 # The renormalization group
 * Not a group
 
-State given by field $\phi(x)$
+State given by field $\phi$
 $$
     \langle O \rangle = \frac1Z \int D\phi\; O\; e^{-S[\phi]}
 $$ {#eq:observable}
@@ -63,9 +63,10 @@ Scaling
 * to keep $\nabla^2$ term constant (RG condition) it has to be $s_\phi = (d+2)/2$, ergo the scaling dimensions of the parameters $r$ and $u$ are
     * $$ \frac{d\log r}{d\log b} = 2 $$ positive scaling dimension: relevant
     * $$ \frac{d\log u}{d\log b} = 4-d $$ depends on spatial dimension: relevant for $d<4$, irrelevant for $d>4$, marginal for $d=4$ (so we have to actually calculate something to learn more)
-* when doing actual RG we also have an anomalous scaling dimension, relative to the Gaussian one
+* when doing actual RG we may also have an anomalous scaling dimension, relative to the Gaussian one
   $$2s_\phi = d+2 + \eta$$
   where $\eta$ is the anomalous dimension.
+  TODO: make connetcion to real space greens function $g(r) \propto r^{-d+2-\eta}$
 * Mean field critical exponents:
   $$\nu = \left(\frac{d\log r}{d\log b}\right)^{-1} = \frac12$$
   $$\alpha = \frac{d\log ?}{d\log b} = 0$$
@@ -128,9 +129,17 @@ $$
     \mathcal{S} = \int d^dr\,d\tau \left(\frac12 \phi^T(-\partial_\tau^2 - c^2\nabla^2 + r)\phi + \frac{u}{4!} (\phi\cdot\phi)^2\right)
 $$
 where $\phi$ is an $N$-component real vector field.
+
+This is a common example because it is the most generic extension to the Gaussian model,
+the $\phi^4$ term is always present, indepentent of symmetry.
+It is also interesting because this interaction is marginal in $3+1$ dimensions, a common case for Quantum critical points,
+meaning that its fate when approaching criticality can not be determined immediately from a simple scaling analysis.
+
+* $\phi^3$-theory would be marginal in $d = 6$
+
 The propagator is an $N\times N$ matrix. Here the bare propagator is already diagonal
 $$
-    \langle \phi_i\phi_j \rangle = G_{ij}(q, \omega) = \frac{\delta_{ij}}{\omega^2 + c^2q^2 + r}
+    \langle \phi_{i,q,\omega}\phi_{j,-q,-\omega} \rangle = G_{ij}(q, \omega) = \frac{\delta_{ij}}{\omega^2 + c^2q^2 + r}
 $$
 We use Wick's theorem to calculate the self energy correction at $n$-th order
 $$
@@ -248,6 +257,9 @@ $$
 in $D = d + z$ dimensions.
 
 <!--TODO: talk more about C tensor and stability criteria, move to notation kappa+mu-->
+
+* Scaling analysis: $s_\phi = s_u = (d+2)/2$ for Gaussian theory
+    - $\lambda$ term is marginal
 
 ## RG Procedure
 After integrating out fast modes we find the renormalized quantities
