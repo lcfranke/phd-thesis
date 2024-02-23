@@ -1,4 +1,4 @@
-target = -t latex --include-in-header inc/header.tex
+target = -t latex --include-in-header inc/header.tex --include-before-body inc/pre-body.tex
 #filters = -F pandoc-plot -F pandoc-crossref -F pandoc-citeproc
 #draft_filters = -F pandoc-crossref -F pandoc-citeproc
 filters = -F pandoc-crossref
@@ -13,7 +13,6 @@ thesis: config.yaml references.yaml chapter*.md appendix*.md
 		-o thesis.pdf \
 		--number-sections \
 		config.yaml \
-		abbrev.md \
 		chapter*.md \
 		appendix*.md
 
@@ -23,7 +22,7 @@ thesis: config.yaml references.yaml chapter*.md appendix*.md
 		-M fontsize:12pt \
 		-M linestretch:1.33 \
 		-M classoption:draft \
-		-o $@ abbrev.md $<
+		-o $@ $<
 
 all: thesis
 
