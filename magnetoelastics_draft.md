@@ -144,6 +144,18 @@ $$
         * 2D?
     * For $\lambda$ (special consideration of PG 23)
 
+* Displacement as gauge transformation
+  $$
+    \r \to \r' + \u
+  $$
+  $$
+    \partial_i u_j = \frac1d \tr\{\strain\} \delta_{ij}
+        + \frac12 (\partial_i u_j + \partial_j u_i - \frac2d\tr\{\strain\}\delta_{ij})
+        + \frac12 (\partial_i u_j - \partial_j u_i)
+        % TODO: check factors
+  $$
+  corresponding to dilatation, shear and rotation respectively
+
 # Micromagnetism
 
 ## The continuum limit of magnetism
@@ -236,73 +248,202 @@ TODO: $M_s$ factors, $S_i \to M(\R_i)$
 TODO: clarify sum convention (only used in some cases)
 
 ## Derivation of magnetoelastic coupling
+
+### Coupling from exchange term
 In general the Heisenberg coupling depends on the bond,
 or at least the distance and relative orientation of the spins
 $$
     H_\text{ex} = \sum_{\langle ij \rangle} J_{ij} \S_i\cdot\S_j
         = \sum_{\langle ij \rangle} J(\r_i-\r_j) \S(\r_i)\cdot\S(\r_j)
 $$
-using $\r_i = \R_i + \u_i$ and expanding in $\u$ we can write
+using $\r_i = \R_i + \u_i$ and rewriting $\R_j = \R_i + \nnvec$,
+where $\nnvec$ goes over all nearest neighbours of the $i$th site,
+we can transform the sum to an integral over $\r = \R_i$
 $$
 \begin{aligned}
-    J(\r_i-\r_j) &\S(\r_i)\cdot\S(\r_j)
-        = J(\R_i-\R_j) \S(\R_i)\cdot\S(\R_j) \\
-        &+ \{[(\u_i-\u_j) \cdot\nabla] J(\R_i-\R_j)\} \S(\R_i)\cdot\S(\R_j) \\
-        &+ J(\R_i-\R_j)\left(
-            [(\u_i\cdot\nabla) \S(\R_i)]\cdot\S(\R_j)
-            + \S(\R_i) [(\u_j\cdot\nabla) \S(\R_j)]
-        \right) \\
-        &+ \O(u^2)
+    &\sum_{\langle ij \rangle} J(\r_i-\r_j) \S(\r_i)\cdot\S(\r_j) \\
+        &= \frac12 \sum_{\R}\sum_{\nnvec} J\big(\nnvec + \u(\R)-\u(\R+\nnvec)\big) \S\big(\R+\u(\R)\big)\cdot\S\big(\R + \nnvec + \u(\R+\nnvec)\big)
+        %&= \frac12 \int d^3r \sum_{\nnvec} J\big(\nnvec + \u(\r)-\u(\r+\nnvec)\big) \S\big(\r+\u(\r)\big)\cdot\S\big(\r + \nnvec + \u(\r+\nnvec)\big)
 \end{aligned}
 $$
+<!--TODO: technically the integral is only valid after the limit of small $\nnvec$.-->
+<!--
+   -$$
+   -\begin{aligned}
+   -    J(\r_i-\r_j) &\S(\r_i)\cdot\S(\r_j)
+   -        = J(\R_i-\R_j) \S(\R_i)\cdot\S(\R_j) \\
+   -        &+ \{[(\u_i-\u_j) \cdot\nabla] J(\R_i-\R_j)\} \S(\R_i)\cdot\S(\R_j) \\
+   -        &+ J(\R_i-\R_j)\left(
+   -            [(\u_i\cdot\nabla) \S(\R_i)]\cdot\S(\R_j)
+   -            + \S(\R_i) [(\u_j\cdot\nabla) \S(\R_j)]
+   -        \right) \\
+   -        &+ \O(u^2)
+   -\end{aligned}
+   -$$
+   -->
 TODO: maybe make picture of cube with displacement vectors.
+TODO: comment on possible non-analyticity of $J$ around $0$, only $S$s are expanded in $\nnvec$
 
-The first term is simply the exchange energy as is was derived last section.
-The other terms represent magnetoelastic couplings.
-To find their continuum representation we write $\R_j = \R_i + \nnvec$ where $\nnvec$ goes over all nearest neighbours of the $i$th site and expand in $\delta$.
-To be consitsent with calcuation of the exchange energy we go up to second order in $\nnvec$.
-The terms in linear order on $\nnvec$ will vanish if $\sum_{\nnvec} J(\nnvec) \nnvec = 0$,
-which is the case for a lattice with cubic symmetry.
-So we get
-TODO: find way to indicate that here $S_i = S(\R_i) \neq S(\r_i)$
+We now have two small parameters: The displacement $\u$ and the lattice constants $\nnvec$.
+In analogy to the rigid lattice we can look at the different orders in $\nnvec$ to get the leading contributions to the continuum theory.
+We can then expand in $\u$ to get the result of the rigid theory in $0$th order (in $\u$)
+and the leading me coupling in first order.
+In $0$th (in $\nnvec$) order we have
+$$
+    J \, S(\r+\u(\r))^2
+        = J \, S(\r)^2
+        + J \, (\u(\r) \cdot \nabla) S(\r)^2
+        + \O(u^2)
+$$
+Integrating by parts and ignoring the boundary term we can rewrite
+$$
+    (\u(\r) \cdot \nabla) S(\r)^2 \to - (\nabla\cdot\u(\r)) S(\r)^2 = - \tr\strain(\r) S(\r)^2
+$$
+This is the generic strain-density coupling also discussed in the critical phenomena part.
+
+In 1st order in $\nnvec$ we get in the rigid term
+$$
+        J \, \S \cdot (\nnvec \cdot \nabla) \S
+$$
+which vanishes under the integral as can be seen by using integration by parts.
+In the linear $\u$ term we get
+$$
+        J \, \S \cdot (\nnvec \cdot \nabla) \S
+$$
+
+In the $2$nd order (in $\nnvec$) we get in the rigid limit ($0$th order in $\u$)
+TODO: this assumes already that $J(\nnvec) = J$ for all $\nnvec$
+$$
+    \frac{J}{2} \delta_\alpha\delta_\beta \S(\r)\cdot \partial_\alpha\partial_\beta \S(\r)
+$$
+This is just the previously discussed rigid exchange energy.
+To go further we have to assume some lattice symmetry/nearest neighbours.
+For cubic crystal lattices (checked for sc, bcc or fcc) lattice for example we have
+<!--
+   -$$
+   -    \sum_{\nnvec} \delta_\alpha\delta_\beta \partial_\alpha\partial_\beta = 2a^2\Delta
+   -$$
+   -because
+   -->
+$$
+    \sum_{\nnvec} \delta_\alpha\delta_\beta = 2a^2\delta_{\alpha\beta}
+$$
+Then in first order in $\u$ we get two terms that go with the derivative of $J$
+$$
+    \frac12 \left(
+        -\delta_\rho \partial_\rho u_\lambda \partial_\lambda J \delta_\sigma \partial_\sigma S^2
+        -\delta_\rho \delta_\sigma \partial_\rho \partial_\sigma u_\lambda \partial_\lambda J S^2
+    \right)
+$$
+which cancel up to a boundary term.
+The remaining terms are
 $$
 \begin{aligned}
-    \{[&(\u_i-\u_j) \cdot\nabla] J(\R_i-\R_j)\} \S_i\cdot\S_j \\
-        &= -\{[\frac12(\nnvec\cdot\nabla)^2 \u_i]\cdot\nabla J(\nnvec)\} \S_i^2
-            - \{[(\nnvec\cdot\nabla) \u_i]\cdot\nabla J(\nnvec)\} \S_i (\nnvec\cdot\nabla) \S_i
+    &\frac{J}{2} \delta_\rho \delta_\sigma \big(
+        u_\lambda \partial_\lambda \S \cdot \partial_\rho \partial_\sigma \S
+        + 2 \partial_\rho u_\lambda \S \cdot \partial_\sigma \partial_\lambda \S
+        + \partial_\sigma \partial_\rho u_\lambda \S \cdot \partial_\lambda \S
+        + u_\lambda \S \cdot \partial_\sigma \partial_\rho \partial_\lambda \S
+    \big) \\
+    &\quad\to ~ J \big(
+        - \partial_\lambda u_\lambda \S \cdot \Delta \S
+        + \partial_\rho u_\lambda (\S \cdot \partial_\rho \partial_\lambda \S
+        - \partial_\rho \S \cdot \partial_\lambda \S)
+    \big)
 \end{aligned}
 $$
-and
+
+
+In the end we get
 $$
 \begin{aligned}
-    [(&\u_i\cdot\nabla) \S(\R_i)]\cdot\S_j + \S_i \cdot [(\u_j\cdot\nabla) \S_j] %\\
-        = (\u_i\cdot\nabla) \S_i^2
-            + \frac12 (\u_i\cdot\nabla) [\S_i (\nnvec\cdot\nabla)^2 \S_i] \\
-            &\quad+ \S_i \{[(\nnvec\cdot\nabla)\u_i]\cdot\nabla\} (\nnvec\cdot\nabla) \S_i
-            + \frac12 \S_i \{[(\nnvec\cdot\nabla)^2\u_i]\cdot\nabla\} \S_i
-            + \O(\nnvec^3)
+    H_\text{ex} = \int d^3r \Big(&
+        J(1 - \tr\strain) S^2
+        + \iota_{ij} \strain_{ij} S^2 \\
+        &+ \frac{Ja^2}{2} \big[
+            (1 - \tr\strain) \S\cdot\Delta\S
+            + \strain_{ij} (\S\cdot\partial_i\partial_j\S - \partial_i\S\cdot\partial_j\S)\big]
+    \Big)
 \end{aligned}
 $$
+with $\iota_{ij} = \sum_{\nnvec} (\delta_i \partial_j J + \delta_j \partial_i J)/2$.
+Later, when we impose $m^2 = 1$ we can safely ignore the first line in this equation.
 
-* DMI derivation from previous section with $D_{i\alpha} = D\delta_{i\alpha} + \mu \epsilon_{i\alpha}$
-    - can this form of the DMI vector be derived from first principle?
-    - How does this fit with $\strain \lambda mm$ and $\strain \nu \partial m \partial m$
-      derivation from $S_iS_j$ term?
-        * $\nnvec \to \strain\nnvec$ ?
-
-* With displacement dependent interaction $J(\u_i) = J_0 + \u_i\cdot\nabla J|_0 + \O(u^2)$,
-  $\mathbf{D}(\u_i) = \mathbf{D}_0 + (\u_i\cdot\nabla)\mathbf{D}|_0 + \O(u^2)$
-  but also $R_{i+1} - R_i = a\x + u_i + u_{i+1}$ (?)
-
+### Coupling from DMI term
+$$
+    H_\text{DMI}
+        = \sum_{\langle ij \rangle} \mathbf{D}_{ij} \cdot (\S_i \times \S_j) \\
+        = \sum_{\langle ij \rangle} \mathbf{D}(\r_i - \r_j) \cdot \big(\S(\r_i) \times \S(\r_j)\big) %\\
+        %= \int d^3r \mathcal{H}_\text{DMI}
+$$
+$\r_i = \R_i + \u_i$, $\R_j = \R_i + \nnvec$ and $\u_j = \u(\R_i + \nnvec)$,
 $$
 \begin{aligned}
-    S(\R_i) S(\R_j) &\to S(\R_i + \u_i) S(\R_j + \u_j) \\
-        &= S(\R_i) S(\R_j)
-          + (\u_i \nabla) S(\R_i) S(\R_j)
-          + S(\R_i) (\u_j \nabla) S(\R_j)
+    H_\text{DMI} = \frac12 \sum_{\R} \sum_{\nnvec}
+            \epsilon_{\alpha\beta\gamma} &D_\alpha\big(\nnvec + \u(\R)-\u(\R+\nnvec)\big) \\
+                &S_\beta\big(\R+\u(\R)\big) S_\gamma\big(\R + \nnvec + \u(\R + \nnvec)\big))
 \end{aligned}
 $$
+Expansion in $\nnvec$ and $\u$
 
+* $0$th order in $\nnvec$: $\propto \S(\r+\u)\times\S(\r+\u) = 0$
+* $1$st order in $\nnvec$
+    - $\u = 0$ term:
+      $$
+        \epsilon_{\alpha\beta\gamma} D_\alpha(\nnvec) S_\beta(\r) (\nnvec\cdot\nabla) S_\gamma(\r)
+      $$
+      for $\mathbf{D}(\nnvec) \parallel \nnvec$, let's say $D_\alpha(\nnvec) = D\delta_\alpha/a$ (already done last section)
+      $$
+        \sum_{\nnvec} \frac{D}{a} \epsilon_{\alpha\beta\gamma} \delta_\alpha
+                S_\beta(\r) \delta_\lambda \partial_\lambda S_\gamma(\r)
+            = Da \epsilon_{\alpha\beta\gamma}
+                S_\beta(\r) \partial_\alpha S_\gamma(\r)
+      $$
+    - linear $\u$ term: $\propto \tr\strain \S\cdot(\nabla\times\S)$ for $\mathbf{D}(\nnvec) \parallel \nnvec$?
+      one term with $D$ derivative
+      $$
+        \epsilon_{\alpha\beta\gamma} u_\lambda\partial_\lambda D_\alpha(\nnvec) S_\alpha S_\gamma = 0
+      $$
+      vanishes because its $\S\times\S$. The remaining terms are
+      $$
+        \u\cdot\nabla S_\beta \nnvec\cdot\nabla S_\gamma
+        + S_\beta (\nnvec\cdot\nabla)\u\cdot\nabla S_\gamma
+        + S_\beta \nnvec\cdot\nabla(\u\cdot\nabla S_\gamma)
+      $$
+      we can use Integration by parts in the hamilonian density (and ignore the surface term) to do the following
+      $$
+        u_\lambda\partial_\lambda S_\beta \delta_\rho\partial_\rho S_\gamma
+        \to  - S_\beta \partial_\lambda (u_\lambda\delta_\rho\partial_\rho S_\gamma)
+      $$
+      we obtain
+      $$
+        \sum_{\nnvec} D_\alpha(\nnvec) \delta_\rho \epsilon_{\alpha\beta\gamma} (
+            - \partial_\lambda u_\lambda S_\beta \partial_\rho S_\gamma
+            + \partial_\rho u_\lambda S_\beta \partial_\lambda  S_\gamma
+        )
+      $$
+      Assuming again $D_\alpha(\nnvec) = D\delta_\alpha/a$ we get
+      $$
+        \sum_{\nnvec} D_\alpha(\nnvec) \delta_\beta = Da \delta_{\alpha\beta}
+      $$
+* $2$nd order in $\nnvec$
+    - $\u = 0$ term: $\delta_\lambda\delta_\rho [\partial_\lambda\partial_\rho (D_\alpha(\nnvec) S_\beta(\r) S_\gamma(\r + \nnvec))]_{\nnvec\to0}$
+
+Result to first order in lattice constant
+$$
+    H_\text{DMI} = \int d^3r Da \Big(
+        (1 - \tr\strain) \S\cdot (\nabla\times\S) + \strain_{ij} w_{ij}
+    \Big)
+$$
+where we defined
+$$
+    w_{ij} = \epsilon_{ikl} S_k \partial_j S_l
+$$
+
+
+other TODOs:
+
+* Continuum limit with volume $V$, is $H$ energy per unit cell or whole crystal? How are final couplings $J$ and $D$ related to microscopic ones?
 * Phenomenological derivation of interaction based on point group
     - Orders in spin orbit coupling as "small" parameter expansion
     - Easy way to get $\strain \lambda mm$ term
@@ -332,54 +473,58 @@ We can then calculate the elastic ground state by minimizing the energy
 $$
     \frac{\delta\mathcal{H}}{\delta\strain} = 0
 $$
-by solving the solving the Euler-Lagange equations
+For that lets define the stress put on the lattice by the magnetic forces
 $$
-    C:E + \left\langle \lambda:\left(\m\m^T\right) + \mu:w + \nu:\left[(\nabla m_i)(\nabla m_i)^T\right] \right\rangle = 0
+    \sigma = \frac{\delta\mathcal{H}_\mathrm{me}}{\delta\strain} = \lambda:\left(\m\m^T\right) + \mu:w + \nu:\left[(\nabla m_i)(\nabla m_i)^T\right]
+$$
+which allows us to write the elastic parts of the energy
+$$
+    H_\mathrm{lat} + H_\mathrm{me} = \int d^3r \left(\frac12 \strain:C:\strain + \strain:\sigma\right)
+$$
+Solving the Euler-Lagange equations
+$$
+    C:E + \left\langle \sigma \right\rangle = 0
 $$
 $$
-    \nabla^T\left(C:\varepsilon
-        + \lambda:\left(\m\m^T\right) + \mu:w + \nu:\left[(\nabla m_i)(\nabla m_i)^T\right]\right) = 0
+    \nabla^T\left(C:\varepsilon + \sigma\right) = 0
 $$
-lets define the stress (tensor) put on the crystal by magnetic forces
+the first of the equations is solved by inverting the stiffness tensor
 $$
-    \sigma = \lambda:\left(\m\m^T\right) + \mu:w + \nu:\left[(\nabla m_i)(\nabla m_i)^T\right]
-$$
-the we can write the solution to the above equations as
-$$
-    E = - C^{-1}:\langle \sigma \rangle
+    E = - C^{-1} : \langle \sigma \rangle
 $$ {#eq:macro-strain-solution}
-and
+The equations gouverning the local degrees of freedom is differential equation and requires a little more work.
+Fourier transform
 $$
-    \nabla^T (C : \nabla\u^T) = - \nabla^T\sigma
+    \u(\r) = \int \frac{dq}{(2\pi)^3} e^{i\q\cdot\r} \u(\q)
+    \qquad\u(\q) = \int dr e^{-i\q\cdot\r} \u(\r)
 $$
-TODO
-
-Integrating out strain of the above micromagnetic Hamiltonian gives
+Resulting in the energy
 $$
-    H_\text{int} = \int d^3r \mathcal{H}_\text{int} = - \int d^3r \sigma(r):C^{-1}:\int d^3r' \sigma(r') - \text{finite q part}
+\begin{aligned}
+    H_\text{lat} + H_\text{int}
+        = \frac12 &E : C : E + E : \langle \sigma \rangle \\
+        &+ \int_q \left(\frac12 \u^T(\q) D(\q) \u(-\q) + iq_iu_j(\q) \sigma_{ij}(-\q)\right)
+\end{aligned}
 $$
-finite q:
-$$
-    H_\text{int} = \int_q iq_iu_j(\q) \sigma_{ij}(-\q)
-$$
+where $D_{ij}(q) = C_{ijkl} q_j q_k$ and the Fourier transform of the stress is
 $$
     \sigma_{ij}(\q) = \int_{q'} \Gamma_{ijkl}(-\q, \q') m_k(\q') m_l(\q-\q') \\
 $$
+with
 $$
-    \Gamma_{ijkl}(\q, \q') = \lambda_{ijkl} + \mu_{ijmn} \epsilon_{klm} i(q_n+q'_n) + \nu_{ijmn} q'_m (q_n+q'_n) \delta_{kl}
+    \Gamma_{ijkl}(\q, \q')
+        = \lambda_{ijkl} + \mu_{ijmn} \epsilon_{klm} i(q_n+q'_n) + \nu_{ijmn} q'_m (q_n+q'_n) \delta_{kl}
 $$
+the solution is now found by linear algebra
 $$
-    H_\text{lat} = \int_q \u^T(\q) D(\q) \u(-\q)
+    \u(\q) = i D^{-1}(\q) \sigma(\q) \q
 $$
-with $D_{ij}(q) = C_{ijkl} q_j q_k$
+Inserting it back into the hamilonian we find
 $$
-    \u(\q) = - i D^{-1}(\q) \sigma(\q) \q
+    H_\text{lat} + H_\text{int} =
+        - \frac12 \langle\sigma\rangle : C^{-1} : \langle\sigma\rangle
+        - \frac12 \int_q  \q^T \sigma(\q) D^{-1}(\q) \sigma(-\q) \q
 $$
-TODO: sign of (iq) in fourier transform
-$$
-    H_\text{int} = - \int_q  \q^T \sigma(\q) D^{-1}(\q) \sigma(-\q) \q
-$$
-
 TODO: boundary conditions
 
 <!--
