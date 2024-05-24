@@ -1,1 +1,1 @@
-# Quantum criticality on a compressible lattices
+# Quantum criticality on a compressible lattice

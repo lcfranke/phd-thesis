@@ -1,7 +1,7 @@
 \part{Criticalitiy in Elastic Media}
 
-# Introduction to critical and quantum critical phenomena
+# Introduction to the theory of critical phenomena
 
-## Phase transitions
-* critical points
-* critical exponents
+* Classification of phase transitions / 2nd order -> critical point
+* Critical exponents
+* Landau theory

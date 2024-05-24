@@ -1,5 +1,3 @@
-\part{Introduction}
-
-# General remarks
+# Introduction {-}
 Background and motivation?
 Identify common theme everything

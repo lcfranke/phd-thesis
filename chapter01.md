@@ -1,23 +1,30 @@
-# Introduction to elasticity theory
+# Theory of elasticity
 In this chapter concepts from elasticity theory that will be used throughout this text are introduced.
 We start from an atomistic view of displacements and from there develop and understanding of continuum mechanics.
 Most of these concepts can be found in common textbooks such as [TODO: cite] Landau&Lifshitz,
 but also some non-standard notation used later is introduced here.
 
-## Elasticify in the harmonic limit
-We describe the positions of atoms in the solid with a vector $\r_n$ describing its position.
-The vector decomposes as follows
-$$
-    \r_{n,\alpha} = \R_n + \T_\alpha + \u_{n,\alpha} \;,
-$$
+TODO: also cite Czycoll
+
+## Lattice oscillations in the harmonic approximation
+In an idealised picture, a crystals consists of a perfectly regular lattice of atoms.
+Classically, we describe the positions of atoms in the solid with a vector $\r_n$, with some label $n$.
+Regularity here means it can be created by copy and pasting an arrangement of a (relatively) small number atoms,
+called the *unit cell*.
+In case the smallest such arrangement, called the primitive unit cell, still contains more than one atom,
+it is convenient to label the positions as $\r_{n,\alpha}$,
 where the Greek letter indices go over the atoms within one unit cell,
 while the index $n$ goes over all unit cells in the crystal.
-$\R$ refers to Bravais lattice vectors
+The vector decomposes as follows
+$$
+    \r_{n,\alpha} = \R_n + \T_\alpha + \u_{n,\alpha} \;.
+$$
+$\R$ refers to the *Bravais lattice* vectors, which in turn can be decomposed in basis vectors
 $$
     \R_n \equiv \R_{n_a,n_b,n_c} = n_a \mathbf{a} + n_b \mathbf{b} + n_c \mathbf{c}
 $$
 (in three dimensions), while $\T$ refer to the equilibrium positions of the atoms within the unit cell
-and $\u$ is the deviation from the equilibrium position due to its momentary displacement.
+and $\u$ is the deviation from the equilibrium position due to its momentary *displacement*.
 <!--We call $\u$ the displacement vector.-->
 
 The atoms have arranged themselves in this way because of some effective potential
@@ -28,11 +35,8 @@ $$
     H = \sum_{n,\alpha} \frac{\p_{n,\alpha}^2}{2 m_\alpha} + U(\{\r\}) \;,
 $$
 where $U$ represents the effective potential, depending on the position of all atoms.
-Assuming displacement are small compared to the lattice spacing, we expand $U$ in $\u$:
-The $0$th order is just a constant and can be ignored,
-the $1$st order would contradict the assumption that we expand around an equilibrium position
-and therefore has to vanish,
-so the first non-trivial order is the quadratic one
+In general the form of the potential is unknown and may be quite complicated.
+However, assuming displacement are small compared to the lattice spacing, we expand $U$ in $\u$
 $$
 %\begin{aligned}
     U(\{\r\}) %&
@@ -46,16 +50,20 @@ $$
         + \mathcal{O}(u^3) \;.
 %\end{aligned}
 $$
+The $0^\text{th}$ order is simply a constant and can be ignored in the following discussion.
+The $1^\text{st}$ order would contradict the assumption that we expand around an equilibrium position
+and therefore has to vanish,
+so the first non-trivial order is the quadratic one.
 We define the *Dynamical Matrix*
 $$
     D_{mn,\alpha\beta,ij} = \frac{1}{\sqrt{m_\alpha m_\beta}} \left(\frac{\partial^2 U}{\partial r_{m,\alpha,i} \partial r_{n,\beta,j}}\right)_{\u=0} \;.
 $$
 If we stop the expansion at this point, we end up with a quadratic Hamiltonian.
-We can learn everything there is to know about this Hamiltonian
+We can then learn everything there is to know about this Hamiltonian
 by diagonalizing the dynamical matrix and look at the eigenmodes.
 
 We can reduce the size of the matrix considerably
-by using translational invariance w.r.t. lattice vectors
+by using translational invariance w.r.t. Bravais lattice vectors
 $$
     D_{mn,\alpha\beta,ij} = D_{\alpha\beta,ij}(\R_m-\R_n)
 $$
@@ -68,40 +76,36 @@ The result is a $(d\cdot\mu)\times(d\cdot\mu)$ matrix
 for every $\q$ vector in the first Brillouin zone.
 It has at most $d\cdot\mu$ distinct eigenmodes or *branches*.
 
-TODO: Is $\phi_\gamma$ vector or component? What is most efficient way to write H?
-
-Defining $\phi_{\gamma}(\q)$ as the eigenvectors and
-$\omega_{\gamma}^2(\q)$ as the corresponding eigenvalues of $D$
-we can write
+May the dynamical matrix be diagonalized by some unitary matrix $S$
 $$
-    H = \frac12 \sum_{\q,\gamma} \left(\pi_{\gamma}(\q)\pi_{\gamma}(-\q)
-        + \omega_{\gamma}^2(\q) \phi_\gamma(\q) \phi_\gamma(-\q)\right)
+    S^\dagger_{\alpha\beta,ij} S_{\gamma\delta,kl}
+        = S_{\alpha\beta,ij} S^\dagger_{\gamma\delta,kl}
+        = \delta_{\alpha\delta} \delta_{il}
 $$
-using an appropriate definition of $\pi$ in terms of $\p$
+such that
 $$
-    \pi(\q) = \sum_n \frac{\p_{n,\alpha}}{\sqrt{m_\alpha}} e^{-i\q\cdot\R_n} \;.
+    S_{\alpha\beta,ij} D_{\beta\gamma,jk} S^\dagger_{\gamma\delta,kl}
+        = \omega_{\alpha,i} \delta_{\alpha\delta} \delta_{il}
 $$
-Here $\gamma$ is a branch index, going over $d$ acoustic and $(d-1)\cdot\mu$ optical branches.
+with the eigenfrequencies $\omega_{\alpha,i}$.
+We then define the eigenvector as
 $$
     \phi_{\alpha,i} = S_{\alpha\beta,ij} u_{\beta,j}
 $$
+Combining the indices to one label $\lambda = (\alpha,i)$
+we can write
 $$
-    S_{\alpha\beta,ij} D_{\beta\gamma,jk} S^{-1}_{\gamma\delta,kl} = \omega_{\alpha,i} \delta_{\alpha\delta} \delta_{il}
+    H = \frac12 \sum_{\q\in 1^\text{st}\text{BZ}} \sum_\lambda \left(\pi_\lambda(\q)\pi_\lambda(-\q)
+        + \omega_\lambda^2(\q) \phi_\lambda(\q) \phi_\lambda(-\q)\right)
 $$
-
-TODO: Lagrange formalism?
-<!--
-   -Fourier transform
-   -$$
-   -    \u_{n,\alpha}(t) = \sum_\q \int \frac{d\omega}{2\pi} \frac{1}{\sqrt{m_\alpha}} \v_{\alpha}(\q,\omega) e^{-i\omega t} e^{i\q\R_n}
-   -$$
-   -then we get the eigenvalue equation
-   -$$
-   -    \omega^2 \v_\alpha = D_{\alpha\beta} \v_\beta
-   -$$
-   -->
-
-<!--TODO: some factor $\rho$ is missing-->
+<!--TODO: some factor $\rho$ is missing?-->
+using an appropriate definition of the canonical momentum$\pi$ in terms of $\p$
+$$
+    \boldsymbol\pi_\alpha(\q) = \sum_n \frac{\p_{n,\alpha}}{\sqrt{m_\alpha}} e^{-i\q\cdot\R_n} \;.
+$$
+Such a theory could now be quantized by declaring $\phi$ and $\pi$ to be field operators
+and assuming canonical commutation relations.
+For the purpose of this text however, the classical description will suffice.
 
 ## Acoustic and optical modes
 In order to understand the character of these different modes,
@@ -113,7 +117,7 @@ and all atoms in the unit cell are displaced in phase
 so $u$ no longer depends on $\alpha$ (acoustic mode),
 we get
 $$
-    \omega^2(\q) u_x = \sum_\beta D_{x\beta}(\q) u_x
+    \omega_\alpha^2(\q) u_\alpha = \sum_\beta D_{\alpha\beta}(\q) u_\beta
 $$ {#eq:acoustic-phonon-x}
 expanding both sides in $\q$ gives in $0^\mathrm{th}$ order
 $$
@@ -127,8 +131,8 @@ This is a fundamental consequence of the fact
 that the energy is invariant under global translations,
 the symmetry for which the phonon is the *Goldstone mode*.
 
-The $1^\mathrm{st}$ order of the expansion of [@eq:acoustic-phonon-x] vanishes for symmetry reasons.
-In $2^\mathrm{nd}$ order we have
+The $1^\text{st}$ order of the expansion of [@eq:acoustic-phonon-x] vanishes for symmetry reasons.
+In $2^\text{nd}$ order we have
 $$
     \big(\nabla_\q\omega(0) \cdot \q\big)^2 = - \frac12 \sum_{n,\beta} D_{x\beta}(\R_n) (\R_n \cdot \q)^2
 $$
@@ -269,6 +273,8 @@ $$
     f = \frac12 \lambda \tr\{\varepsilon\}^2 + \mu \tr\{\varepsilon\varepsilon\} = \frac12 \left(K - \frac23 \mu\right) \tr\{\varepsilon\}^2 + \mu \tr\{\varepsilon\varepsilon\}
 $$
 $\lambda$ and $\mu$ are called Lamé parameters, $\mu$ is also called shear modulus, $K$ is called bulk modulus.
+
+TODO: connection with Poisson ratio $\nu = -s_{12}/s_{11}$ (with complience tensor $s = C^{-1}$) and Zener ratio $A = 2C_{44}/(C_{11} - C_{12})$
 
 ## Anharmonic coupling
 
