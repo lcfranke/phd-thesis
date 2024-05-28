@@ -2,3 +2,5 @@
 *.ipynb*
 *.xopp
 *.xopp~
+
+.vscode
