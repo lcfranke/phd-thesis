@@ -9,6 +9,6 @@
 ## Larkin-Pikin instability
 * Integrating out phonons, first order transition
 
-## Renormalzation group approach
+## Renormalization group approach
 * Begman Halperin
 * Bruno Sak

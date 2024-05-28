@@ -1,4 +1,4 @@
-\part{Criticalitiy in Elastic Media}
+\part{Criticality in Elastic Media}
 
 # Introduction to the theory of critical phenomena
 

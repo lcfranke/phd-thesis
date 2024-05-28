@@ -7,7 +7,7 @@ but also some non-standard notation used later is introduced here.
 TODO: also cite Czycoll
 
 ## Lattice oscillations in the harmonic approximation
-In an idealised picture, a crystals consists of a perfectly regular lattice of atoms.
+In an idealized picture, a crystal consists of a perfectly regular lattice of atoms.
 Classically, we describe the positions of atoms in the solid with a vector $\r_n$, with some label $n$.
 Regularity here means it can be created by copy and pasting an arrangement of a (relatively) small number atoms,
 called the *unit cell*.
@@ -29,7 +29,7 @@ and $\u$ is the deviation from the equilibrium position due to its momentary *di
 
 The atoms have arranged themselves in this way because of some effective potential
 in which they have found an equilibrium.
-The displacement are merly small perturbations around this equilibrium arrangement.
+The displacement are merely small perturbations around this equilibrium arrangement.
 We can model the system with the Hamiltonian
 $$
     H = \sum_{n,\alpha} \frac{\p_{n,\alpha}^2}{2 m_\alpha} + U(\{\r\}) \;,
@@ -153,59 +153,91 @@ $$
 TODO: make connection to continuum limit?
 
 ## Continuum mechanics
-In the context of a sufficiently long wavelength theory one usually "zooms out" and talks about the continuum version of elasticity.
-We then don't talk about the displacements of indiviual atoms,
-but the shifts and distortions of volume elements that are small compared to the system size,
-but still contain many unit cells.
-We therefore negelected the relative displacements of atoms within the unit cell (optical modes)
-and force on an effective low energy theory for the acoustic modes.
+In the context of a sufficiently long wavelength theory it is justified to "zoom out" and consider the continuum version of elasticity.
+Here, the system is treated as a continuous medium rather than focusing on individual atomic displacements.
+We analyze the shifts and distortions of small volume elements that contain many unit cells, neglecting the relative displacements of atoms within a unit cell (optical modes) and focusing on the low-energy theory for acoustic modes.
+The displacement field $\mathbf{u}(\mathbf{r})$ represents the displacement vector at a point $\mathbf{r}$ in the material.
+
+### Displacement and strain
+The displacement field can be expressed as a local conformal transformation:
 $$
-    \u_n \to \u(\r)
+    \mathbf{r} \to \mathbf{r}' = \mathbf{r} + \mathbf{u}(\mathbf{r})
+$$
+The displacement itself has a gauge degree of freedom that corresponds to global shifts,
+since shifting the crystal as a whole should not change the fundamental physics happening inside the crystal.
+Usally we choose a frame of reference where
+$$
+    \left\langle\mathbf{u}(\mathbf{r})\right\rangle_\mathcal{V} = 0\;.
+$$
+Therefore the interesting part are changes in the displacement field.
+The gradient of the displacement field $\partial_i u_j$ can be decomposed into three distinct components: dilatation, shear, and rotation:
+$$
+    \partial_i u_j = \frac{1}{d} \nabla \cdot \mathbf{u} \;\delta_{ij}
++ \frac{1}{2} \left(\partial_i u_j + \partial_j u_i - \frac{2}{d} \nabla \cdot \mathbf{u} \;\delta_{ij}\right)
++ \frac{1}{2} (\partial_i u_j - \partial_j u_i)
+$$
+The first term represents dilatation, the second term shear, and the third term rotation. The *strain tensor*, which captures the first two terms, includes the symmetric part of the displacement gradient
+$$
+    \strain_{ij} = E_{ij} + \frac{1}{2} (\partial_i u_j + \partial_j u_i) \;.
+$$
+where the diagonal components describe the dilatation and the off-diagonal ones the shear.
+Here, we made another decomposition of the strain into a spatially constant tensor $E$, corresponding to a linear term in the displacement, and a purely local strain.
+This allows us apply the additional constraint
+$$
+    \left\langle\partial_i u_j + \partial_i u_j\right\rangle_\mathcal{V} = 0\;.
+$$
+On the other hand rotation is represented by the antisymmetric tensor
+$$
+    \omega_{ij} = \frac{1}{2} (\partial_i u_j - \partial_j u_i) \;.
+$$
+Here, we do not make the same distiction, since the spacially constant part of $\omega$,
+which represents a rotation of the crystal as a whole, is a global symmetry.
+In combination we have established that
+$$
+    \left\langle\partial_i u_j\right\rangle_\mathcal{V} = 0\;.
 $$
 
-* Displacement as a local conformal transformation
-  $$
-    \r \to \r' + \u
-  $$
-  $$
-    \partial_i u_j = \frac1d \nabla\cdot\u \;\delta_{ij}
-        + \frac12 \left(\partial_i u_j + \partial_j u_i - \frac2d\nabla\cdot\u\;\delta_{ij}\right)
-        + \frac12 (\partial_i u_j - \partial_j u_i)
-        % TODO: check factors
-  $$
-  corresponding to dilatation, shear and rotation respectively
-* Strain tensor, contains first two terms + global strain
-  $$
-      \strain_{ij} = E_{ij} + \frac12 (\partial_i u_j + \partial_j u_i)
-  $$
-  TODO: $\partial_i u_k \partial_j u_k$ term? see landau lifshitz.
-* Rotation
-  $$
-    \omega_{ij} = \frac12 \left(\partial_iu_j - \partial_ju_i\right)
-  $$
-  antisymetric tensor
-* $\varepsilon_{11}$, $\varepsilon_{22}$, $\varepsilon_{33}$ $\to$ dilatation,
-  $\varepsilon_{12}$, $\varepsilon_{23}$, $\varepsilon_{31}$ $\to$ shear,
-  $\omega_{12}$, $\omega_{23}$, $\omega_{31}$ $\to$ rotation
-* Energy, stress tensor, torque
+### Energy and stress
+Linear elasticity is the continuum limit of a theory based on the harmonic approximation of the interatomic potential,
+evoking the image of point-like masses connected by springs.
+The equations governing such a model are therefore given by a generalized *Hooke's law*,
+that connects the *stress tensor* $\sigma$, the equivalent of force,
+to the strain tensor $\strain$, the continuum description of displacement,
+through a set of generalized spring constants, given by the *stiffness tensor* $C_{ijkl}$
+$$
+\sigma_{ij} = C_{ijkl} \strain_{kl} \;.
+$$
+This linear equation can be derived by minimizing a quadratic energy functional
+$$
+    f = \frac{1}{2} \strain_{ij} C_{ijkl} \strain_{kl} - \sigma_{ij} \strain_{ij}
+$$ {#eq:continuum-lattice-energy}
+using the condition
+$$
+    \frac{\partial f}{\partial \strain_{ij}} = 0
+$$
+For more compact notation and avoiding the introduction of an overwhelming amount of indices
+we can use the $:$-product that contracts two indices of the involved tensors
+$$
+f = \frac{1}{2} \strain : C : \strain - \stress : \strain \;.
+$$
+where $(C:\strain)_{ij} = C_{ijkl} \strain_{kl}$, $\stress:\strain = \stress_{ij} \strain_{ij}$ and later we use $(C:D)_{ijkl} = C_{ijmn}D_{mnkl}$.
 
-Stress/Hook's law
+
+### Voigt and Mandel notation
+
+Taking a close look at the energy functional [@eq:continuum-lattice-energy] the stiffness tensor $C_{ijkl}$ satisfies the symmetries:
 $$
-    \sigma_{ij} = \frac{\partial f}{\partial \strain_{ij}} = C_{ijkl} \strain_{kl} + \sigma^\mathrm{ext}_{ij}
-    % TODO: E/L instead of F?
-$$
-This corresponds to an energy density
-$$
-    f = \frac12 \strain_{ij} C_{ijkl} \strain_{kl} + \sigma^\mathrm{ext}_{ij} \strain_{ij}
-$$
-$:$ product notation for contracting two indices ($(C:\strain)_{ij} = C_{ijkl}\strain_{kl}$)
-$$
-    f = \frac12 \strain : C : \strain + \sigma^\mathrm{ext} : \strain
-$$
-$C_{ijkl} = C_{jikl} = C_{klij}$
+    C_{ijkl} = C_{jikl} = C_{klij}
+$$ {#eq:stiffness-tensor-symmetry}
+The first equal sign is consequence of the symmetry of the strain tensor.
+In fact $\strain$ has only 6 independent components in 3 dimensions.
+The idea of Voigt notation is to rewrite symmetric second rank tensors as 6 component vectors
 $$
     \strain^V = (\strain_{11}, \strain_{22}, \strain_{33}, 2\strain_{23}, 2\strain_{13}, 2\strain_{12})
 $$
+TODO: mnemonic from ma
+
+and 4 component tensors as $6 \times 6$-matrices, with 36 independent components.
 $$
     C^V = \begin{pmatrix}
         C_{1111} & C_{1122} & C_{1133} & C_{1123} & C_{1113} & C_{1112} \\
@@ -217,23 +249,28 @@ $$
     \end{pmatrix}
 $$
 we will refer to $C_{ij} \equiv C^V_{ij}$, there is no ambiguity because of the different number of indices.
+The second equal sign in [@eq:stiffness-tensor-symmetry] tells us that this muss also be a symmetric matrix, reducing the number of independent components further to a maximum of 21.
+For specific crystal structures the corresponding symmetries allow more detailed statements about the form of such tensors.
+TODO: maybe cite source for specific forms?
+
 Voigt notation is constructed to preserve quadratic forms like the one in the free energy
 $$
-    \strain : C : \strain = (\strain^V)^T C^V \strain^V
+    \strain : C : \strain = (\strain^V)^T C^V \strain^V \;.
 $$
-this is ensured by the factors of 2 in front of the shear strain components.
+This is ensured by the factors of 2 in front of the shear strain components.
 However, one needs to be careful when dealing with more than one 4th order tensor,
-because products between these are not preserved under Voigt notation
+because products between these are in general not preserved under Voigt notation
 $$
     C_1^V C_2^V\neq (C_1 : C_2)^V \qquad (C^{-1})^V \neq (C^V)^{-1}
 $$
 For these scenarios we introduce Mandel notation,
 effectively shifting a factor of $\sqrt{2}$ from shear vector components
-to the corresponding matrix components.
+to the corresponding matrix components, defining
 $$
     \strain^M = (\strain_{11}, \strain_{22}, \strain_{33},
         \sqrt{2}\strain_{23}, \sqrt{2}\strain_{13}, \sqrt{2}\strain_{12})
 $$
+and
 $$
     C^M = \begin{pmatrix}
         C_{1111} & C_{1122} & C_{1133} & \sqrt{2}C_{1123} & \sqrt{2}C_{1113} & \sqrt{2}C_{1112} \\
@@ -242,7 +279,7 @@ $$
         \sqrt{2}C_{2311} & \sqrt{2}C_{2322} & \sqrt{2}C_{2333} & 2C_{2323} & 2C_{2313} & 2C_{2312} \\
         \sqrt{2}C_{1311} & \sqrt{2}C_{1322} & \sqrt{2}C_{1333} & 2C_{1323} & 2C_{1313} & 2C_{1312} \\
         \sqrt{2}C_{1211} & \sqrt{2}C_{1222} & \sqrt{2}C_{1233} & 2C_{1223} & 2C_{1213} & 2C_{1212} \\
-    \end{pmatrix}
+    \end{pmatrix} \;.
 $$
 This also leaves quadratic forms invariant
 $$
@@ -250,9 +287,9 @@ $$
 $$
 but now we can use it for matrix products and inversion as well
 $$
-    C_1^M C_2^M = (C_1 : C_2)^M \qquad (C^{-1})^M = (C^M)^{-1}
+    C_1^M C_2^M = (C_1 : C_2)^M \qquad (C^{-1})^M = (C^M)^{-1} \;.
 $$
-The conclusion: Mandel notation is superior to Voigt notation in every respect.
+In conclusion, Mandel notation is more general and more convenient.
 However, literature standard is Voigt notation.
 To avoid confusion with literature values
 in this text the component without explicit superscript $C_{ij}$
@@ -268,11 +305,11 @@ not twice the shear modulus.
         * 2D?
     * For $\lambda$ (special consideration of PG 23)
 
-Isotropic form of the energy
+In an isotropic system the energy can be expressed using only rotationally invatiant quantities like the trace
 $$
-    f = \frac12 \lambda \tr\{\varepsilon\}^2 + \mu \tr\{\varepsilon\varepsilon\} = \frac12 \left(K - \frac23 \mu\right) \tr\{\varepsilon\}^2 + \mu \tr\{\varepsilon\varepsilon\}
+    f = \frac12 \lambda \tr\{\strain\}^2 + \mu \tr\{\strain\strain\} = \frac12 \left(K - \frac23 \mu\right) \tr\{\strain\}^2 + \mu \tr\{\strain\strain\} \;,
 $$
-$\lambda$ and $\mu$ are called Lamé parameters, $\mu$ is also called shear modulus, $K$ is called bulk modulus.
+where $\lambda$ and $\mu$ are called Lamé parameters, $\mu$ is also called shear modulus, $K$ is called bulk modulus.
 
 TODO: connection with Poisson ratio $\nu = -s_{12}/s_{11}$ (with complience tensor $s = C^{-1}$) and Zener ratio $A = 2C_{44}/(C_{11} - C_{12})$
 

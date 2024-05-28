@@ -1,4 +1,4 @@
-\part{Chiral Magentoelasticity and Surface Twists}
+\part{Chiral Magnetoelasticity and Surface Twists}
 
 # Chiral magnets in the micromagnetic framework
 
