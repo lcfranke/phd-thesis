@@ -3,7 +3,7 @@ In the following chapter concepts from elasticity theory that will be used throu
 We start from an atomistic view of displacements and lattice vibrations,
 then move on to develop an understanding of continuum mechanics.
 Most of these concepts can be found in classic textbooks
-such as [@czycholl] and [@LandauLifshitz7],
+such as [@Czycholl_2023] and [@LandauLifshitz7],
 but also some non-standard notation used later is introduced here.
 
 ## Lattice oscillations in the harmonic approximation

@@ -1,12 +1,7 @@
 target = -t latex --include-in-header inc/header.tex --include-before-body inc/pre-body.tex
-#filters = -F pandoc-plot -F pandoc-crossref -F pandoc-citeproc
-#draft_filters = -F pandoc-crossref -F pandoc-citeproc
-filters = -F pandoc-crossref
 draft_filters = -F pandoc-crossref
+filters = -F pandoc-crossref --citeproc
 pandocflags = $(target) $(filters)
-
-#references.yaml: refs/references.bib
-	#pandoc-citeproc --bib2yaml $^ > $@
 
 thesis: config.yaml references.yaml chapter*.md appendix*.md
 	pandoc $(pandocflags) \

@@ -2,7 +2,7 @@
 title: Phd Thesis
 subtitle: \pgfornament[width=7.5em]{88}
 author: "Lars Franke"
-date: October 2023
+date: July 2024
 
 lang: en
 fontsize: 12pt
@@ -30,8 +30,7 @@ autoSectionLabels: true
 linkReferences: true
 nameInLink: true
 # citeproc customization
-cref: true
-bibliography: references.yaml
+bibliography: references.bib
 citation-style: apa.csl
 reference-section-title: Bibliography
 ---
