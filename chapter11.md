@@ -11,47 +11,98 @@ Fluctuations do not matter in the thermodynamic ($N \to \infty$) limit.
 This hold for most first order phase transitions, but for second order transitions this is different:
 Fluctuations do change the macroscopic properties of the system.
 
+* Most common example is the critical endpoint in the liquid-vapor transition
 
 ## The renormalization group
-* Not a group
+* first, clear up misnomer
+* RG is not a group
+* renormalization is a related concept but is neither necessary nur sufficient to make use of the RG procedure
 
-State given by field $\phi$
+* The goal is to describe second order phase transitions where fluctuations become important
+* getting closer to the critical point the correlation length $\xi$ diverges
+* exactly at the critical point the length scale $\xi$ disappears and the system becomes self similar
+* everything is then described by power laws that follow from fundamental scaling relations
+
+* in statistical mechanics the thermal expectation value of an observable
+  is given by the sum over all states weighted with the probability of the particular state being realized
 $$
-    \langle O \rangle = \frac1Z \int D\phi\; O\; e^{-S[\phi]}
-$$ {#eq:observable}
-Normalization by partition function
+    \langle O \rangle = \frac1Z \sum_i O_i\; e^{-\beta E_i}
+$$
+where $O_i$ is the value of the operator in the particular state and $Z$,
+the normalization factor, is called the *partition function*.
+
+* in a field theory where state are no longer labeled by indices but instead described
+  by a function of time and space, the field $\phi$, representing the order parameter,
+  we move on to a path integral representation
+$$
+    \langle O \rangle = \frac1Z \int D\phi\; O(\phi)\; e^{-S[\phi]}
+$$ {#eq:observable-path-integral}
+* with the partition function
 $$
     Z = \int D\phi e^{-S[\phi]}
-$$
-Action is assumed to be an analytical function(al) that can be expanded in powers of $\phi$ and its derivatives
-$$
-    S[\phi] = \mathrm{const.} + \int \phi^2 + \int (\partial_\tau\phi)^2 + \int (\nabla\phi)^2 + \mathcal{O}(\phi^4)
-$$
-TODO: $h\phi$ term, $\phi^3$ term?, symmetry argument, coefficients
+$$ {#eq:partition-function}
+* TODO: comment on the mathematical rigorousness of the definition of the path integral
+* TODO: maybe show wick's theorem?
+    * move to later when perturbation theory becomes an issue
 
-The constant part leads to a constant factor that cancels in equation [@eq:observable]
-and therefore doesn't change and observable outcomes.
+* the action is assumed to be an analytical function(al)
+  that can be expanded in powers of $\phi$ and its derivatives.
+  In a convential naming of the parameters
+$$
+    S[\phi] = d^dr \left(\mathrm{const.} + h\phi + \frac{r}{2} \phi^2 + \frac{c^2}{2} (\nabla\phi)^2 + \dots\right)
+    % TODO: factor 1/2
+$$
+The constant in $0^\text{th}$ order only leads to a constant factor
+in both enumerator and denominator of equation [@eq:observable-path-integral] that cancels
+and therefore doesn't change observable outcomes.
+In case of an Ising type symmetry, where $\phi \to -\phi$ does not change the physics,
+all odd orders must vanish, except in the presence of external fields that explicitly break the symmetry.
+The $1^\text{st}$ order describes such an external field $h$,
+which can be used as an experimental knob to probe the system.
 
-If the action only has quadratic terms, also called a Gaussian theory,
-everything can be calculated explicitly,
-but as soon as interactions are introduced the problem is no longer solvable analytically
-and we have to resort to perturbation theory in order to make progress.
+* TODO: r is also experimental knob, how does this relate?
 
 * role of tuning parameter $r$
-* correlation function (in Gaussian theory)
-  $$
-      \langle \phi_k \phi_{-k} \rangle_0 = \frac{1}{\omega^2 + c^2 q^2 + r}
-  $$
-  in real space in 3 dimensions
-  $$
-      \langle \phi(x) \phi(0) \rangle_0 = \frac{1}{4\pi} \frac{e^{-\sqrt{r}x}}{x}
-  $$
-* intrinsic length scale: correlation length $\xi \propto r^\frac12$
+    * stability of Gaussian theory, if $r$ is negative $\phi^4$-term is required to ensure stability
+
+If the action only has quadratic terms, [@eq:partition-function] is a Gaussian integral
+and everything can be calculated explicitly.
+However, as soon as interactions are introduced the problem is no longer solvable analytically
+and we have to resort to perturbation theory in order to make progress.
+As a point of reference we present the Gaussian theory first and relate all subsequent results to that theory.
+$$
+\begin{aligned}
+    S_G[\phi] &= \int d^dr \frac12 \left(r \phi^2 + c^2 (\nabla\phi)^2\right) \\
+        &= \int \frac{d^dk}{(2\pi)^d} \frac12 (c^2 k^2 + r) \phi^2
+\end{aligned}
+$$
+An important quantiy to consider is the two point correlation function,
+which tracks how the order parameter at different points in space is correlated.
+In Fourier space it is easy to see that
+$$
+  \langle \phi_k \phi_{-k} \rangle_0 = \frac{1}{c^2 k^2 + r} \;.
+  % TODO: omega dependence?
+  % maybe start with classical form and introduce imaginary time later
+$$
+Transforming back to real space in three dimensions gives the results
+$$
+  \langle \phi(x) \phi(0) \rangle_0 = \frac{1}{4\pi} \frac{e^{-\sqrt{r}x}}{x} \;.
+$$
+
+* intrinsic length scale: correlation length $\xi \propto r^{-\frac12}$
 * if $r$ goes to $0$ correlation length diverges, there is no intrinsic length scale any more, correlation function goes with power law
+    * in three dimensions it goes like $x^{-1}$
+    * in general $x^{2-d}$
+
+In general there will be interactions and the correlation function will not be so simple,
+but if the interactions are small enough, we can describe 
+$$
+    S[\phi] = d^dr \left(\frac{r}{2} \phi^2 + \frac{c^2}{2} (\nabla\phi)^2 + u \phi^4 + \dots\right)
+$$
 
 Scaling
 
-* If there is no cutoff, rescaling doesn't change the phase space
+* If there is no cutoff in energy or momentum, rescaling doesn't change the phase space
 * $k \to k/b$ with some $b>1$, $\phi_k = b^{-s_\phi}\phi_{k/b}$, $s_\phi$ is scaling dimension of $\phi$
     * TODO: how is this in general? scaling theory, valid only if r = 0?
     * $r \to b^{2s_\phi-d}r$
@@ -63,7 +114,7 @@ Scaling
 * when doing actual RG we may also have an anomalous scaling dimension, relative to the Gaussian one
   $$2s_\phi = d+2 + \eta$$
   where $\eta$ is the anomalous dimension.
-  TODO: make connetcion to real space greens function $g(r) \propto r^{-d+2-\eta}$
+  TODO: make connection to real space greens function $g(r) \propto r^{-d+2-\eta}$
 * Mean field critical exponents:
   $$\nu = \left(\frac{d\log r}{d\log b}\right)^{-1} = \frac12$$
   $$\alpha = \frac{d\log ?}{d\log b} = 0$$
@@ -73,6 +124,8 @@ Scaling
   $$\gamma = (2 - \eta)\nu = 1$$
 
 Kardanoff RG
+
+TODO: cite Kardanoff
 
 * There is a physical cutoff $\Lambda \propto a^{-1}$, so integral in action is only over finite phase space
 
@@ -97,7 +150,7 @@ Kardanoff RG
     $$
         S'[\phi^<] = S_0[\phi^<] + \log \left\langle e^{S_\mathrm{int}[\phi^<, \phi^>]} \right\rangle_0^>
     $$
-    (the log is the reason why we are allowd to consider only connected diagrams (TODO: check))
+    (the log is the reason why we are allowed to consider only connected diagrams (TODO: check))
     $$
         S'[\phi^<] = S_0[\phi^<] + \log \left\langle e^{S_\mathrm{int}[\phi^<, \phi^>]} \right\rangle_0^>
     $$
@@ -119,7 +172,9 @@ Kardanoff RG
 
 \newpage
 
-## Example: $\phi^4$-theory
+## Imaginary time formalism for quantum criticality
+
+## Example: $\phi^4$-theory to one loop order
 
 In the usual $\phi^4$-theory with the action
 $$
@@ -128,7 +183,7 @@ $$
 where $\phi$ is an $N$-component real vector field.
 
 This is a common example because it is the most generic extension to the Gaussian model,
-the $\phi^4$ term is always present, indepentent of symmetry.
+the $\phi^4$ term is always present, independent of symmetry.
 It is also interesting because this interaction is marginal in $3+1$ dimensions, a common case for Quantum critical points,
 meaning that its fate when approaching criticality can not be determined immediately from a simple scaling analysis.
 
@@ -229,3 +284,4 @@ $$
 
 TODO: cubic aniso cubic fixed point
 
+## Cubic anisotropy and cubic fixed point
