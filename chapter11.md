@@ -14,42 +14,49 @@ Fluctuations do change the macroscopic properties of the system.
 * Most common example is the critical endpoint in the liquid-vapor transition
 
 ## The renormalization group
-* first, clear up misnomer
-* RG is not a group
-* renormalization is a related concept but is neither necessary nur sufficient to make use of the RG procedure
+The term "Renormalization Group" (RG) is somewhat misleading.
+Despite its name, the RG is not a group in the mathematical sense because it does not satisfy the group axioms.
+Additionally, even though the concept of renormalization is related to RG,
+it is neither necessary nor sufficient for applying the RG procedure.
+The primary goal of the RG is to describe second-order phase transitions,
+where fluctuations become significant as the system approaches the critical point.
 
-* The goal is to describe second order phase transitions where fluctuations become important
-* getting closer to the critical point the correlation length $\xi$ diverges
-* exactly at the critical point the length scale $\xi$ disappears and the system becomes self similar
-* everything is then described by power laws that follow from fundamental scaling relations
+At second-order phase transitions, the correlation length $\xi$ diverges as the system approaches the critical point.
+Precisely at the critical point, the correlation length becomes infinite, leading to scale invariance and self-similarity.
+This scale invariance implies that physical quantities follow power laws dictated by fundamental scaling relations.
+Here, we first introduce the mathematical framework
+that allows for the treatment of thermal and quantum fluctuations.
+Later we discuss critical exponents and the application to a simple model.
 
-* in statistical mechanics the thermal expectation value of an observable
-  is given by the sum over all states weighted with the probability of the particular state being realized
+In statistical mechanics the thermal expectation value of an observable is given by the sum over all states weighted with the probability of the particular state being realized
 $$
-    \langle O \rangle = \frac1Z \sum_i O_i\; e^{-\beta E_i}
+    \langle O \rangle = \frac1Z \sum_i O_i\; e^{-\beta E_i} \;,
 $$
 where $O_i$ is the value of the operator in the particular state and $Z$,
 the normalization factor, is called the *partition function*.
 
-* in a field theory where state are no longer labeled by indices but instead described
-  by a function of time and space, the field $\phi$, representing the order parameter,
-  we move on to a path integral representation
+In a field theory where microstates are no longer labeled by indices but instead described by a function of time and space, the field $\phi$,
+we move on to a path integral representation
 $$
-    \langle O \rangle = \frac1Z \int D\phi\; O(\phi)\; e^{-S[\phi]}
+    \langle O \rangle = \frac1Z \int D\phi\; O(\phi)\; e^{-S[\phi]} \;,
 $$ {#eq:observable-path-integral}
-* with the partition function
+with the partition function
 $$
-    Z = \int D\phi e^{-S[\phi]}
+    Z = \int D\phi e^{-S[\phi]} \;.
 $$ {#eq:partition-function}
-* TODO: comment on the mathematical rigorousness of the definition of the path integral
+The symbol $D\phi$ represents the integration over all possible field configurations.
+It can be understood as the limit of infinitely many integrals over independent field values in a discretized version of the field.
+The mathematical rigor of this limit is at the time of writing still a subject of active debate.
+We not discuss these subtleties here and instead simply profit from its usefulness.
+
 * TODO: maybe show wick's theorem?
     * move to later when perturbation theory becomes an issue
 
-* the action is assumed to be an analytical function(al)
-  that can be expanded in powers of $\phi$ and its derivatives.
-  In a convential naming of the parameters
+The action is assumed to be an analytical function(al)
+that can be expanded in powers of $\phi$ and its derivatives.
+In a conventional naming of the parameters
 $$
-    S[\phi] = d^dr \left(\mathrm{const.} + h\phi + \frac{r}{2} \phi^2 + \frac{c^2}{2} (\nabla\phi)^2 + \dots\right)
+    S[\phi] = \int d^dx \left(\mathrm{const.} + h\phi + \frac{r}{2} \phi^2 + \frac{c^2}{2} (\nabla\phi)^2 + \dots\right)
     % TODO: factor 1/2
 $$
 The constant in $0^\text{th}$ order only leads to a constant factor
@@ -72,11 +79,11 @@ and we have to resort to perturbation theory in order to make progress.
 As a point of reference we present the Gaussian theory first and relate all subsequent results to that theory.
 $$
 \begin{aligned}
-    S_G[\phi] &= \int d^dr \frac12 \left(r \phi^2 + c^2 (\nabla\phi)^2\right) \\
-        &= \int \frac{d^dk}{(2\pi)^d} \frac12 (c^2 k^2 + r) \phi^2
+    S_G[\phi] &= \int d^dx\; \frac12 \left(r \phi^2 + c^2 (\nabla\phi)^2\right) \\
+        &= \int \frac{d^dk}{(2\pi)^d}\, \frac12 (c^2 k^2 + r) \phi^2
 \end{aligned}
 $$
-An important quantiy to consider is the two point correlation function,
+An important quantity to consider is the two point correlation function,
 which tracks how the order parameter at different points in space is correlated.
 In Fourier space it is easy to see that
 $$
@@ -90,27 +97,65 @@ $$
 $$
 
 * intrinsic length scale: correlation length $\xi \propto r^{-\frac12}$
-* if $r$ goes to $0$ correlation length diverges, there is no intrinsic length scale any more, correlation function goes with power law
+* if $r$ goes to $0$ correlation length diverges, there is no intrinsic length scale anymore, correlation function goes with power law
     * in three dimensions it goes like $x^{-1}$
     * in general $x^{2-d}$
 
 In general there will be interactions and the correlation function will not be so simple,
-but if the interactions are small enough, we can describe 
+but if the interactions are small enough to treat them perturbatively,
+it makes sense to describe the system relative to its Gaussian counterpart.
+Consider the action
 $$
-    S[\phi] = d^dr \left(\frac{r}{2} \phi^2 + \frac{c^2}{2} (\nabla\phi)^2 + u \phi^4 + \dots\right)
-$$
+    S[\phi] = \int d^dx \left(h\phi +\frac{r}{2} \phi^2 + \frac{c^2}{2} (\nabla\phi)^2 + u \phi^4 + \dots\right)
+$$ {#eq:action-general-dots}
+where $u$ as well as all higher order coefficients are small.
+The integral goes over an infinite, continuous space.
+Therefore, rescaling $x = b x'$ should not change the physics,
+provided there is no intrinsic length scale.
+If this is true, then the function $\phi$ and the parameters $h$, $r$, $c$, $u$, $\dots$ must scale appropriately
+in order for $S$ to not depend on the scaling factor $b$.
 
-Scaling
+Let $\phi(x) = b^{-s_\phi}\phi(bx)$, where $s_\phi$ is scaling dimension of $\phi$.
+We can then restore the original for of the action by defining
+$$\phi(x) = \phi'(x/b)$$
+$$h = b^{s_\phi-d}h'$$
+$$r = b^{2s_\phi-d}r'$$
+$$c^2 = b^{2s_\phi-d-2}c'^2$$
+$$u = b^{4s_\phi-3d}u'$$
+after which we obtain again [@eq:action-general-dots], but with primed symbols.
+We can learn from this that the above parameters of the action are, in general, scale dependent.
 
-* If there is no cutoff in energy or momentum, rescaling doesn't change the phase space
-* $k \to k/b$ with some $b>1$, $\phi_k = b^{-s_\phi}\phi_{k/b}$, $s_\phi$ is scaling dimension of $\phi$
-    * TODO: how is this in general? scaling theory, valid only if r = 0?
-    * $r \to b^{2s_\phi-d}r$
-    * $c^2 \to b^{2s_\phi-d-2}c^2$
-    * $u \to b^{4s_\phi-3d}u$
+We must now make a choice.
+Since a constant factor in the action does not affect any observable outcomes, and $b$ to any power is a constant in this regard,
+we have the freedom to eliminate one of the above scaling relations.
+This choice is called the *RG condition* and will effectively set $s_\phi$.
+The other relations will then tell us how the parameters scale relative to the one we keep fixed.
+
+A common choice is to fix $c^2$, which implies $s_\phi = (d-2)/2$.
+This is consistent with our earlier result for  $\langle \phi(x) \phi(0) \rangle_0$,
+which scales with $2s_\phi = d-2$.
+TODO: explain why this is equivalent to gaussian fixed point
+
+The other parameters can now be classified according to their scaling dimension.
+If the scaling dimension is positive, the parameter is called *relevant*.
+If it is negative, the parameter is *irrelevant*.
+If it vanished, the parameter is *marginal*.
+For example
+$$ \frac{d\log r}{d\log b} = 2\;, $$
+which means $r$ is always relevant (relative to the Gaussian fixed point).
+Sometimes the scaling dimension may depend on the dimension, such as
+$$ \frac{d\log u}{d\log b} = 4-d\;. $$
+We see that $u$ is relevant in $d < 4$.
+In this case we can not make a statement about the effect the $\phi^4$ term has on the critical behavior from these superficial arguments.
+It is irrelevant for $d > 4$, in which case the Gaussian fixed point is undisturbed and we get mean field behavior.
+In the marginal case, $d = 4$, 
+
+
 * to keep $\nabla^2$ term constant (RG condition) it has to be $s_\phi = (d+2)/2$, ergo the scaling dimensions of the parameters $r$ and $u$ are
-    * $$ \frac{d\log r}{d\log b} = 2 $$ positive scaling dimension: relevant
-    * $$ \frac{d\log u}{d\log b} = 4-d $$ depends on spatial dimension: relevant for $d<4$, irrelevant for $d>4$, marginal for $d=4$ (so we have to actually calculate something to learn more)
+    * $$ \frac{d\log r}{d\log b} = 2 $$
+      positive scaling dimension: relevant
+    * $$ \frac{d\log u}{d\log b} = 4-d $$
+      depends on spatial dimension: relevant for $d<4$, irrelevant for $d>4$, marginal for $d=4$ (so we have to actually calculate something to learn more)
 * when doing actual RG we may also have an anomalous scaling dimension, relative to the Gaussian one
   $$2s_\phi = d+2 + \eta$$
   where $\eta$ is the anomalous dimension.
@@ -123,13 +168,21 @@ Scaling
   TODO: explain Z factor
   $$\gamma = (2 - \eta)\nu = 1$$
 
-Kardanoff RG
+Wilsonian RG
 
-TODO: cite Kardanoff
+TODO: cite Wilson
 
 * There is a physical cutoff $\Lambda \propto a^{-1}$, so integral in action is only over finite phase space
 
-1.  Integrate out higher order modes. First we split the fields in a higher and lower modes:
+We perform the RG procedure in 3 steps
+
+1. Integrate out high momentum modes
+2. Rescale momenta to restore original phase space
+3. Convert rescaled couplings into differential equations by expanding in small RG steps
+
+In textbooks step 2 and 3 are often combined into one, but we find this presentation more transparent
+
+1.  Integrate out high momentum modes. First we split the fields in a higher and lower modes:
     $$
         \phi = \begin{cases}
             \phi^< & \text{for $0 <k < \Lambda/b$} \\
