@@ -146,27 +146,45 @@ which means $r$ is always relevant (relative to the Gaussian fixed point).
 Sometimes the scaling dimension may depend on the dimension, such as
 $$ \frac{d\log u}{d\log b} = 4-d\;. $$
 We see that $u$ is relevant in $d < 4$.
-In this case we can not make a statement about the effect the $\phi^4$ term has on the critical behavior from these superficial arguments.
+In this case the $\phi^4$ term will have a strong influence on the critical behavior.
 It is irrelevant for $d > 4$, in which case the Gaussian fixed point is undisturbed and we get mean field behavior.
-In the marginal case, $d = 4$, 
+In the marginal case, $d = 4$, we can not make a statement about the effect the $\phi^4$ term has on the critical behavior from these superficial arguments.
 
+TODO: $\epsilon$ expansion
+* perturbation theory around 4 dimensions
+* for $d = 4 - \epsilon$ the coupling may pick up a scaling dimension in some order in $\epsilon$
+* $u$ marginally relevant if positive or negative
 
-* to keep $\nabla^2$ term constant (RG condition) it has to be $s_\phi = (d+2)/2$, ergo the scaling dimensions of the parameters $r$ and $u$ are
-    * $$ \frac{d\log r}{d\log b} = 2 $$
-      positive scaling dimension: relevant
-    * $$ \frac{d\log u}{d\log b} = 4-d $$
-      depends on spatial dimension: relevant for $d<4$, irrelevant for $d>4$, marginal for $d=4$ (so we have to actually calculate something to learn more)
-* when doing actual RG we may also have an anomalous scaling dimension, relative to the Gaussian one
-  $$2s_\phi = d+2 + \eta$$
-  where $\eta$ is the anomalous dimension.
-  TODO: make connection to real space greens function $g(r) \propto r^{-d+2-\eta}$
-* Mean field critical exponents:
-  $$\nu = \left(\frac{d\log r}{d\log b}\right)^{-1} = \frac12$$
-  $$\alpha = \frac{d\log ?}{d\log b} = 0$$
-  $$\alpha = 2 - \nu d$$
-  $$\eta = \frac{d\log Z_\phi}{d\log b} = 0$$
-  TODO: explain Z factor
-  $$\gamma = (2 - \eta)\nu = 1$$
+With perturbative RG the $\phi$ may also have an anomalous scaling dimension, relative to the Gaussian one
+$$
+    2s_\phi = d - 2 + \eta
+$$
+where $\eta$ is the *anomalous dimension*.
+The real space greens function then scales like $g(r) \propto r^{-d+2-\eta}$.
+Often the anomalous dimension is expressed as a so called $Z$-factor, where $Z_\phi = b^\eta$.
+As we have seen in a Gaussian theory it of course holds that $Z_\phi = 1$.
+The number $\eta$ is also one of the critical exponent.
+
+From the above arguments we can already calculate the mean field/Gaussian critical exponents.
+The correlation length exponent, defined by $\xi \propto r^{-\nu}$, is
+$$
+    \nu = \left(\frac{d\log r}{d\log b}\right)^{-1} \qquad \nu_G = \frac12
+$$
+
+$$\alpha = \frac{d\log ?}{d\log b} = 0 \qquad \alpha_G = 0$$
+Hyperscaling $\alpha = 2 - \nu d$
+
+Anomalous dimension
+$$
+    \eta = \frac{d\log Z_\phi}{d\log b} \qquad \eta_G = 0
+$$
+
+$$\gamma = (2 - \eta)\nu = 1$$
+
+TODO: $\delta$ exponent from $h$
+$$
+    \delta = \frac{d\log ?}{d\log b} \qquad \delta_G = 3
+$$
 
 Wilsonian RG
 
@@ -180,37 +198,47 @@ We perform the RG procedure in 3 steps
 2. Rescale momenta to restore original phase space
 3. Convert rescaled couplings into differential equations by expanding in small RG steps
 
-In textbooks step 2 and 3 are often combined into one, but we find this presentation more transparent
+In textbooks step 2 and 3 are often combined into one, but this presentation may be more transparent.
 
-1.  Integrate out high momentum modes. First we split the fields in a higher and lower modes:
-    $$
-        \phi = \begin{cases}
-            \phi^< & \text{for $0 <k < \Lambda/b$} \\
-            \phi^> & \text{for $\Lambda/b < k < \Lambda$}
-        \end{cases}
-    $$
-    Then we rewrite the action as
-    $$
-        S[\phi] = S_0[\phi^<] + S_0[\phi^>] + S_\mathrm{int}[\phi^<, \phi^>]
-    $$
-    (note that $\phi^< \phi^>$ is zero everywhere, therefore Gaussian terms separate)
-    We write the theory for only the long wavelength modes by averaging over the higher modes
-    $$
-        Z = \int D\phi^<\,D\phi^>\; e^{S_0[\phi^{<}]} e^{S_0[\phi^{>}]} e^{S_\mathrm{int}[\phi^<, \phi^{>}]}
-          \equiv \int D\phi^<\; e^{S'[\phi^{<}]}
-    $$
-    with the new action
-    $$
-        S'[\phi^<] = S_0[\phi^<] + \log \left\langle e^{S_\mathrm{int}[\phi^<, \phi^>]} \right\rangle_0^>
-    $$
-    (the log is the reason why we are allowed to consider only connected diagrams (TODO: check))
-    $$
-        S'[\phi^<] = S_0[\phi^<] + \log \left\langle e^{S_\mathrm{int}[\phi^<, \phi^>]} \right\rangle_0^>
-    $$
-    The new action $S'$ is then calculated to some order in perturbation theory
-    $$
-        \left\langle e^{S_\mathrm{int}[\phi^<, \phi^>]} \right\rangle_0^> = \sum_n \frac{1}{n!}\left\langle \left(S_\mathrm{int}[\phi^<, \phi^>]\right)^n\right\rangle_0^>
-    $$
+### Step 1: Integrate out high momentum modes
+First we split the fields in a higher and lower modes:
+$$
+    \phi_k = \phi_k^< + \phi_k^>
+    % TODO: maybe rewrite with heavyside function
+$$
+where
+$$
+    \phi_k^< = \begin{cases}
+        \phi_k & \text{for $0 <k < \Lambda/b$} \\
+        0 & \text{for $\Lambda/b < k < \Lambda$}
+    \end{cases}
+    \qquad \phi_k^< = \begin{cases}
+        0 & \text{for $0 <k < \Lambda/b$} \\
+        \phi_k & \text{for $\Lambda/b < k < \Lambda$}
+    \end{cases}
+$$
+Inserting this in the action we can rearrange into terms that separate TODO
+$$
+    S[\phi] = S_0[\phi^<] + S_0[\phi^>] + S_\mathrm{int}[\phi^<, \phi^>]
+$$
+where $S_0$ contains all terms up tho the Gaussian level, since $\phi^< \phi^>$ is zero everywhere.
+We write the theory for only the long wavelength modes by averaging over the higher modes
+$$
+    Z = \int D\phi^<\,D\phi^>\; e^{S_0[\phi^{<}]} e^{S_0[\phi^{>}]} e^{S_\mathrm{int}[\phi^<, \phi^{>}]}
+        \equiv \int D\phi^<\; e^{S'[\phi^{<}]}
+$$
+with the new action
+$$
+    S'[\phi^<] = S_0[\phi^<] + \log \left\langle e^{S_\mathrm{int}[\phi^<, \phi^>]} \right\rangle_0^>
+$$
+(the log is the reason why we are allowed to consider only connected diagrams (TODO: check))
+$$
+    S'[\phi^<] = S_0[\phi^<] + \log \left\langle e^{S_\mathrm{int}[\phi^<, \phi^>]} \right\rangle_0^>
+$$
+The new action $S'$ is then calculated to some order in perturbation theory
+$$
+    \left\langle e^{S_\mathrm{int}[\phi^<, \phi^>]} \right\rangle_0^> = \sum_n \frac{1}{n!}\left\langle \left(S_\mathrm{int}[\phi^<, \phi^>]\right)^n\right\rangle_0^>
+$$
 2.  Scale momenta to recover the same phase space integral $k' = k/b$.
     Also scale field and so on
     $$
