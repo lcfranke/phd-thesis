@@ -3,6 +3,12 @@
 * note on non perturbative correction to bulk modulus for $\alpha > 0$
     - bulk modulus can still vanish for $\alpha < 0$ if $K_0$ is small, etc.
 
+## Criterion for nonperturbative elastic coupling
+* Renormalization of bulk modulus
+* critreon $\alpha > 0$
+* Cite Rice/Domb
+* Plot?
+
 ## Fisher's hidden variable theory
 * Thermodynamics
 

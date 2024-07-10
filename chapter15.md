@@ -2,6 +2,8 @@
 
 * cite Khmel'nitskii&Shneerson 1971 for temperature dependence
 
+* combination of previous result for quantum criticality on compressible lattice with dipolar interaction
+
 ## Microscopic model from anharmonic lattice coupling
 Naturally, one might ask what happens when the expansion of the interatomic potential
 [@eq:potential-expansion-quadratic] is taken further than the harmonic approximation.
@@ -190,3 +192,5 @@ $$
 
 ## Quantum criticality in uniaxial ferroelectrics
 * maybe
+
+## Quantum criticality in spherically symmetric ferroelectrics

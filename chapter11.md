@@ -2,6 +2,7 @@
 
 \def\DiagramScale{0.5}
 
+
 # Introduction to the theory of critical phenomena
 
 In most situations in our every day lives,
@@ -13,7 +14,15 @@ Fluctuations do change the macroscopic properties of the system.
 
 * Most common example is the critical endpoint in the liquid-vapor transition
 
+* TODO: maybe add more general chapter about
+    * Definition of "phases" of matter
+    * conjugate variables
+    * Free energy
+    * Connection between symmetry and entropy
+    * Landau theory
+
 ## The renormalization group
+
 The term "Renormalization Group" (RG) is somewhat misleading.
 Despite its name, the RG is not a group in the mathematical sense because it does not satisfy the group axioms.
 Additionally, even though the concept of renormalization is related to RG,
@@ -35,7 +44,7 @@ $$
 where $O_i$ is the value of the operator in the particular state and $Z$,
 the normalization factor, is called the *partition function*.
 
-In a field theory where microstates are no longer labeled by indices but instead described by a function of time and space, the field $\phi$,
+In a field theory where micro states are no longer labeled by indices but instead described by a function of time and space, the field $\phi$,
 we move on to a path integral representation
 $$
     \langle O \rangle = \frac1Z \int D\phi\; O(\phi)\; e^{-S[\phi]} \;,
@@ -134,7 +143,7 @@ The other relations will then tell us how the parameters scale relative to the o
 A common choice is to fix $c^2$, which implies $s_\phi = (d-2)/2$.
 This is consistent with our earlier result for  $\langle \phi(x) \phi(0) \rangle_0$,
 which scales with $2s_\phi = d-2$.
-TODO: explain why this is equivalent to gaussian fixed point
+TODO: explain why this is equivalent to Gaussian fixed point
 
 The other parameters can now be classified according to their scaling dimension.
 If the scaling dimension is positive, the parameter is called *relevant*.
@@ -151,10 +160,12 @@ It is irrelevant for $d > 4$, in which case the Gaussian fixed point is undistur
 In the marginal case, $d = 4$, we can not make a statement about the effect the $\phi^4$ term has on the critical behavior from these superficial arguments.
 
 TODO: $\epsilon$ expansion
+
 * perturbation theory around 4 dimensions
 * for $d = 4 - \epsilon$ the coupling may pick up a scaling dimension in some order in $\epsilon$
 * $u$ marginally relevant if positive or negative
 
+### Calculation of critical exponents
 With perturbative RG the $\phi$ may also have an anomalous scaling dimension, relative to the Gaussian one
 $$
     2s_\phi = d - 2 + \eta
@@ -186,9 +197,16 @@ $$
     \delta = \frac{d\log ?}{d\log b} \qquad \delta_G = 3
 $$
 
-Wilsonian RG
 
-TODO: cite Wilson
+## Perturbative momentum space RG
+
+As the system approaches criticality, intrinsic length scaling diverges and the system becomes self-similar.
+We want to use this fact by mapping the theory onto a scaled version of itself and use the properties of this mapping to make statements about the changes in system parameters close to the critical point.
+There are many ways to produce such mappings,
+but a common way is to switch to momentum space and integrate out the small wavelength/large momentum modes.
+This produce was first introduced by [@Wilson_1972].
+
+TODO: check if this is the correct paper to cite
 
 * There is a physical cutoff $\Lambda \propto a^{-1}$, so integral in action is only over finite phase space
 
@@ -201,10 +219,12 @@ We perform the RG procedure in 3 steps
 In textbooks step 2 and 3 are often combined into one, but this presentation may be more transparent.
 
 ### Step 1: Integrate out high momentum modes
-First we split the fields in a higher and lower modes:
+<!--with inner radius $\Lambda/b$ and outer radius-->
+<!--TODO-->
+We split the fields into modes that are on a momentum space shell between the original and rescaled cutoff $\Lambda/b < k \Lambda$, which we want to integrate out, and the longer wavelength modes, which will remain.
 $$
     \phi_k = \phi_k^< + \phi_k^>
-    % TODO: maybe rewrite with heavyside function
+    % TODO: maybe rewrite with Heavyside function
 $$
 where
 $$
@@ -217,64 +237,89 @@ $$
         \phi_k & \text{for $\Lambda/b < k < \Lambda$}
     \end{cases}
 $$
-Inserting this in the action we can rearrange into terms that separate TODO
+Inserting this into the action we can rearrange it as
 $$
     S[\phi] = S_0[\phi^<] + S_0[\phi^>] + S_\mathrm{int}[\phi^<, \phi^>]
 $$
-where $S_0$ contains all terms up tho the Gaussian level, since $\phi^< \phi^>$ is zero everywhere.
-We write the theory for only the long wavelength modes by averaging over the higher modes
+where $S_0$ contains all terms up to the Gaussian level.
+Since $\phi^< \phi^>$ is zero everywhere, the theory separates up to this level.
+Our goal is now to rewrite the theory as an action for only $\phi^<$ by averaging over $\phi^>$
 $$
     Z = \int D\phi^<\,D\phi^>\; e^{S_0[\phi^{<}]} e^{S_0[\phi^{>}]} e^{S_\mathrm{int}[\phi^<, \phi^{>}]}
-        \equiv \int D\phi^<\; e^{S'[\phi^{<}]}
+        \equiv \int D\phi^<\; e^{S'[\phi^{<}]} \;,
 $$
-with the new action
+where the new action $S'$ is
 $$
-    S'[\phi^<] = S_0[\phi^<] + \log \left\langle e^{S_\mathrm{int}[\phi^<, \phi^>]} \right\rangle_0^>
+    S'[\phi^<] = S_0[\phi^<] + \log \left\langle e^{S_\mathrm{int}[\phi^<, \phi^>]} \right\rangle_0^> \;.
 $$
-(the log is the reason why we are allowed to consider only connected diagrams (TODO: check))
+TODO: the log is the reason why we are allowed to consider only connected diagrams, linked cluster theorem
+
+The average here is with respect to the Gaussian theory for $\phi^>$
 $$
-    S'[\phi^<] = S_0[\phi^<] + \log \left\langle e^{S_\mathrm{int}[\phi^<, \phi^>]} \right\rangle_0^>
+    \left\langle \dots \right\rangle_0^> = \int D\phi^>\; (\dots)e^{S_0[\phi^{>}]} \;,
 $$
-The new action $S'$ is then calculated to some order in perturbation theory
+In general it is not possible to calculate an integral of this form exactly.
+We resort to perturbation theory by expanding the exponential
 $$
     \left\langle e^{S_\mathrm{int}[\phi^<, \phi^>]} \right\rangle_0^> = \sum_n \frac{1}{n!}\left\langle \left(S_\mathrm{int}[\phi^<, \phi^>]\right)^n\right\rangle_0^>
 $$
-2.  Scale momenta to recover the same phase space integral $k' = k/b$.
-    Also scale field and so on
-    $$
-        S'[\phi'_{k'}] = S[\phi_k]
-    $$
-    If $S$ is renormalizable we will get the same form depending on new parameters
-    $$
-        S'(\{r', c', u', \dots\}) = S(\{r, c, u, \dots\})
-    $$
-3.  Find the flow equations of the parameters by considering infinitesimal rescaling $b = 1 + d\ell$ (or $b = e^\ell$)
-    and calculate derivatives wrt $\ell$ then give the flow equations.
+and using Wick's theorem at each order.
 
-\newpage
+TODO: reference for wicks theorem?
+
+TODO: diagramatics? linked cluster?
+
+### Step 2: Rescaling
+In order to bring the theory back the original phase space we need to scale the momenta
+such that $\Lambda/b$ is the new cutoff.
+So we write $k' = k/b$ and $\phi'_k = \phi_{k/b}$.
+
+[#sec:the-renormalization-group]
+If the theory is renormalizable, we end up with the same action as before, just with the primed quantities
+$$
+    S'[\phi'_{k'}] = S[\phi_k] \;.
+$$
+We can then reason that in a scale invariant theory the parameters of $S$ ($r$, $c$, $u$, $\dots$)
+must be the same as their primed counterpart.
+$$
+    r = b^{2s_\phi -d} (r + \text{diagramatic corrections})
+$$
+
+### Step 3: RG flow equations
+Find the flow equations of the parameters by considering infinitesimal rescaling $b = 1 + d\ell$ (or $b = e^\ell$)
+and calculate derivatives with respect to $\ell$ then give the flow equations.
+$$
+    \frac{dr}{d\ell}|_{\ell=0} = (2s_\phi - d) r + \frac{d(\text{diagramatic corrections})}{d\ell}
+$$
+
 
 ## Imaginary time formalism for quantum criticality
 
-## Example: $\phi^4$-theory to one loop order
 
-In the usual $\phi^4$-theory with the action
+## Example: Lorentz-invariant $\phi^4$-theory to one loop order
+
+In this section we perform the RG procedure for a simple $O(N)$ symmtic $\phi^4$ theory as baseline example.
+The action for a $N$ component vectorfield $\phi$ is then
 $$
-    \mathcal{S} = \int d^dr\,d\tau \left(\frac12 \phi^T(-\partial_\tau^2 - c^2\nabla^2 + r)\phi + \frac{u}{4!} (\phi\cdot\phi)^2\right)
+    \mathcal{S} = \int d^dr\,d\tau \left(\frac12 \phi^T(-\partial_\tau^2 - c^2\nabla^2 + r)\phi + \frac{u}{4!} (\phi\cdot\phi)^2\right) \;.
 $$
-where $\phi$ is an $N$-component real vector field.
+For $N = 1$ this model is of the Ising universality class,
+which is relevant for many real world phase transitions.
+TODO: examples, maybe with citations
+    * uniaxial ferromagnet
+TODO: $N = 3$ Heisenberg
 
-This is a common example because it is the most generic extension to the Gaussian model,
-the $\phi^4$ term is always present, independent of symmetry.
-It is also interesting because this interaction is marginal in $3+1$ dimensions, a common case for Quantum critical points,
-meaning that its fate when approaching criticality can not be determined immediately from a simple scaling analysis.
-
-* $\phi^3$-theory would be marginal in $d = 6$
+The $\phi^4$ interaction is the most generic extension to the Gaussian model,
+as it is always present, independent of symmetry.
+It is also interesting because this interaction is marginal in $3+1$ dimensions,
+a common case for Quantum critical points.
 
 The propagator is an $N\times N$ matrix. Here the bare propagator is already diagonal
 $$
-    \langle \phi_{i,q,\omega}\phi_{j,-q,-\omega} \rangle = G_{ij}(q, \omega) = \frac{\delta_{ij}}{\omega^2 + c^2q^2 + r}
+    G^{(0)}_{ij}(q, \omega) \equiv \langle \phi_{i,q,\omega}\phi_{j,-q,-\omega} \rangle_0
+        = \frac{\delta_{ij}}{\omega^2 + c^2q^2 + r}
 $$
-We use Wick's theorem to calculate the self energy correction at $n$-th order
+We use Wick's theorem to calculate the self-energy correction at $n$-th order
 $$
     \frac{1}{n!} \left\langle \left(\frac{u}{4!}\left(\phi\cdot\phi\right)^2\right)^n \right\rangle
         = \frac12 \Sigma^{(n)}_{ij} \langle \phi_i \phi_j \rangle
@@ -282,31 +327,29 @@ $$
 Where the factor $1/2$ is included to be consistent with the parametrization of $\mathcal{S}$.
 At one loop order we only have to look at the first order diagram
 $$
-    \diagramPhiSelfEnergyV \quad=\quad \diagramPhiSelfEnergyVTadpole \quad+\quad \diagramPhiSelfEnergyVRainbow
-$$
-$$
 \begin{aligned}
-    \Sigma^{(1)}_{ij} &= - 2 \frac{u}{4!} \left(2\delta_{ij} \int_q G_{kk} + 4\int_q G_{ij}\right) \\
-         &= - \frac{u}{4!}(4N\delta_{ij} + 8\delta_{ij}) \int_q \frac{1}{\omega^2 + c^2q^2 + r}
+    \diagramPhiSelfEnergyV \quad&=\quad \diagramPhiSelfEnergyVTadpole \quad+\quad \diagramPhiSelfEnergyVRainbow \\
+    \Sigma^{(1)}_{ij} &= - 2 \frac{u}{4!} \left(2\delta_{ij} \int_{q,\omega} G_{kk} + 4\int_{q,\omega} G_{ij}\right) \\
+         &= - \frac{u}{4!}(4N\delta_{ij} + 8\delta_{ij}) \int_{q,\omega} \frac{1}{\omega^2 + c^2q^2 + r} \;,
 \end{aligned}
 $$
 where we used the shortcut
 $$
-    \int_{\omega,q} = \int_{-\infty}^\infty \frac{d\omega}{2\pi}\int \frac{d^dq}{(2\pi)^d}
+    \int_{q,\omega} = \int_{-\infty}^\infty \frac{d\omega}{2\pi}\int \frac{d^dq}{(2\pi)^d} \;.
 $$
-TODO: show how to calculate integral
+The integral can be calculated exactly in $d = 3$ dimensions as
 $$
 \begin{aligned}
-    I_1 = \int_{\omega,q} \frac{1}{\omega^2 + c^2k^2 + r}
-        = \int \frac{d^dk}{(2\pi)^d} \frac12 \frac{1}{\sqrt{c^2k^2 + r}}
-        = \frac{4\pi}{(2\pi)^d} \frac12 \int dk \frac{k^2}{\sqrt{c^2k^2 + r}}
+    I_1 = \int_{q,\omega} \frac{1}{\omega^2 + c^2k^2 + r}
+        = \int \frac{d^3k}{(2\pi)^3} \frac12 \frac{1}{\sqrt{c^2k^2 + r}}
+        = \frac{1}{(2\pi)^2} \int_0^\Lambda dk \frac{k^2}{\sqrt{c^2k^2 + r}} \;.
 \end{aligned}
 $$
-so we get
+Since $\Lambda$ is supposed to be large we can expand $I_1$ in $r/\Lambda$,
+which gives in first order
 $$
-    I_1 = \frac{1}{8\pi^2 c^3} \left(c^2\Lambda^2 - r\log(\Lambda)\right)
+    I_1 = \frac{1}{8\pi^2 c^3} \left(c^2\Lambda^2 - r\log\Lambda\right) \;.
 $$
-
 Similarly the correction to the vertex function $\Gamma$ at $n$-th order is defined by
 $$
     \frac{1}{n!}\left\langle \left(\frac{u}{4!}\left(\phi\cdot\phi\right)^2\right)^n \right\rangle
@@ -321,48 +364,165 @@ $$
 $$
 $$
 \begin{aligned}
-    \Gamma^{(2)}_{ijkl} &= \frac12 \left(\frac{u}{4!}\right)^2 \left(2^3\delta_{ij} \delta_{kl} \int_q G_{mn} G_{mn} + 2^5\delta_{ij} \int_q G_{km} G_{ml} + 2^5 \int_q G_{ik} G_{jl}\right) \\
-         &= \frac12 \left(\frac{u}{4!}\right)^2 (2^3 N\delta_{ij}\delta_{kl} + 2^5\delta_{ij}\delta_{kl} + 2^5\delta_{ik}\delta_{jl}) \int_q \frac{1}{(\omega^2 + c^2q^2 + r)^2}
+    \Gamma^{(2)}_{ijkl} &= \frac12 \left(\frac{u}{4!}\right)^2 \left(2^3\delta_{ij} \delta_{kl} \int_{q,\omega} G_{mn} G_{mn} + 2^5\delta_{ij} \int_{q,\omega} G_{km} G_{ml} + 2^5 \int_{q,\omega} G_{ik} G_{jl}\right) \\
+         &= \frac12 \left(\frac{u}{4!}\right)^2 (2^3 N\delta_{ij}\delta_{kl} + 2^5\delta_{ij}\delta_{kl} + 2^5\delta_{ik}\delta_{jl}) \int_{q,\omega} \frac{1}{(\omega^2 + c^2q^2 + r)^2}
 \end{aligned}
 $$
-TODO: show how to calculate integral
-
-The correction to the coupling parameters are
+The remaining integral can be calculated from the previous integral $I_1$ by noticing
+$$
+    I_2 = \int_{q,\omega} \frac{1}{(\omega^2 + c^2q^2 + r)^2} = -\frac{\partial I_1}{\partial r} = \frac{1}{8\pi^2 c^3} \log\Lambda \;.
+$$
+Having calculated the corrections to the self-energy and the vertex function,
+we can execute step 2 of the RG procedure to write the scaling relations for the parameters of the action
 $$
 \begin{aligned}
-    r &= r_0 - \frac{u_0}{4!}(4N+8) \frac{K_4}{c^3} r_0 \log b \\
-    u &= u_0 - \frac{u_0^2}{4!}(4N+32) \frac{K_4}{c^3} \log b
-\end{aligned}
-$$
-$$
-\begin{aligned}
-    r' &= b^{2z} \left(r_0 - \frac{u_0}{6}(N+2) \frac{K_4}{c^3} r_0 \log b\right) \\
-    u' &= b^{3z-d} \left(u_0 - \frac{u_0^2}{6}(N+8) \frac{K_4}{c^3} \log b\right) \\
+    r' &= b^{2z} \left(r - \frac{u}{6}(N+2) \frac{1}{8\pi^2 c^3} r \log b\right) \\
+    u' &= b^{3z-d} \left(u - \frac{u^2}{6}(N+8) \frac{1}{8\pi^2 c^3} \log b\right) \\
     c'^2 &= b^{2z-2} c^2
 \end{aligned}
 $$
-In the end these contribution enter the RG equations
+TODO: argue why $\Lambda^2$ term is ignored
+
+With $z=1$ the equation for $c$ becomes trivial.
+This should not be surprising,
+since the action was Lorentz-invariant from the start.
+Corrections calculated from diagrams that contain only Lorentz-invariant vertices and propagators,
+cannot break the invariance.
+Therefore, the $k^2$ term must scale as the $\omega^2$ term.
+
+The other two parameters however are modified and taking the derivative with respect to $\ell = \log b$ results in the RG flow equations for $r$ and $\tilde{u} = \frac{u}{2\pi^2 4! c^3}$
 $$
 \begin{aligned}
     \frac{dr}{d\ell} &= 2 r - (N+2) r \tilde{u} \\
-    \frac{d\tilde{u}}{d\ell} &= \epsilon \tilde{u} - (N+8) \tilde{u}^2
+    \frac{d\tilde{u}}{d\ell} &= \epsilon \tilde{u} - (N+8) \tilde{u}^2 \;.
 \end{aligned}
 $$
-with $\tilde{u} = \frac{K_4}{6c^3} u$ and $\ell = \log b$ (with $b \geq 1$).
-They have the usual Gaussian ($\tilde{u}^* = 0$) and Wilson-Fisher ($\tilde{u}^* = \epsilon/(N+8)$) fixed points.
+Since we neglected the initial flow dominated by the $\Lambda^2$ correction to $r$ and only look at the asymptotic flow that is eventually dominated by the logarithmic corrections,
+the equation for $r$ always has the trivial fixed point $r = 0$.
+The equation for $u$ on the other hand has two fixed points:
+The *Gaussian fixed point* ($\tilde{u}^* = 0$) and the *Wilson-Fisher fixed point* ($\tilde{u}^* = \epsilon/(N+8)$).
 
-TODO: show how to calculate critical exponents
+To get a qualitative picture of the RG flow we can linearize the above equations around the fixed points
+and investigate their stability.
+Around the Gaussian fixed point after inserting $\tilde{u} = \tilde{u}^* + \delta\tilde{u}$ and only keeping linear order in $\delta\tilde{u}$ we have
+$$
+    \frac{d}{d\ell} \delta\tilde{u} = \epsilon \delta\tilde{u} \;,
+$$
+with a positive eigenvalue $\epsilon$ indicating an unstable fixed point in the $\tilde{u}$ direction.
+Around the WF fixed point on the other hand
+$$
+    \frac{d}{d\ell} \delta\tilde{u} = (\epsilon - (N+8) \tilde{u}^*) \delta\tilde{u} = -\epsilon \delta\tilde{u} \;,
+$$
+indicating a stable fixed point.
 
-At the upper critical dimension ($\epsilon = 0$) we can solve the above equations analytically.
+TODO:
+
+* flow diagram with fixed points? (r-u-diagram maybe)
+* critical exponents in first order in $\epsilon$
+
+$$
+    \frac{d}{d\ell} \delta r = \frac1\nu \delta r
+$$
+
+At the upper critical dimension ($\epsilon = 0$) we can solve the RG flow equations analytically.
 For $\tilde{u}$ we get
 $$
     \tilde{u}(\ell) = \frac{\tilde{u}_0}{(N+8) \ell + \tilde{u}_0}
 $$
-Subsequently, for $r$ we get
+Subsequently, for $r$ we get a logarithmic correction
 $$
     r \propto  b^{2} (\log b)^{-\frac{N+2}{N+8}}
 $$
-
-TODO: cubic aniso cubic fixed point
+So the scaling is no longer captured by a single critical exponent $\nu = 2$,
+but additionally one needs to specify the logarithmic scaling
+with an exponent $\tilde{\nu} = -(N+2)/(N+8)$.
 
 ## Cubic anisotropy and cubic fixed point
+This example goes beyond the usual textbook basics, but it is discussed in [TODO: cite book here]
+and will become important later when we discuss the effect of dipolar interactions.
+So far we have considered a model where the action is completely invariant under rotations of $\phi$.
+We now extend the model by including a cubic anisotropy term, as is appears for example in ferroelectrics
+$$
+    \mathcal{S} = \int d^dr\,d\tau \left(\frac12 \phi^T(-\partial_\tau^2 - c^2\nabla^2 + r)\phi + u (\phi\cdot\phi)^2 + v \sum_i \phi_i^4\right) \;.
+$$
+Note that here we do not include the conventional factor of $4!$
+for reasons that will become apparent later.
+The propagator is of course the same as in the isotropic theory
+$$
+   G^{(0)}_{ij}(q, \omega) = \frac{\delta_{ij}}{\omega^2 + c^2q^2 + r} \;.
+$$
+Although one could imagine including anisotropy already on the Gaussian level,
+this is out of the scope of this text.
+TODO: maybe revisit paper that was cited in Chandra 2020
+
+The two interactions $u$ and $v$ can be written as a single vertex
+$$
+    V_{ijkl} = u \delta_{ij}\delta_{kl} + v g_{ijkl} \;,
+    % TODO: maybe change to u/3 (3 permutations)
+$$
+where $g_{ijlk}$ is $1$ for $i=j=k=l$ and zero otherwise.
+We then have to generalize the previous expression for the self-energy and vertex correction
+to this tensor notation
+$$
+    \frac{1}{n!}\left\langle \left(V_{ijkl}\phi_i\phi_j\phi_k\phi_l\right)^n \right\rangle_0
+        = \frac12 \Sigma^{(n)}_{ij} \langle \phi_i \phi_j \rangle_0
+        = \Gamma^{(n)}_{ijkl} \langle \phi_i\phi_j\phi_k\phi_l \rangle_0 \;.
+$$
+The diagrams contributing look the same as in the isotropic theory.
+However, we must now carefully write down the correct tensor contractions
+and identify the remaining terms with the isotropic and anisotropic part of the vertex function
+$$
+    \Gamma^{(n)}_{ijkl} = \Gamma^{(n)}_u \delta_{ij}\delta_{kl} + \Gamma^{(n)}_v g_{ijkl}\;.
+$$
+As before, let us start with the self-energy correction
+$$
+\begin{aligned}
+    \Sigma^{(1)}_{ij} &= 2 (2V_{ijkl} + 4V_{iklj})\int_q G_{kl} \\
+        &= 2 \big(2(u\delta_{ij}N + vg_{ijkl}\delta_{kl})
+            + 4(u\delta_{ik}\delta_{jk} + vg_{iklj}\delta_{kl}) \big) I_1 \\
+        &= (4(N + 2)u + 12v) \delta_{ij} I_1
+\end{aligned}
+$$
+where we used
+$$
+    g_{iklj}\delta_{kl} = g_{ijkl}\delta_{kl} = \delta_{ij}
+$$
+later we will also need
+$$
+    g_{ijkl}g_{klmn} = g_{ijmn}
+$$
+Calculating the vertex correction needs more attention to detail in this case.
+Here we label the diagrams to make sure we get the indices right.
+$$
+\diagramVCorrectionVV{i}{j}{k}{l}
+    = \diagramVCorrectionVVLoop{i}{j}{k}{l}{i'}{j'}{k'}{l'}
+    + \diagramVCorrectionVVPenguin{i}{j}{k}{l}{i'}{j'}{k'}{l'}
+    + \diagramVCorrectionVVBox{i}{j}{k}{l}{i'}{j'}{k'}{l'}
+$$
+$$
+\begin{aligned}
+    \Gamma^{(2)}_{ijkl}
+        &= \frac12 \left[2^3 V_{iji'k'} V_{j'l'kl} + 2^5 V_{iji'k'}V_{j'kl'l} + 2^5 V_{ii'jk'}V_{j'kl'l}\right]\int_q G_{i'j'}G_{k'l'} \\
+        &= \frac12 \big[2^3 (Nu^2\delta_{ij}\delta_{kl} + uv\delta_{ij}\delta_{kl} + uv\delta_{ij}\delta_{kl} + v^2g_{ijkl}) \\
+            &\qquad+ 2^5 (u^2\delta_{ij}\delta_{kl} + uvg_{ijkl} + uv\delta_{ij}\delta_{kl} + v^2g_{ijkl}) \\
+            &\qquad+ 2^5 (u^2\delta_{ik}\delta_{jl} + uvg_{ikjl} + uvg_{ikjl} + v^2g_{ikjl})\big] I_2 \\
+        &= 4\big[((N+8)u^2 + 6uv)\delta_{ij}\delta_{kl} + (12uv + 9v^2)g_{ijkl}\big] I_2 \\
+\end{aligned}
+$$
+Again, we end up with the RG equations
+for $(\tilde{u}, \tilde{v}) = (\frac{1}{2\pi^2 c^3} u, \frac{1}{2\pi^2 c^3} v)$
+$$
+\begin{aligned}
+    \frac{dr}{dl} &= 2 r - (N + 2)\tilde{u}r - 3 \tilde{v}r \\
+    \frac{d\tilde{u}}{dl} &= \epsilon \tilde{u} - (N+8)\tilde{u}^2 - 6\tilde{u}\tilde{v} \\
+    \frac{d\tilde{v}}{dl} &= \epsilon \tilde{v} - 12\tilde{u}\tilde{v} - 9\tilde{v}^2
+\end{aligned}
+$$
+in agreement with the literature [TODO: cite book here].
+The above equations reduce to the equations for an isotropic $\phi^4$-theory for $\tilde{v} = 0$
+as one would expect.
+Since $\tilde{v} = 0$ is also a fixed point of the last equation,
+the Gaussian and WF fixed points are still present.
+There are, however, two new fixed points at $(\tilde{u}, \tilde{v}) = (0, \epsilon/9)$ and  $(\tilde{u}, \tilde{v}) = (TODO)$.
+
+TODO: flow diagram, fixed point stability, critical exponents
