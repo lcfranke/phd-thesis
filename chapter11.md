@@ -14,12 +14,51 @@ Fluctuations do change the macroscopic properties of the system.
 
 * Most common example is the critical endpoint in the liquid-vapor transition
 
-* TODO: maybe add more general chapter about
+The purpose of this chapter is to give a brief introduction to a theoretical approach
+for describing critical phenomena, no more no less.
+Only concepts that are needed in later chapters will be introducted.
+For a more in-depth discussion of the physics of quantum phase transitions
+with histocial and experimental perspectives see [@Sachdev_2011].
+For details on the mathematical subtleties of the renormalization group method I recommend [@ZinnJustin_1989].
+
+
+## Phase transitions, universality and Landau theory
+
+* TODO: maybe add more general section about
     * Definition of "phases" of matter
     * conjugate variables
     * Free energy
     * Connection between symmetry and entropy
     * Landau theory
+
+* Classification 1st order/discontinuous, 2nd order/continuous
+* Diverging correlation length in continuous phase transition
+    * Example ising model: As the system comes closer to the transition, there will be larger and larger patches of corrlated spins. finally, in the ordered phase the whole system is correlated are argbitrary distances
+* As correlation length diverges the physics is renormalized because degrees of freedom that are within one correlation length of one another act as one entity
+* Consequence is universality
+    * Only symmetry of the order parameter and spatial dimension changes univeral behaviour
+    * Universality classes define the asymptotic scaling behaviour of physical quantities close to the transition
+
+$$
+    \mathcal{F} = U - TS
+$$
+
+* maybe move definition of $Z$ here?
+* canonical ensamble: $\mathcal{F} = - \frac1\beta \log\mathcal{Z}$
+* first order approximation: saddle point integral, result $\mathcal{F} = \mathcal{S}$ or so (define $\Phi = \langle\phi\rangle$)
+* Landau theory
+    * in general $F$ can be non-analytic and have for example a specific head anomoly $f \propto r^{2-\alpha}$ (TODO: does this even make sense? non-analytic in $r$ not $\phi$
+    * (landau theory is needed to understand histocial review chapter)
+
+$$
+    \mathcal{F}_L = \int d^dx \left( \frac12 a \psi^2 + b \psi^4 + \dots \right)
+$$
+
+* where $\phi$ is notably not related to $\phi$
+    * $\phi$ is fluctuation, fundamentally undeterminded, integration over all possible configurations
+    * $\psi$ is ground state, has specific value determined by minimizing $\mathcal{F}$
+* maybe introduce critical exponents and show some universality classes?
+* maybe also talk briefly about quantum phase transitions?
 
 ## The renormalization group
 
@@ -39,21 +78,21 @@ Later we discuss critical exponents and the application to a simple model.
 
 In statistical mechanics the thermal expectation value of an observable is given by the sum over all states weighted with the probability of the particular state being realized
 $$
-    \langle O \rangle = \frac1Z \sum_i O_i\; e^{-\beta E_i} \;,
+    \langle O \rangle = \frac{1}{\mathcal{Z}} \sum_i O_i\; e^{-\beta E_i} \;,
 $$
-where $O_i$ is the value of the operator in the particular state and $Z$,
+where $O_i$ is the value of the operator in the particular state and $\mathcal{Z}$,
 the normalization factor, is called the *partition function*.
 
 In a field theory where micro states are no longer labeled by indices but instead described by a function of time and space, the field $\phi$,
 we move on to a path integral representation
 $$
-    \langle O \rangle = \frac1Z \int D\phi\; O(\phi)\; e^{-S[\phi]} \;,
+    \langle O \rangle = \frac{1}{\mathcal{Z}} \int \mathcal{D}\phi\; O(\phi)\; e^{-\mathcal{S}[\phi]} \;,
 $$ {#eq:observable-path-integral}
 with the partition function
 $$
-    Z = \int D\phi e^{-S[\phi]} \;.
+    \mathcal{Z} = \int \mathcal{D}\phi\; e^{-\mathcal{S}[\phi]} \;.
 $$ {#eq:partition-function}
-The symbol $D\phi$ represents the integration over all possible field configurations.
+The symbol $\mathcal{D}\phi$ represents the integration over all possible field configurations.
 It can be understood as the limit of infinitely many integrals over independent field values in a discretized version of the field.
 The mathematical rigor of this limit is at the time of writing still a subject of active debate.
 We not discuss these subtleties here and instead simply profit from its usefulness.
@@ -65,7 +104,7 @@ The action is assumed to be an analytical function(al)
 that can be expanded in powers of $\phi$ and its derivatives.
 In a conventional naming of the parameters
 $$
-    S[\phi] = \int d^dx \left(\mathrm{const.} + h\phi + \frac{r}{2} \phi^2 + \frac{c^2}{2} (\nabla\phi)^2 + \dots\right)
+    \mathcal{S}[\phi] = \int d^dx \left(\mathrm{const.} + h\phi + \frac{r}{2} \phi^2 + \frac{c^2}{2} (\nabla\phi)^2 + \dots\right)
     % TODO: factor 1/2
 $$
 The constant in $0^\text{th}$ order only leads to a constant factor
@@ -88,7 +127,7 @@ and we have to resort to perturbation theory in order to make progress.
 As a point of reference we present the Gaussian theory first and relate all subsequent results to that theory.
 $$
 \begin{aligned}
-    S_G[\phi] &= \int d^dx\; \frac12 \left(r \phi^2 + c^2 (\nabla\phi)^2\right) \\
+    \mathcal{S}_G[\phi] &= \int d^dx\; \frac12 \left(r \phi^2 + c^2 (\nabla\phi)^2\right) \\
         &= \int \frac{d^dk}{(2\pi)^d}\, \frac12 (c^2 k^2 + r) \phi^2
 \end{aligned}
 $$
@@ -115,14 +154,14 @@ but if the interactions are small enough to treat them perturbatively,
 it makes sense to describe the system relative to its Gaussian counterpart.
 Consider the action
 $$
-    S[\phi] = \int d^dx \left(h\phi +\frac{r}{2} \phi^2 + \frac{c^2}{2} (\nabla\phi)^2 + u \phi^4 + \dots\right)
+    \mathcal{S}[\phi] = \int d^dx \left(h\phi +\frac{r}{2} \phi^2 + \frac{c^2}{2} (\nabla\phi)^2 + u \phi^4 + \dots\right)
 $$ {#eq:action-general-dots}
 where $u$ as well as all higher order coefficients are small.
 The integral goes over an infinite, continuous space.
 Therefore, rescaling $x = b x'$ should not change the physics,
 provided there is no intrinsic length scale.
 If this is true, then the function $\phi$ and the parameters $h$, $r$, $c$, $u$, $\dots$ must scale appropriately
-in order for $S$ to not depend on the scaling factor $b$.
+in order for $\mathcal{S}$ to not depend on the scaling factor $b$.
 
 Let $\phi(x) = b^{-s_\phi}\phi(bx)$, where $s_\phi$ is scaling dimension of $\phi$.
 We can then restore the original for of the action by defining
@@ -239,14 +278,14 @@ $$
 $$
 Inserting this into the action we can rearrange it as
 $$
-    S[\phi] = S_0[\phi^<] + S_0[\phi^>] + S_\mathrm{int}[\phi^<, \phi^>]
+    \mathcal{S}[\phi] = \mathcal{S}_G[\phi^<] + \mathcal{S}_G[\phi^>] + \mathcal{S}_\mathrm{int}[\phi^<, \phi^>]
 $$
-where $S_0$ contains all terms up to the Gaussian level.
+where $\mathcal{S}_G$ contains all terms up to the Gaussian level.
 Since $\phi^< \phi^>$ is zero everywhere, the theory separates up to this level.
 Our goal is now to rewrite the theory as an action for only $\phi^<$ by averaging over $\phi^>$
 $$
-    Z = \int D\phi^<\,D\phi^>\; e^{S_0[\phi^{<}]} e^{S_0[\phi^{>}]} e^{S_\mathrm{int}[\phi^<, \phi^{>}]}
-        \equiv \int D\phi^<\; e^{S'[\phi^{<}]} \;,
+    \mathcal{Z} = \int \mathcal{D}\phi^<\,\mathcal{D}\phi^>\; e^{S_0[\phi^{<}]} e^{S_0[\phi^{>}]} e^{S_\mathrm{int}[\phi^<, \phi^{>}]}
+        \equiv \int \mathcal{D}\phi^<\; e^{S'[\phi^{<}]} \;,
 $$
 where the new action $S'$ is
 $$
@@ -256,7 +295,7 @@ TODO: the log is the reason why we are allowed to consider only connected diagra
 
 The average here is with respect to the Gaussian theory for $\phi^>$
 $$
-    \left\langle \dots \right\rangle_0^> = \int D\phi^>\; (\dots)e^{S_0[\phi^{>}]} \;,
+    \left\langle \dots \right\rangle_0^> = \int D\mathcal{D}\phi^>\; (\dots)e^{S_0[\phi^{>}]} \;,
 $$
 In general it is not possible to calculate an integral of this form exactly.
 We resort to perturbation theory by expanding the exponential
@@ -295,6 +334,35 @@ $$
 
 ## Imaginary time formalism for quantum criticality
 
+* "sum over histories" (feynman path integral)
+    * in statistical mechanics all microstates are assumed to be equally likly and uncorrelated
+    * at zero temperature the fluctuations are quantum mechanical time evolution
+    * the sum is therefore over all histories of time evolution
+    <!--* similar to double slit experiment where it is not -->
+    * the coherent evolution is only valid within the (quantum mechanical) coherence time
+    * at finite temperature the time evolution is cut off at the thermalization time
+        * hence the compactification along $\tau$
+    * if t_therm > t_co the system behaves essentially quantum mechanical
+    * if $t_therm < t_co$ there is a complex, but universal, interplay between quantum and thermal fluctuations
+
+Partition function of the quantum system
+$$
+    \mathcal{Z} = \tr\{e^{-\beta H}\}
+    % TODO: partition function
+$$
+Time evolution operator
+$$
+    U = e^{-i H t}
+$$
+equivalence
+$$
+    \mathcal{Z} = \tr\{ U(-i\beta) \} % TODO: actually time ordering and integals are involved
+$$
+* dynamical exponent
+* in this text we only consider zero temperature (imaginary time unbounded)
+* $Z$-factor
+
+* Quantum classical mapping?
 
 ## Example: Lorentz-invariant $\phi^4$-theory to one loop order
 
@@ -337,7 +405,7 @@ where we used the shortcut
 $$
     \int_{q,\omega} = \int_{-\infty}^\infty \frac{d\omega}{2\pi}\int \frac{d^dq}{(2\pi)^d} \;.
 $$
-The integral can be calculated exactly in $d = 3$ dimensions as
+The integral in $d = 3$ dimensions is
 $$
 \begin{aligned}
     I_1 = \int_{q,\omega} \frac{1}{\omega^2 + c^2k^2 + r}
@@ -398,7 +466,7 @@ $$
 \end{aligned}
 $$
 Since we neglected the initial flow dominated by the $\Lambda^2$ correction to $r$ and only look at the asymptotic flow that is eventually dominated by the logarithmic corrections,
-the equation for $r$ always has the trivial fixed point $r = 0$.
+the equation for $r$ always has the trivial fixed point $r^* = 0$.
 The equation for $u$ on the other hand has two fixed points:
 The *Gaussian fixed point* ($\tilde{u}^* = 0$) and the *Wilson-Fisher fixed point* ($\tilde{u}^* = \epsilon/(N+8)$).
 

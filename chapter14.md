@@ -1,6 +1,8 @@
 # Quantum criticality in the presence of dipolar interaction
 
-* Khmel'nitskii-Shneerson universality class
+* towards the above mentioned extension to ferroelectric quantum criticality
+* we will find out that introducing long range interactions changes the universality class 
+    * Khmel'nitskii-Shneerson universality class
 
 \def\u{\tilde{u}}
 
@@ -17,7 +19,7 @@ Assuming $\lambda$ is positive this means the longitudinal mode will be stabiliz
 when the transversal approach criticality ($r \to 0$).
 Therefore we consider the Green's function only for the transversal modes
 $$
-    G_{ij}(q, \omega) = \frac{\delta_{ij} - n_i n_j}{\omega^2 + c_t^2q^2 + r}
+    G^{(0)}_{ij}(q, \omega) = \frac{\delta_{ij} - n_i n_j}{\omega^2 + c_t^2q^2 + r}
 $$
 with $n_i = q_i/q$.
 Using the identities

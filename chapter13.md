@@ -1,25 +1,38 @@
 # Quantum criticality on a compressible lattice
 
-<!-- ## Wave function renomalization-->
-<!--
-   -$$
-   -\begin{aligned}
-   -    \Omega'^2 + c'q'^2 + r' &= b^{d-2a} \Big[2N \lambda^2 (\dots) \\
-   -        &- 4\lambda^2 \frac{K_3}{4\rho} \left(Z \omega^2 - \frac{Z}{3} c^2 q^2 + Z\frac{(2c+c_s)(c+c_s)}{2c^2} r\right) \\
-   -        &- (4N+8) \frac{u}{4!} \frac{K_4}{c^3} r
-   -    \Big]
-   -\end{aligned}
-   -$$
-   -->
+* next logical step after discussing the classical problem
+* choice of $z=1$
+* coupling to a medium breaks lorentz invariance, change in symmetry may lead to change in universality class
+* relevant for antiferromagnetic quantum phase transition in pressure tuned TlCuCl3 [@Ruegg2008]
+* may also be extended to other quantum phase transitions like the ferroelectric transition
 
-## Model
+* motivate approach from classical criticality
+    * Bergman-Halperin approach is most transparent and most general (no need to chose boundary conditions)
+* TODO: where is the correct place to discuss other approaches? (Samanta et al. 2022)
+* discuss quantum anealed criticality?
+* quantum alpha, modified larkin pikin critireon
+
+* RG procedure
+* diagramatics with two fields
+* RG equations and simplified RG equations (dimensionless variables)
+* Fixed points in $\theta$ equations (only $0$)
+* Fixed points in $u$-$\lambda^2$-plane
+
+* Critical behaviour
+* microscopic and macroscopic instability
+* prediction of a first order transition
+
+## TODO
+* talk about motivation, mabybe also quantum anealed criticality, quantum $\alpha$
+
+## Renormalization group analysis
 Here we consider the model
 $$
 \begin{aligned}
-    S = \int d\tau d^d&x \Big(\frac12 \phi^T(x) (r - c^2\partial_x^2 - \partial_\tau^2) \phi(x)
-        + \frac{u}{4!} (\phi(x)\cdot\phi(x))^2 \\
-        &+ \frac12 u_i(x) (- \rho\partial_\tau^2 \delta_{il} - C_{ijkl} \partial_j \partial_k) u_l(x)
-        + \lambda (\phi(x) \cdot \phi(x)) (\nabla \cdot u) \Big)
+    S = \int d\tau d^d&x \Big(\frac12 \phi^T (r - c^2\partial_x^2 - \partial_\tau^2) \phi
+        + \frac{u}{4!} (\phi\cdot\phi)^2 \\
+        &+ \frac12 u_i (- \rho\partial_\tau^2 \delta_{il} - C_{ijkl} \partial_j \partial_k) u_l
+        + \lambda (\phi \cdot \phi) (\nabla \cdot u) \Big)
 \end{aligned}
 $$
 in $D = d + z$ dimensions.
@@ -29,7 +42,6 @@ in $D = d + z$ dimensions.
 * Scaling analysis: $s_\phi = s_u = (d+2)/2$ for Gaussian theory
     - $\lambda$ term is marginal
 
-## RG Procedure
 After integrating out fast modes we find the renormalized quantities
 $$
 \begin{aligned}
@@ -126,8 +138,6 @@ $$
 $$
 where <!--$\epsilon = 3z - d$ and-->
 $c_s^2 = C_{11}/\rho$ is the speed of sound (longitudinal waves) squared.
-
-## Discussion
 
 ### Velocities
 <!--
@@ -297,74 +307,8 @@ $$
         = y_h - \frac{d+3z}{2}
         = \frac{1}{\pi^2} \frac{c_s^* (\tilde{\lambda}^*)^2}{c(c_0+c_s^*)^3} = 0
 $$
-<!--
-   -
-   -## Equations a la Bergman, Halperin
-   -If we want to make the analog transformations to Bergman and Halperin we should consider
-   -$$
-   -\begin{aligned}
-   -    \tilde{\lambda}^2 &= \frac{\lambda^2}{2\rho c_s^2 c^3} \\
-   -    g &= \frac{u}{4!\, c^3} - \frac{\lambda^2}{2\rho c_s^2 c^3}
-   -\end{aligned}
-   -$$
-   -resulting in the equations
-   -$$
-   -\begin{aligned}
-   -    \frac{dg}{dl} &= \epsilon g
-   -        - \frac{(N+8)}{2\pi^2} g^2
-   -        - \frac{1}{2\pi^2} \frac{2(3+\eta)}{(1+\eta)^3} g\tilde{\lambda}^2
-   -        + \frac{1}{12\pi^2} \frac{23\eta^3 + 69\eta^2 + 23\eta - 24}{(1+\eta)^3} \tilde{\lambda}^4 \\
-   -    \frac{d\tilde{\lambda}^2}{dl} &= \left(\epsilon
-   -        - \frac{N+2}{\pi^2} g
-   -        - \frac{1}{2\pi^2} \left(\frac{4}{(1+\eta)^2} + N\right) \tilde{\lambda}^2 \right) \tilde{\lambda}^2 \\
-   -    \frac{dr}{dl} &= \left(2
-   -        - \frac{N+2}{2\pi^2} g
-   -        - \frac{1}{2\pi^2} \left(\frac{2+\eta}{(1+\eta)^3} + N\right) \tilde{\lambda}^2
-   -        \right) r
-   -\end{aligned}
-   -$$
-   -But it seems to be better to look at
-   -$$
-   -\begin{aligned}
-   -    \tilde{\lambda}^2 &= \frac{\lambda^2}{2\rho c_s^2 c^3} \\
-   -    g &= \frac{u}{4!\, c^3}
-   -\end{aligned}
-   -$$
-   -resulting in
-   -$$
-   -\begin{aligned}
-   -    \frac{dg}{dl} &= (3 - d)g
-   -        - \frac{N+8}{2\pi^2} g^2
-   -        + \frac{6}{\pi^2} \frac{\eta(2 + \eta)}{(1+\eta)^2} g \tilde{\lambda}^2
-   -        - \frac{1}{12\pi^2} \frac{\eta(1 + 3\eta + \eta^2)}{(1+\eta)^3} \tilde{\lambda}^4 \\
-   -    \frac{d\tilde{\lambda}^2}{dl} &= \left(3 - d
-   -        + \frac{1}{2\pi^2} \left(N + 4 - \frac{4}{(1+\eta)^2}\right) \tilde{\lambda}^2
-   -        - \frac{N+2}{\pi^2} g \right) \tilde{\lambda}^2 \\
-   -    \frac{dr}{dl} &= \left(2
-   -        - \frac{N+2}{2\pi^2} g
-   -        - \frac{1}{3\pi^2} \frac{\eta(8 + 9\eta+3\eta^2))}{(1+\eta)^3} \tilde{\lambda}^2
-   -        \right) r
-   -\end{aligned}
-   -$$
-   -
-   -Fixpoints
-   -$$
-   -\arraycolsep=1.4pt\def\arraystretch{1.8}
-   -\begin{array}{lllll}
-   -    \text{G:} \hspace{2em}& \eta^* = 0 \hspace{1em}& g^* = 0
-   -        & \tilde{\lambda}^2^* = 0 & y_r = 2 \\
-   -    \text{WF:} & \eta^* = 0 & g^* = \frac{2\pi^2\epsilon}{N+8}
-   -        & \tilde{\lambda}^2^* = 0 & y_r = 2 - \frac{N+2}{N+8}\epsilon \\
-   -    \text{Q1:} & \eta^* = 0 & g^* = 0
-   -        & \tilde{\lambda}^2^* = -\frac{2\pi^2\epsilon}{N} & y_r = 2 \\
-   -    \text{Q2:} & \eta^* = 0 & g^* = \frac{2\pi^2\epsilon}{N+8}
-   -        ~& \tilde{\lambda}^2^* = \frac{2\pi^2(N-4)\epsilon}{N(N+8)} & y_r = 2 - \frac{N+2}{N+8}\epsilon
-   -\end{array}
-   -$$
-   -Q1 alway has a negative value for $\tilde{\lambda}^2^*$ which is unphysical in the case of constant pressure.
-   -Q2 has a non-negative $\tilde{\lambda}^2^*$ values only for $N \geq 4$.
-   -For $N = 4$ it coinsides with the Wilson-Fisher fixpoint.
-   -->
+
+## Microscopic and macroscopic instabilities
 
 ### Internal stress
 $$
