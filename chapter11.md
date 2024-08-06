@@ -8,59 +8,125 @@
 In most situations in our every day lives,
 regular thermodynamics is sufficient to explain what is happening around us.
 This is because a fundamental assumption of thermodynamics is satisfied:
-Fluctuations do not matter in the thermodynamic ($N \to \infty$) limit.
-This hold for most first order phase transitions, but for second order transitions this is different:
-Fluctuations do change the macroscopic properties of the system.
+Fluctuations do not matter in the thermodynamic limit.
+However, in the vicinity of a continuous phase transitions this is different.
+Here, Fluctuations do change the macroscopic behaviour of the system.
 
-* Most common example is the critical endpoint in the liquid-vapor transition
+* Diverging correlation length in continuous phase transition
+    * Example ising model: As the system comes closer to the transition, there will be larger and larger patches of corrlated spins. finally, in the ordered phase the whole system is correlated are argbitrary distances
+* As correlation length diverges the physics is renormalized because degrees of freedom that are within one correlation length of one another act as one entity
+* Consequence is universality
+    * critical endpoint in the liquid-vapor transition equivalent to Ising model transition, same universality class
+    * Only symmetry of the order parameter and spatial dimension changes univeral behaviour
+    * Universality classes define the asymptotic scaling behaviour of physical quantities close to the transition
 
 The purpose of this chapter is to give a brief introduction to a theoretical approach
-for describing critical phenomena, no more no less.
+for describing critical phenomena.
 Only concepts that are needed in later chapters will be introducted.
+
+The physics of classical phase transitions,
+the Landau theory and RG picture will be introducted in section [@sec:field-landau-theory],
+as it important context for the discussion in chapter [@sec:classical-criticality-review].
+For the treatment of quantum phase transitions,
+the tool of imaginary time formalism is introducted in section [@sec:imaginary-time].
+These tools are then applied to a basic $\phi^4$ theory in section [@sec:example-phi4],
+as a baseline for comparison with later result when we extend the theory with elastic coupling.
+TODO: cubic fixed point section
+
 For a more in-depth discussion of the physics of quantum phase transitions
 with histocial and experimental perspectives see [@Sachdev_2011].
 For details on the mathematical subtleties of the renormalization group method I recommend [@ZinnJustin_1989].
 
 
-## Phase transitions, universality and Landau theory
+## Field theory and Landau theory {#sec:field-landau-theory}
 
-* TODO: maybe add more general section about
-    * Definition of "phases" of matter
-    * conjugate variables
-    * Free energy
-    * Connection between symmetry and entropy
-    * Landau theory
-
-* Classification 1st order/discontinuous, 2nd order/continuous
-* Diverging correlation length in continuous phase transition
-    * Example ising model: As the system comes closer to the transition, there will be larger and larger patches of corrlated spins. finally, in the ordered phase the whole system is correlated are argbitrary distances
-* As correlation length diverges the physics is renormalized because degrees of freedom that are within one correlation length of one another act as one entity
-* Consequence is universality
-    * Only symmetry of the order parameter and spatial dimension changes univeral behaviour
-    * Universality classes define the asymptotic scaling behaviour of physical quantities close to the transition
-
+In statistical mechanics the thermal expectation value of an observable is given by the sum over all states weighted with the probability of the particular state being realized.
+In field theory, where states described by a function of time and space, the field $\phi$,
+we use the path integral representation of this sum
 $$
-    \mathcal{F} = U - TS
+    \langle O \rangle = \frac{1}{\mathcal{Z}} \int \mathcal{D}\phi\; O(\phi)\; e^{-\mathcal{S}[\phi]} \;,
+$$ {#eq:observable-path-integral}
+where $O(\phi)$ is the value of the observable in the particular state $\phi$ and $\mathcal{Z}$,
+the normalization factor, is called the *partition function*.
+It is given by
 $$
+    \mathcal{Z} = \int \mathcal{D}\phi\; e^{-\mathcal{S}[\phi]} \;.
+$$ {#eq:partition-function}
+The symbol $\mathcal{D}\phi$ represents the integration over all possible field configurations.
+It can be understood as the limit of infinitely many integrals over independent variables,
+representing a discretized version of the field.
+<!--
+   -The mathematical rigor of this limit is at the time of writing still a subject of active research.
+   -We not discuss these subtleties here and instead simply profit from its usefulness.
+   -TODO: rewrite these two sentences
+   -->
 
-* maybe move definition of $Z$ here?
-* canonical ensamble: $\mathcal{F} = - \frac1\beta \log\mathcal{Z}$
-* first order approximation: saddle point integral, result $\mathcal{F} = \mathcal{S}$ or so (define $\Phi = \langle\phi\rangle$)
-* Landau theory
-    * in general $F$ can be non-analytic and have for example a specific head anomoly $f \propto r^{2-\alpha}$ (TODO: does this even make sense? non-analytic in $r$ not $\phi$
-    * (landau theory is needed to understand histocial review chapter)
-
+The action is assumed to be an analytical function(al)
+that can be expanded in powers of $\phi$ and its derivatives.
+In a conventional naming of the parameters
 $$
-    \mathcal{F}_L = \int d^dx \left( \frac12 a \psi^2 + b \psi^4 + \dots \right)
+    \mathcal{S}[\phi] = \int d^dx \left(\mathrm{const.} + h\phi + \frac{r}{2} \phi^2 + \frac{c^2}{2} (\nabla\phi)^2 + \dots\right) \;.
 $$
+The constant in $0^\text{th}$ order only leads to a constant factor
+in both enumerator and denominator of equation [@eq:observable-path-integral] that cancels
+and therefore doesn't change observable outcomes.
+The $1^\text{st}$ order describes such an external field $h$,
+which can be used as an experimental knob to probe the system.
+It will cause a finite value of $\langle \phi \rangle$, even in the disorderd phase.
+An important quantity describing this response of the system to an applied field is the susceptibility.
+It is given by
+$$
+    \chi = \partial_h \langle\phi\rangle = \langle \phi^2 \rangle \;,
+$$
+which is exactly the correlation function of the field $\phi$.
 
-* where $\phi$ is notably not related to $\phi$
-    * $\phi$ is fluctuation, fundamentally undeterminded, integration over all possible configurations
-    * $\psi$ is ground state, has specific value determined by minimizing $\mathcal{F}$
-* maybe introduce critical exponents and show some universality classes?
-* maybe also talk briefly about quantum phase transitions?
+Another important experimental knob is the tuning parameter $r$,
+which gives in a sense the "distance" to the critical point.
+Only at positive $r$ is the expansion of $\mathcal{S}$ around a stable minimum.
+If $r$ becomes negative an instability may develop,
+sponatneously breaking symmetry. (TODO: at $h = 0$)
+For classical phase transitions we can assume $r \propto T-T_c$
 
-## The renormalization group
+The thermodynamic quantity connected to $r$ is the specific heat $C_V$, defined by
+$$
+    C_V = T \frac{\partial^2 \mathcal{F}}{\partial T^2} \;,
+$$
+which we can calculate as
+$$
+    \frac{\partial^2 \mathcal{F}}{\partial T^2}
+        \propto \frac{\partial^2 \mathcal{F}}{\partial r^2}
+        = T \partial_r^2 \log\mathcal{Z}
+        = \langle (\phi \cdot \phi)^2 \rangle - \langle \phi \cdot \phi \rangle^2
+$$ {#eq:density-density-correlation}
+density-density correlation
+
+If we were to take the point of view that fluctuations do not matter,
+as will be the case to high enough dimension,
+then instead of integraing over all possible states $\phi$,
+the system can be sufficiently described to be in one particular state $\psi$,
+at which it is at equilibrium.
+Thermodynamics suggest that this should be the state which minimizes the free energy
+$$
+    \mathcal{F} = U - TS \;.
+$$
+The free energy is connected to the partition function via $\mathcal{F} = - \frac1\beta \log\mathcal{Z}$
+and the expression for $\mathcal{F}$ can be found via the saddle point approximation of the integral $\mathcal{Z}$
+$$
+    \mathcal{F} \approx \mathcal{S}[\psi] \;,
+$$
+where $\psi$ is now defined by
+$$
+    \frac{\delta \mathcal{S}}{\delta \psi} = 0 \;.
+$$ {#eq:landau-minimization}
+From a phenomenological point of view we might have just stated by expanding $\mathcal{F}$ in $\psi$ and arrived at the same expression
+$$
+    \mathcal{F} = \int d^dx \left( \frac12 (\nabla\psi)^2 + \frac12 r \psi^2 + u \psi^4 + \dots \right) \;.
+$$
+Using [@eq:landau-minimization] we can determine $\psi$ and are left with a function $\mathcal{F}(r, u, \dots)$ of the parameters,
+which can then be used to calculate thermodynamic quantities.
+
+
+## The renormalization group idea {#sec:rg-idea}
 
 The term "Renormalization Group" (RG) is somewhat misleading.
 Despite its name, the RG is not a group in the mathematical sense because it does not satisfy the group axioms.
@@ -68,6 +134,7 @@ Additionally, even though the concept of renormalization is related to RG,
 it is neither necessary nor sufficient for applying the RG procedure.
 The primary goal of the RG is to describe second-order phase transitions,
 where fluctuations become significant as the system approaches the critical point.
+<!--TODO: phrasing-->
 
 At second-order phase transitions, the correlation length $\xi$ diverges as the system approaches the critical point.
 Precisely at the critical point, the correlation length becomes infinite, leading to scale invariance and self-similarity.
@@ -75,51 +142,12 @@ This scale invariance implies that physical quantities follow power laws dictate
 Here, we first introduce the mathematical framework
 that allows for the treatment of thermal and quantum fluctuations.
 Later we discuss critical exponents and the application to a simple model.
+<!--TODO: move this paritially to previous section?-->
 
-In statistical mechanics the thermal expectation value of an observable is given by the sum over all states weighted with the probability of the particular state being realized
+Let us com back to the action
 $$
-    \langle O \rangle = \frac{1}{\mathcal{Z}} \sum_i O_i\; e^{-\beta E_i} \;,
+    \mathcal{S}[\phi] = \int d^dx \left(\mathrm{const.} + h\phi + \frac{r}{2} \phi^2 + \frac{c^2}{2} (\nabla\phi)^2 + \dots\right) \;.
 $$
-where $O_i$ is the value of the operator in the particular state and $\mathcal{Z}$,
-the normalization factor, is called the *partition function*.
-
-In a field theory where micro states are no longer labeled by indices but instead described by a function of time and space, the field $\phi$,
-we move on to a path integral representation
-$$
-    \langle O \rangle = \frac{1}{\mathcal{Z}} \int \mathcal{D}\phi\; O(\phi)\; e^{-\mathcal{S}[\phi]} \;,
-$$ {#eq:observable-path-integral}
-with the partition function
-$$
-    \mathcal{Z} = \int \mathcal{D}\phi\; e^{-\mathcal{S}[\phi]} \;.
-$$ {#eq:partition-function}
-The symbol $\mathcal{D}\phi$ represents the integration over all possible field configurations.
-It can be understood as the limit of infinitely many integrals over independent field values in a discretized version of the field.
-The mathematical rigor of this limit is at the time of writing still a subject of active debate.
-We not discuss these subtleties here and instead simply profit from its usefulness.
-
-* TODO: maybe show wick's theorem?
-    * move to later when perturbation theory becomes an issue
-
-The action is assumed to be an analytical function(al)
-that can be expanded in powers of $\phi$ and its derivatives.
-In a conventional naming of the parameters
-$$
-    \mathcal{S}[\phi] = \int d^dx \left(\mathrm{const.} + h\phi + \frac{r}{2} \phi^2 + \frac{c^2}{2} (\nabla\phi)^2 + \dots\right)
-    % TODO: factor 1/2
-$$
-The constant in $0^\text{th}$ order only leads to a constant factor
-in both enumerator and denominator of equation [@eq:observable-path-integral] that cancels
-and therefore doesn't change observable outcomes.
-In case of an Ising type symmetry, where $\phi \to -\phi$ does not change the physics,
-all odd orders must vanish, except in the presence of external fields that explicitly break the symmetry.
-The $1^\text{st}$ order describes such an external field $h$,
-which can be used as an experimental knob to probe the system.
-
-* TODO: r is also experimental knob, how does this relate?
-
-* role of tuning parameter $r$
-    * stability of Gaussian theory, if $r$ is negative $\phi^4$-term is required to ensure stability
-
 If the action only has quadratic terms, [@eq:partition-function] is a Gaussian integral
 and everything can be calculated explicitly.
 However, as soon as interactions are introduced the problem is no longer solvable analytically
@@ -135,26 +163,34 @@ An important quantity to consider is the two point correlation function,
 which tracks how the order parameter at different points in space is correlated.
 In Fourier space it is easy to see that
 $$
-  \langle \phi_k \phi_{-k} \rangle_0 = \frac{1}{c^2 k^2 + r} \;.
+  \langle \phi_k \phi_{-k} \rangle_G = \frac{1}{c^2 k^2 + r} \;.
   % TODO: omega dependence?
   % maybe start with classical form and introduce imaginary time later
 $$
 Transforming back to real space in three dimensions gives the results
 $$
-  \langle \phi(x) \phi(0) \rangle_0 = \frac{1}{4\pi} \frac{e^{-\sqrt{r}x}}{x} \;.
+  \langle \phi(x) \phi(0) \rangle_G = \frac{1}{4\pi} \frac{e^{-\sqrt{r}x}}{x} \;.
 $$
-
-* intrinsic length scale: correlation length $\xi \propto r^{-\frac12}$
-* if $r$ goes to $0$ correlation length diverges, there is no intrinsic length scale anymore, correlation function goes with power law
-    * in three dimensions it goes like $x^{-1}$
-    * in general $x^{2-d}$
+This shows that at finite $r$ the system has an intrinsic length scale,
+the correlation length $\xi = r^{-\frac12}$.
+It is defined by the long distance behaviour of the correlation function
+$\langle \phi(x) \phi(0) \rangle \propto e^{-\frac{x}{\xi}}$ as $x\to\infty$.
+If $r$ vanishes, the correlation length diverges,
+there is no intrinsic length scale anymore.
+The correlation function then becomes a power law at large distances,
+specifically $x^{-1}$ in three dimensions.
+More generally $x^{2-d}$ in $d$ dimensions.
 
 In general there will be interactions and the correlation function will not be so simple,
 but if the interactions are small enough to treat them perturbatively,
 it makes sense to describe the system relative to its Gaussian counterpart.
+
+In case of an Ising type symmetry, where $\phi \to -\phi$ leaves the action invariant,
+all odd orders must vanish, except in the presence of external fields,
+which explicitly break the symmetry.
 Consider the action
 $$
-    \mathcal{S}[\phi] = \int d^dx \left(h\phi +\frac{r}{2} \phi^2 + \frac{c^2}{2} (\nabla\phi)^2 + u \phi^4 + \dots\right)
+    \mathcal{S}[\phi] = \int d^dx \left(\frac{r}{2} \phi^2 + \frac{c^2}{2} (\nabla\phi)^2 + u \phi^4 + \dots\right)
 $$ {#eq:action-general-dots}
 where $u$ as well as all higher order coefficients are small.
 The integral goes over an infinite, continuous space.
@@ -165,11 +201,13 @@ in order for $\mathcal{S}$ to not depend on the scaling factor $b$.
 
 Let $\phi(x) = b^{-s_\phi}\phi(bx)$, where $s_\phi$ is scaling dimension of $\phi$.
 We can then restore the original for of the action by defining
-$$\phi(x) = \phi'(x/b)$$
-$$h = b^{s_\phi-d}h'$$
-$$r = b^{2s_\phi-d}r'$$
-$$c^2 = b^{2s_\phi-d-2}c'^2$$
-$$u = b^{4s_\phi-3d}u'$$
+$$\begin{aligned}
+    \phi(x) &= \phi'(x/b) \\
+    h &= b^{s_\phi-d}h' \\
+    r &= b^{2s_\phi-d}r' \\
+    c^2 &= b^{2s_\phi-d-2}c'^2 \\
+    u &= b^{4s_\phi-3d}u'
+\end{aligned}$$
 after which we obtain again [@eq:action-general-dots], but with primed symbols.
 We can learn from this that the above parameters of the action are, in general, scale dependent.
 
@@ -178,39 +216,37 @@ Since a constant factor in the action does not affect any observable outcomes, a
 we have the freedom to eliminate one of the above scaling relations.
 This choice is called the *RG condition* and will effectively set $s_\phi$.
 The other relations will then tell us how the parameters scale relative to the one we keep fixed.
-
 A common choice is to fix $c^2$, which implies $s_\phi = (d-2)/2$.
-This is consistent with our earlier result for  $\langle \phi(x) \phi(0) \rangle_0$,
-which scales with $2s_\phi = d-2$.
-TODO: explain why this is equivalent to Gaussian fixed point
+This is consistent with our earlier result for  $\langle \phi(x) \phi(0) \rangle_G$,
+which scales with $2s_\phi = d-2$ at long distances.
 
 The other parameters can now be classified according to their scaling dimension.
 If the scaling dimension is positive, the parameter is called *relevant*.
 If it is negative, the parameter is *irrelevant*.
-If it vanished, the parameter is *marginal*.
+If it vanishes, the parameter is *marginal*.
 For example
-$$ \frac{d\log r}{d\log b} = 2\;, $$
-which means $r$ is always relevant (relative to the Gaussian fixed point).
-Sometimes the scaling dimension may depend on the dimension, such as
-$$ \frac{d\log u}{d\log b} = 4-d\;. $$
+$$
+    \frac{d\log r}{d\log b} = 2\;,
+$$
+which means $r$ is relevant in any dimension (relative to the Gaussian fixed point).
+In other cases the scaling dimension may depend on the dimension, such as
+$$
+    \frac{d\log u}{d\log b} = 4-d\;.
+$$
 We see that $u$ is relevant in $d < 4$.
 In this case the $\phi^4$ term will have a strong influence on the critical behavior.
-It is irrelevant for $d > 4$, in which case the Gaussian fixed point is undisturbed and we get mean field behavior.
-In the marginal case, $d = 4$, we can not make a statement about the effect the $\phi^4$ term has on the critical behavior from these superficial arguments.
+It is irrelevant for $d > 4$,
+in which case $u$ will eventually become negligable at large enough scales
+and we end up with a Gaussian theory again.
+In the marginal case, $d = 4$, we can not make a statement about the effect the $\phi^4$ term has on the critical behavior from this superficial argument.
+We will be able to say more about this in a later section.
 
-TODO: $\epsilon$ expansion
-
-* perturbation theory around 4 dimensions
-* for $d = 4 - \epsilon$ the coupling may pick up a scaling dimension in some order in $\epsilon$
-* $u$ marginally relevant if positive or negative
-
-### Calculation of critical exponents
+In general the correlation function may scale differently from the Gaussian theory at the critical point.
 With perturbative RG the $\phi$ may also have an anomalous scaling dimension, relative to the Gaussian one
 $$
     2s_\phi = d - 2 + \eta
 $$
 where $\eta$ is the *anomalous dimension*.
-The real space greens function then scales like $g(r) \propto r^{-d+2-\eta}$.
 Often the anomalous dimension is expressed as a so called $Z$-factor, where $Z_\phi = b^\eta$.
 As we have seen in a Gaussian theory it of course holds that $Z_\phi = 1$.
 The number $\eta$ is also one of the critical exponent.
@@ -220,22 +256,34 @@ The correlation length exponent, defined by $\xi \propto r^{-\nu}$, is
 $$
     \nu = \left(\frac{d\log r}{d\log b}\right)^{-1} \qquad \nu_G = \frac12
 $$
+The specifically heat exponent, defined by $C_V \propto r^{-\alpha}$,
+which we see with [@eq:density-density-correlation] to be
+$$
+    \alpha = \frac{d\log u}{d\log b} = 0 \qquad \alpha_G = 0
+    % TODO: check this formula
+$$
+in $d > 4$ dimensions.
 
-$$\alpha = \frac{d\log ?}{d\log b} = 0 \qquad \alpha_G = 0$$
-Hyperscaling $\alpha = 2 - \nu d$
+Hyperscaling $\alpha = 2 - \nu d$ ?
 
 Anomalous dimension
 $$
     \eta = \frac{d\log Z_\phi}{d\log b} \qquad \eta_G = 0
 $$
+Susceptibility is $\chi(k=0) \propto r^{-\gamma}$,
+but also $\chi(k) \propto \xi^{(2-\eta)} \propto r^{-(2-\eta)\nu}$,
+therefore
+$$
+    \gamma = (2 - \eta)\nu = 1 \qquad \gamma_G = 1
+$$
 
-$$\gamma = (2 - \eta)\nu = 1$$
+TODO: $\beta$? $\langle \phi \rangle \propto r^\beta$ (only defined in the ordered phase, so maybe leave this out)
 
-TODO: $\delta$ exponent from $h$
+TODO: $\delta$ exponent from $\langle \phi \rangle \propto h^{\frac1\delta}$, $d\log h/d\log b = -1$, at $r=0$
 $$
     \delta = \frac{d\log ?}{d\log b} \qquad \delta_G = 3
 $$
-
+These two are not used in further analysis.
 
 ## Perturbative momentum space RG
 
@@ -284,27 +332,31 @@ where $\mathcal{S}_G$ contains all terms up to the Gaussian level.
 Since $\phi^< \phi^>$ is zero everywhere, the theory separates up to this level.
 Our goal is now to rewrite the theory as an action for only $\phi^<$ by averaging over $\phi^>$
 $$
-    \mathcal{Z} = \int \mathcal{D}\phi^<\,\mathcal{D}\phi^>\; e^{S_0[\phi^{<}]} e^{S_0[\phi^{>}]} e^{S_\mathrm{int}[\phi^<, \phi^{>}]}
-        \equiv \int \mathcal{D}\phi^<\; e^{S'[\phi^{<}]} \;,
+\mathcal{Z} = \int \mathcal{D}\phi^<\,\mathcal{D}\phi^>\; e^{-\mathcal{S}_G[\phi^{<}]} e^{-\mathcal{S}_G[\phi^{>}]} e^{-\mathcal{S}_\mathrm{int}[\phi^<, \phi^{>}]}
+        \equiv \int \mathcal{D}\phi^<\; e^{-\mathcal{S}'[\phi^{<}]} \;,
 $$
-where the new action $S'$ is
+where the new action $\mathcal{S}'$ is
 $$
-    S'[\phi^<] = S_0[\phi^<] + \log \left\langle e^{S_\mathrm{int}[\phi^<, \phi^>]} \right\rangle_0^> \;.
+    \mathcal{S}'[\phi^<] = \mathcal{S}_G[\phi^<] - \log \left\langle e^{-\mathcal{S}_\mathrm{int}[\phi^<, \phi^>]} \right\rangle_G^> \;.
 $$
 TODO: the log is the reason why we are allowed to consider only connected diagrams, linked cluster theorem
 
 The average here is with respect to the Gaussian theory for $\phi^>$
 $$
-    \left\langle \dots \right\rangle_0^> = \int D\mathcal{D}\phi^>\; (\dots)e^{S_0[\phi^{>}]} \;,
+    \left\langle \dots \right\rangle_G^> = \int \mathcal{D}\phi^>\; (\dots)e^{\mathcal{S}_G[\phi^{>}]} \;,
 $$
+TODO: factor Z is missing
+
 In general it is not possible to calculate an integral of this form exactly.
-We resort to perturbation theory by expanding the exponential
+Assuming the interaction is small, we can expand the exponential function
 $$
-    \left\langle e^{S_\mathrm{int}[\phi^<, \phi^>]} \right\rangle_0^> = \sum_n \frac{1}{n!}\left\langle \left(S_\mathrm{int}[\phi^<, \phi^>]\right)^n\right\rangle_0^>
+    \left\langle e^{\mathcal{S}_\mathrm{int}[\phi^<, \phi^>]} \right\rangle_0^> = \sum_n \frac{1}{n!}\left\langle \left(\mathcal{S}_\mathrm{int}[\phi^<, \phi^>]\right)^n\right\rangle_0^>
 $$
 and using Wick's theorem at each order.
 
 TODO: reference for wicks theorem?
+
+TODO: maybe show wick's theorem?
 
 TODO: diagramatics? linked cluster?
 
@@ -313,7 +365,8 @@ In order to bring the theory back the original phase space we need to scale the 
 such that $\Lambda/b$ is the new cutoff.
 So we write $k' = k/b$ and $\phi'_k = \phi_{k/b}$.
 
-[#sec:the-renormalization-group]
+[@sec:rg-idea]
+
 If the theory is renormalizable, we end up with the same action as before, just with the primed quantities
 $$
     S'[\phi'_{k'}] = S[\phi_k] \;.
@@ -328,11 +381,11 @@ $$
 Find the flow equations of the parameters by considering infinitesimal rescaling $b = 1 + d\ell$ (or $b = e^\ell$)
 and calculate derivatives with respect to $\ell$ then give the flow equations.
 $$
-    \frac{dr}{d\ell}|_{\ell=0} = (2s_\phi - d) r + \frac{d(\text{diagramatic corrections})}{d\ell}
+    \frac{dr}{d\ell}\Big|_{\ell=0} = (2s_\phi - d) r + \frac{d(\text{diagramatic corrections})}{d\ell}
 $$
 
 
-## Imaginary time formalism for quantum criticality
+## Imaginary time formalism for quantum criticality {#sec:imaginary-time}
 
 * "sum over histories" (feynman path integral)
     * in statistical mechanics all microstates are assumed to be equally likly and uncorrelated
@@ -364,7 +417,13 @@ $$
 
 * Quantum classical mapping?
 
-## Example: Lorentz-invariant $\phi^4$-theory to one loop order
+## Example: Lorentz-invariant $\phi^4$-theory to one loop order {#sec:example-phi4}
+
+* on ignoring the $\Lambda^2$ term
+    * susceptibility $\chi = \partial_h \langle\phi\rangle = \langle \phi^2 \rangle$
+    * transition is at $\chi^{-1} = 0$
+    * with self energy correction the pole gets shifted
+    * redefine $r$ to account for shift
 
 In this section we perform the RG procedure for a simple $O(N)$ symmtic $\phi^4$ theory as baseline example.
 The action for a $N$ component vectorfield $\phi$ is then
@@ -469,6 +528,12 @@ Since we neglected the initial flow dominated by the $\Lambda^2$ correction to $
 the equation for $r$ always has the trivial fixed point $r^* = 0$.
 The equation for $u$ on the other hand has two fixed points:
 The *Gaussian fixed point* ($\tilde{u}^* = 0$) and the *Wilson-Fisher fixed point* ($\tilde{u}^* = \epsilon/(N+8)$).
+
+TODO: $\epsilon$ expansion
+
+* perturbation theory around 4 dimensions
+* for $d = 4 - \epsilon$ the coupling may pick up a scaling dimension in some order in $\epsilon$
+* $u$ marginally relevant if positive or negative
 
 To get a qualitative picture of the RG flow we can linearize the above equations around the fixed points
 and investigate their stability.
