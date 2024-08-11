@@ -1,6 +1,6 @@
 # Classical criticality on compressible lattices: A historical review {#sec:classical-criticality-review}
 * note about iteration and going from general to specific, from simple to complex/theories of increasing complexity
-* note on non perturbative correction to bulk modulus for $\alpha > 0$
+* note on non-perturbative correction to bulk modulus for $\alpha > 0$
     - bulk modulus can still vanish for $\alpha < 0$ if $K_0$ is small, etc.
 
 This chapter is concerned with the different stages of development of the theory of classical criticality on a compressible lattice,
@@ -27,7 +27,7 @@ i.e. it predicts the outcome of experiments performed at constant pressure or co
 Additionally, it allows the treatment of anisotropies.
 [Bergman+Halperin]s work will be discussed in the fourth section and work as a blueprint for the quantum critical theory.
 
-## Criterion for nonperturbative elastic coupling
+## Criterion for non-perturbative elastic coupling
 * Renormalization of bulk modulus
 * critreon $\alpha > 0$
     * harris critreon
@@ -37,7 +37,7 @@ Additionally, it allows the treatment of anisotropies.
 TODO: acturally read/have a look at Rice/Domb
 
 ## Fisher's hidden variable theory
-* non analytic landau theory/specific heat anomaly
+* non-analytic landau theory/specific heat anomaly
 * coupling to some hidden variable/pair of conjugate variables
 * Constant field/force vs. constant state variable
 * Fisher renormalized exponents

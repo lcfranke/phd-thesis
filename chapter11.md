@@ -85,7 +85,7 @@ which gives in a sense the "distance" to the critical point.
 Only at positive $r$ is the expansion of $\mathcal{S}$ around a stable minimum.
 If $r$ becomes negative an instability may develop,
 sponatneously breaking symmetry. (TODO: at $h = 0$)
-For classical phase transitions we can assume $r \propto T-T_c$
+For classical phase transitions we can assume $r \propto T-T_c$.
 
 The thermodynamic quantity connected to $r$ is the specific heat $C_V$, defined by
 $$
@@ -96,7 +96,7 @@ $$
     \frac{\partial^2 \mathcal{F}}{\partial T^2}
         \propto \frac{\partial^2 \mathcal{F}}{\partial r^2}
         = T \partial_r^2 \log\mathcal{Z}
-        = \langle (\phi \cdot \phi)^2 \rangle - \langle \phi \cdot \phi \rangle^2
+        = \langle \phi^4 \rangle - \langle \phi^2 \rangle^2
 $$ {#eq:density-density-correlation}
 density-density correlation
 
@@ -247,79 +247,92 @@ $$
     2s_\phi = d - 2 + \eta
 $$
 where $\eta$ is the *anomalous dimension*.
-Often the anomalous dimension is expressed as a so called $Z$-factor, where $Z_\phi = b^\eta$.
-As we have seen in a Gaussian theory it of course holds that $Z_\phi = 1$.
-The number $\eta$ is also one of the critical exponent.
+Often the anomalous dimension is expressed as a so called $Z$-factor, with $Z_\phi = b^\eta$.
+As we have seen in a Gaussian theory we have $Z_\phi = 1$.
+The number $\eta$ is one of the critical exponent.
 
-From the above arguments we can already calculate the mean field/Gaussian critical exponents.
+From the above arguments we can already calculate all the critical exponents for the Gaussian theory.
+The anomalous dimension, as described above is
+$$
+    \eta = \frac{d\log Z_\phi}{d\log b} \qquad \eta_G = 0
+$$
 The correlation length exponent, defined by $\xi \propto r^{-\nu}$, is
 $$
     \nu = \left(\frac{d\log r}{d\log b}\right)^{-1} \qquad \nu_G = \frac12
 $$
-The specifically heat exponent, defined by $C_V \propto r^{-\alpha}$,
-which we see with [@eq:density-density-correlation] to be
+The specifically heat exponent, defined by $C_V \propto r^{-\alpha}$
+is connected to the correlation length exponent via the hyperscaling relation
 $$
-    \alpha = \frac{d\log u}{d\log b} = 0 \qquad \alpha_G = 0
-    % TODO: check this formula
+    \alpha = 2 - \nu d \qquad \alpha_G = 0 \;.
 $$
-in $d > 4$ dimensions.
+Hyperscaling is a consequence of the free energy, $\log\mathcal{Z}$,
+being an extensive quantity, while the only relevant length scale is the correlation length $\xi$.
+Therefore it must hold $\log\mathcal{Z} \propto \xi^{-d} \propto r^{\nu d}$,
+but also $\log\mathcal{Z} \propto r^{2-\alpha}$ by definition.
 
-Hyperscaling $\alpha = 2 - \nu d$ ?
-
-Anomalous dimension
-$$
-    \eta = \frac{d\log Z_\phi}{d\log b} \qquad \eta_G = 0
-$$
-Susceptibility is $\chi(k=0) \propto r^{-\gamma}$,
-but also $\chi(k) \propto \xi^{(2-\eta)} \propto r^{-(2-\eta)\nu}$,
+The analysis in later chapters will focus on the three exponents $\alpha$, $\nu$ and $\eta$,
+but for completeness the remaining canonical exponents are given here.
+The susceptibility scales like $\chi(k=0) \propto r^{-\gamma}$,
+but previously we established $\chi(k \to 0) \propto \xi^{2-\eta} \propto r^{-(2-\eta)\nu}$,
 therefore
 $$
-    \gamma = (2 - \eta)\nu = 1 \qquad \gamma_G = 1
+    \frac\gamma\nu = 2 - \eta \qquad \gamma_G = 1
 $$
+In the ordered phase the order parameter depends on the tuning parameter
+with $\langle \phi \rangle \propto r^\beta$.
+From the scaling relation for $\phi$ we know $\phi'(x') = e^{(d-2+\eta)\ell/2} \phi(x)$.
+If we evaluate this at $\ell^* = \log\xi$ we get
+$$
+    \beta = (d - 2 + \eta) \nu /2 \;.
+$$
+On the other hand, considering the effect of an externally applied field at the critical point $r=0$,
+with a power law of the form $\langle \phi \rangle \propto h^{\frac1\delta}$,
+we get
+$$
+    \frac{\delta}{1+\delta} = \frac1d \frac{d\log h}{d\log b} \qquad \delta_G = 3
+    % TODO: maybe relate to eta instead y_h = (d+2-\eta)/2
+$$
+<!--
+   -TODO: maybe point out pattern\
+   -$\partial_h \log\mathcal{Z}|_{h=0} \propto r^\beta$\
+   -$\partial_h \log\mathcal{Z}|_{r=0} \propto h^\delta$\
+   -$\partial_r \log\mathcal{Z}|_{h=0} \propto \partial_h^2 \log\mathcal{Z}|_{h=0} \propto r^\gamma$\
+   -$\partial_r^2 \log\mathcal{Z}|_{h=0} \propto r^\alpha$
+   -->
+Overall, we can conclude that with all the scaling relations
+calculating two exponents from the RG equations is enough in order to fix the complete critical behavior.
+For example, calculating $\eta$ from the RG equation for $Z_\phi$ and $\nu$ from the RG equation for $r$
 
-TODO: $\beta$? $\langle \phi \rangle \propto r^\beta$ (only defined in the ordered phase, so maybe leave this out)
-
-TODO: $\delta$ exponent from $\langle \phi \rangle \propto h^{\frac1\delta}$, $d\log h/d\log b = -1$, at $r=0$
-$$
-    \delta = \frac{d\log ?}{d\log b} \qquad \delta_G = 3
-$$
-These two are not used in further analysis.
 
 ## Perturbative momentum space RG
 
-As the system approaches criticality, intrinsic length scaling diverges and the system becomes self-similar.
-We want to use this fact by mapping the theory onto a scaled version of itself and use the properties of this mapping to make statements about the changes in system parameters close to the critical point.
+As the system approaches criticality,
+the correction length diverges and the system becomes more and more self-similar.
+We want to use this fact by mapping the theory onto a scaled version of itself
+and analyze the properties of this mapping
+in order to find out how the system parameters are renormalizabled within correlated domains.
 There are many ways to produce such mappings,
-but a common way is to switch to momentum space and integrate out the small wavelength/large momentum modes.
+but a common way is to go to momentum space and integrate out the small wavelength/large momentum modes.
 This produce was first introduced by [@Wilson_1972].
 
 TODO: check if this is the correct paper to cite
 
-* There is a physical cutoff $\Lambda \propto a^{-1}$, so integral in action is only over finite phase space
-
-We perform the RG procedure in 3 steps
-
-1. Integrate out high momentum modes
-2. Rescale momenta to restore original phase space
-3. Convert rescaled couplings into differential equations by expanding in small RG steps
-
-In textbooks step 2 and 3 are often combined into one, but this presentation may be more transparent.
-
-### Step 1: Integrate out high momentum modes
-<!--with inner radius $\Lambda/b$ and outer radius-->
-<!--TODO-->
-We split the fields into modes that are on a momentum space shell between the original and rescaled cutoff $\Lambda/b < k \Lambda$, which we want to integrate out, and the longer wavelength modes, which will remain.
+Here, it becomes important that the momentum integral in $\mathcal{S}$ only goes up to some cutoff $\Lambda$.
+In a solid with lattice constant $a$ it is reasonable to assume $\Lambda \sim \frac1a$,
+but it should not matter much, since we are only interested in the cutoff independent physics.
+We split the fields into modes that are on a momentum space shell between the original and rescaled cutoff $\Lambda/b < \Lambda$,
+which we want to integrate out, and the longer wavelength modes, which will remain.
 $$
     \phi_k = \phi_k^< + \phi_k^>
     % TODO: maybe rewrite with Heavyside function
 $$
-where
+with the piecewise defined functions
 $$
     \phi_k^< = \begin{cases}
         \phi_k & \text{for $0 <k < \Lambda/b$} \\
         0 & \text{for $\Lambda/b < k < \Lambda$}
     \end{cases}
-    \qquad \phi_k^< = \begin{cases}
+    \qquad \phi_k^> = \begin{cases}
         0 & \text{for $0 <k < \Lambda/b$} \\
         \phi_k & \text{for $\Lambda/b < k < \Lambda$}
     \end{cases}
@@ -337,30 +350,32 @@ $$
 $$
 where the new action $\mathcal{S}'$ is
 $$
-    \mathcal{S}'[\phi^<] = \mathcal{S}_G[\phi^<] - \log \left\langle e^{-\mathcal{S}_\mathrm{int}[\phi^<, \phi^>]} \right\rangle_G^> \;.
-$$
-TODO: the log is the reason why we are allowed to consider only connected diagrams, linked cluster theorem
-
+    \mathcal{S}'[\phi^<] = \mathcal{S}_G[\phi^<] - \log \left\langle e^{-\mathcal{S}_\mathrm{int}[\phi^<, \phi^>]} \right\rangle_G^> - \log \mathcal{Z}_G\;.
+$$ {#eq:reexponentiation-action}
 The average here is with respect to the Gaussian theory for $\phi^>$
 $$
-    \left\langle \dots \right\rangle_G^> = \int \mathcal{D}\phi^>\; (\dots)e^{\mathcal{S}_G[\phi^{>}]} \;,
+    \left\langle \dots \right\rangle_G^> = \frac{1}{\mathcal{Z}_G} \int \mathcal{D}\phi^>\; (\dots)e^{\mathcal{S}_G[\phi^{>}]} \;,
 $$
-TODO: factor Z is missing
-
 In general it is not possible to calculate an integral of this form exactly.
 Assuming the interaction is small, we can expand the exponential function
 $$
-    \left\langle e^{\mathcal{S}_\mathrm{int}[\phi^<, \phi^>]} \right\rangle_0^> = \sum_n \frac{1}{n!}\left\langle \left(\mathcal{S}_\mathrm{int}[\phi^<, \phi^>]\right)^n\right\rangle_0^>
+    \left\langle e^{\mathcal{S}_\mathrm{int}[\phi^<, \phi^>]} \right\rangle_G^> = \sum_n \frac{1}{n!}\left\langle \left(\mathcal{S}_\mathrm{int}[\phi^<, \phi^>]\right)^n\right\rangle_G^>
 $$
 and using Wick's theorem at each order.
+$$
+    \left\langle \phi_{i_1} \dots \phi_{i_n} \right\rangle_G^>
+        = \sum_P \left\langle \phi_{P(i_1)} \phi_{P(i_2)} \right\rangle_G^> \dots \left\langle \phi_{P(i_{n-1})} \phi_{P(i_n)} \right\rangle_G^>
+    % TODO: maybe show wick's theorem?
+$$
 
-TODO: reference for wicks theorem?
+TODO: diagramatics, linked cluster, 1 particle irreducable diagrams
+    the log in [@eq:reexponentiation-action] is the reason why we are allowed to consider only connected diagrams, linked cluster theorem
 
-TODO: maybe show wick's theorem?
+$$
+    G^{-1} = G_0^{-1} - \Sigma
+$$
+Derive corrections to couplings
 
-TODO: diagramatics? linked cluster?
-
-### Step 2: Rescaling
 In order to bring the theory back the original phase space we need to scale the momenta
 such that $\Lambda/b$ is the new cutoff.
 So we write $k' = k/b$ and $\phi'_k = \phi_{k/b}$.
@@ -376,12 +391,10 @@ must be the same as their primed counterpart.
 $$
     r = b^{2s_\phi -d} (r + \text{diagramatic corrections})
 $$
-
-### Step 3: RG flow equations
 Find the flow equations of the parameters by considering infinitesimal rescaling $b = 1 + d\ell$ (or $b = e^\ell$)
 and calculate derivatives with respect to $\ell$ then give the flow equations.
 $$
-    \frac{dr}{d\ell}\Big|_{\ell=0} = (2s_\phi - d) r + \frac{d(\text{diagramatic corrections})}{d\ell}
+    \frac{dr}{d\ell}\Big|_{\ell=0} = (2s_\phi - d) r + \frac{d(\text{diagramatic corrections})}{d\ell} + \mathcal{O}(d\ell)
 $$
 
 
@@ -417,27 +430,17 @@ $$
 
 * Quantum classical mapping?
 
+
 ## Example: Lorentz-invariant $\phi^4$-theory to one loop order {#sec:example-phi4}
 
-* on ignoring the $\Lambda^2$ term
-    * susceptibility $\chi = \partial_h \langle\phi\rangle = \langle \phi^2 \rangle$
-    * transition is at $\chi^{-1} = 0$
-    * with self energy correction the pole gets shifted
-    * redefine $r$ to account for shift
-
-In this section we perform the RG procedure for a simple $O(N)$ symmtic $\phi^4$ theory as baseline example.
-The action for a $N$ component vectorfield $\phi$ is then
+In this section we perform the RG procedure for a Lorentz-invariant $O(N)$ symmetric $\phi^4$ theory as baseline example.
+The action for a $N$ component vector field $\phi$ is then
 $$
     \mathcal{S} = \int d^dr\,d\tau \left(\frac12 \phi^T(-\partial_\tau^2 - c^2\nabla^2 + r)\phi + \frac{u}{4!} (\phi\cdot\phi)^2\right) \;.
 $$
-For $N = 1$ this model is of the Ising universality class,
-which is relevant for many real world phase transitions.
-TODO: examples, maybe with citations
-    * uniaxial ferromagnet
-TODO: $N = 3$ Heisenberg
+For $N = 1$ this model is of the Ising universality class, $N = 3$ corresponds to a Heisenberg model.
 
-The $\phi^4$ interaction is the most generic extension to the Gaussian model,
-as it is always present, independent of symmetry.
+The $\phi^4$ interaction is the most generic extension to the Gaussian model.
 It is also interesting because this interaction is marginal in $3+1$ dimensions,
 a common case for Quantum critical points.
 
@@ -446,12 +449,6 @@ $$
     G^{(0)}_{ij}(q, \omega) \equiv \langle \phi_{i,q,\omega}\phi_{j,-q,-\omega} \rangle_0
         = \frac{\delta_{ij}}{\omega^2 + c^2q^2 + r}
 $$
-We use Wick's theorem to calculate the self-energy correction at $n$-th order
-$$
-    \frac{1}{n!} \left\langle \left(\frac{u}{4!}\left(\phi\cdot\phi\right)^2\right)^n \right\rangle
-        = \frac12 \Sigma^{(n)}_{ij} \langle \phi_i \phi_j \rangle
-$$
-Where the factor $1/2$ is included to be consistent with the parametrization of $\mathcal{S}$.
 At one loop order we only have to look at the first order diagram
 $$
 \begin{aligned}
@@ -472,17 +469,21 @@ $$
         = \frac{1}{(2\pi)^2} \int_0^\Lambda dk \frac{k^2}{\sqrt{c^2k^2 + r}} \;.
 \end{aligned}
 $$
-Since $\Lambda$ is supposed to be large we can expand $I_1$ in $r/\Lambda$,
-which gives in first order
+Since we are only interested in the physics close to criticality ($r=0$) we can expand $I_1$ in small $r$,
+which gives up to first order first order
 $$
     I_1 = \frac{1}{8\pi^2 c^3} \left(c^2\Lambda^2 - r\log\Lambda\right) \;.
 $$
-Similarly the correction to the vertex function $\Gamma$ at $n$-th order is defined by
-$$
-    \frac{1}{n!}\left\langle \left(\frac{u}{4!}\left(\phi\cdot\phi\right)^2\right)^n \right\rangle
-        = \frac{\Gamma^{(n)}_{ijkl}}{4!} \langle \phi_i \phi_j \phi_k \phi_l \rangle
-$$
-the first non trivial contribution is from the 2nd order
+
+* on ignoring the $\Lambda^2$ term
+    * susceptibility $\chi = \langle \phi^2 \rangle$
+    * transition is at $\chi^{-1} = 0$
+    * with self energy correction the pole gets shifted
+    * redefine $r$ to account for shift
+* alternativly: $\tilde{r} = r - \Sigma|_{r=0}$
+
+Similarly the correction to the vertex function $\Gamma$
+has the first non-trivial contribution is
 $$
 \diagramVCorrectionVV{}{}{}{}
     = \diagramVCorrectionVVLoop{}{}{}{}{}{}{}{}
@@ -508,8 +509,6 @@ $$
     c'^2 &= b^{2z-2} c^2
 \end{aligned}
 $$
-TODO: argue why $\Lambda^2$ term is ignored
-
 With $z=1$ the equation for $c$ becomes trivial.
 This should not be surprising,
 since the action was Lorentz-invariant from the start.
@@ -521,10 +520,11 @@ The other two parameters however are modified and taking the derivative with res
 $$
 \begin{aligned}
     \frac{dr}{d\ell} &= 2 r - (N+2) r \tilde{u} \\
-    \frac{d\tilde{u}}{d\ell} &= \epsilon \tilde{u} - (N+8) \tilde{u}^2 \;.
+    \frac{d\tilde{u}}{d\ell} &= \epsilon \tilde{u} - (N+8) \tilde{u}^2 \;,
 \end{aligned}
 $$
-Since we neglected the initial flow dominated by the $\Lambda^2$ correction to $r$ and only look at the asymptotic flow that is eventually dominated by the logarithmic corrections,
+where we set $\epsilon = 4-z-d$.
+Since we neglected the initial flow dominated by the $\Lambda^2$ correction to $r$ and only look at the asymptotic flow that is eventually dominated by the logarithmic divergencies,
 the equation for $r$ always has the trivial fixed point $r^* = 0$.
 The equation for $u$ on the other hand has two fixed points:
 The *Gaussian fixed point* ($\tilde{u}^* = 0$) and the *Wilson-Fisher fixed point* ($\tilde{u}^* = \epsilon/(N+8)$).
@@ -552,9 +552,11 @@ TODO:
 
 * flow diagram with fixed points? (r-u-diagram maybe)
 * critical exponents in first order in $\epsilon$
+    * point out $\phi^4$ theory only has finite $\eta$ from order $\epsilon^2$ onwards
 
 $$
     \frac{d}{d\ell} \delta r = \frac1\nu \delta r
+        \qquad \nu_\mathrm{WF} = \frac12 + \frac{N+2}{N+8}\epsilon + \mathcal{O}(\epsilon^2)
 $$
 
 At the upper critical dimension ($\epsilon = 0$) we can solve the RG flow equations analytically.
@@ -564,11 +566,12 @@ $$
 $$
 Subsequently, for $r$ we get a logarithmic correction
 $$
-    r \propto  b^{2} (\log b)^{-\frac{N+2}{N+8}}
+    r \propto  b^{2} (\log b)^{-\frac{N+2}{N+8}} \equiv b^{\frac1\nu} (\log b)^{\frac1{\tilde{\nu}}}
 $$
-So the scaling is no longer captured by a single critical exponent $\nu = 2$,
+So the scaling is no longer captured by a single critical exponent $\nu = \frac12$,
 but additionally one needs to specify the logarithmic scaling
 with an exponent $\tilde{\nu} = -(N+2)/(N+8)$.
+Similar extensions can be defined for the other critical exponents.
 
 ## Cubic anisotropy and cubic fixed point
 This example goes beyond the usual textbook basics, but it is discussed in [TODO: cite book here]
@@ -594,14 +597,7 @@ $$
     % TODO: maybe change to u/3 (3 permutations)
 $$
 where $g_{ijlk}$ is $1$ for $i=j=k=l$ and zero otherwise.
-We then have to generalize the previous expression for the self-energy and vertex correction
-to this tensor notation
-$$
-    \frac{1}{n!}\left\langle \left(V_{ijkl}\phi_i\phi_j\phi_k\phi_l\right)^n \right\rangle_0
-        = \frac12 \Sigma^{(n)}_{ij} \langle \phi_i \phi_j \rangle_0
-        = \Gamma^{(n)}_{ijkl} \langle \phi_i\phi_j\phi_k\phi_l \rangle_0 \;.
-$$
-The diagrams contributing look the same as in the isotropic theory.
+The diagrams contributing to self energy and vertex corrections look the same as in the isotropic theory.
 However, we must now carefully write down the correct tensor contractions
 and identify the remaining terms with the isotropic and anisotropic part of the vertex function
 $$
@@ -656,6 +652,6 @@ The above equations reduce to the equations for an isotropic $\phi^4$-theory for
 as one would expect.
 Since $\tilde{v} = 0$ is also a fixed point of the last equation,
 the Gaussian and WF fixed points are still present.
-There are, however, two new fixed points at $(\tilde{u}, \tilde{v}) = (0, \epsilon/9)$ and  $(\tilde{u}, \tilde{v}) = (TODO)$.
+There are, however, two new fixed points at $(\tilde{u}*, \tilde{v}*) = (0, \epsilon/9)$ and  $(\tilde{u}*, \tilde{v}*) = (TODO)$.
 
 TODO: flow diagram, fixed point stability, critical exponents
