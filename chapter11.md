@@ -10,32 +10,32 @@ regular thermodynamics is sufficient to explain what is happening around us.
 This is because a fundamental assumption of thermodynamics is satisfied:
 Fluctuations do not matter in the thermodynamic limit.
 However, in the vicinity of a continuous phase transitions this is different.
-Here, Fluctuations do change the macroscopic behaviour of the system.
+Here, Fluctuations do change the macroscopic behavior of the system.
 
 * Diverging correlation length in continuous phase transition
-    * Example ising model: As the system comes closer to the transition, there will be larger and larger patches of corrlated spins. finally, in the ordered phase the whole system is correlated are argbitrary distances
+    * Example ising model: As the system comes closer to the transition, there will be larger and larger patches of correlated spins. finally, in the ordered phase the whole system is correlated are arbitrary distances
 * As correlation length diverges the physics is renormalized because degrees of freedom that are within one correlation length of one another act as one entity
 * Consequence is universality
     * critical endpoint in the liquid-vapor transition equivalent to Ising model transition, same universality class
-    * Only symmetry of the order parameter and spatial dimension changes univeral behaviour
-    * Universality classes define the asymptotic scaling behaviour of physical quantities close to the transition
+    * Only symmetry of the order parameter and spatial dimension changes univeral behavior
+    * Universality classes define the asymptotic scaling behavior of physical quantities close to the transition
 
 The purpose of this chapter is to give a brief introduction to a theoretical approach
 for describing critical phenomena.
-Only concepts that are needed in later chapters will be introducted.
+Only concepts that are needed in later chapters will be introduced.
 
 The physics of classical phase transitions,
-the Landau theory and RG picture will be introducted in section [@sec:field-landau-theory],
+the Landau theory and RG picture will be introduced in section [@sec:field-landau-theory],
 as it important context for the discussion in chapter [@sec:classical-criticality-review].
 For the treatment of quantum phase transitions,
-the tool of imaginary time formalism is introducted in section [@sec:imaginary-time].
+the tool of imaginary time formalism is introduced in section [@sec:imaginary-time].
 These tools are then applied to a basic $\phi^4$ theory in section [@sec:example-phi4],
 as a baseline for comparison with later result when we extend the theory with elastic coupling.
 TODO: cubic fixed point section
 
 For a more in-depth discussion of the physics of quantum phase transitions
-with histocial and experimental perspectives see [@Sachdev_2011].
-For details on the mathematical subtleties of the renormalization group method I recommend [@ZinnJustin_1989].
+with historical and experimental perspectives see [@Sachdev_2011].
+For details on the mathematical subtleties of the renormalization group method I recommend [@Zinn_Justin_2021].
 
 
 ## Field theory and Landau theory {#sec:field-landau-theory}
@@ -72,7 +72,7 @@ in both enumerator and denominator of equation [@eq:observable-path-integral] th
 and therefore doesn't change observable outcomes.
 The $1^\text{st}$ order describes such an external field $h$,
 which can be used as an experimental knob to probe the system.
-It will cause a finite value of $\langle \phi \rangle$, even in the disorderd phase.
+It will cause a finite value of $\langle \phi \rangle$, even in the disordered phase.
 An important quantity describing this response of the system to an applied field is the susceptibility.
 It is given by
 $$
@@ -84,7 +84,7 @@ Another important experimental knob is the tuning parameter $r$,
 which gives in a sense the "distance" to the critical point.
 Only at positive $r$ is the expansion of $\mathcal{S}$ around a stable minimum.
 If $r$ becomes negative an instability may develop,
-sponatneously breaking symmetry. (TODO: at $h = 0$)
+spontaneously breaking symmetry. (TODO: at $h = 0$)
 For classical phase transitions we can assume $r \propto T-T_c$.
 
 The thermodynamic quantity connected to $r$ is the specific heat $C_V$, defined by
@@ -102,7 +102,7 @@ density-density correlation
 
 If we were to take the point of view that fluctuations do not matter,
 as will be the case to high enough dimension,
-then instead of integraing over all possible states $\phi$,
+then instead of integrating over all possible states $\phi$,
 the system can be sufficiently described to be in one particular state $\psi$,
 at which it is at equilibrium.
 Thermodynamics suggest that this should be the state which minimizes the free energy
@@ -142,7 +142,7 @@ This scale invariance implies that physical quantities follow power laws dictate
 Here, we first introduce the mathematical framework
 that allows for the treatment of thermal and quantum fluctuations.
 Later we discuss critical exponents and the application to a simple model.
-<!--TODO: move this paritially to previous section?-->
+<!--TODO: move this partially to previous section?-->
 
 Let us com back to the action
 $$
@@ -173,7 +173,7 @@ $$
 $$
 This shows that at finite $r$ the system has an intrinsic length scale,
 the correlation length $\xi = r^{-\frac12}$.
-It is defined by the long distance behaviour of the correlation function
+It is defined by the long distance behavior of the correlation function
 $\langle \phi(x) \phi(0) \rangle \propto e^{-\frac{x}{\xi}}$ as $x\to\infty$.
 If $r$ vanishes, the correlation length diverges,
 there is no intrinsic length scale anymore.
@@ -236,7 +236,7 @@ $$
 We see that $u$ is relevant in $d < 4$.
 In this case the $\phi^4$ term will have a strong influence on the critical behavior.
 It is irrelevant for $d > 4$,
-in which case $u$ will eventually become negligable at large enough scales
+in which case $u$ will eventually become negligible at large enough scales
 and we end up with a Gaussian theory again.
 In the marginal case, $d = 4$, we can not make a statement about the effect the $\phi^4$ term has on the critical behavior from this superficial argument.
 We will be able to say more about this in a later section.
@@ -310,7 +310,7 @@ As the system approaches criticality,
 the correction length diverges and the system becomes more and more self-similar.
 We want to use this fact by mapping the theory onto a scaled version of itself
 and analyze the properties of this mapping
-in order to find out how the system parameters are renormalizabled within correlated domains.
+in order to find out how the system parameters are renormalized within correlated domains.
 There are many ways to produce such mappings,
 but a common way is to go to momentum space and integrate out the small wavelength/large momentum modes.
 This produce was first introduced by [@Wilson_1972].
@@ -368,7 +368,7 @@ $$
     % TODO: maybe show wick's theorem?
 $$
 
-TODO: diagramatics, linked cluster, 1 particle irreducable diagrams
+TODO: diagramatics, linked cluster, 1 particle irreducible diagrams
     the log in [@eq:reexponentiation-action] is the reason why we are allowed to consider only connected diagrams, linked cluster theorem
 
 $$
@@ -401,7 +401,7 @@ $$
 ## Imaginary time formalism for quantum criticality {#sec:imaginary-time}
 
 * "sum over histories" (feynman path integral)
-    * in statistical mechanics all microstates are assumed to be equally likly and uncorrelated
+    * in statistical mechanics all microstates are assumed to be equally likely and uncorrelated
     * at zero temperature the fluctuations are quantum mechanical time evolution
     * the sum is therefore over all histories of time evolution
     <!--* similar to double slit experiment where it is not -->
@@ -456,7 +456,7 @@ $$
     \Sigma^{(1)}_{ij} &= - 2 \frac{u}{4!} \left(2\delta_{ij} \int_{q,\omega} G_{kk} + 4\int_{q,\omega} G_{ij}\right) \\
          &= - \frac{u}{4!}(4N\delta_{ij} + 8\delta_{ij}) \int_{q,\omega} \frac{1}{\omega^2 + c^2q^2 + r} \;,
 \end{aligned}
-$$
+$$ {#eq:phi4-self-energy-correction}
 where we used the shortcut
 $$
     \int_{q,\omega} = \int_{-\infty}^\infty \frac{d\omega}{2\pi}\int \frac{d^dq}{(2\pi)^d} \;.
@@ -480,7 +480,7 @@ $$
     * transition is at $\chi^{-1} = 0$
     * with self energy correction the pole gets shifted
     * redefine $r$ to account for shift
-* alternativly: $\tilde{r} = r - \Sigma|_{r=0}$
+* alternatively: $\tilde{r} = r - \Sigma|_{r=0}$
 
 Similarly the correction to the vertex function $\Gamma$
 has the first non-trivial contribution is
@@ -522,20 +522,28 @@ $$
     \frac{dr}{d\ell} &= 2 r - (N+2) r \tilde{u} \\
     \frac{d\tilde{u}}{d\ell} &= \epsilon \tilde{u} - (N+8) \tilde{u}^2 \;,
 \end{aligned}
-$$
-where we set $\epsilon = 4-z-d$.
-Since we neglected the initial flow dominated by the $\Lambda^2$ correction to $r$ and only look at the asymptotic flow that is eventually dominated by the logarithmic divergencies,
+$$ {#eq:phi4-rg-equations}
+where we set $\epsilon = 4-z-d$. TODO: explain $\epsilon$ expansion
+
+Since we neglected the initial flow dominated by the $\Lambda^2$ correction to $r$ and only look at the asymptotic flow that is eventually dominated by the logarithmic divergences,
 the equation for $r$ always has the trivial fixed point $r^* = 0$.
 The equation for $u$ on the other hand has two fixed points:
 The *Gaussian fixed point* ($\tilde{u}^* = 0$) and the *Wilson-Fisher fixed point* ($\tilde{u}^* = \epsilon/(N+8)$).
+The combined flow in $r$ and $\tilde{u}$ is shown in [@fig:rg-flow-wf-r-u].
 
-TODO: $\epsilon$ expansion
+![RG flow of $u$ and $r$ in $d = 3-\epsilon$ dimensions.](figures/cubic_anisotropy_figures/wilson_fisher_flow_ru_mod_sw.pdf){#fig:rg-flow-wf-r-u width=80%}
 
-* perturbation theory around 4 dimensions
-* for $d = 4 - \epsilon$ the coupling may pick up a scaling dimension in some order in $\epsilon$
-* $u$ marginally relevant if positive or negative
+There are two distinct domains in the parameter space.
+One where $r$ goes to positive infinity, representing the disordered phase,
+and where it goes to negative identify, representing the ordered phase.
+$u$ on the other hand is always attracted to its WF value.
 
-To get a qualitative picture of the RG flow we can linearize the above equations around the fixed points
+This is effectively a post-hoc explanation for the phenomenon of universality.
+No matter the initial values of $u$,
+the system will always eventually end up in the same region of the parameter space.
+
+Had we not already seen the flow diagram,
+we could get a qualitative picture of the RG flow by linearizing the above equations around the fixed points
 and investigate their stability.
 Around the Gaussian fixed point after inserting $\tilde{u} = \tilde{u}^* + \delta\tilde{u}$ and only keeping linear order in $\delta\tilde{u}$ we have
 $$
@@ -548,23 +556,44 @@ $$
 $$
 indicating a stable fixed point.
 
-TODO:
+Each fixed point has associated critical exponents,
+which can be calculated from the corresponding eigenvalues after linearization.
+The anomalous dimension $\eta$ can be calculated from the RG equation for $Z_\phi$,
+which we did not bother to write down
+because there is no correction to $Z_\phi$ at first order in $\epsilon$ and therefore $\eta = 0$.
+This is the case because the only self-energy diagram at one loop order [@eq:phi4-self-energy-correction]
+happens to be momentum independent.
+Starting from order $\epsilon^2$ there will be a finite anomalous dimension.
+<!--TODO: maybe cite something here?-->
 
-* flow diagram with fixed points? (r-u-diagram maybe)
-* critical exponents in first order in $\epsilon$
-    * point out $\phi^4$ theory only has finite $\eta$ from order $\epsilon^2$ onwards
-
+The correlation length exponent, however, does get a correction of order $\epsilon$:
 $$
     \frac{d}{d\ell} \delta r = \frac1\nu \delta r
-        \qquad \nu_\mathrm{WF} = \frac12 + \frac{N+2}{N+8}\epsilon + \mathcal{O}(\epsilon^2)
+        \qquad \nu_\mathrm{WF} = \frac12 + \frac14 \frac{N+2}{N+8}\epsilon + \mathcal{O}(\epsilon^2)\;.
 $$
+We conclude then for the critical exponent $\alpha$
+$$
+\begin{aligned}
+    \alpha_\mathrm{WF} = 2 - (d+z)\nu_\mathrm{WF}
+        = 2 - (4-\epsilon)\nu_\mathrm{WF}
+        = \frac12 \frac{4-N}{N+8}\epsilon + \mathcal{O}(\epsilon^2)
+\end{aligned}
+$$
+and the other critical exponents can be calculated in first order in $\epsilon$ in a similar fashion.
+Note that $\alpha_\mathcal{WF}$ changes sign as a function of $N$ at a critical flavor number $N_c = 4$.
 
 At the upper critical dimension ($\epsilon = 0$) we can solve the RG flow equations analytically.
-For $\tilde{u}$ we get
+The equation for $\tilde{u}$ reduces to
 $$
-    \tilde{u}(\ell) = \frac{\tilde{u}_0}{(N+8) \ell + \tilde{u}_0}
+    \frac{d\tilde{u}}{d\ell} = - (N+8) \tilde{u}^2 \;,
 $$
-Subsequently, for $r$ we get a logarithmic correction
+which is solved by
+$$
+    \tilde{u}(\ell) = \frac{1}{(N+8) \ell + \tilde{u}_0^{-1}} \;.
+$$
+which the initial or "bare" value $\tilde{u}_0 = u(\ell=0)$.
+Subsequently, after inserting this result into [@eq:phi4-rg-equations],
+$r$ turns out to no longer be a pure power law in $b$ but instead acquires a logarithmic correction
 $$
     r \propto  b^{2} (\log b)^{-\frac{N+2}{N+8}} \equiv b^{\frac1\nu} (\log b)^{\frac1{\tilde{\nu}}}
 $$
@@ -574,23 +603,24 @@ with an exponent $\tilde{\nu} = -(N+2)/(N+8)$.
 Similar extensions can be defined for the other critical exponents.
 
 ## Cubic anisotropy and cubic fixed point
-This example goes beyond the usual textbook basics, but it is discussed in [TODO: cite book here]
-and will become important later when we discuss the effect of dipolar interactions.
-So far we have considered a model where the action is completely invariant under rotations of $\phi$.
-We now extend the model by including a cubic anisotropy term, as is appears for example in ferroelectrics
+As a next logical step one might ask
+how important the $O(N)$ symmetry of the interaction is for the above results.
+To shed some light on this question we extend the theory with cubic anisotropy.
+This will become important later when we discuss the effect of dipolar interactions,
+such as are present in ferromagnets and ferroelectrics.
+The RG analysis of cubic anisotropy is also discussed in [@Cardy_1996].
+
+We now extend the model by including a cubic anisotropy term in the action
 $$
     \mathcal{S} = \int d^dr\,d\tau \left(\frac12 \phi^T(-\partial_\tau^2 - c^2\nabla^2 + r)\phi + u (\phi\cdot\phi)^2 + v \sum_i \phi_i^4\right) \;.
 $$
 Note that here we do not include the conventional factor of $4!$
 for reasons that will become apparent later.
-The propagator is of course the same as in the isotropic theory
+The bare propagator is of course the same as in the isotropic theory
 $$
    G^{(0)}_{ij}(q, \omega) = \frac{\delta_{ij}}{\omega^2 + c^2q^2 + r} \;.
 $$
-Although one could imagine including anisotropy already on the Gaussian level,
-this is out of the scope of this text.
-TODO: maybe revisit paper that was cited in Chandra 2020
-
+<!--TODO: maybe revisit paper that was cited in Chandra 2020-->
 The two interactions $u$ and $v$ can be written as a single vertex
 $$
     V_{ijkl} = u \delta_{ij}\delta_{kl} + v g_{ijkl} \;,
@@ -638,7 +668,7 @@ $$
         &= 4\big[((N+8)u^2 + 6uv)\delta_{ij}\delta_{kl} + (12uv + 9v^2)g_{ijkl}\big] I_2 \\
 \end{aligned}
 $$
-Again, we end up with the RG equations
+Finally, we end up with the RG equations
 for $(\tilde{u}, \tilde{v}) = (\frac{1}{2\pi^2 c^3} u, \frac{1}{2\pi^2 c^3} v)$
 $$
 \begin{aligned}
@@ -647,11 +677,82 @@ $$
     \frac{d\tilde{v}}{dl} &= \epsilon \tilde{v} - 12\tilde{u}\tilde{v} - 9\tilde{v}^2
 \end{aligned}
 $$
-in agreement with the literature [TODO: cite book here].
+in agreement with the literature [@Cardy_1996].
 The above equations reduce to the equations for an isotropic $\phi^4$-theory for $\tilde{v} = 0$
 as one would expect.
 Since $\tilde{v} = 0$ is also a fixed point of the last equation,
 the Gaussian and WF fixed points are still present.
-There are, however, two new fixed points at $(\tilde{u}*, \tilde{v}*) = (0, \epsilon/9)$ and  $(\tilde{u}*, \tilde{v}*) = (TODO)$.
+There are, however, two new fixed points:
+One at $(\tilde{u}^*, \tilde{v}^*) = (0, \epsilon/9)$,
+which we call Ising (I) fixed point,
+since it corresponds to a set of $N$ completely decoupled Ising models,
+and $(\tilde{u}^*, \tilde{v}^*) = (\frac{\epsilon}{3N}, \frac{\epsilon(N-4)}{9N})$,
+which we call the Cubic (C) fixed point.
 
-TODO: flow diagram, fixed point stability, critical exponents
+Analysing the stability of the fixed points is crucial for determining the critical behavior.
+<!--
+   -The Gaussian fixed point is equally unstable in both $\tilde{u}$ and $\tilde{v}$ direction,
+   -$$
+   -    \frac{d}{d\ell} \begin{pmatrix} \delta \tilde{u} \\ \delta \tilde{v} \end{pmatrix}
+   -        = \begin{pmatrix} \epsilon & 0 \\ 0 & \epsilon \end{pmatrix}
+   -        \begin{pmatrix} \delta \tilde{u} \\ \delta \tilde{v} \end{pmatrix}
+   -$$
+   -with two positive eigenvalues.
+   -->
+For the WF fixed point we get
+$$
+    \frac{d}{d\ell} \begin{pmatrix} \delta \tilde{u} \\ \delta \tilde{v} \end{pmatrix}
+        = \begin{pmatrix} -\epsilon & -\frac{6\epsilon}{N+8} \\ 0 & -\frac{(4-N)\epsilon}{N+8} \end{pmatrix}
+        \begin{pmatrix} \delta \tilde{u} \\ \delta \tilde{v} \end{pmatrix} \;.
+$$
+Before introducing the anisotropy, the WF fixed point was stable.
+Now the stability depends on the flavor number $N$.
+<!--
+   -I fixed point
+   -$$
+   -    \frac{d}{d\ell} \begin{pmatrix} \delta \tilde{u} \\ \delta \tilde{v} \end{pmatrix}
+   -        = \begin{pmatrix} \frac\epsilon3 & 0 \\ -\frac{4\epsilon}{3} & -\epsilon \end{pmatrix}
+   -        \begin{pmatrix} \delta \tilde{u} \\ \delta \tilde{v} \end{pmatrix}
+   -$$
+   -->
+Similarly for the C fixed point
+$$
+    \frac{d}{d\ell} \begin{pmatrix} \delta \tilde{u} \\ \delta \tilde{v} \end{pmatrix}
+        = \begin{pmatrix} -\frac{(N+8)\epsilon}{3N} & -\frac{2\epsilon}{N} \\ -\frac{4(N-4)\epsilon}{3N} & -\frac{(N-4)\epsilon}{N} \end{pmatrix}
+        \begin{pmatrix} \delta \tilde{u} \\ \delta \tilde{v} \end{pmatrix}
+$$
+with the two eigenvalues
+$$
+    \lambda_C^{(1)} = -\epsilon
+    \qquad \lambda_C^{(2)} = \frac{(4-N)\epsilon}{3N}
+$$
+This gives us already a good qualitative understanding of the RG flow.
+Below a critical flavor number $N_c = 4$ (see [@fig:rg-flow-cubic-below-nc]),
+the WF fixed point is stable.
+The C fixed point on the other hand is repulsive and effectively separates the parameter space into two regions.
+For positive or not too large negative initial values of $v$ cubic anisotropy becomes irrelevant,
+while for strong negative anisotropy the system shows runaway flow,
+where cubic anisotropy eventually destabilizes the system at the quartic level.
+From a Landau theory perspective this would mean a vanishing quartic term
+necessitating the inclusion of a $\phi^6$ term.
+This generically describes a first order transition.
+
+![Stability of WF fixed point below critical $N$](figures/cubic_anisotropy_figures/cubic_anisotopy_rg_flow_below_Nc_neg_v_mod_sw.pdf){#fig:rg-flow-cubic-below-nc width=80%}
+
+Above $N_c$ (see [@fig:rg-flow-cubic-above-nc])
+the C fixed point moves to the positive $v$ values and becomes stable.
+The WF fixed point becomes repulsive in turn and for negative initial values of $v$
+the situation is again one of runaway flow.
+But as long as the initial value of $v$ is positive the system will now be attracted to C
+and as a result we would observe the critical exponents associated with C.
+For the correlation length exponent this means
+$$
+    \nu_C = \frac12 + \frac{N-1}{6N} \epsilon + \mathcal{O}(\epsilon^2) \;.
+$$
+There is still not $Z_\phi$ at first order in $\epsilon$, therefore $\eta = 0$.
+Consequently for the specific heat exponent
+$$
+    \alpha_C = \frac{4-N}{6N} \epsilon + \mathcal{O}(\epsilon^2) \;.
+$$
+
+![Stable cubic fixed point above critical $N$](figures/cubic_anisotropy_figures/cubic_anisotopy_rg_flow_above_Nc_neg_v_mod_sw.pdf){#fig:rg-flow-cubic-above-nc width=80%}
