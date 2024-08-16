@@ -59,3 +59,47 @@ TODO: acturally read/have a look at Rice/Domb
 
 * Briefly discuss Bruno Sak
     * Point out typo in sak
+
+Model with anisotropic elastic constants
+$$
+    \mathcal{S} = \int d^dr \bigg(\frac12 \phi^T(- c^2\nabla^2 + r)\phi + \frac{u}{4!} (\phi\cdot\phi)^2
+     + \lambda \tr\strain \phi^2
+     + \frac12 \strain_{ij} C_{ijkl} \strain_{kl}
+    \bigg)
+$$
+Cubic system, anisotropy/angle dependent sound velocity
+
+Feynman diagrams?
+
+dimensionless variables
+$$
+    \tilde{u} = \frac{u}{4! c^3} \qquad \tilde{\lambda}^2 = \frac{\lambda^2}{C_{11} c^3}
+$$
+RG equations
+$$
+\begin{aligned}
+    \frac{d\tilde{u}}{dl} &= \epsilon\tilde{u}
+        - \frac{N+8}{2\pi^2} \tilde{u}^2
+        + \frac{6}{\pi^2} \tilde{u} \tilde{\lambda}^2
+        - \frac{2}{\pi^2} \tilde{\lambda}^4 \\
+    \frac{d\tilde{\lambda}^2}{dl} &= \epsilon \tilde{\lambda}^2
+        - \frac{N+2}{\pi^2} \tilde{u} \tilde{\lambda}^2
+        + \frac{N+4}{2\pi^2} \tilde{\lambda}^4 \\
+\end{aligned}
+% TODO: include maybe factors of \pi^2 into u and \lambda?
+$$
+Linear transform
+$$
+    \bar{u} = \tilde{u} - \tilde{\lambda}^2
+$$
+equations decouple
+$$
+\begin{aligned}
+    \frac{d\tilde{u}}{dl} &= \epsilon\tilde{u}
+        - \frac{N+8}{2\pi^2} \tilde{u}^2 \\
+    \frac{d\tilde{\lambda}^2}{dl} &= \epsilon \tilde{\lambda}^2
+        - \frac{N+2}{\pi^2} \tilde{u} \tilde{\lambda}^2
+        - \frac{N}{2\pi^2} \tilde{\lambda}^4 \\
+\end{aligned}
+$$
+RG Flow diagrams
