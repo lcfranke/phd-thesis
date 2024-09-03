@@ -17,7 +17,7 @@ Here, Fluctuations do change the macroscopic behavior of the system.
 * As correlation length diverges the physics is renormalized because degrees of freedom that are within one correlation length of one another act as one entity
 * Consequence is universality
     * critical endpoint in the liquid-vapor transition equivalent to Ising model transition, same universality class
-    * Only symmetry of the order parameter and spatial dimension changes univeral behavior
+    * Only symmetry of the order parameter and spatial dimension changes universal behavior
     * Universality classes define the asymptotic scaling behavior of physical quantities close to the transition
 
 The purpose of this chapter is to give a brief introduction to a theoretical approach
@@ -30,8 +30,9 @@ as it important context for the discussion in chapter [@sec:classical-criticalit
 For the treatment of quantum phase transitions,
 the tool of imaginary time formalism is introduced in section [@sec:imaginary-time].
 These tools are then applied to a basic $\phi^4$ theory in section [@sec:example-phi4],
-as a baseline for comparison with later result when we extend the theory with elastic coupling.
-TODO: cubic fixed point section
+as a baseline for comparison with later results, when we extend the theory with elastic coupling,
+and a $\phi^4$ theory with cubic anisotropy in section [@sec:cubic-fixed-point],
+which will become relevant, when discussing dipolar interaction.
 
 For a more in-depth discussion of the physics of quantum phase transitions
 with historical and experimental perspectives see [@Sachdev_2011].
@@ -304,7 +305,7 @@ calculating two exponents from the RG equations is enough in order to fix the co
 For example, calculating $\eta$ from the RG equation for $Z_\phi$ and $\nu$ from the RG equation for $r$
 
 
-## Perturbative momentum space RG
+## The momentum shell RG procedure
 
 As the system approaches criticality,
 the correction length diverges and the system becomes more and more self-similar.
@@ -315,7 +316,7 @@ There are many ways to produce such mappings,
 but a common way is to go to momentum space and integrate out the small wavelength/large momentum modes.
 This produce was first introduced by [@Wilson_1972].
 
-TODO: check if this is the correct paper to cite
+<!--TODO: check if this is the correct paper to cite-->
 
 Here, it becomes important that the momentum integral in $\mathcal{S}$ only goes up to some cutoff $\Lambda$.
 In a solid with lattice constant $a$ it is reasonable to assume $\Lambda \sim \frac1a$,
@@ -367,6 +368,18 @@ $$
         = \sum_P \left\langle \phi_{P(i_1)} \phi_{P(i_2)} \right\rangle_G^> \dots \left\langle \phi_{P(i_{n-1})} \phi_{P(i_n)} \right\rangle_G^>
     % TODO: maybe show wick's theorem?
 $$
+where the sum is over all pairings of fields.
+Wick's theorem is a consequence of the Gaussian form of the integral
+and can be shown by introducing a "force" term $h \cdot \phi$ in the action,
+rewriting expectation values as derivatives of the partition function with respect to this force
+$$
+    \left\langle \phi_{i_1} \dots \phi_{i_n} \right\rangle
+        = \partial_{h_{i_1}} \dots \partial_{h_{i_n}} \log\mathcal{Z} \;.
+$$
+Now using the result of the Gaussian integral
+$$
+    \mathcal{Z} = \int \mathcal{D}\phi \, e^{-\int \frac12 \phi^T\chi^{-1}\phi + h\cdot \phi} \propto e^{\frac12 h^T\chi h}
+$$
 
 TODO: diagramatics, linked cluster, 1 particle irreducible diagrams
     the log in [@eq:reexponentiation-action] is the reason why we are allowed to consider only connected diagrams, linked cluster theorem
@@ -400,35 +413,90 @@ $$
 
 ## Imaginary time formalism for quantum criticality {#sec:imaginary-time}
 
-* "sum over histories" (feynman path integral)
-    * in statistical mechanics all microstates are assumed to be equally likely and uncorrelated
-    * at zero temperature the fluctuations are quantum mechanical time evolution
-    * the sum is therefore over all histories of time evolution
-    <!--* similar to double slit experiment where it is not -->
-    * the coherent evolution is only valid within the (quantum mechanical) coherence time
-    * at finite temperature the time evolution is cut off at the thermalization time
-        * hence the compactification along $\tau$
-    * if t_therm > t_co the system behaves essentially quantum mechanical
-    * if $t_therm < t_co$ there is a complex, but universal, interplay between quantum and thermal fluctuations
+<!--
+   -* "sum over histories" (feynman path integral)
+   -    * in statistical mechanics all microstates are assumed to be equally likely and uncorrelated
+   -    * at zero temperature the fluctuations are quantum mechanical time evolution
+   -    * the sum is therefore over all histories of time evolution
+   -    [>* similar to double slit experiment where it is not <]
+   -    * the coherent evolution is only valid within the (quantum mechanical) coherence time
+   -    * at finite temperature the time evolution is cut off at the thermalization time
+   -        * hence the compactification along $\tau$
+   -    * if t_therm > t_co the system behaves essentially quantum mechanical
+   -    * if $t_therm < t_co$ there is a complex, but universal, interplay between quantum and thermal fluctuations
+   -->
 
-Partition function of the quantum system
-$$
-    \mathcal{Z} = \tr\{e^{-\beta H}\}
-    % TODO: partition function
-$$
-Time evolution operator
-$$
-    U = e^{-i H t}
-$$
-equivalence
-$$
-    \mathcal{Z} = \tr\{ U(-i\beta) \} % TODO: actually time ordering and integals are involved
-$$
-* dynamical exponent
-* in this text we only consider zero temperature (imaginary time unbounded)
-* $Z$-factor
+In contrast to classical phase transitions, which are usually driven by thermal fluctuations,
+quantum phase transitions are abrupt changes in the ground state of a quantum system
+in the absence of thermal fluctuations.
+It is important to appreciate how different the picture underlying the model
+for these quantum phase transitions is from classical statistical mechanics.
 
-* Quantum classical mapping?
+Classically, randomness is a consequence of our lack of knowledge of the microscopic details of the system.
+The system appears in a random microstate every time it is observed
+and given enough time between observations these states will be entirely uncorrelated.
+The principle of ergodicity then tells us that every state
+that is possible under conservation laws will eventually be realized
+and therefore contributes to the partition function and observables calculated from it.
+In systems that evolve according to the laws of quantum mechanics
+randomness is a more fundamental fact of nature.
+The quantum state evolves coherently in time up until a characteristic time scale called the coherence time.
+At zero temperature the coherence time may be infinite.
+
+TODO: coherence vs. thermalization time
+
+We reframe the partition function instead of a sum over all states
+as a "sum over histories".
+Mathematically this is facilitated by the fact that the density matrix,
+which can be used to define $\mathcal{Z}$
+$$
+    \mathcal{Z} = \tr\{e^{-\beta H}\} \;,
+$$
+is analogous to the time evolution operator
+$$
+    U = e^{-i H t} \;.
+$$
+So the partition function of a quantum system is really the trace of the time evolution operator
+evaluated at an imaginary time
+$$
+    \mathcal{Z} = \tr\{ U(-i\beta) \} \;.
+$$
+In the path integral formulation this becomes
+$$
+    \mathcal{Z} = \int \mathcal{D}\phi \; e^{-\mathcal{S}} = \int \mathcal{D}\phi \; e^{-\int_0^\beta d\tau L} \;.
+$$
+Since in this text we only consider the zero temperature limit,
+where coherence time is unbounded and inverse temperature diverges,
+the $\tau$ integral in the action is on the interval $(0, \infty)$.
+The field $\phi(x, \tau)$ is now a function of $\tau$ and we expand also in its derivatives.
+Hence, we write
+$$
+    \mathcal{S} = \int_0^\infty d\tau \int d^d x
+        \left( r\phi^2 + (\partial_\tau\phi)^2 + c^2(\nabla\phi)^2 + \dots \right) \;.
+$$
+Here, we work under the assumption that the time dimension obeys similar symmetry as the spatial ones,
+i.e. time-reversal, hence the first nontrivial term is the second derivative.
+This does not necessarily to be true.
+Time reversal and inversion symmetry can in principle be broken.
+In these cases the leading order can be linear in the derivatives,
+if this can be rectified with the other symmetries.
+An example would be a ferromagnet, where first order in time derivative is allow.
+However, we restrict ourselves to the most generic case, where the above action is valid.
+
+As a consequence of what the leading order looks like,
+at the critical point ($r = 0$) the low energy excitations will have a spectrum
+described by $\omega = k^z$, where $z$ is called the dynamical exponent.
+In our case, we have $z = 1$.
+In contrast a ferromagnet would have $z = 2$.
+
+The velocity $c$ now quantifies the anisotropy between space and time direction.
+In the absence of any Lorentz invariance breaking terms it can be removed
+by a scaling of the space or time coordinates.
+In later chapters however, we will introduce such Lorentz invariance breaking terms by coupling to elasticity.
+A technical consequence, that is worth mentioning here,
+is that because of our choice not to put a parameter in front of the imaginary time derivative
+the anomalous dimension, tracked by $Z_\phi$, will now be given by the renormalization of the imaginary time derivative.
+TODO: phrasing
 
 
 ## Example: Lorentz-invariant $\phi^4$-theory to one loop order {#sec:example-phi4}
@@ -540,7 +608,7 @@ $u$ on the other hand is always attracted to its WF value.
 
 This is effectively a post-hoc explanation for the phenomenon of universality.
 No matter the initial values of $u$,
-the system will always eventually end up in the same region of the parameter space.
+the system will eventually end up in the same region of the parameter space.
 
 Had we not already seen the flow diagram,
 we could get a qualitative picture of the RG flow by linearizing the above equations around the fixed points
@@ -602,7 +670,7 @@ but additionally one needs to specify the logarithmic scaling
 with an exponent $\tilde{\nu} = -(N+2)/(N+8)$.
 Similar extensions can be defined for the other critical exponents.
 
-## Cubic anisotropy and cubic fixed point
+## Cubic anisotropy and cubic fixed point {#sec:cubic-fixed-point}
 As a next logical step one might ask
 how important the $O(N)$ symmetry of the interaction is for the above results.
 To shed some light on this question we extend the theory with cubic anisotropy.
