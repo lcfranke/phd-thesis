@@ -3,7 +3,7 @@
 * next logical step after discussing the classical problem
 * choice of $z=1$
 * coupling to a medium breaks lorentz invariance, change in symmetry may lead to change in universality class
-* relevant for antiferromagnetic quantum phase transition in pressure tuned TlCuCl3 [@Ruegg2008]
+* relevant for antiferromagnetic quantum phase transition in pressure tuned TlCuCl3 [@Ruegg_2008]
 * may also be extended to other quantum phase transitions like the ferroelectric transition
 
 * motivate approach from classical criticality
@@ -22,11 +22,6 @@
 * microscopic and macroscopic instability
 * prediction of a first order transition
 
-## TODO
-* talk about motivation, mabybe also quantum anealed criticality, quantum $\alpha$
-
-## Renormalization group analysis
-Here we consider the model
 $$
 \begin{aligned}
     S = \int d\tau d^d&x \Big(\frac12 \phi^T (r - c^2\partial_x^2 - \partial_\tau^2) \phi
@@ -35,78 +30,30 @@ $$
         + \lambda (\phi \cdot \phi) (\nabla \cdot u) \Big)
 \end{aligned}
 $$
-in $D = d + z$ dimensions.
+TODO: change notation to kappa+mu
 
-<!--TODO: talk more about C tensor and stability criteria, move to notation kappa+mu-->
+- $\lambda$ term is marginal
 
-* Scaling analysis: $s_\phi = s_u = (d+2)/2$ for Gaussian theory
-    - $\lambda$ term is marginal
+## TODO
+* talk about motivation, mabybe also quantum anealed criticality, quantum $\alpha$
 
-After integrating out fast modes we find the renormalized quantities
-$$
-\begin{aligned}
-    Z &= 1 + \frac{8K_4}{\rho} \frac{1}{c_0c_s(c_0+c_s)^3} \lambda_0^2 \log\Lambda \\
-    c^2 &= c_0^2 - \frac{8K_4}{3\rho} \frac{1}{c_0c_s(c_0+c_s)^3} \lambda_0^2 c_0^2 \log\Lambda \\
-    r &= r_0 + \frac{K_4}{c^3} \left(2N X \lambda_0^2
-        + 4 \frac{\lambda_0^2}{\rho} \frac{2c + c_s}{c_s(c+c_s)^2}
-        - \frac{(N+2)}{6} u_0\right) r_0 \log\Lambda \\
-    \rho &= \rho_0 \\
-    D_{ij} &= C_{iklj} k_k k_l
-        = D^0_{ij} - k_i k_j 2N \lambda_0^2 \frac{K_4}{c^3}\log\Lambda
-        = \left(C_{ijkl}^0 - \delta_{ij}\delta_{kl} 2N \lambda_0^2 \frac{K_4}{c^3}\log\Lambda\right) k_j k_k  \\
-    u &= u_0 % [+ 12 \lambda^2 X]
-    + \Big(
-        \frac{24 K_4}{\rho} \frac{2c + c_s}{c^3c_s(c+c_s)^2} u_0 \lambda_0^2
-        - (N+8) \frac{K_4}{6c^3} u_0^2 \\
-        &\qquad\qquad- \frac{4K_4}{\rho^2} \frac{c^2 + 3cc_s + c_s^2}{c^3c_s^3(c+c_s)^3} \lambda_0^4
-    \Big) \log\Lambda \\
-    \lambda &= \lambda_0 + \left(
-        \frac{4K_4}{\rho} \frac{2c + c_s}{c^3c_s(c+c_s)^2} \lambda_0^3
-        - (N+2) \frac{K_4}{6c^3} u_0 \lambda_0
-    \right) \log\Lambda
-\end{aligned}
-$$
-where $X = \lim_{\omega\to0,k\to0} k^TGk$.
+## Renormalization group analysis
+TODO: calculation of diagrams
 
 Next we scale $k \to bk$ ($\omega \to b^z\omega$),
 so that $\phi'_k = b^{a_\phi} \sqrt{Z} \phi_{bk}$ and $u'_k = b^{a_u} u_{bk}$
-$$
-\begin{aligned}
-    S'_\text{ord} &= \frac12 \int_k b^{d+z-2a_\phi} \phi'_k \left[b^{2z} \omega^2 + Z^{-1} c^2(b\Lambda) b^2 k^2 + Z^{-1} r(b\Lambda)\right] \phi'_{-k} \\
-    S'_\text{lat} &= \frac12 \int_k b^{d+z-2a_u} u'_k (b^{2z}\rho\omega^2 + b^2 D(bk, b\Lambda)) u'_{-k} \\
-\end{aligned}
-$$
-Then we have
-$$
-    S'_4 = Z^{-2} b^{3d+3z-4a_\phi} \frac{u(b\Lambda)}{4!} \iiint_{k,q,p} \phi'_k\phi'_q\phi'_p\phi'_{-k-q-p}
-$$
-and
-$$
-    S'_\text{int} = Z^{-1} b^{1+2d+2z-2a_\phi-a_u} \lambda(b\Lambda) \iint_{k,q} [ik\cdot u'_k] \phi'_q\phi'_{-k-q}
-$$
-We choose to keep the $\omega^2$ terms invariant using
+We choose to keep both $\omega^2$ terms invariant using
 $$
     2a_\phi = d + 3z %+ \O(\epsilon^2) ?
         = 2a_u
 $$
-(absorb $Z$ factor into $a_\phi$?)
-Thus we arrive at
-$$
-\begin{aligned}
-    S'_\text{crit} &= \int_k \frac12 \phi'_k (\omega^2 + c'^2k^2 + r') \phi'_{-k}
-        + \int_k\int_q\int_p \frac{u'}{4!} \phi'_k\phi'_q\phi'_p\phi'_{-k-q-p} \\
-    S'_\text{lat} &= \int_k \frac12 u'_k (\rho\omega^2 + D') u'_{-k} \\
-    S'_\text{int} &= \int_k \int_q \lambda' k\cdot u'_k \phi'_q \phi'_{-k-q}
-\end{aligned}
-$$
-where we have
 $$
 \begin{aligned}
     r'&= \frac{b^{-2z}}{Z} r  &\qquad
         u' &= \frac{b^{d-3z}}{Z^2} u \\
     {c'}^2 &= \frac{b^{2-2z}}{Z} c^2 &\qquad
         \lambda' &= \frac{b^{1 + \frac{d}{2} - \frac52 z}}{Z} \lambda \\
-    {c'}_s^2 &= b^{2-2z}c_s^2
+    {c'}_s^2 &= b^{2-2z}c_l^2
 \end{aligned}
 $$
 For the renormalization group equations we once again have to remember that we actually integrated over a momentum shell from $b\Lambda$ to $\Lambda$.
@@ -116,45 +63,34 @@ which allows us to use
 $$
     Z^{-1} = \frac{1}{1 - \alpha \log b} = \frac{1}{1 + \alpha l} = 1 - \alpha l + \O(l^2)
 $$
-Further taking only fist order in $l$ into account gives the flow equations
+Further taking only fist order in $l$ into account gives the RG flow equations
 $$
 \begin{aligned}
-    \frac{dc^2}{dl} &= \left(2z - 2 - \frac{4}{3\pi^2\rho} \frac{\lambda^2}{cc_s(c+c_s)^3} \right) c^2 \\
-    \frac{dc_s^2}{dl} &= (2z - 2)c_s^2 - \frac{N}{4\pi^2\rho} \frac{\lambda^2}{c^3} \\
-    \frac{dr}{dl} &= \bigg(2z - \frac{1}{\pi^2\rho} \frac{\lambda^2}{cc_s(c+c_s)^3}
+    \frac{dc^2}{dl} &= \left(2z - 2 - \frac{4}{3\pi^2\rho} \frac{\lambda^2}{cc_l(c+c_l)^3} \right) c^2 \\
+    \frac{dc_l^2}{dl} &= (2z - 2)c_l^2 - \frac{N}{4\pi^2\rho} \frac{\lambda^2}{c^3} \\
+    \frac{dr}{dl} &= \bigg(2z - \frac{1}{\pi^2\rho} \frac{\lambda^2}{cc_l(c+c_l)^3}
         %+ \frac{N}{4\pi^2} X \frac{\lambda^2}{c^3} \\
-        + \frac{1}{2\pi^2\rho} \frac{2c + c_s}{c_s(c+c_s)^2} \frac{\lambda^2}{c^3}
+        + \frac{1}{2\pi^2\rho} \frac{2c + c_l}{c_l(c+c_l)^2} \frac{\lambda^2}{c^3}
         - \frac{N+2}{48\pi^2} \frac{u}{c^3}\bigg) r  \\
     \frac{du}{dl} &= (3z - d)u
-        - \frac{2}{\pi^2\rho} \frac{\lambda^2 u}{cc_s(c+c_s)^3}
-        + \frac{3}{\pi^2\rho} \frac{2c + c_s}{c^3c_s(c+c_s)^2} u \lambda^2 \\
+        - \frac{2}{\pi^2\rho} \frac{\lambda^2 u}{cc_l(c+c_l)^3}
+        + \frac{3}{\pi^2\rho} \frac{2c + c_l}{c^3c_l(c+c_l)^2} u \lambda^2 \\
         &\qquad - \frac{(N+8)}{48\pi^2} \frac{u^2}{c^3}
-        - \frac{1}{2\pi^2\rho^2} \frac{c^2 + 3cc_s + c_s^2}{c^3c_s^3(c+c_s)^3} \lambda^4 \\
+        - \frac{1}{2\pi^2\rho^2} \frac{c^2 + 3cc_l + c_l^2}{c^3c_l^3(c+c_l)^3} \lambda^4 \\
     \frac{d\lambda}{dl} &= \left(\frac{5z - d - 2}{2}
-        - \frac{1}{\pi^2\rho} \frac{\lambda^2}{cc_s(c+c_s)^3}
-        + \frac{1}{2\pi^2\rho} \frac{2c + c_s}{c^3c_s(c+c_s)^2} \lambda^2
+        - \frac{1}{\pi^2\rho} \frac{\lambda^2}{cc_l(c+c_l)^3}
+        + \frac{1}{2\pi^2\rho} \frac{2c + c_l}{c^3c_l(c+c_l)^2} \lambda^2
         - \frac{N+2}{48\pi^2} \frac{u}{c^3} \right) \lambda
 \end{aligned}
 $$
-where <!--$\epsilon = 3z - d$ and-->
-$c_s^2 = C_{11}/\rho$ is the speed of sound (longitudinal waves) squared.
+TODO: combine terms like in paper
 
-### Velocities
-<!--
-   -With $\eta = c_s/c$
-   -$$
-   -    \frac{d\eta}{dc} = \frac1c \left(\frac{3N}{8} (1+\eta)^3 - 2\eta\right)
-   -$$
-   -and $\eta' = \eta+1$
-   -$$
-   -    \frac{d\eta}{dc} = \frac1c \left(\frac{3N}{8} \eta^3 - 2\eta + 2\right)
-   -$$
-   -->
-Using $dc^2/dl = 2c\,dc/dl$ and similar for $c_s$ we can construct an equation for $c_s(c)$
+One thing that might catch our attention is that the flow in $c$ and $c_l$ is proporial to $\lambda^2$ but does not depend on $u$.
+Using $dc^2/dl = 2c\,dc/dl$ and similar for $c_l$ we can construct an equation for $c_l(c)$ by deviding the two equations.
 $$
-    \frac{dc_s}{dc} = \frac{dc_s}{dl}\Big/\frac{dc}{dl} = \frac{3N}{16} \left(1 + \frac{c_s}{c}\right)^3
+    \frac{dc_l}{dc} = \frac{dc_l}{dl}\Big/\frac{dc}{dl} = \frac{3N}{16} \left(1 + \frac{c_l}{c}\right)^3
 $$
-Alternatively with $\eta = c_s/c$
+Alternatively with $\eta = c_l/c$
 $$
      c\frac{d\eta}{dc} = \left(\frac{3N}{16} (1+\eta)^3 - \eta\right)
 $$
@@ -163,40 +99,31 @@ $$
      \int\frac{dc}{c} = \int\frac{d\eta}{a (1+\eta)^3 - \eta}
 $$
 with $a = 3N/16$.
+This shows that $c$ and $c_l$ are not truly indepentent variables.
+If we know one of them we know the other.
 
-### Flowing dynamical exponent
+TODO: maybe get rid of this section
 
-A different way of looking at this is to modify the dynamical exponent $z$.
-The flow of $c$ can be made to vanish by choosing
-$$
-    z = 1 + \frac{2}{3\pi^2\rho} \frac{\lambda^2}{cc_s(c+c_s)^3}
-$$
-which results in the equations
-$$
-\begin{aligned}
-    \frac{dc_s^2}{dl}
-        &= \frac{\lambda^2}{4\pi^2\rho} \left(\frac{16}{3}\frac{c_s}{c(c+c_s)^3} - \frac{N}{c^3}\right) \\
-    \frac{du}{dl} &= (3 - d)u
-        + \frac{3}{\pi^2\rho} \frac{2c + c_s}{c^3c_s(c+c_s)^2} u \lambda^2
-        - \frac{(N+8)}{48\pi^2} \frac{u^2}{c^3}
-        - \frac{1}{2\pi^2\rho^2} \frac{c^2 + 3cc_s + c_s^2}{c^3c_s^3(c+c_s)^3} \lambda^4 \\
-    \frac{d\lambda^2}{dl} &= \left(3 - d
-        + \frac{4}{3\pi^2\rho} \frac{\lambda^2}{cc_s(c+c_s)^3}
-        + \frac{1}{\pi^2\rho} \frac{2c + c_s}{c^3c_s(c+c_s)^2} \lambda^2
-        - \frac{N+2}{24\pi^2} \frac{u}{c^3} \right) \lambda^2
-\end{aligned}
-$$
+<!--
+   -Flowing dynamical exponent
+   -A different way of looking at this is to modify the dynamical exponent $z$.
+   -The flow of $c$ can be made to vanish by choosing
+   -$$
+   -    z = 1 + \frac{2}{3\pi^2\rho} \frac{\lambda^2}{cc_l(c+c_l)^3}
+   -$$
+   -->
 
-### Simplified equations
 \def\tg{\tilde{u}}
 One of the equations can be eliminated using the new variables
 $$
 \begin{aligned}
-    \eta &= \frac{c_s}{c} \\
+    \eta &= \frac{c_l}{c} \\
     \tg &= \frac{u}{c^3} \\
-    \tilde{\lambda}^2 &= \frac{\lambda^2}{C_{11}c^3} = \frac{\lambda^2}{\rho c_s^2 c^3}
+    \tilde{\lambda}^2 &= \frac{\lambda^2}{C_{11}c^3} = \frac{\lambda^2}{\rho c_l^2 c^3}
 \end{aligned}
 $$
+(TODO: absorb $K_4 = (8\pi)^2$ and $4!$ into $u$ and $\lambda^2$ to stay consitent with prev. chapters)
+
 resulting in the equations
 $$
 \begin{aligned}
@@ -212,101 +139,7 @@ $$
 \end{aligned}
 $$
 
-### Generalized transformations
-\def\tl{\tilde{\lambda}_x}
-Starting from the last iteration of the equations,
-we can write down in a generalized version of the above transformations
-$$
-    \tl^2 = \frac{\lambda^2}{\rho c_s^x}
-$$
-and using
-$$
-    \frac{d\tl^2}{dl} = \tl^2 \left( \frac{1}{\lambda^2} \frac{d\lambda^2}{dl}
-        - \frac{x}{2c_s^2} \frac{dc_s^2}{dl} \right)
-$$
-which leads to the equations
-$$
-\begin{aligned}
-    \frac{dc_s}{dl}
-        &= \frac{1}{8\pi^2} \left(\frac{16}{3}\frac{c_s}{c(c+c_s)^3} - \frac{N}{c^3}\right) \tl^2c_s^{x-1} \\
-    \frac{du}{dl} &= \epsilon u
-        + \frac{3}{\pi^2} \frac{2c + c_s}{c^3(c+c_s)^2} c_s^{x-1} \tl^2 u
-        - \frac{N+8}{48\pi^2} \frac{u^2}{c^3} \\
-        &\qquad - \frac{1}{2\pi^2} \frac{c^2 + 3cc_s + c_s^2}{c^3(c+c_s)^3} c_s^{2x-3} \tl^4 \\
-    \frac{d\tl^2}{dl} &= \bigg(\epsilon
-        + \frac{2(2-x)}{3\pi^2} \frac{c_s^{x-1}\tl^2}{c(c+c_s)^3}
-        + \frac{1}{\pi^2} \frac{2c + c_s}{c^3(c+c_s)^2} c_s^{x-1} \tl^2 \\
-        &\qquad - \frac{N+2}{24\pi^2} \frac{u}{c^3}
-        + \frac{xN}{8\pi^2c^3} c_s^{x-2} \tl^2 \bigg) \tl^2
-\end{aligned}
-$$
-If $x > 1$ then the first equation has a fixpoint at $c_s = 0$.
-However, if $x < \frac32$ then the last term of the second equation diverges at that fixpoint
-and if $x < 2$ the last term of the third equation does.
-Therefore to have a well defined fixpoint at finite $\tl$ and $u$ we need $x \geq 2$.
-
-On the other hand, for $x > 2$ all terms depending on $\tl$ vanish at the fixpoint.
-This means that the flow vanishes for arbitrary $\tl$.
-The interesting case is at $x = 2$.
-
-For the sake of completeness: If $x < 1$ there is an unstable fixpoint at $c_s = \infty$,
-at which all terms depending on $\tl$ vanish and we get WF like behaviour.
-The flow is still always negative and goes to small $c_s$,
-but there is a singularity at $c_s = 0$.
-
-For the case $x = 1$ the first equation does not have any fixpoints except those where $\tl = 0$.
-
-### Critical Exponents
-Using the above equations for $x = 2$, we find a fixpoint at $c_s* = 0$ and
-\def\tls{(\tilde{\lambda}^*)^2}
-$$
-\begin{aligned}
-     u^* &= \frac{48\pi^2 c^3 \epsilon}{N+8}
-        =  \frac{6 \epsilon c^3}{K_4(N+8)} \\
-     \tls
-        &= \frac{8\pi^2c^3}{2N} \left( \frac{N+2}{24\pi^2} \frac{u^*}{c^3} - \epsilon \right)
-        = \frac{\epsilon c^3}{N K_4} \left( \frac{N+2}{N+8} - \frac12 \right)
-\end{aligned}
-$$
-Which gives a real positive value for $\lambda^*$ if $N > 4$ and $\lambda^* = 0$ at $N = 4$.
-However, this fix point is unstable and $\tilde{\lambda}^2$ is a relevant direction at this fixpoint
-with eigenvalue $+2[(N+2)/(N+8) - \frac12]\epsilon$.
-
-The equation for $r$ close to this fixpoint is
-$$
-    \frac{d(\delta r)}{dl} = \left(2 - \frac{N+2}{48\pi^2} \frac{u^*}{c^3}\right) \delta r
-        = \left(2 - \frac{N+2}{N+8}\epsilon\right) \delta r
-$$
-and
-$$
-    z = 1 + \frac{2}{3\pi^2} \frac{c_s\tilde{\lambda}^2}{c(c+c_s)^3} \Rightarrow z^* = 1
-$$
-Therefore the critical exponents $\nu$ and $\alpha$ are the same as for the Wilson-Fisher-fixpoint.
-
-### Wilson-Fisher-fixpoint
-At the WF fixpoint we have
-$$
-    y_r = 2 - \frac{N+2}{N+8}\epsilon
-$$
-therefore
-$$
-    \nu = \frac{1}{y_r} = \frac12 \frac{1}{1 - \frac{N+2}{N+8}\frac\epsilon2} = \frac12 \left(1 + \frac{N+2}{N+8}\frac\epsilon2\right) + \mathcal{O}(\epsilon^2)
-$$
-$$
-    \alpha = 2 - \nu (d+z)
-        = 2 - \frac{3+z}{2} + \frac{10 - (N+2)z - N}{N+8} \frac\epsilon4 + \mathcal{O}(\epsilon^2)
-$$
-For $z=1$:
-$$
-    \alpha = \frac{4-N}{N+8} \frac\epsilon2 + \mathcal{O}(\epsilon^2)
-$$
-Critical exponent $\eta$:
-$$
-    \eta %= y_h - \frac{d+z}{2} - 1 % or
-        = y_h - a_\phi
-        = y_h - \frac{d+3z}{2}
-        = \frac{1}{\pi^2} \frac{c_s^* (\tilde{\lambda}^*)^2}{c(c_0+c_s^*)^3} = 0
-$$
+Critical exponents are the same as for wilson fisher
 
 ## Microscopic and macroscopic instabilities
 
