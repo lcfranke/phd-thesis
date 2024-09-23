@@ -444,13 +444,25 @@ that is possible under conservation laws will eventually be realized
 and therefore contributes to the partition function and observables calculated from it.
 In systems that evolve according to the laws of quantum mechanics
 randomness is a more fundamental fact of nature.
-The quantum state evolves coherently in time up until a characteristic time scale called the coherence time.
+The quantum state evolves coherently
+and experiences quantum fluctuations in accordance the uncertainty principle.
+The quantum state evolves coherently in time up until a characteristic time scale
+called the coherence time $\tau_\phi$.
 At zero temperature the coherence time may be infinite.
-
-TODO: coherence vs. thermalization time
-
-We reframe the partition function instead of a sum over all states
-as a "sum over histories".
+<!--Excitations decay at a characteristic time scale, that is determined by the energy gap.-->
+At finite temperature there will additionally be thermal fluctuations,
+making the initial quantum state unknown.
+<!--
+   -TODO: coherence vs. thermalization time
+   -
+   -In quantum critical regime $\tau_\mathrm{th} \sim \hbar/k_BT$
+   -* Quantum critical vs. quantum disordered regime
+   -* Characteristic energy/time scale $\tau \propto \xi^{z} \propto r^{-z\nu}$ of quantum dynamics
+   -* Characteristic time scale of thermal dynamics: thermalization time $\tau_\mathrm{th}$
+   -    * in quantum critical regime $\tau_\mathrm{th} \sim \hbar(k_BT)^{-1}$
+   -    * in classical regime $\tau_\mathrm{th} \ll \hbar(k_BT)^{-1}$
+   -->
+Therefore, we reframe the partition function instead of a sum over all states as a "sum over histories".
 Mathematically this is facilitated by the fact that the density matrix,
 which can be used to define $\mathcal{Z}$
 $$
@@ -458,12 +470,12 @@ $$
 $$
 is analogous to the time evolution operator
 $$
-    U = e^{-i H t} \;.
+    U(t, t') = e^{-i H (t-t')} \;.
 $$
 So the partition function of a quantum system is really the trace of the time evolution operator
 evaluated at an imaginary time
 $$
-    \mathcal{Z} = \tr\{ U(-i\beta) \} \;.
+    \mathcal{Z} = \tr\{ U(-i\beta, 0) \} \;.
 $$
 In the path integral formulation this becomes
 $$
