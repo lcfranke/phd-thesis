@@ -34,13 +34,15 @@ Additionally, it allows the treatment of anisotropies.
 * Cite Rice/Domb
 * Plot?
 
-TODO: acturally read/have a look at Rice/Domb
+TODO: actually read/have a look at Rice/Domb
 
 ## Fisher's hidden variable theory
 * non-analytic landau theory/specific heat anomaly
 * coupling to some hidden variable/pair of conjugate variables
 * Constant field/force vs. constant state variable
 * Fisher renormalized exponents
+
+![Constant pressure vs. constant volume. Image from [@Fisher_1968]](figures/Fisher_renormalization.svg)
 
 ## Larkin-Pikin instability
 * Integrating out phonons
