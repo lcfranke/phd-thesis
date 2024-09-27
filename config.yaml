@@ -6,25 +6,20 @@ date: July 2024
 
 lang: en
 fontsize: 12pt
-#fontfamily: CormorantGaramond
+# fontfamily: CormorantGaramond
 documentclass: scrreprt
 classoption:
   - twoside
-  #- DIV=15
   - BCOR=12mm
 top-level-division: chapter
 toc: true
 toc-depth: 1
 lof: false
 secnumdepth: 1
-colorlinks: true # TODO: only in digital mode
+colorlinks: true  # TODO: only in digital mode
 hyperrefoptions:
-- linktoc=all
+  - linktoc=all
 # crossref custumization
-figPrefix: ["Fig.", "Figs."]
-eqnPrefix: ["Eq.", "Eqns."]
-tblPrefix: ["Tbl.", "Tbls."]
-secPrefix: ["Section", "Sections"]
 autoEqnLabels: true
 autoSectionLabels: true
 linkReferences: true

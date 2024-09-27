@@ -1,10 +1,10 @@
-target = -t latex --include-in-header inc/header.tex --include-before-body inc/pre-body.tex
+target = -t latex
+includes = --include-in-header inc/header.tex --include-before-body inc/pre-body.tex
 draft_filters = -F pandoc-crossref
 filters = -F pandoc-crossref --citeproc
-pandocflags = $(target) $(filters)
 
 thesis: config.yaml references.yaml chapter*.md appendix*.md
-	pandoc $(pandocflags) \
+	pandoc $(target) $(includes) $(filters) \
 		-o thesis.pdf \
 		--number-sections \
 		config.yaml \
@@ -12,7 +12,7 @@ thesis: config.yaml references.yaml chapter*.md appendix*.md
 		appendix*.md
 
 %.pdf: %.md
-	pandoc $(target) $(draft_filters) \
+	pandoc $(target) $(includes) $(draft_filters) \
 		--number-sections \
 		-M fontsize:12pt \
 		-M linestretch:1.33 \
