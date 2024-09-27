@@ -4,3 +4,5 @@
 *.xopp~
 
 .vscode
+
+figures/cubic_anisotropy_figures/*.svg
