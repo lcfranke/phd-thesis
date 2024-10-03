@@ -3,18 +3,19 @@ In the following chapter concepts from elasticity theory that will be used throu
 We start from an atomistic view of displacements and lattice vibrations,
 then move on to develop an understanding of continuum mechanics.
 Most of these concepts can be found in classic textbooks
-such as [@Czycholl_2023] and [@LandauLifshitz7],
-but also some non-standard notation used later is introduced here.
+such as [@LandauLifshitz7],
+but also some non-standard notation used in later chapters is introduced here.
 
 ## Lattice oscillations in the harmonic approximation
 In an idealized picture, a crystal consists of a perfectly regular lattice of atoms.
 Classically, we describe the positions of atoms in the solid with a vector $\r_n$, with some label $n$.
-Regularity here means it can be created by copy and pasting an arrangement of a (relatively) small number atoms,
+Regularity here means it can be created by repetition of an arrangement of atoms,
 called the *unit cell*.
-In case the smallest such arrangement, called the primitive unit cell, still contains more than one atom,
+If the arrangement with the smallest number of atom that can be used to create the lattice in this way,
+called the *primitive unit cell*, still contains more than one atom,
 it is convenient to label the positions as $\r_{n,\alpha}$,
-where the Greek letter indices go over the atoms within one unit cell,
-while the index $n$ goes over all unit cells in the crystal.
+where the Greek letter indices labels the atoms within one unit cell,
+while the index $n$ labels all unit cells in the crystal.
 The vector decomposes as follows
 $$
     \r_{n,\alpha} = \R_n + \T_\alpha + \u_{n,\alpha} \;.
@@ -23,20 +24,20 @@ $\R$ refers to the *Bravais lattice* vectors, which in turn can be decomposed in
 $$
     \R_n \equiv \R_{n_a,n_b,n_c} = n_a \mathbf{a} + n_b \mathbf{b} + n_c \mathbf{c}
 $$
-(in three dimensions), while $\T$ refer to the equilibrium positions of the atoms within the unit cell
+(in three dimensions), while $\T$ refers to the equilibrium positions of the atoms within the unit cell
 and $\u$ is the deviation from the equilibrium position due to its momentary *displacement*.
 <!--We call $\u$ the displacement vector.-->
 
 The atoms have arranged themselves in this way because of some effective potential
 in which they have found an equilibrium.
-The displacement are merely small perturbations around the equilibrium arrangement.
+The displacements are merely small perturbations around the equilibrium arrangement.
 We can model the system with the Hamiltonian
 $$
     H = \sum_{n,\alpha} \frac{\p_{n,\alpha}^2}{2 m_\alpha} + U(\{\r\}) \;,
 $$
 where $U$ represents the effective potential, depending on the position of all atoms.
-In general the form of the potential is unknown and may be quite complicated.
-However, assuming displacement are small compared to the lattice spacing, we expand $U$ in $\u$
+In general, the form of the potential is unknown and may be quite complicated.
+However, assuming displacements are small compared to the lattice spacing, we expand $U$ in $\u$
 $$
 %\begin{aligned}
     U(\{\r\}) %&
@@ -62,22 +63,22 @@ $$
 
 If we stop the expansion at this point, we end up with a quadratic Hamiltonian.
 We can then learn everything there is to know about the above Hamiltonian
-by diagonalizing the dynamical matrix and look at the eigenmodes,
+by diagonalizing the dynamical matrix and looking at the eigenmodes,
 effectively solving the classical equations of motion
 $$
     \ddot{v}_{m,\alpha,i} = - \sum_{n,\beta,j} D_{mn,\alpha\beta,ij} v_{n,\beta,j}
 $$ {#eq:crystal-equation-of-motion}
-where we introduced rescaled coordiantes to effectively remove the different masses from the equation
+where we introduced rescaled displacements to remove the masses from the equation
 $$
     v_{n,\alpha,i} = \sqrt{m_\alpha} u_{n,\alpha,i}\;.
 $$
 Assuming an infinite crystal or applying periodic boundary conditions,
-we can reduce the size of the dynamical matrix considerably
-by using translational invariance w.r.t. Bravais lattice vectors
+we can reduce the size of the matrix that we have to diagonalize considerably
+by using translational invariance with respect to Bravais lattice vectors
 $$
-    D_{mn,\alpha\beta,ij} = D_{\alpha\beta,ij}(\R_m-\R_n)
+    D_{mn,\alpha\beta,ij} = D_{\alpha\beta,ij}(\R_m-\R_n) \;,
 $$
-to define the Fourier transform of the dynamical matrix
+which enables us to define the Fourier transform of the dynamical matrix
 $$
     D_{\alpha\beta,ij}(\q) = \sum_n D_{\alpha\beta,ij}(\R_n) e^{-i\q\cdot\R_n} \;.
 $$
@@ -86,7 +87,7 @@ The result is a $(d\cdot\mu)\times(d\cdot\mu)$ matrix
 for every $\q$ vector in the first Brillouin zone.
 It has at most $d\cdot\mu$ distinct eigenmodes or *branches*.
 
-To simplify notation, we combine the coordiante and atomic spieces
+To simplify notation, we combine the coordinate and atomic spices
 to a single branch index $\lambda = (\alpha,i)$.
 May $\omega_\lambda^2(\q)$ be the eigenvalues of $D(\q)$ and $\phi_\lambda(\q)$ the eigenvectors.
 Then we can write
@@ -102,23 +103,28 @@ Such a theory could now be quantized by declaring $\phi$ and $\pi$ to be field o
 and assuming canonical commutation relations.
 For the purpose of this text however, the classical description will suffice.
 
-## Acoustic and optical modes
-In order to understand the character of these different modes,
+## Acoustic and optical modes in the long wavelength limit
+In order to understand the character of the eigenmodes of the dynamical matrix,
 let us think about a plane displacement wave traveling through the crystal.
 Consider the equation of motion [@eq:crystal-equation-of-motion],
-with the ansatz $v_{n,\mu,i} = w^{(\lambda)}_{\mu,i} e^{i\q\cdot\R_n}$,
+with the ansatz
+$$
+	v_{n,\alpha,i} = w^{(\lambda)}_{\alpha,i} e^{i\q\cdot\R_n} \;,
+$$
 where $w^{(\lambda)}_{\mu,i}$ is a polarization vector belonging to a certain branch $\lambda$.
 
 If all atoms in the unit cell are displaced in phase,
-so $w$ no longer depends on $\alpha$, which is called an acoustic mode.
+such that $w$ no longer depends on $\alpha$,
+the mode is called an acoustic mode.
 From the equation of motion we then get
 $$
     \omega_{\lambda}^2(\q) w^{(\lambda)}_i e^{i\q\cdot\R_n}
-        = \sum_{m,\beta} D_{mn,\alpha\beta,ii} w^{(\lambda)}_i e^{i\q\cdot\R_m} \;.
+        = \sum_{m,\beta} D_{mn,\alpha\beta,ij} w^{(\lambda)}_j e^{i\q\cdot\R_m} \;.
 $$
 The above equation can be solved for $\omega_\lambda$
+using the fact that $\mathrm{w}$ is an eigenvector of the $d\times d$-matrix $D_{mn,\alpha\beta}$
 $$
-    \omega_{\lambda}^2(\q) = \sum_{m,\beta} D_{mn,\alpha\beta,ii}
+    \omega_{\lambda}^2(\q) = \sum_{m,\beta} D_{mn,\alpha\beta,ij}
         e^{i\q\cdot\left(\R_m-\R_n\right)} \;.
 $$ {#eq:acoustic-phonon-lattice-dispersion}
 Our strategy is now to expand both sides in $\q$.
@@ -127,7 +133,7 @@ $$
     \omega_\lambda^2(0) =  \sum_{m,\beta,j} D_{mn,\alpha\beta,ij} = 0
 $$ {#eq:acoustic-phonon-order-zero}
 where in the last step it was used that a constant displacement
-independent of $n$ and $\beta$ can not cause a force in between the atoms,
+(independent of $m$ and $\beta$) can not cause a force in between the atoms,
 since it represents simply a shift of the position of the crystal as a whole.
 [@eq:acoustic-phonon-order-zero] shows that *the acoustic mode can not have a gap*.
 This is a fundamental consequence of the fact
@@ -137,16 +143,16 @@ the symmetry for which the phonon is the *Goldstone mode*.
 The $1^\text{st}$ order of the expansion of [@eq:acoustic-phonon-lattice-dispersion] vanishes for symmetry reasons.
 In $2^\text{nd}$ order we have
 $$
-    \big(\nabla_\q\omega_\lambda(0) \cdot \q\big)^2 = - \frac12 \sum_{n,\beta} D_{mn,\alpha\beta,ii} ((\R_n-\R_m) \cdot \q)^2
+    \big(\nabla_\q\omega_\lambda(0) \cdot \q\big)^2 = - \frac12 \sum_{n,\beta,j} D_{mn,\alpha\beta,ij} ((\R_n-\R_m) \cdot \q)^2
 $$ {#eq:acoustic-phonon-order-two}
 where we usually write $(\nabla_\q\omega(0) \cdot \q)^2 = c_\lambda^2(\hat{\q}) q^2$
 with the speed of sound $c_\lambda$.
 [@eq:acoustic-phonon-order-two] shows that *the acoustic branches go linear with $q$ at small $q$*.
 The speed of sound is then given by
 $$
-    c_\lambda^2(\hat{\q}) = -\sum_{\R\beta} D_{\alpha\beta,ii}(\R) ((\R_n-\R_m)\cdot\hat{\q})^2
+    c_\lambda^2(\hat{\q}) = -\sum_{\R\beta} D_{\alpha\beta,ii}(\R) (\R\cdot\hat{\q})^2
 $$
-For the optical branches a similar expansion is possible, but they aquire a gap in the $0^\mathrm{th}$ order.
+For the optical branches a similar expansion is possible, but they acquire a gap in the $0^\mathrm{th}$ order.
 The linear order on the other hand still vanishes with the same symmetry argument.
 As a result we can write the following dispersion relations for a long wavelength theory
 $$
@@ -160,7 +166,8 @@ $$
 ## Continuum mechanics
 In the context of a sufficiently long wavelength theory it is justified to "zoom out" and consider the continuum version of elasticity.
 Here, the system is treated as a continuous medium rather than focusing on individual atomic displacements.
-We analyze the shifts and distortions of small volume elements that contain many unit cells, neglecting the relative displacements of atoms within a unit cell (optical modes) and focusing on the low-energy theory for acoustic modes.
+We analyze the shifts and distortions of small volume elements that contain many unit cells,
+neglecting the relative displacements of atoms within a unit cell (optical modes) and focusing on the low-energy theory for acoustic modes.
 The displacement field $\mathbf{u}(\mathbf{r})$ represents the displacement vector at a point $\mathbf{r}$ in the material.
 
 ### Displacement and strain
@@ -170,38 +177,46 @@ $$
 $$
 The displacement itself has a gauge degree of freedom that corresponds to global shifts,
 since shifting the crystal as a whole should not change the fundamental physics happening inside the crystal.
-Usally we choose a frame of reference where
+Usually we choose a frame of reference where the volume average of $\mathbf{u}$ vanishes
 $$
     \left\langle\mathbf{u}(\mathbf{r})\right\rangle_\mathcal{V} = 0\;.
 $$
 Therefore the quantities of interest are changes in the displacement field.
-The gradient of the displacement field $\partial_i u_j$ can be decomposed into three physically meaningfull components:
+The gradient of the displacement field $\partial_i u_j$ can be decomposed
+into three physically meaningful components:
 $$
     \partial_i u_j = \frac{1}{d} \nabla \cdot \mathbf{u} \;\delta_{ij}
         + \frac{1}{2} \left(\partial_i u_j + \partial_j u_i - \frac{2}{d} \nabla \cdot \mathbf{u} \;\delta_{ij}\right)
         + \frac{1}{2} (\partial_i u_j - \partial_j u_i)
 $$
-The first term represents dilatation, the second term shear, and the third term rotation. The *strain tensor*, which captures the first two terms, includes the symmetric part of the displacement gradient
+The first term represents dilatation, the second term shear, and the third term rotation.
+The *strain tensor*, which captures the first two terms, includes the symmetric part of the displacement gradient
 $$
     \strain_{ij} = E_{ij} + \frac{1}{2} (\partial_i u_j + \partial_j u_i) \;.
+	% TODO: u -> tilde u?
 $$
 where the diagonal components describe the dilatation and the off-diagonal ones the shear.
 Here, we made another decomposition of the strain into a spatially constant tensor $E$,
 corresponding to a linear term in the displacement, and a purely local strain.
-This allows us apply the additional constraint
+This allows us to apply the additional constraint
 $$
     \left\langle\partial_i u_j + \partial_i u_j\right\rangle_\mathcal{V} = 0\;.
-$$
-On the other hand rotation is represented by the antisymmetric tensor
+$$ {#eq:local-displacement-average-zero}
+On the other hand, rotation is represented by the antisymmetric tensor
 $$
     \omega_{ij} = \frac{1}{2} (\partial_i u_j - \partial_j u_i) \;.
 $$
-Here, we do not make the same distiction, since the spacially constant part of $\omega$,
-which represents a rotation of the crystal as a whole, is a global symmetry.
-In combination we have established that
+Here, we do not make the distinction between global and local rotations,
+since the spatially constant part $\Omega = \left\langle \omega \right\rangle_\mathcal{V}$
+represents a global rotation and this is required to be a symmetry.
+In other words, in a consistent lattice theory the energy can not depend on $\Omega$.
+<!--TODO: maybe cite papers by Keating?-->
+Therefore we can enforce the constraint
 $$
-    \left\langle\partial_i u_j\right\rangle_\mathcal{V} = 0\;.
+	\left\langle\partial_i u_j - \partial_i u_j\right\rangle_\mathcal{V} = 0\;.
 $$
+In combination with [@eq:local-displacement-average-zero]
+we have established that $\left\langle\partial_i u_j\right\rangle_\mathcal{V} = 0$.
 
 ### Energy and stress
 Linear elasticity is the continuum limit of a theory based on the harmonic approximation of the interatomic potential,
@@ -211,25 +226,26 @@ that connects the *stress tensor* $\sigma$, the equivalent of force,
 to the strain tensor $\strain$, the continuum description of displacement,
 through a set of generalized spring constants, given by the *stiffness tensor* $C_{ijkl}$
 $$
-    \sigma_{ij} = C_{ijkl} \strain_{kl} \;.
+    \sigma_{ij} = C_{ijkl} \strain_{kl} \;,
 $$
+where Einstein sum notation is implied.
 This linear equation can be derived by minimizing a quadratic energy functional
 $$
     f = \frac{1}{2} \strain_{ij} C_{ijkl} \strain_{kl} - \sigma_{ij} \strain_{ij}
 $$ {#eq:continuum-lattice-energy}
 using the condition
 $$
-    \frac{\delta f}{\delta \strain_{ij}} = 0
+    \frac{\delta f}{\delta \strain_{ij}} = 0 \;.
 $$
 For more compact notation and avoiding the introduction of an overwhelming amount of indices
 we can use the $:$-product that contracts two indices of the involved tensors
 $$
-    f = \frac{1}{2} \strain : C : \strain - \stress : \strain \;.
+    f = \frac{1}{2} \strain : C : \strain - \stress : \strain \;,
 $$
 where $(C:\strain)_{ij} = C_{ijkl} \strain_{kl}$, $\stress:\strain = \stress_{ij} \strain_{ij}$ and later we use $(C:D)_{ijkl} = C_{ijmn}D_{mnkl}$.
 
-In the special case of an isotropic solid the energy can be expressed using only rotationally invatiant quantities.
-Since the strain tensor tranforms like a tensor under rotations,
+In the special case of an isotropic solid the energy can be expressed using only rotationally invariant quantities.
+Since the strain tensor transforms like a tensor under rotations,
 at the quadratic level there are only two such objects, which are $\tr\{\strain\}^2$ and $\tr\{\strain\strain\}$.
 <!--TODO: maybe introduce lame parameters kappa and mu?-->
 The energy is then typically parametrized as
@@ -238,7 +254,7 @@ $$
 $$ {#eq:isotropic-strain-energy}
 where $K$ is called bulk modulus and
 $\mu$ is called shear modulus.
-The equivalent stiffness tensor is of the form
+The corresponding stiffness tensor is of the form
 $$
     C_{ijkl} = \left(K - \frac2d\, \mu\right) \delta_{ij} \delta_{kl}
         + \mu (\delta_{ik} \delta_{jl} + \delta_{jk} \delta_{il}) \;.
@@ -257,11 +273,11 @@ $$
 
 ### Voigt and Mandel notation
 
-Taking a close look at the energy functional [@eq:continuum-lattice-energy] the stiffness tensor $C_{ijkl}$ satisfies the symmetries:
+Taking a close look at the energy functional [@eq:continuum-lattice-energy] the stiffness tensor $C_{ijkl}$ satisfies the symmetries
 $$
     C_{ijkl} = C_{jikl} = C_{klij}
 $$ {#eq:stiffness-tensor-symmetry}
-The first equals sign is a consequence of the symmetry of the strain tensor.
+The first equality is a consequence of the symmetry of the strain tensor.
 In fact $\strain$ has only six independent components in three dimensions.
 The idea of Voigt notation is to rewrite symmetric second-rank tensors as six component vectors
 $$
@@ -284,11 +300,11 @@ $$
         C_{1211} & C_{1222} & C_{1233} & C_{1223} & C_{1213} & C_{1212} \\
     \end{pmatrix} \;.
 $$
-We will refer to $C_{ij} \equiv C^V_{ij}$, there is no ambiguity because of the different number of indices.
-The second equality in [@eq:stiffness-tensor-symmetry] tells us that $C$ must also be a symmetric matrix, reducing the number of independent components further to a maximum of 21.
+We will simply write $C_{ij} \equiv C^V_{ij}$. There is no ambiguity because of the different number of indices.
+The second equality in [@eq:stiffness-tensor-symmetry] tells us that $C^V$ must also be a symmetric matrix, reducing the number of independent components further to a maximum of 21.
 For specific crystal structures the corresponding symmetries allow more detailed statements about the form of such tensors.
 <!--TODO: maybe cite source for specific forms?-->
-For example in a cubic crystal there are only three independent parameters $C_{11}$, $C_{12}$ and $C_{44}$.
+For example, in a cubic crystal there are only three independent parameters $C_{11}$, $C_{12}$ and $C_{44}$.
 The cubic anisotropy can then be quantified using the *Zener ratio*
 $$
     A = 2C_{44}/(C_{11} - C_{12})
@@ -333,12 +349,63 @@ $$
     C_1^M C_2^M = (C_1 : C_2)^M \qquad (C^{-1})^M = (C^M)^{-1} \;.
 $$
 In conclusion, Mandel notation is more general and more convenient.
-However, literature standard is Voigt notation.
+However, the literature standard is Voigt notation.
 To avoid confusion with literature values
 in this text the component without explicit superscript $C_{ij}$
 will still refer to Voigt notation.
-For example in a cubic crystal the stiffness tensor component $C_{44} = \mu$ refers to the shear modulus,
+For example, in a cubic crystal the stiffness tensor component $C_{44} = \mu$ refers to the shear modulus,
 not twice the shear modulus.
+
+### Dynamics, microscopic and macroscopic modes
+
+Ignoring externally applied stress we have
+$$
+\begin{aligned}
+	\mathcal{S}
+		&= \int dtd^dx\;\frac12 \left((\partial_t u_i)^2 + \partial_i u_j C_{ijkl} \partial_k u_l\right)\\
+		&= \int_{q,\omega} \frac12 u_i(q,\omega) \left(\rho\omega^2\delta_{ij} + D_{ij}(q)\right) u_j(-q,-\omega))
+\end{aligned}
+$$
+where we used the shortcut
+$$
+    \int_{q,\omega} = \int_{-\infty}^\infty \frac{d\omega}{2\pi}\int \frac{d^dq}{(2\pi)^d} \;.
+$$
+We have also defined the *dynamical matrix* $D$ in the continuum theory as
+$$
+	D_{ij}(q) = C_{iklj} q_k q_l
+$$
+The equation of motion for $u$ is then simply the eigenvalue equation for $D$
+$$
+	D_{ij} u_j = \rho \omega^2 u_j = \rho c(\hat{q})^2 q^2 u_j \;,
+$$
+with some phonon velocity $c$ for each branch
+that in general depends on the direction of the momentum
+in a way that is determined by the exact form of the stiffness tensor $C$.
+In the isotropic case the dependence of $c$ on the direction of $q$ disappears and we obtain
+$$
+\begin{aligned}
+	c_l &= \sqrt{\frac{K + (2 - \frac2d) \mu}{\rho}} \\
+	c_t &= \sqrt{\frac{\mu}{\rho}}
+\end{aligned}
+$$
+It is important to note that the eigenvalue equation for the phonon does not tell the whole story,
+as it is only valid at finite $q$.
+The macroscopic strain $E$ represents the $q = 0$ mode and follows a very different eigenvalue equation
+$$
+	C : E = \kappa E\;,
+$$
+which in general has $6$ eigenmodes.
+As an example, in a cubic solid in three dimensions
+there is a singlet with eigenvalue $(C_{11} + 2C_{12})/3$ (the bulk modulus),
+a duplet with $C_{11} - C_{12}$, and a triplet with $2C_{44}$
+(the eigenvalues are the ones of $C^M$, not $C^V$).
+In the isotropic case where $A = 1$ the duplet and triplet merge to a 5-fold mode with eigenvalue $2\mu$.
+
+This introduces and important subtlety with the handling of acoustic phonon in field theory:
+If one was to write the global and local strain as a single field,
+the corresponding Green's function would be non-analytic around $q = 0$,
+causing problems when integrating said function over a domain that contains the origin.
+<!--TODO: maybe point out that these modes are not dynamic modes?-->
 
 ### Coupling
 In later chapter we will think about strain coupled to vector fields.
