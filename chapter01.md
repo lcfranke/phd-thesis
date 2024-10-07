@@ -227,7 +227,7 @@ to the strain tensor $\strain$, the continuum description of displacement,
 through a set of generalized spring constants, given by the *stiffness tensor* $C_{ijkl}$
 $$
     \sigma_{ij} = C_{ijkl} \strain_{kl} \;,
-$$
+$$ {#eq:hooks-law}
 where Einstein sum notation is implied.
 This linear equation can be derived by minimizing a quadratic energy functional
 $$
@@ -356,7 +356,7 @@ will still refer to Voigt notation.
 For example, in a cubic crystal the stiffness tensor component $C_{44} = \mu$ refers to the shear modulus,
 not twice the shear modulus.
 
-### Dynamics, microscopic and macroscopic modes
+### Dynamics, microscopic and macroscopic modes {#sec:dynamics-micro-macro}
 
 Ignoring externally applied stress we have
 $$
@@ -369,7 +369,7 @@ $$
 where we used the shortcut
 $$
     \int_{q,\omega} = \int_{-\infty}^\infty \frac{d\omega}{2\pi}\int \frac{d^dq}{(2\pi)^d} \;.
-$$
+$$ {#eq:q-int-shortcut}
 We have also defined the *dynamical matrix* $D$ in the continuum theory as
 $$
 	D_{ij}(q) = C_{iklj} q_k q_l
@@ -405,6 +405,9 @@ This introduces and important subtlety with the handling of acoustic phonon in f
 If one was to write the global and local strain as a single field,
 the corresponding Green's function would be non-analytic around $q = 0$,
 causing problems when integrating said function over a domain that contains the origin.
+The Green's function for the macroscopic mode---the acoustic phonon---vanishes at $q = 0$.
+The macroscopic mode fills this hole with a different elastic constant.
+In other words, on a microscopic level the medium appears to have different elastic properties than on the macroscopic level.
 <!--TODO: maybe point out that these modes are not dynamic modes?-->
 
 ### Coupling

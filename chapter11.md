@@ -97,7 +97,10 @@ Only at positive $r$ is the expansion of $\mathcal{S}$ around a stable minimum.
 If $r$ becomes negative an instability may develop,
 spontaneously breaking a symmetry.
 For classical phase transitions we can assume $r \propto T-T_c$.
-The thermodynamic quantity connected to $r$ is the specific heat $C_V$, which goes like
+The thermodynamic quantity connected to $r$ is the generalized specific heat $C_V$, which goes like
+<!--TODO: $C_V \to C$?-->
+<!--TODO: footnote on boundary conditions? $C_V$ vs. $C_p$?
+		  Entalpy whould need a different Z defined with free boundary-->
 $$
     C_V \propto \partial_r^2  \mathcal{F}
         = - \partial_r^2 \log\mathcal{Z}
@@ -548,10 +551,7 @@ $$
          &= - \frac{u}{4!}(4N + 8) \int_{q,\omega} \frac{1}{\omega^2 + c^2q^2 + r} \;,
 \end{aligned}
 $$ {#eq:phi4-self-energy-correction}
-where we used the shortcut
-$$
-    \int_{q,\omega} = \int_{-\infty}^\infty \frac{d\omega}{2\pi}\int \frac{d^dq}{(2\pi)^d} \;.
-$$
+again using the shorthand notation from [@eq:q-int-shortcut].
 The integral in $d = 3$ dimensions is
 $$
 \begin{aligned}
@@ -686,7 +686,8 @@ $$
     \tilde{u}(\ell) = \frac{1}{(N+8) \ell + \tilde{u}_0^{-1}} \;.
 $$
 which the initial value $\tilde{u}_0 = u(\ell=0)$.
-Subsequently, after inserting this result into [@eq:phi4-rg-equations] and solving the resulting equation for $r$,
+Subsequently, after inserting this result into [@eq:phi4-rg-equations]
+and solving the resulting equation for $r$,
 it turns out that $r$ has no longer a pure power law dependence on $b$,
 but instead acquires a logarithmic correction
 $$
@@ -696,6 +697,7 @@ So the scaling is no longer captured by a single critical exponent $\nu = \frac1
 but additionally one needs to specify the logarithmic scaling
 with an exponent $\tilde{\nu} = -(N+2)/(N+8)$.
 Similar extensions can be defined for the other critical exponents.
+<!--TODO: calculate $\tilde\alpha$-->
 
 ## Cubic anisotropy and cubic fixed point {#sec:cubic-fixed-point}
 As a next logical step one might ask
