@@ -1,7 +1,5 @@
 \part{Criticality in Elastic Media}
 
-\def\DiagramScale{0.5}
-
 
 # Introduction to the theory of critical phenomena
 

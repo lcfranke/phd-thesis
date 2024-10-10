@@ -240,7 +240,7 @@ $$
 For more compact notation and avoiding the introduction of an overwhelming amount of indices
 we can use the $:$-product that contracts two indices of the involved tensors
 $$
-    f = \frac{1}{2} \strain : C : \strain - \stress : \strain \;,
+    f = \frac12\; \strain : C : \strain - \stress : \strain \;,
 $$
 where $(C:\strain)_{ij} = C_{ijkl} \strain_{kl}$, $\stress:\strain = \stress_{ij} \strain_{ij}$ and later we use $(C:D)_{ijkl} = C_{ijmn}D_{mnkl}$.
 
@@ -258,6 +258,10 @@ The corresponding stiffness tensor is of the form
 $$
     C_{ijkl} = \left(K - \frac2d\, \mu\right) \delta_{ij} \delta_{kl}
         + \mu (\delta_{ik} \delta_{jl} + \delta_{jk} \delta_{il}) \;.
+$$
+Even in the presence of anisotropy the Bulk modulus can be defined as
+$$
+	K = \frac{1}{d^2} C_{iijj} \;.
 $$
 
 <!--
@@ -307,7 +311,7 @@ For specific crystal structures the corresponding symmetries allow more detailed
 For example, in a cubic crystal there are only three independent parameters $C_{11}$, $C_{12}$ and $C_{44}$.
 The cubic anisotropy can then be quantified using the *Zener ratio*
 $$
-    A = 2C_{44}/(C_{11} - C_{12})
+    A = \frac{2C_{44}}{C_{11} - C_{12}}
 $$
 where $A = 1$ corresponds to the case of an isotropic crystal of the form [@eq:isotropic-strain-energy],
 in which case we can identify $K = (C_{11} + 2C_{12})/3$ and $\mu = C_{44}$.
@@ -370,6 +374,7 @@ where we used the shortcut
 $$
     \int_{q,\omega} = \int_{-\infty}^\infty \frac{d\omega}{2\pi}\int \frac{d^dq}{(2\pi)^d} \;.
 $$ {#eq:q-int-shortcut}
+<!--TODO: Fourier transform formula for $u$-->
 We have also defined the *dynamical matrix* $D$ in the continuum theory as
 $$
 	D_{ij}(q) = C_{iklj} q_k q_l
