@@ -9,19 +9,30 @@
 ## $\phi^4$-theory with only transversal modes
 In systems were $N = d$ there can be dipole-dipole interaction, resulting in another contribution to the action
 $$
-    \mathcal{S}_\mathrm{dipolar} = \lambda \int_q \frac{(q\cdot\phi)^2}{q^2}
+    \mathcal{S}_\mathrm{dipolar} = s \int_q \frac{(q\cdot\phi)^2}{q^2}
 $$
 This splits the $N = d$ modes of $\phi$ into $d-1$ transversal modes ($q\cdot\phi = 0$)
 and one longitudinal mode ($q\cdot\phi \neq 0$).
 The longitudinal mode is the only one that sees the dipolar interaction
 in the form of a changed gap $r_l = r + \lambda$.
-Assuming $\lambda$ is positive this means the longitudinal mode will be stabilized by dipolar interaction
+Assuming $s$ is positive this means the longitudinal mode will be stabilized by dipolar interaction
 when the transversal approach criticality ($r \to 0$).
 Therefore we consider the Green's function only for the transversal modes
 $$
-    G^{(0)}_{ij}(q, \omega) = \frac{\delta_{ij} - n_i n_j}{\omega^2 + c_t^2q^2 + r}
-$$
+    G^{(0)}_{ij}(q, \omega) \equiv \langle \phi_{i,q,\omega} \phi_{j,-q,-\omega} \rangle
+        = \frac{\delta_{ij} - n_i n_j}{\omega^2 + c^2q^2 + r}
+$$ {#eq:transversal-propagator}
 with $n_i = q_i/q$.
+This can also be seen by solving the general problem [Roussev, PRB, 2003]
+$$
+    G_{ij}(q, \omega)
+        = \frac{1}{\omega^2 + c^2q^2 + r} \left(
+            \delta_{ij} - n_i n_j \frac{s}{\omega^2 + c^2q^2 + r + s}
+        \right)
+$$
+In the limit of small $s$ the well known Greens function of the $O(N)$ model is recovered.
+However, for large $s$ it approaches the form in [@eq:transversal-propagator].
+
 Using the identities
 $$
 \begin{aligned}
@@ -30,6 +41,11 @@ $$
 \end{aligned}
 $$
 we can calculate the one loop self energy correction
+$$
+    \diagramPhiSelfEnergyV
+        \quad=\quad \diagramPhiSelfEnergyVTadpole
+        \quad+\quad \diagramPhiSelfEnergyVRainbow
+$$
 $$
 \begin{aligned}
     \Sigma^{(1)}_{ij} &= 2 \frac{u}{4!} \left(2\delta_{ij} \int_q G_{mm} + 4\int_q G_{ij}\right) \\
@@ -142,5 +158,26 @@ $$
         - \frac{9}{d(d+2)} \tilde{v}^2 \\
     \frac{d\tilde{v}}{dl} &= \epsilon \tilde{v}
         - 9\left(1 - \frac{2}{d} + \frac{2}{d(d+2)}\right) \tilde{v}^{2} - 12\left(1 - \frac2d + \frac{2}{d(d+2)}\right) \tilde{u}\tilde{v}
+		% TODO: check if coefficients are correct
 \end{aligned}
 $$
+In $d = 3$ dimensions
+<!--
+   -$$
+   -\begin{aligned}
+   -    \frac{dr}{dl} &= 2 r
+   -        - \frac{10}{3} \tilde{u}r - 2 \tilde{v}r \\
+   -    \frac{d\tilde{u}}{dl} &= \epsilon \tilde{u}
+   -        - \frac{34}{5}\, \tilde{u}^2
+   -        - \frac{24}{5}\, \tilde{u}\tilde{v}
+   -        - \frac{3}{5} \tilde{v}^2 \\
+   -    \frac{d\tilde{v}}{dl} &= \epsilon \tilde{v}
+   -        - \frac{21}{5} \tilde{v}^{2} - 12\left(1 - \frac2d + \frac{2}{d(d+2)}\right) \tilde{u}\tilde{v}
+   -\end{aligned}
+   -$$
+   -->
+The above equations have only two fix points corresponding to the Gaussian and Khmelnitskii-Shneerson.
+Both of them are unstable.
+This indicates that if the system starts with a non-vanishing cubic anisotropy, it will always eventually end up with runnaway flow.
+
+![RG flow in the presence of cubic anisotropy and dipolar interaction](figures/cubic_anisotropy_figures/cubic_anisotopy_with_dipolar_rg_flow_3d_mod_sw.pdf)
