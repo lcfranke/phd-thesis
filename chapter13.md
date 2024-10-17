@@ -22,22 +22,62 @@
 * microscopic and macroscopic instability
 * prediction of a first order transition
 
+## Breakdown of the Larkin-Pikin procedure at quantum criticality {#sec:larkin-pikin-quantum-breakdown}
+* talk about motivation, mabybe also quantum anealed criticality, quantum $\alpha$
+* show exactly which assumption of Fisher is broken: $\mathcal{F}$ is not connected to $\mathcal{F}_0$ with analytic functions
+
+$$
+\begin{aligned}
+    S = \int d&\tau d^dx \bigg(\frac12 \phi^T \left(r - c^2\partial_x^2 - \partial_\tau^2\right) \phi
+        + \frac{u}{4!} (\phi^2)^2
+        + \lambda \phi^2 (\nabla \cdot u) \\
+        &+ \frac12 \left(
+			\rho(\partial_\tau\u)^2
+			- \left(K-\frac2d\right) \u^T \nabla^2 \u
+			+ \left(K + \left(2 - \frac2d\right)\mu\right) (\nabla\cdot\u)^2
+		\right) \bigg)
+\end{aligned}
+$$
+<!--
+   -$$
+   -\begin{aligned}
+   -    S = \int_{q,\omega} \bigg(\frac12 \left(r + c^2q^2 + \omega^2\right) \phi^2
+   -        + \int_{q,\omega} \int_{q,\omega} \frac{u}{4!} (\phi^2)^2
+   -        + \lambda \phi^2 (\nabla \cdot u) \\
+   -        &+ \frac12 \left(
+   -            \rho(\partial_\tau\u)^2
+   -            - \left(K-\frac2d\right) \u^T \nabla^2 \u
+   -            + \left(K + \left(2 - \frac2d\right)\mu\right) (\nabla\cdot\u)^2
+   -        \right) \bigg)
+   -\end{aligned}
+   -$$
+   -->
+After integrating out phonons
+$$
+\begin{aligned}
+    S = \int d\tau &d^dx \bigg(\frac12 \phi^T \left(r - c^2\partial_x^2 - \partial_\tau^2\right) \phi\bigg)
+	+ v V^{-1} \left(\int d\tau d^dx \phi^2\right)^2 \\
+        &+ \int d\tau d^dx \int d\tau' d^dx' \phi(x,\tau)^2 \Gamma(x-x') \phi(x',\tau')^2 \\
+\end{aligned}
+$$
+$$
+	\Gamma(q,\omega) = \frac{u}{4!} + \frac{\lambda^2}{\rho} \frac{q^2}{\omega^2 + c_l^2q^2}
+$$
+non-analytic function of $\omega$ and $q$
+
+* the non-analytic form of $\Gamma$ breaks the assumption of Fisher renormalization that $\tilde{r}$ is an analytic function (TODO: check)
+
+## Renormalization group analysis
 $$
 \begin{aligned}
     S = \int d\tau d^d&x \Big(\frac12 \phi^T (r - c^2\partial_x^2 - \partial_\tau^2) \phi
-        + \frac{u}{4!} (\phi\cdot\phi)^2 \\
+        + \frac{u}{4!} (\phi^2)^2 \\
         &+ \frac12 u_i (- \rho\partial_\tau^2 \delta_{il} - C_{ijkl} \partial_j \partial_k) u_l
         + \lambda (\phi \cdot \phi) (\nabla \cdot u) \Big)
 \end{aligned}
 $$
-TODO: change notation to kappa+mu
+$\lambda$ term is marginal in $3+1$ dimensions
 
-- $\lambda$ term is marginal
-
-## TODO
-* talk about motivation, mabybe also quantum anealed criticality, quantum $\alpha$
-
-## Renormalization group analysis
 TODO: calculation of diagrams
 
 Next we scale $k \to bk$ ($\omega \to b^z\omega$),
