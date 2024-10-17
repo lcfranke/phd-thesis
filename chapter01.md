@@ -366,6 +366,7 @@ Ignoring externally applied stress we have
 $$
 \begin{aligned}
 	\mathcal{S}
+	% TODO: talk about free energy vs. energy density earlier
 		&= \int dtd^dx\;\frac12 \left((\partial_t u_i)^2 + \partial_i u_j C_{ijkl} \partial_k u_l\right)\\
 		&= \int_{q,\omega} \frac12 u_i(q,\omega) \left(\rho\omega^2\delta_{ij} + D_{ij}(q)\right) u_j(-q,-\omega))
 \end{aligned}
@@ -433,3 +434,15 @@ the magnetoelastic coupling has four independent parameters
 $\lambda_{11}$, $\lambda_{12}$, $\lambda_{21}$ and $\lambda_{44}$,
 while the stiffness tensor, like in any cubic crystal,
 only has three, because $C_{12} = C_{21}$.
+
+<!--TODO: isotropic case, if $\eta$ is real space vector shear coupling is possible-->
+Case $\eta$ real space vector
+$$
+	\lambda_{ijkl} = \lambda_{11} \delta_{ij}\delta_{kl}
+		+ \lambda_{44} (\delta_{ik}\delta_{jl} + \delta_{il}\delta_{jk})
+$$
+Case $\eta$ lives in separate space
+$$
+	\lambda_{ijkl} = \lambda \delta_{ij}\delta_{kl}
+$$
+where $k$ and $l$ may be summed over a different range than $i$ and $j$.
