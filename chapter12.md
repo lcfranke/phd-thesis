@@ -1,27 +1,29 @@
 \def\E{\mathcal{E}}
+\def\F{\mathcal{F}}
 
 # Classical criticality on compressible lattices: A historical review {#sec:classical-criticality-review}
 
 This chapter is concerned with the different stages of development of the theory of classical criticality on a compressible lattice,
 at least as far as we can learn something from it in pursuit of our later goal of describing the corresponding case for quantum phase transitions.
-We will approach the the subject from the most general and generic considerations
-about the thermodynamics of phase transitions coupling to elastic degrees of freedem,
-treating them effectivly as hidden variables [@Fisher1968].
+We will at first approach the subject from the most general and generic considerations
+about the thermodynamics of phase transitions coupling to elastic degrees of freedom,
+treating them effectively as hidden variables [@Fisher1968].
 These early developments are discussed in @sec:thermodynamics-compressible-lattice
 together with arguments about the non-perturbative nature of the elastic coupling [@Rice1954;@Domb1956].
 Going further to specific microscopic models, <!--TODO: baker-essam?-->
 we will look at Larkin and Pikins approach of integrating out strain [@LarkinPikin1969],
 mapping the problem on an effective Landau theory that suggests a first order transition at constant pressure,
-while Fisher's theory applies in the case of constant volume.
+while confirming Fisher's theory in the case of constant volume.
 Here, the subtleties of the macroscopic elastic mode become important and lead to a strong dependence on boundary conditions.
 Later in @sec:larkin-pikin-quantum-breakdown we also discuss why this approach fails for the quantum phase transition.
 Finally, in @sec:rg-anisotropic we discuss the renormalization group analysis done by Bergman and Halperin [@BergmanHalperin1976],
 which allows to treat both constant pressure and constant volume in one theory
-and will be used as a blueprint for the RG analysis of quantum criticality.
-Additionally, the Bergman-Halperin approach has a relativly simple way of incorporating lattice anisotropy into the classical theory.
+and will be used as a blueprint for the RG analysis of quantum criticality
+in [@sec:quantum-criticality-on-a-compressible-lattice].
+Additionally, the Bergman-Halperin approach has a relatively simple way of incorporating lattice anisotropy into the classical theory.
 Even though it was not always realized at the time,
 all these different approaches give essentially the same result,
-but not all of them are telling the whole story.
+but not each one of them are telling the whole story.
 <!--TODO-->
 
 
@@ -29,45 +31,53 @@ but not all of them are telling the whole story.
 
 In the limiting case of no elastic coupling,
 we assume this "rigid" system shows a continuous phase transition of a certain universality class,
-associated with critical exponents system $\alpha$, $\beta$, $\gamma$, $\dots$.
+associated with critical exponents system $\alpha_0$, $\beta_0$, $\gamma_0$, $\dots$.
 It is often the case for continuous phase transitions that some thermodynamic quantities may diverge
 upon approaching the critical point.
-If the critical exponent $\alpha$ is positive, this is the case for the specific heat.
+If the critical exponent $\alpha_0$ is positive, this is the case for the specific heat.
+For simplicity we consider the transition at zero field.
 The free energy as a function of the tuning parameter is then generically of the form
 $$
-	\mathcal{F}_0(r) = A r^{2-\alpha} + \dots
+	\mathcal{F}_0(r) =- A r^{2-\alpha_0} + B r + \dots
 $$ {#eq:non-analytic-landau-theory}
-such that $C_V = \partial_r^2 \mathcal{F}_0 \propto r^{-\alpha}$.
-
-We have omitted logarithmic corrections which only become important when $\alpha = 0$,
+such that $\C_0 = -\partial_r^2 \mathcal{F}_0 \propto r^{-\alpha_0}$.
+There may be many other terms in the free energy,
+but we concentrate here on the ones that contribute to the behavior.
+We have also omitted logarithmic corrections, which only become important when $\alpha_0 = 0$,
 such is the case for an $O(N)$ model in $d=4$ dimensions, as seen in [@sec:example-phi4].
-<!--, but also other examples like an Ising magnet in $d=2$ dimensions.-->
-In such cases we may write $C_V \propto (\log r)^{-\tilde{\alpha}}$,
+In such cases we may write $\C \propto (\log r)^{-\tilde{\alpha}}$
 and if $\tilde\alpha > 0$ the specific head diverges logarithmically.
-Here, we only discuss $\alpha \neq 0$, but all results are strait forwardly generalized.
-<!--TODO: cite Larkin-Pikin, they handle the logarithmic case-->
+Here, we only discuss $\alpha_0 \neq 0$, but all results are strait forwardly generalized [@Fisher1968;@LarkinPikin1969].
 
-After taking into account elastic coupling the system is described by the full free energy $\mathcal{F}$.
+After taking into account elastic coupling the system is described by the full free energy $\mathcal{F}(r, \sigma)$,
+which is now a function of applied stress $\sigma$.
 This raises the question: How is $\mathcal{F}$ connected to $\mathcal{F}_0$ and 
-does $\mathcal{F}$ come with modified critical exponents $\alpha'$, $\beta'$, $\gamma'$, $\dots$?
+does $\mathcal{F}$ come with modified critical exponents $\alpha$, $\beta$, $\gamma$, $\dots$?
 In other words, does elastic coupling change the universality class of the transition?
 <!--TODO: move this part to the beginning?-->
 
 The free energy depends on thermodynamic variables
 such as $r$ representing temperature for a classical transition.
 These variables generally come in pairs of extensive variables (entropy, volume, magnetization)
-and intensive variables (temperature, pressure, magnetic field).
-In the coupled system the new pair of variables is stress stress and strain,
+also called generalized coordinates
+and intensive variables (temperature, pressure, magnetic field)
+or generalized forces.
+In the coupled system the new pair of variables is stress and strain,
 where stress is the generalized force/extensive variable.
 They can be viewed as a generalization of pressure and volume,
 which would be sufficient in the absence of shear.
+We usually assign special meaning to the derivative of the generalized coordinate
+<!--TODO: state special meaning: stiffness/stability-->
+with respect to the generalized force,
+such as the specific heat, the magnetic susceptibility
+or in the case stress and strain the compressibility, which we now procede to calculate.
 
 When applying hydrostatic pressure,
 equivalent to a uniform stress $\sigma_{ij} = \sigma \delta_{ij}$,
 the resulting volume change is given by
 $$
 	\E \equiv \langle\tr\{\strain\}\rangle
-		= - \frac{\partial\mathcal{F}}{\partial\sigma}
+		= \frac{\partial\mathcal{F}}{\partial\sigma}
 		\sim \frac{\Delta V}{V} \;.
 $$
 Here, we use the symbol $\E$ for the thermodynamic strain variable,
@@ -76,96 +86,158 @@ At constant pressure/stress we can define the compressibility
 which is essentially the strain-strain correlation function
 $$
 	\kappa = - \frac{\partial\E}{\partial\sigma}
-		= \frac{\partial^2 \mathcal{F}}{\partial \sigma^2}
+		= -\frac{\partial^2 \mathcal{F}}{\partial \sigma^2}
 		= \langle\tr\{\strain\}^2\rangle - \langle\tr\{\strain\}\rangle^2 \;.
 $$
-When operating at constant volume however, $\E$,
-which tracks the change in volume, has to vanish and this imposes the constraint
+When operating at constant volume however,
+the strain $\E$ of the system has to be set by ensuring appropriate boundary conditions,
+which causes internal stresses $\sigma(\E)$ to develop.
+The free energy $\F = \F(r, \sigma(\E))$ in now indirectly a function $\E$
 $$
-	\frac{\partial\mathcal{F}}{\partial\sigma} = 0
+	\frac{\partial\F}{\partial\E}
+		%= \left(\frac{\partial\F}{\partial\sigma}\right)_\E \frac{\partial\sigma}{\partial\E}
+		= \frac{\partial\F}{\partial\sigma} \frac{\partial\sigma}{\partial\E}
+		\equiv -\E K \;.
 $$
-For this constraint to be valid
-the volume/strain of the system has to be set by ensuring appropriate boundary conditions,
-which causes internal stresses to develop according to hooks law ([@eq:hooks-law])
+Where we defined the thermal bulk modulus $K$
 $$
-	% TODO: maybe F is the wrong potential for this?
-	\frac{\partial\mathcal{F}}{\partial\E}
-		= - \langle \tr\{\sigma\} \rangle
-		= -C_{iikl} \langle \strain_{kl} \rangle
-		= -K \langle \tr\{\strain\} \rangle \;.
+	K = -\frac{\partial\sigma}{\partial \E} = -\frac{\partial^2 \mathcal{F}}{\partial \E^2} \;.
 $$
-The appropriate response function is then the thermal bulk modulus $K$, given by
-$$
-	K = -\frac{\partial^2 \mathcal{F}}{\partial \E^2}
-$$
-TODO: note on $\mathcal{F}$ beeing a function of $r$ and $\sigma$ rather than $r$ and $\mathcal{E}$,
-there is a bias towards the generalized force
+It can be identified with the microscopic bulk modulus using hooks law ([@eq:hooks-law]).
+In either case, constant pressure or volume, the condition of thermodynamic stability
+requires $\F$ to be convex and therefore $\kappa$ and $K$ need to be positive.
+In other words, when the pressure is increased at the boundaries,
+the system must shrink in volume.
 
-We assume the free energy $\mathcal{F}$ of the coupled system for be of the form [@Fisher1968;@Domb1956]
+We come to the question of how the singular character of $\F_0$ is reflected in $\F$.
+We assume the free energy $\mathcal{F}$ of the coupled system to be of the form [@Fisher1968;@Domb1956]
 $$
-	\mathcal{F}(r, \sigma) = \mathcal{F}_0(\tilde{r}(r, \sigma)) + g(r, \sigma)
+	\mathcal{F}(r, \sigma) = \mathcal{F}_0(f(r, \sigma)) + g(r, \sigma)
 $$
-with the assumption that $\tilde{r}$ and $g$ are well behaved functions.
-When we insert this form of the free energy into the definition of the compressibility, we obtain
-$$
-	\kappa = \frac{\partial^2 \mathcal{F}}{\partial \sigma^2}
-		= \mathcal{F}_0''(\tilde{r}) \frac{\partial^2 \tilde{r}}{\partial \sigma^2}
-			+ \mathcal{F}_0'(\tilde{r}) \left(\frac{\partial \tilde{r}}{\partial \sigma}\right)^2
-			+ \frac{\partial^2 g}{\partial \sigma^2}
-$$
-Since $\tilde{r}$ and $g$ are assumed to be non-singular in the vicinity of the critical point,
-the known form of $\mathcal{F}_0$ in [@eq:non-analytic-landau-theory] implies
-$$
-	\kappa \propto \tilde{r}^{-\alpha} \;.
-$$
-This way understood by [@Domb1956] and it implies that
-if $\alpha > 0$ the compressibility will diverge.
+where that $f$ and $g$ are analytic function that have a series expansion.
 
-TODO:
-
-* is it important that interaction has to be stronger with lower volume?
-	does that imply $\partial \tilde{r}/\partial \sigma < 0$
-* note on non-perturbative correction to bulk modulus for $\alpha > 0$
-    - bulk modulus can still vanish for $\alpha < 0$ if $K_0$ is small, etc.
-* mention harris criterion, $\alpha > 0$
-
-For the $\sigma$ derivative this results in
+First we consider the system at constant $\sigma$.
+The critical point is now shifted to a $\sigma$-dependent value of the tuning parameter $r = r_c(\sigma)$
+defined by $f(r_c, \sigma) = 0$.
+We expand in $\tilde{r} = r - r_c$
 $$
-	\frac{\partial \mathcal{F}}{\partial \sigma}
-		= \frac{\partial \mathcal{F}_0}{\partial r} \frac{\partial \tilde{r}}{\partial \sigma}
+	f(r, \sigma) = f(r_c + \tilde{r}, \sigma) = f(r_c, \sigma)
+		+ \frac{\partial f}{\partial r}(r_c, \sigma)\tilde{r} + \O(\tilde{r}^2) \;.
+$$ {#eq:effective-tuning-expansion}
+We make another assumption that the linear term does not vanish,
+which is equivalent to $\partial r_c/\partial \sigma \neq 0$.
+Since by definition $f(r_c, \sigma) = 0$, we conclude that in lowest order $f \sim \tilde{r}$.
+<!--
+   -$$
+   -    \bar{f}(\tilde{r}, \sigma) = f(r_c + \tilde{r}, \sigma) = f(r_c, \sigma)
+   -        + \frac{\partial f}{\partial r}(r_c, \sigma)\tilde{r} + \O(\tilde{r}^2) \;.
+   -$$
+   -->
+
+We can now check if the exponent $\alpha$ of the coupled system is different from $\alpha_0$
+by calculating the specific heat at constant pressure
+$$
+	\C_\sigma = -\left(\frac{\partial^2 \mathcal{F}}{\partial \tilde{r}^2}\right)_\sigma
+		= -\mathcal{F}_0''(f) \left(\frac{\partial f}{\partial \tilde{r}}\right)_\sigma^2
+			- \mathcal{F}_0'(f) \left(\frac{\partial^2 f}{\partial \tilde{r}^2}\right)_\sigma
+			- \left(\frac{\partial^2 g}{\partial \tilde{r}^2}\right)_\sigma \;.
+$$
+Now using the expansion of $f$
+and the known form of $\mathcal{F}_0$ in [@eq:non-analytic-landau-theory] we can see
+that the first term is still the only singular one and goes like $\tilde{r}^{-\alpha_0}$ in leading order,
+hence the universal critical behavior is unchanged.
+However, this holds only if the transition remains continuous.
+As was pointed out by [@Domb1956],
+if we insert the assumed form of the free energy into the definition of the compressibility,
+we obtain the analogous expression
+$$
+	\kappa = -\left(\frac{\partial^2 \mathcal{F}}{\partial \sigma^2}\right)_r
+		= - \mathcal{F}_0''(f) \left(\frac{\partial f}{\partial \sigma}\right)_r^2
+			- \mathcal{F}_0'(f) \frac{\partial^2 f}{\partial \sigma^2}
+			- \frac{\partial^2 g}{\partial \sigma^2} \;.
+$$
+A similar line of reasoning as for $\C_\sigma$ can be used here
+to show that $\kappa \propto \tilde{r}^{-\alpha_0}$.
+This follows from $\partial r_c/\partial \sigma \neq 0$,
+since that implies $\partial f/\partial \sigma(r_c, \sigma)) \neq 0$.
+We can deduce that if $\alpha_0 > 0$ the compressibility will become infinite,
+or equivalently the thermal bulk modulus $K = \kappa^{-1}$ will vanish,
+a signature of a first order transition.
+
+Note that even if $\alpha_0 < 0$,
+the first term may just happen to be significant enough to destabilize the system,
+but it is not guarantied and will depend on non-universal factors.
+
+Going back to the case of constant volume/strain,
+we consider the constrained system at a particular strain $\E_c$.
+The situation is now somewhat more complicated, even though, the expansion [@eq:effective-tuning-expansion]
+is still valid for the direct dependence of $f$ on $\tilde{r}$,
+there is now also an indirect dependence via $\sigma(r, \E)$.
+We can extract the overall relation between $f$ and $\tilde{r}$ using
+$$
+	\E_c = \frac{\partial \mathcal{F}}{\partial \sigma}
+		= \mathcal{F}_0'(f) \frac{\partial f}{\partial \sigma}
 			+ \frac{\partial g}{\partial \sigma}
 $$
-If the volume is kept constant then the left hand side vanishes and it follows
+<!--
+   -Since $\E_c$ is a constant (or even any analytic function of $r$ and $\sigma$),
+   -it can be absorbed into the $\sigma$-linear part of $g$.
+   -->
+<!--Actually, $\sigma$ is now a function of $r$ and $\E_0$-->
+<!--
+   -[Actually, 
+   -$$
+   -    \frac{\partial}{\partial \sigma} \mathcal{F}(f(r_c(\sigma) + \tilde{r}, \sigma))
+   -        = \mathcal{F}_0'(f) \left(\frac{\partial f}{\partial r} \frac{\partial r_c}{\partial \sigma}
+   -            + \frac{\partial f}{\partial \sigma}\right) + \frac{\partial g}{\partial \sigma}
+   -$$
+   -]
+   -->
+Hence, we write
 $$
-	\frac{\partial \mathcal{F}_0}{\partial r}(\tilde{r}) \frac{\partial \tilde{r}}{\partial \sigma}
-		= - \frac{\partial g}{\partial \sigma}
+		\mathcal{F}_0'(f) \frac{\partial f}{\partial \sigma}
+			= \left(B -(2-\alpha_0) A f^{1-\alpha_0}\right) \frac{\partial f}{\partial \sigma}
+			= \E_c - \frac{\partial g}{\partial \sigma}
 $$
-Using [@eq:non-analytic-landau-theory] and 
-expanding both sides in $r$,
-using the assumption that $\tilde{r}$ and $g$ are both analytic functions
+Expanding both $\partial f/\partial \sigma$ and the right hand side in $\tilde{r}$,
+$$
+	\partial f/\partial \sigma = b_0(\sigma) + b_1(\sigma) \tilde{r} + \O(\tilde{r}) \qquad
+	\partial g/\partial \sigma = c_0(\sigma) + c_1(\sigma) \tilde{r} + \O(\tilde{r})
+$$
+discarding the zeroth order because $\tilde{r} = 0$ implies $f = 0$,
 we obtain
-TODO
 $$
-	\tilde{r}^{1-\alpha} (\tilde{r}_0 + \dots)
-		= - (g_0 + g_1 r + \dots)
+	-(2-\alpha_0) A f^{1-\alpha_0} b_0(\sigma)
+		= (B b_1(\sigma) - c_1(\sigma))\tilde{r}
 $$
-We conclude that the effective tuning parameter is related to the bare tuning parameter via
+We conclude that the effective tuning parameter $f$ is related to the bare tuning parameter $\tilde{r}$ via
 $$
-	\tilde{r} \propto r^\frac{1}{1-\alpha}
+	f \propto \tilde{r}^\frac{1}{1-\alpha_0}
 $$
-<!--TODO: reread Fisher paper-->
-Fisher renormalized exponents
+As a result the coupled system at constant strain
+then shows Fisher-renormalized critical exponents
+TODO: why sign for $\alpha$?
 $$
-	\alpha' = -\frac{\alpha}{1-\alpha} \quad
-	\beta' = \frac{\beta}{1-\alpha} \quad
-	\gamma' = \frac{\gamma}{1-\alpha} \quad
+	\alpha = -\frac{\alpha_0}{1-\alpha_0} \qquad
+	\beta = \frac{\beta_0}{1-\alpha_0} \qquad
+	\gamma = \frac{\gamma_0}{1-\alpha_0} \qquad
 	\dots
 $$
-In other words if at constant stress/pressure the system has a diverging specific heat ($\alpha > 0$),
-then at constant strain/volume the specific heat has the exponent $\alpha'$
-and will remain finite if $0 < \alpha < 1$.
 
-TODO: what about first order transition?
+TODO: there is an asymmetry between generalized force and generalized cooridnate
+
+In summary, if at constant stress/pressure the system has a diverging specific heat ($\alpha_0 > 0$),
+then at constant strain/volume the specific heat has the Fisher-renormalized exponent $\alpha$
+and will remain finite.
+If $\alpha_0 < 0$ then the critical exponents are unaffected.
+
+TODO: mention $\alpha_0 < 0$ already in the derivation
+
+This is essentially equivalent to the Harris criterion [@Harris1974],
+which states that the nature of the criticality is unaffected by disorder,
+if $\nu d < 2$,
+assuming the hyperscaling relation $2 - \alpha = \nu d$ is obeyed.
+This suggests that fluctuations in strain can be thought of as a disorder in density.
 
 ![Constant pressure vs. constant volume. Image from [@Fisher1968]](figures/Fisher_renormalization.svg)
 
@@ -177,10 +249,9 @@ However, this result is based on the assumption
 that the free energy depends in a well behaved way on the free energy of the uncoupled system.
 Naturally, one would like to test these assumptions on a specific microscopic model.
 
-Sticking to the principle already employed in [@sec:intro-critical-phenomena] of always choosing the most generic option
-write down a theory that is $O(N)$ symmetric in $\phi$ and rotationally symmetric in space, i.e. isotropic.
-As explained in [@sec:continuum-mechanics] the action may then only depend on the trace of tensors construced from $\strain$.
-We assume that the system is far enough from a structural transition, such that we can stay on the level of linear elasticity.
+Sticking to the principle already employed in [@sec:intro-critical-phenomena] of always choosing the most generic option,
+we write down a theory that is $O(N)$ symmetric in $\phi$ and rotationally symmetric in space, i.e. isotropic.
+As explained in [@sec:continuum-mechanics] the action may then only depend on the trace of tensors constructed from $\strain$.
 All these constraints result in the action
 $$
 \begin{aligned}
@@ -191,12 +262,13 @@ $$
 \end{aligned}
 $$
 equivalent to the model employed in [@LarkinPikin1969]
-and we will follow thier approach here.
+and we will follow their approach here.
 The plan is to integrate out strain and derive an effective Landau theory,
 which may be identified with the form assumed by Fisher.
 
 Integrating out strain has some subtlety here as was already hinted at in [@sec:continuum-mechanics].
-First, let us write the action in terms of the longitudinal and transversal modes
+First, let us write the action in terms of the global strain as well as the longitudinal and transversal phonon
+with the traceless strain tensor $\tilde{\strain} = \strain - \frac1d \tr\{\strain\} \one$
 $$
 \begin{aligned}
     \mathcal{S}_\strain &= \int d^dx \left(
@@ -204,97 +276,121 @@ $$
 		\right) \\
 		&= \frac{K}{2}  \tr\{E\}^2 + \int d^dx \left(
 			\frac{\rho c_l^2}{2}  (\nabla\cdot\u)^2 + \rho c_t^2 \tr\{\tilde\strain^2\}
-		\right)
-		% TODO: better way to write transversal mode
+		\right) \;.
 \end{aligned}
 $$
 In the following we ignore the transversal/shear terms,
 because the coupling is only with the trace of $\strain$.
+
+First, we integrate out the global strain macroscopic strain $\E = \tr\{E\}$.
+Now the distinction between ensembles becomes again important.
+At constant volume $\E$ is just a constant
+and its contribution to the interaction can be accounted for by a shift in the tuning parameter $r$.
+
+At constant pressure, however, $\E$ is a fluctuating degree of freedom that has to be integrated to obtain the partition function
+$$
+	\mathcal{Z} = \int \mathcal{D}\phi \;\mathcal{D}u \;d\E \;e^{-\mathcal{S}_\phi-\mathcal{S}_u-\mathcal{S}_\E}
+$$
 We define
 $$
-	\psi^2 = \int d^dx \phi^2 \;.
+	\psi^2 = \int d^dx \phi^2
 $$
-For the macroscopic mode $\E = \tr\{E\}$ we can then complete the square
+and complete the square to rewrite
 $$
     \frac{K}{2} \E^2 + \lambda \E \psi^2
 		= \frac{K}{2} \left(\E + \frac{\lambda}{K} \psi^2\right)^2
-			- \frac{\lambda^2}{2K} (\psi^2)^2
+			- \frac{\lambda^2}{2K} (\psi^2)^2 \;.
+$$ {#eq:complete-square-global-strain}
+Now we can eliminate $\psi^2$ in the first term
+on the right hand side by a simple shift in the integration variable.
+The result of the $\E$ integral is a constant factor that can be ignored
+and only the non-local interaction $(\psi^2)^2$ remains.
+
+A similar procedure may be performed to integrate out $\u$,
+regardless of boundary conditions.
+Completing the square for the longitudinal phonon energy, we obtain
 $$
-if at constant pressure then 
+    \frac{\rho c_l^2}{2} (\nabla\u)^2
+			+ \lambda \nabla\u \,\phi^2
+			= \frac{\rho c_l^2}{2} \left(\nabla\u + \frac{\lambda}{\rho c_l^2} \phi^2\right)^2
+			- \frac{\lambda^2}{2\rho c_l^2} (\phi^2)^2 \; .
 $$
-	\mathcal{Z}_\E = \int d\E e^{-\mathcal{S}_\E}
+One might naively think that the path integral over $\u$ can again be handled by a shift of the integration variable,
+but this can not account for the spatially constant contribution of $\phi^2$.
+This is easier seen in momentum space, where the shift 
 $$
-if the field $\E$ does not couple to the remaining action,
-$\mathcal{Z}_\E$ becomes a constant factor that drops out of the total partition function.
+	\u_q \to \u_q - \frac{1}{iq} \frac{\lambda}{\rho c_l^2} \tilde{(\phi^2)}_q
 $$
-	\mathcal{Z} = \int \mathcal{D}\phi \mathcal{D}u d\tr{E} e^{-\mathcal{S}_\phi-\mathcal{S}_u-\mathcal{S}_\E}
-		= \mathcal{Z}_\E \int \mathcal{D}\phi \mathcal{D}u e^{-\mathcal{S}_\phi-\mathcal{S}_u}
-$$
-and after integrating out $E$ the long range interation remains
-if at constant volume then as established $E = 0$ and the terms exaclty cancel.
-completing the square
+is not possible for $q = 0$, leaving a "bosonic hole"
 $$
 %\begin{aligned}
-    \int d^dx \left( \frac{\rho c_l^2}{2} (\nabla\u)^2
-			+ \lambda \nabla\u \phi^2\right) %\\ &
-			= \int d^dx \left( \frac{\rho c_l^2}{2} \left(\nabla\u + \frac{\lambda}{\rho c_l^2} \phi^2\right)^2
-			- \frac{\lambda^2}{2\rho c_l^2} (\phi^2)^2\right)
-			%+ \frac{\lambda^2}{2\rho c_l^2} \left(\int d^dx\phi^2\right)^2
+	%&\int \mathcal{D}u \exp\left(-\int d^dx \frac{\rho c_l^2}{2} \left(\nabla\u + \frac{\lambda}{\rho c_l^2} \phi^2\right)^2 \right) \\
+		\int \mathcal{D}u \exp\left(-\int_q \frac{\rho c_l^2}{2} \left(i\q\cdot \u + \frac{\lambda}{\rho c_l^2} \tilde{(\phi^2)}_q\right)^2 \right)
+		= \mathcal{Z}_u \exp\left(-\frac{\lambda^2}{2\rho c_l^2} (\psi^2)^2\right)
 %\end{aligned}
 $$
-TODO: explain "bosonic" hole
-$$
-	\int \mathcal{D}u \exp\left(-\int d^dx \frac{\rho c_l^2}{2} \left(\nabla\u + \frac{\lambda}{\rho c_l^2} \phi^2\right)^2 \right)
-		= \exp\left(-\frac{\lambda^2}{2\rho c_l^2} (\psi^2)^2\right)
-$$
-
-More rigorous way
-Strain propagator in the isotropic case
-$$
-	\langle \tr\{\strain\} \tr\{\strain\} \rangle_0
-		= \langle \tr E \tr E \rangle_0 + \langle (\nabla\cdot\u) (\nabla\cdot\u) \rangle_0
-		= \frac1K + q_i D^{-1}_{ij}(q) q_j
-		% TODO: correct Fourier transform
-$$
-In the isotropic case
-$$
-	D^{-1}_{ij}(q) = \frac{\delta_{ij}}{\rho c_l^2 q^2}
-		+ \frac{\delta_{ij} - \hat{q}_i\hat{q}_j}{\rho c_t^2 q^2}
-$$
-TODO: diagrams? (tree level, see chandra 2020)
-
-result:
+with a constant $\mathcal{Z}_u$.
+<!--TODO: diagrams? (tree level, see chandra 2020)-->
+In summary, the longitudinal phonon generates both an effective local and non-local self-interaction of the critical modes,
+while the macroscopic mode generates an effective non-local self-interaction only at constant pressure.
+As a result, the effective action of the critical modes is
 $$
     \mathcal{S} = \int d^dx \bigg(\frac12 \phi^T(- c^2\nabla^2 + r)\phi
 		+ \bar{u} (\phi^2)^2\bigg)
-     - v V^{-1}\left(\int d^dx \phi^2\right)^2
+     + v V^{-1}\left(\int d^dx \phi^2\right)^2 \;,
 $$ {#eq:larkin-pikin-effective-action}
-renormalized local interaction
+where the local interaction has been renormalized by the longitudinal phonon
 $$
-	\bar{u} = \left(\frac{u}{4!} - \frac{\lambda^2}{2\rho c_l^2}\right)
+	\bar{u} = \frac{u}{4!} - \frac{\lambda^2}{2\rho c_l^2}
 $$
-new non-local interaction
+and a new non-local interaction has appeared with a coupling parameter
 $$
-	v = \begin{cases}
-		\frac{\lambda^2}{2K} > 0 & \sigma = \text{const.} \\
+	v = \begin{dcases}
+		-\frac{\lambda^2}{2\rho c_l^2} < 0 & \sigma = \text{const.} \\
 		\left(\frac{\lambda^2}{2K} - \frac{\lambda^2}{2\rho c_l^2}\right) > 0 & \E = \text{const.}
-	\end{cases}
+	\end{dcases}
 $$
-Hubbard-Stratonovich transformation with auxillary field $\xi$,
-using the gaussian integration result to insert a new artificiall field
-$$
-	e^{v V^{-1} (\psi^2)^2} = \int d\xi e^{-\frac{\xi^2V}{4v} - \xi\psi^2}
-$$
+Note that the sign of $v$ depends on the ensemble,
+since $\rho c_l^2 = K + \frac43 \mu > K$ and therefore in the const. $\E$ case $v>0$.
 
-$$
-	\mathcal{Z} = \int d\xi \int \mathcal{D}\phi\; e^{-\mathcal{S}_0(r+\xi) -\frac{\xi^2V}{4v}}
-		= \int d\xi\; e^{-\mathcal{F}_0(r+\xi) - \frac{\xi^2V}{4v}}
-$$
-Identify with Fishers functions $\tilde{r} = r + \xi$ and $g(r, \xi) = - \frac{\xi^2V}{4v}$, $\xi = \E$, Hubbard-Stratonovich field has physical meaning of thermodynamic strain variable
+The first term in [@eq:larkin-pikin-effective-action] is differs from the original $\phi^4$-theory
+only by a modified bare value of the coupling constant and hence contributes to the free energy
+a term with the same singular behavior.
+The question is then: How is the universal behavior changed by the non-local interaction?
 
-TODO: first order transition?
+[@LarkinPikin1969] answer this question by performing a
+Hubbard-Stratonovich transformation,
+introducing an auxiliary field, 
+which is essentially just reversing the integration of $\E$
+$$
+	\exp\left(v V^{-1} (\psi^2)^2\right) = \int d\E \exp\left(-\frac{\lambda^2\E^2V}{4v} - \lambda\E\psi^2\right) \;.
+$$
+This allows writing the action in terms of the already solved problem of the $\phi^4$ theory,
+representing the uncoupled $\F_0$ from the previous section
+$$
+	\mathcal{Z} = \int d\E \int \mathcal{D}\phi\; e^{-\mathcal{S}_0(r+\lambda\E) -\frac{\lambda^2\E^2V}{4v}}
+		= \int d\E\; e^{-\mathcal{F}_0(r+\lambda\E) - \frac{\lambda^2\E^2V}{4v}} \;.
+$$
+The effective free energy can be identified with Fishers assumed free energy
+with the functions $f(r, \E) = r + \lambda\E$ and $g(r, \E) = - \lambda^2\E^2V/4v$.
+Clearly the assumption of analyticity is fulfilled for both of them,
+hence, we know to expect Fisher-renormalized exponents, if $\alpha_0 > 0$,
+which is the case for the $O(N)$ model in three dimensions for $N < 4$ in one-loop order,
+but only for $N = 1$ when including higher orders.
 
-TODO: why does fisher not see the first order transition that becomes appearent here?
+TODO: first order transition? graphs
+
+So we have learned that a classical Ising transition in three spatial dimensions,
+on a compressible lattice will at constant pressure show a first order transition before it reaches the critical point,
+at constant volume it will show Fisher-renormalized Ising exponents instead of the normal Ising exponents.
+
+Instead of the introducing the Hubbard-Stratonovich field,
+one could take the theory as framed in [@eq:larkin-pikin-effective-action] and perform an RG analysis.
+This was done in @Sak1974 and @BrunoSak1980, obtaining essentially the same result.
+Although the expressions given only match the constant pressure case,
+a new stable fixed point with Fisher-renormalized exponents can be identified,
+but seems inaccessible because it is at a value of $v$ with the opposite sign.
+We do not go into their calculation in detail and instead focus on the more general analysis in the next section.
 
 ## Renormalization group approach on an anisotropic cubic lattice {#sec:rg-anisotropic}
 * Begman Halperin
@@ -308,7 +404,7 @@ TODO: why does fisher not see the first order transition that becomes appearent 
 The thermodynamic analysis suggests Fisher-renormalized exponents at constant volume.
 However, it is worthwhile to see how these modified exponents emerge in the RG picture.
 
-TODO: point out possiblity of handling anisotropy
+TODO: point out possibility of handling anisotropy
 
 Model with anisotropic elastic constants
 $$
@@ -441,7 +537,7 @@ There are two approaches in the literature:
 that results from integrating out strain [@eq:larkin-pikin-effective-action]
 and performs an RG analysis that includes the non-local interaction $v$.
 The second approach, applied by [@BergmanHalperin1976], is to simply take the original action,
-including elastic degrees of freedom, as it is and perfoming the RG procedure on the displacement field as well.
+including elastic degrees of freedom, as it is and performing the RG procedure on the displacement field as well.
 This has several advantages: For one, it show transparently the 
 
 * Point out typo in sak

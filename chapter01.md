@@ -406,6 +406,7 @@ there is a singlet with eigenvalue $(C_{11} + 2C_{12})/3$ (the bulk modulus),
 a duplet with $C_{11} - C_{12}$, and a triplet with $2C_{44}$
 (the eigenvalues are the ones of $C^M$, not $C^V$).
 In the isotropic case where $A = 1$ the duplet and triplet merge to a 5-fold mode with eigenvalue $2\mu$.
+<!--TODO: point out that these modes are not dynamic modes-->
 
 This introduces and important subtlety with the handling of acoustic phonon in field theory:
 If one was to write the global and local strain as a single field,
@@ -414,7 +415,6 @@ causing problems when integrating said function over a domain that contains the 
 The Green's function for the macroscopic mode---the acoustic phonon---vanishes at $q = 0$.
 The macroscopic mode fills this hole with a different elastic constant.
 In other words, on a microscopic level the medium appears to have different elastic properties than on the macroscopic level.
-<!--TODO: maybe point out that these modes are not dynamic modes?-->
 
 ### Coupling
 In later chapter we will think about strain coupled to vector fields.

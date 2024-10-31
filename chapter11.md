@@ -1,7 +1,7 @@
 \part{Criticality in Elastic Media}
 
 
-# Introduction to the theory of critical phenomena
+# Introduction to the theory of critical phenomena {#sec:intro-critical-phenomena}
 
 In most situations in our every day lives,
 regular thermodynamics is sufficient to explain what is happening around us.
@@ -95,16 +95,14 @@ Only at positive $r$ is the expansion of $\mathcal{S}$ around a stable minimum.
 If $r$ becomes negative an instability may develop,
 spontaneously breaking a symmetry.
 For classical phase transitions we can assume $r \propto T-T_c$.
-The thermodynamic quantity connected to $r$ is the generalized specific heat $C_V$, which goes like
-<!--TODO: $C_V \to C$?-->
-<!--TODO: footnote on boundary conditions? $C_V$ vs. $C_p$?
-		  Entalpy whould need a different Z defined with free boundary-->
+The thermodynamic quantity connected to $r$ is the generalized specific heat $\C$, which goes like
 $$
-    C_V \propto \partial_r^2  \mathcal{F}
-        = - \partial_r^2 \log\mathcal{Z}
-        = \langle \phi^4 \rangle - \langle \phi^2 \rangle^2 \;.
+    \C = - \partial_r^2  \mathcal{F}
+        = \partial_r^2 \log\mathcal{Z}
+        = \langle \phi^4 \rangle - \langle \phi^2 \rangle^2 \;,
 $$ {#eq:density-density-correlation}
-<!--corresponding to the density-density correlation function.-->
+wich corresponds to the density-density correlation function.
+<!--We use the symbol $\C$ to distinguish from the elastic modulus $C$.-->
 If we were to take the point of view that fluctuations do not matter,
 as will be the case to high enough dimension,
 then instead of integrating over all possible states $\phi$,
@@ -127,7 +125,7 @@ $$
 Using [@eq:landau-minimization] we can eliminate $\psi$
 and are left with a function $\mathcal{F}(r, u, \dots)$ of the parameters,
 which can then be used to calculate thermodynamic quantities,
-such as $\chi$ and $C_V$.
+such as $\chi$ and $\C$.
 
 
 ## The renormalization group idea {#sec:rg-idea}
@@ -266,7 +264,7 @@ The correlation length exponent, defined by $\xi \propto r^{-\nu}$, is
 $$
     \nu = \left(\frac{d\log r}{d\log b}\right)^{-1} \qquad \nu_G = \frac12
 $$
-The specifically heat exponent, defined by $C_V \propto r^{-\alpha}$
+The specifically heat exponent, defined by $\C \propto r^{-\alpha}$
 is connected to the correlation length exponent via the hyperscaling relation
 $$
     \alpha = 2 - \nu d \qquad \alpha_G = 2-\frac d2 \;.

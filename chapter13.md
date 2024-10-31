@@ -67,7 +67,7 @@ non-analytic function of $\omega$ and $q$
 
 * the non-analytic form of $\Gamma$ breaks the assumption of Fisher renormalization that $\tilde{r}$ is an analytic function (TODO: check)
 
-## Renormalization group analysis
+## RG analysis of a quantum phase transition in and isotropic elastic medium
 $$
 \begin{aligned}
     S = \int d\tau d^d&x \Big(\frac12 \phi^T (r - c^2\partial_x^2 - \partial_\tau^2) \phi
