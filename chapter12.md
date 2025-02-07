@@ -70,7 +70,7 @@ We usually assign special meaning to the derivative of the generalized coordinat
 <!--TODO: state special meaning: stiffness/stability-->
 with respect to the generalized force,
 such as the specific heat, the magnetic susceptibility
-or in the case stress and strain the compressibility, which we now procede to calculate.
+or in the case stress and strain the compressibility, which we now proceed to calculate.
 
 When applying hydrostatic pressure,
 equivalent to a uniform stress $\sigma_{ij} = \sigma \delta_{ij}$,
@@ -170,7 +170,8 @@ but it is not guarantied and will depend on non-universal factors.
 
 Going back to the case of constant volume/strain,
 we consider the constrained system at a particular strain $\E_c$.
-The situation is now somewhat more complicated, even though, the expansion [@eq:effective-tuning-expansion]
+The situation is now somewhat more complicated.
+Even though, the expansion [@eq:effective-tuning-expansion]
 is still valid for the direct dependence of $f$ on $\tilde{r}$,
 there is now also an indirect dependence via $\sigma(r, \E)$.
 We can extract the overall relation between $f$ and $\tilde{r}$ using
@@ -193,18 +194,18 @@ $$
    -$$
    -]
    -->
-Hence, we write
+Hence, we write using [@eq:non-analytic-landau-theory]
 $$
 		\mathcal{F}_0'(f) \frac{\partial f}{\partial \sigma}
 			= \left(B -(2-\alpha_0) A f^{1-\alpha_0}\right) \frac{\partial f}{\partial \sigma}
 			= \E_c - \frac{\partial g}{\partial \sigma}
 $$
-Expanding both $\partial f/\partial \sigma$ and the right hand side in $\tilde{r}$,
+Expanding both $\partial f/\partial \sigma$ and the right hand side in $\tilde{r}$
 $$
 	\partial f/\partial \sigma = b_0(\sigma) + b_1(\sigma) \tilde{r} + \O(\tilde{r}) \qquad
 	\partial g/\partial \sigma = c_0(\sigma) + c_1(\sigma) \tilde{r} + \O(\tilde{r})
 $$
-discarding the zeroth order because $\tilde{r} = 0$ implies $f = 0$,
+and discarding the zeroth order because $\tilde{r} = 0$ implies $f = 0$
 we obtain
 $$
 	-(2-\alpha_0) A f^{1-\alpha_0} b_0(\sigma)
@@ -224,7 +225,7 @@ $$
 	\dots
 $$
 
-TODO: there is an asymmetry between generalized force and generalized cooridnate
+TODO: there is an asymmetry between generalized force and generalized coordinate
 
 In summary, if at constant stress/pressure the system has a diverging specific heat ($\alpha_0 > 0$),
 then at constant strain/volume the specific heat has the Fisher-renormalized exponent $\alpha$
@@ -237,11 +238,11 @@ This is essentially equivalent to the Harris criterion [@Harris1974],
 which states that the nature of the criticality is unaffected by disorder,
 if $\nu d < 2$,
 assuming the hyperscaling relation $2 - \alpha = \nu d$ is obeyed.
-This suggests that fluctuations in strain can be thought of as a disorder in density.
+This suggests that fluctuations in strain can be thought of as a kind of disorder.
 
 ![Constant pressure vs. constant volume. Image from [@Fisher1968]](figures/Fisher_renormalization.svg)
 
-## Larkin-Pikin instability
+## Larkin-Pikin procedure
 <!--TODO: better title?-->
 
 Fisher's theory predicts the critical behavior of the coupled system depending on the thermodynamic ensemble.
@@ -277,6 +278,7 @@ $$
 		&= \frac{K}{2}  \tr\{E\}^2 + \int d^dx \left(
 			\frac{\rho c_l^2}{2}  (\nabla\cdot\u)^2 + \rho c_t^2 \tr\{\tilde\strain^2\}
 		\right) \;.
+	% TODO: factor V in E^2 term?
 \end{aligned}
 $$
 In the following we ignore the transversal/shear terms,
@@ -342,16 +344,16 @@ $$ {#eq:larkin-pikin-effective-action}
 where the local interaction has been renormalized by the longitudinal phonon
 $$
 	\bar{u} = \frac{u}{4!} - \frac{\lambda^2}{2\rho c_l^2}
-$$
+$$ {#eq:renormalized-self-interaction}
 and a new non-local interaction has appeared with a coupling parameter
 $$
 	v = \begin{dcases}
 		-\frac{\lambda^2}{2\rho c_l^2} < 0 & \sigma = \text{const.} \\
 		\left(\frac{\lambda^2}{2K} - \frac{\lambda^2}{2\rho c_l^2}\right) > 0 & \E = \text{const.}
 	\end{dcases}
-$$
+$$ {#eq:non-local-interaction-constant}
 Note that the sign of $v$ depends on the ensemble,
-since $\rho c_l^2 = K + \frac43 \mu > K$ and therefore in the const. $\E$ case $v>0$.
+since $\rho c_l^2 = K + \frac43 \mu > K$ and therefore in the constant $\E$ case $v>0$.
 
 The first term in [@eq:larkin-pikin-effective-action] is differs from the original $\phi^4$-theory
 only by a modified bare value of the coupling constant and hence contributes to the free energy
@@ -386,95 +388,145 @@ at constant volume it will show Fisher-renormalized Ising exponents instead of t
 
 Instead of the introducing the Hubbard-Stratonovich field,
 one could take the theory as framed in [@eq:larkin-pikin-effective-action] and perform an RG analysis.
-This was done in @Sak1974 and @BrunoSak1980, obtaining essentially the same result.
+This was done in @Sak1974 and @BrunoSak1980, obtaining essentially the same result as outlined here.
 Although the expressions given only match the constant pressure case,
 a new stable fixed point with Fisher-renormalized exponents can be identified,
 but seems inaccessible because it is at a value of $v$ with the opposite sign.
 We do not go into their calculation in detail and instead focus on the more general analysis in the next section.
+However, readers trying to follow @Sak1974 should be advised of the typo in eq. (7),
+which becomes the second case in [@eq:non-local-interaction-constant] of this work after exchanging $-$ with $\times$.
 
 ## Renormalization group approach on an anisotropic cubic lattice {#sec:rg-anisotropic}
-* Begman Halperin
-    * RG equations of the coupled system
-    * angle dependent elastic coupling can be used to describe anisotropy in C tensor (coupling still needs to be isotropic), $\lambda^2$ is then renormalized as a function of $\Omega$
-    * $u$-$\lambda^2$ diagram
-    * new fixed point with Fisher renormalized exponents
-    * Fixed point is never reached if macroscopic instability is not avoided, bc bulk modulus flows to negative values
-    * anisotropy causes microscopic instability
-
-The thermodynamic analysis suggests Fisher-renormalized exponents at constant volume.
+So far both the thermodynamic approach and the microscopic theory for the isotropic solid
+suggests Fisher-renormalized exponents at constant volume.
 However, it is worthwhile to see how these modified exponents emerge in the RG picture.
+For this we follow the approach of Bergman and Halperin [@BergmanHalperin1976],
+which is differs from previous attempts to solve the problem in that they do not integrate out elastic degrees of freedom.
+Indeed it there is no reason why one should not perform the RG procedure on the original action in terms of the fields $\phi$ and $u$.
+This approach has the benefit of showing transparently the effect of the transition on the elastic constants,
+as well as the change in critical behavior.
+It also avoids the subtleties involved with the integration of the macroscopic mode,
+since in momentum shell RG the integration domain always strays far away from the singularity at $q = 0$.
 
-TODO: point out possibility of handling anisotropy
-
-Model with anisotropic elastic constants
+As an additional benefit, in Bergman and Halperins approach it becomes feasible to include lattice anisotropy into the model.
+Hence, we write down the slightly more general action
 $$
     \mathcal{S} = \int d^dr \bigg(\frac12 \phi^T(- c^2\nabla^2 + r)\phi + \frac{u}{4!} (\phi^2)^2
 		+ \lambda \tr\strain \phi^2
 		+ \frac12 \strain_{ij} C_{ijkl} \strain_{kl}
-    \bigg)
+    \bigg) \;,
 $$
-Cubic system, anisotropy/angle dependent sound velocity
-Fourier transform
+where we neglect the macroscopic strain, because it does not contribute to the RG procedure.
+For simplicity we assume cubic symmetry, reducing the free parameters of the phonon propagator to $C_{11}$, $C_{12}$ and $C_{44}$.
+Readers trying to compare with [@BergmanHalperin1976] should be advised that they are using a different definition of $C_{44}$,
+which differs by a factor of 4 from conventional Voigt notation.
+If the Zener index $A = 2C_{44}/(C_{11} - C_{12})$ is different from unity,
+the sound velocity will be a function of propagation direction $c_l(\hat{q})$.
+We write the action in Fourier space
 $$
 \begin{aligned}
     \mathcal{S} = \int_q \bigg(&\frac12 (c^2q^2 + r)\phi_q\phi_{-q}
 		+ \frac{u}{4!} \int_{q',q''} (\phi_q\cdot\phi_{q'}) (\phi_{q''}\cdot\phi_{-q-q'-q''}) \\
 		&+ \lambda \int_{q'} (i\q\cdot\u_q) (\phi_{q'}\cdot\phi_{-q-q'})
-		+ \frac12 u_{q,i} D_{ij} u_{-q,j}
-    \bigg)
+		+ \frac12 u_{q,i} D_{ij}(q) u_{-q,j}
+    \bigg) \;.
 \end{aligned}
 $$
-Strain propagator for the anisotropic case but without the zero mode,
-since we are not integrating over $q = 0$ and can therefore avoid the singularity in the phonon Greens function
-$$
-	\langle \strain_{ij} \strain_{kl} \rangle_0
-		= \langle \partial_i u_j \partial_k u_l \rangle_0
-		\to q_i D^{-1}_{jk}(q) q_l
-$$
-Where $D$ is the dynamical matrix as defined in TODO.
+$D$ is the dynamical matrix as defined in [@eq:dynamical-matrix-continuum].
+Even though the lattice is anisotropic as reflected in the stiffness tensor $C$,
+the interaction still only depends on the trace
+because in this theory $u$ and $\phi$ are assumed to live in different spaces with distinct symmetries.
 
-TODO: calculate diagrams
+The diagrams in the perturbation series now have phonon lines, which we represent as dashed,
+in addition to the critical modes, which still have solid lines.
+This lead for example to the diagram
+$$
+	\diagramPhiSelfEnergyLL\quad
+		= \lambda^2 \int_{q'} \langle \phi_{q-q'} \phi_{-q+q'} \rangle_0
+			\langle \tr\strain(q') \tr\strain(-q') \rangle_0 \;.
+$$ {#eq:phi-self-energy-lambda2}
+The strain-strain correlation function can be calculated from
+$\langle u_{i,q} u_{j,-q} \rangle = D^{-1}_{ij}(q)$.
+The effect of the trace is a projection onto the longitudinal mode
+$$
+	\diagramUBare\quad = \langle \tr\strain(q) \tr\strain(-q) \rangle_0
+		= q_i D^{-1}_{ij}(q) q_j = \frac{1}{\rho c_l^2(\hat{q})} \;.
+$$
+
+TODO: is there a simple, closed expression for $c_l$?
+From B&H
+$$
+\begin{aligned}
+	&\rho c_l^2(\hat{q}) = C_{11} - 2(C_{11} - C_{12} - 2C_{44}) \\ &\times
+		\frac{A(q_x^2 q_y^2 + q_x^2 q_z^2 + q_y^2 q_z^2) + (1-A)(4-A) q_x^2 q_y^2 q_z^2}
+			{A^2 + 4A(1-A)(q_x^2q_y^2 + q_y^2q_z^2 + q_z^2q_x^2) + 12(1-A)^2 q_x^2 q_y^2 q_z^2}
+\end{aligned}
+$$
+Since the propagator of the critical modes $G^0$ only depends on the magnitude of the momentum,
+not the direction, while the strain-strain propagator only depends on the direction,
+TODO: actually this is only true for the cutoff dependence, because that doesn't depend on momentum at all.
+the integral in [@eq:phi-self-energy-lambda2] separates into two factors.
+The angular integral is an average of the sound velocity in all directions
+$$
+	\frac{1}{\rho c_l^2} \equiv \frac1\rho \int_{\hat{q}} \frac{1}{c_l^2(\hat{q})} \;,
+$$
+while the rest of the diagram reduces to the form of [@eq:phi4-self-energy-correction].
+The critical modes are then renormalized according to
 $$
 \begin{aligned}
     \diagramPhiDressed \quad&=\quad \diagramPhiBare
 		\quad+\quad \diagramPhiSelfEnergyV \quad+\quad \diagramPhiSelfEnergyLL \\
-    Z_\phi^{-1} (c^2 q^2 + r) &= c_0^2 q^2 + r_0
-        + 2\,\frac{u_0}{4!} \int_{q'} \left(2NG^0 + 4G^0\right)\\
-        &\qquad- \frac{4}{\rho} \lambda_0^2 \int_{q'} G^0(q'-q) q'_i D^0_{ij}(q') q'_j \;.
+		G^{-1} &= G_0^{-1} - \Sigma \\
+    = Z_\phi^{-1} (c^2 q^2 + r) &= c_0^2 q^2 + r_0
+        + 4(N + 2)\,\frac{u_0}{4!} \int_{q'} G^0(q') \\
+        &\qquad- \frac{4}{\rho} \lambda_0^2 \int_{q'} G^0(q-q') q'_i D^0_{ij}(q') q'_j \;.
 \end{aligned}
 $$
-leading to the RG equation for $r$
+Since in the end the integrals do not depend on external momentum,
+only the tuning parameter $r$ is renormalized.
+Inserting the result from [@eq:integral-1] leads to the RG equation
 $$
     \frac{dr}{d\ell} = 2r + \frac{N + 2}{2\pi^2 4! c^3} u r
         - \frac{4K_4 }{\rho c_l^2 c^3} \lambda^2 r
 $$
-
-Elastic constants renormalization
+Next we consider the self-energy correction to the phonons.
+In the same fashion as for the critical modes we write
 $$
 \begin{aligned}
     \diagramUDressed \quad&=\quad \diagramUBare \quad+\quad \diagramUSelfEnergyLL \\
-    C_{ijkl} q_j q_k &= C_{0,ijkl} q_j q_k
-		- 2N q_iq_l \lambda_0^2 \int_{q'} G^0 G^0 \;,
+    D_{ij}(q) &= D_{0,ij}(q)
+		- 2N \lambda_0^2 q_iq_j \int_{q'} G^0(q-q') G^0(q') \;,
 \end{aligned}
 $$
-leading to
+where the integral is the same as [@eq:integral-1].
+Hence, we get for the renormalization of the elastic constants
 $$
 \begin{aligned}
-    \frac{dC_{11}}{d\ell} &= - \frac{\lambda^2}{c^3} \\
-    \frac{dC_{12}}{d\ell} &= - \frac{\lambda^2}{c^3} \\
+    \frac{dC_{11}}{d\ell} &= - \frac{N}{4\pi^2} \frac{\lambda^2}{c^3} \\
+    \frac{dC_{12}}{d\ell} &= - \frac{N}{4\pi^2} \frac{\lambda^2}{c^3} \\
     \frac{dC_{44}}{d\ell} &= 0
 \end{aligned}
+% TODO: this must be the isotropic case, right? how to generalize
 $$
-TODO: RG eqns for $K$ and $A$?
 
-So in total for the dressed $u$-vertex we get
+Note that the shear modulus $C_{44}$ is not renormalized, as would be expected,
+since the interaction is only with the trace of the strain tensor.
+
+TODO: RG eqns for $K$ and $A$? Macroscopic instability
+with [@eq:bulk-modulus-definition]
+$$
+    \frac{dK}{d\ell} = - \frac{N}{4\pi^2} \frac{\lambda^2}{c^3}
+$$
+TODO: put in terms of $\tilde{\lambda}$ there is a $c_l^2$
+
+There are now also two new diagrams in the vertex correction of $u$
 \def\DiagramScale{0.6}
 $$
 \begin{aligned}
     \diagramVDressed{}{}{}{} &\quad=\qquad
         \diagramVBare{}{}{}{}
         ~+~ \diagramVCorrectionVV{}{}{}{} \\
-        &\quad~+~ \diagramVCorrectionVLL{}{}{}{}
+        &\qquad\qquad\qquad~+~ \diagramVCorrectionVLL{}{}{}{}
         ~+~ \diagramVCorrectionLLLL{}{}{}{}
 \end{aligned}
 $$
@@ -482,8 +534,13 @@ $$
     u = u_0 - \frac{4}{4!} (N+8) u_0^2 I_{20}
         + \frac8\rho \lambda^2 I_{21}(c_l) u_0
         - \frac{4! \cdot 96}{4! \rho^2} \lambda_1^4 I_{22}(c_l)
+	% TODO: define I_mn or replace with integral expression
 $$
-Now for the corrections to the $\lambda$-vertex we need
+TODO: $I_{22}$ has additional contribution in anisotropic case because
+$$
+	\int_{\hat{q}} \left(\frac{1}{\rho c_l^2}\right)^2 \neq \left(\int_{\hat{q}} \frac{1}{\rho c_l^2}\right)^2
+$$
+And of course the elastic coupling $\lambda$ also gets a vertex correction
 $$
     \diagramLDressed{}{}{}{} \quad=\quad \diagramLBare{}{}{}{}
         ~+~ \diagramLCorrectionVL{}{}{}{}
@@ -493,11 +550,12 @@ $$
     \lambda = \lambda_0 - \frac{4}{4!} \lambda_0 u_0 I_{20}
         + \frac4\rho \lambda^3 I_{21}(c_l)
 $$
-dimensionless variables
+All the integrals already appeared earlier.
+The RG equations of $u$ and $\lambda$ are more concisely expressed in the dimensionless variables
 $$
-    \tilde{u} = \frac{u}{4! c^3} \qquad \tilde{\lambda}^2 = \frac{\lambda^2}{C_{11} c^3}
+    \tilde{u} = \frac{u}{4! c^3} \qquad \tilde{\lambda}^2 = \frac{\lambda^2}{\rho c_l^2 c^3} \;.
 $$
-RG equations
+For these the equations hold
 $$
 \begin{aligned}
     \frac{d\tilde{u}}{dl} &= \epsilon\tilde{u}
@@ -510,26 +568,47 @@ $$
 \end{aligned}
 % TODO: include maybe factors of \pi^2 into u and \lambda?
 $$
-Linear transform
+A coupled system of nonlinear differential equations is in general hard to solve.
+However, as [@BergmanHalperin1976] point out, in this specific case the equations can be decoupled by introducing
 $$
-    \bar{u} = \tilde{u} - \tilde{\lambda}^2
+    \bar{u} = \tilde{u} - \tilde{\lambda}^2 \;,
 $$
-equations decouple
-$$
-\begin{aligned}
+because the RG equation of $\bar{u}$ is independent of $\tilde{\lambda}$
+
+\begin{align}
     \frac{d\bar{u}}{dl} &= \epsilon\bar{u}
-        - \frac{N+8}{2\pi^2} \bar{u}^2 \\
+        - \frac{N+8}{2\pi^2} \bar{u}^2 \label{eq:bh-rg-u-flow} \\
     \frac{d\tilde{\lambda}^2}{dl} &= \epsilon \tilde{\lambda}^2
         - \frac{N+2}{\pi^2} \bar{u} \tilde{\lambda}^2
-        - \frac{N}{2\pi^2} \tilde{\lambda}^4 \\
-\end{aligned}
-$$
-RG Flow diagrams
+        - \frac{N}{2\pi^2} \tilde{\lambda}^4 \;. \label{eq:bh-rg-lambda-flow} 
+\end{align}
 
-![RG flow as calculated by [@BergmanHalperin1976].](figures/qccl_figures/rg_flow_bergman_halperin.pdf)
+Note that the transformation that decouples the equations coincides exactly
+with the renormalization of the self interaction found in [@eq:renormalized-self-interaction].
 
-Fixed points G and WF as usual.
+Solving the equations for zero flow,
+one finds that the RG flow in $4-\epsilon$ dimensions is characterized by four fixed points,
+as seen in [@fig:bergman-halperin-flow].
+[@eq:bh-rg-u-flow] has a fixed points at $\bar{u}^* = 0$ and at the Wilson-Fisher value $\bar{u}^* = TODO$.
+In each case [@eq:bh-rg-lambda-flow] has 2 solutions: One corresponding to the unmodified Gaussian and WF fixed points at $\tilde{\lambda}^* = 0$
+and one with a finite $\tilde{\lambda}^*$.
+TODO: the Fr-WF exists only at $N < 4$
+
+![RG flow as calculated by [@BergmanHalperin1976].](figures/qccl_figures/rg_flow_bergman_halperin.pdf){#fig:bergman-halperin-flow}
+
+TODO: RG flow for $N > 4$
+
 Additionally, Fisher-renormalized-Gaussian (Fr-G) and Fisher-renormalized Wilson-Fisher (Fr-WF)
+
+* Fr-G: $\bar{u}^* = 0$, $(\tilde{\lambda}^*)^2 = \frac{N+4}{2\pi^2} \epsilon$
+
+* point out difference between macroscopic and microscopic instability
+	- important for next chapter
+
+* new fixed point with Fisher renormalized exponents
+* Fixed point is never reached if macroscopic instability is not avoided, bc bulk modulus flows to negative values
+* anisotropy causes microscopic instability
+
 
 ## Discussion
 There are two approaches in the literature:
@@ -539,5 +618,3 @@ and performs an RG analysis that includes the non-local interaction $v$.
 The second approach, applied by [@BergmanHalperin1976], is to simply take the original action,
 including elastic degrees of freedom, as it is and performing the RG procedure on the displacement field as well.
 This has several advantages: For one, it show transparently the 
-
-* Point out typo in sak
