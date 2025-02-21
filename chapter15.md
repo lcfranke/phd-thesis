@@ -195,13 +195,13 @@ $$
 The minimal model is a spherically symmetric elastic medium coupled to a Lorentz invariant $\phi^4$ theory
 for a three dimensional vector field $\phi = (\phi_x, \phi_y, \phi_z)$ representing the optical phonon branch
 that becomes soft at the transition.
-It couples to the strain tensor $\varepsilon$, representing the acoustic branch, with a generic quadratic term.
+It couples to the strain tensor $\strain$, representing the acoustic branch, with a generic quadratic term.
 $$
 \begin{aligned}
     \mathcal{S} = \int d^3r d\tau \Bigg[&
         \frac12 \phi^T \left( -\partial_\tau^2 - c^2 \nabla^2 + r \right) \phi + \frac{u}{4!} (\phi\cdot\phi)^2 \\
-        &+ \lambda_1 \tr\{\varepsilon\} \phi^2 + 2\lambda_2 \phi^T\varepsilon\phi \\
-        &+ \frac12 \left(\rho (\partial_\tau \mathbf{u})^2 + \kappa\tr\{\varepsilon\}^2 + 2\mu \tr\{\varepsilon\varepsilon\}\right) \Bigg]
+        &+ \lambda_1 \tr\{\strain\} \phi^2 + 2\lambda_2 \phi^T\strain\phi \\
+        &+ \frac12 \left(\rho (\partial_\tau \mathbf{u})^2 + \kappa\tr\{\strain\}^2 + 2\mu \tr\{\strain\strain\}\right) \Bigg]
 \end{aligned}
 $$
 where $\mu$ is the shear modulus
@@ -227,8 +227,8 @@ $$
 $$
 so the interaction can we written as
 $$
-    \lambda_1 \phi^2 + 2\lambda_2 \phi^T\varepsilon\phi =
-        \lambda_{ijkl} \varepsilon_{ij} \phi_k \phi_l \;.
+    \lambda_1 \phi^2 + 2\lambda_2 \phi^T\strain\phi =
+        \lambda_{ijkl} \strain_{ij} \phi_k \phi_l \;.
 $$
 In principal the same could be done with the critical self interaction,
 with the difference that there all three combinations
@@ -239,20 +239,20 @@ and instead include the different contractions in the combinatorial factors.
 ### Traceless strain coupling
 The additional coupling term containing shear forces
 $$
-    \mathcal{L}_\mathrm{int,s} = 2\lambda_2 \phi^T\varepsilon\phi
+    \mathcal{L}_\mathrm{int,s} = 2\lambda_2 \phi^T\strain\phi
 $$
 is not purely determined by shear strain.
 One can see this by writing
 $$
-    \varepsilon = \frac1d \tr\{\varepsilon\} \one + \tilde{\varepsilon}
+    \strain = \frac1d \tr\{\strain\} \one + \tilde{\strain}
 $$
-where is $\tilde{\varepsilon}$ is the traceless version of the strain tensor,
+where is $\tilde{\strain}$ is the traceless version of the strain tensor,
 given by inverting the above equation.
 We can then rewrite the coupling as
 $$
     \mathcal{L}_\mathrm{int} =
-        \left(\lambda_1 + \frac2d\lambda_2\right)\tr\{\varepsilon\} \phi^2
-        + 2\lambda_2 \phi^T\tilde{\varepsilon}\phi \;.
+        \left(\lambda_1 + \frac2d\lambda_2\right)\tr\{\strain\} \phi^2
+        + 2\lambda_2 \phi^T\tilde{\strain}\phi \;.
 $$
 So $\lambda_B = \lambda_1 + 2\lambda_2/d$ is the "bulk coupling", in analogy to the bulk modulus $K = \kappa + 2\mu/d$.
 Later we will use $\lambda_B$ in some equations.
