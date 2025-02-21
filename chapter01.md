@@ -2,7 +2,7 @@
 In the following chapter concepts from elasticity theory that will be used throughout this text are introduced.
 We start from an atomistic view of displacements and lattice vibrations,
 then move on to develop an understanding of continuum mechanics.
-Most of these concepts can be found in classic textbooks
+Many of these concepts can also be found in classic textbooks
 such as [@LandauLifshitz7],
 but also some non-standard notation used in later chapters is introduced here.
 
@@ -14,8 +14,8 @@ called the *unit cell*.
 If the arrangement with the smallest number of atom that can be used to create the lattice in this way,
 called the *primitive unit cell*, still contains more than one atom,
 it is convenient to label the positions as $\r_{n,\alpha}$,
-where the Greek letter indices labels the atoms within one unit cell,
-while the index $n$ labels all unit cells in the crystal.
+where the Greek letter indices label the atoms within one unit cell,
+while the index $n$ labels the unit cells within the crystal.
 The vector decomposes as follows
 $$
     \r_{n,\alpha} = \R_n + \T_\alpha + \u_{n,\alpha} \;.
@@ -103,7 +103,6 @@ Such a theory could now be quantized by declaring $\phi$ and $\pi$ to be field o
 and assuming canonical commutation relations.
 For the purpose of this text however, the classical description will suffice.
 
-## Acoustic and optical modes in the long wavelength limit
 In order to understand the character of the eigenmodes of the dynamical matrix,
 let us think about a plane displacement wave traveling through the crystal.
 Consider the equation of motion [@eq:crystal-equation-of-motion],
@@ -168,21 +167,21 @@ In the context of a sufficiently long wavelength theory it is justified to "zoom
 Here, the system is treated as a continuous medium rather than focusing on individual atomic displacements.
 We analyze the shifts and distortions of small volume elements that contain many unit cells,
 neglecting the relative displacements of atoms within a unit cell (optical modes) and focusing on the low-energy theory for acoustic modes.
-The displacement field $\mathbf{u}(\mathbf{r})$ represents the displacement vector at a point $\mathbf{r}$ in the material.
 
 ### Displacement and strain
-The displacement field can be expressed as a local conformal transformation:
+The displacement field $\mathbf{u}(\mathbf{r})$ represents the displacement vector of a volume element, which at equilibrium would be at a point $\mathbf{r}$, but has been moved to a different point $\mathbf{r}'$
 $$
-    \mathbf{r} \to \mathbf{r}' = \mathbf{r} + \mathbf{u}(\mathbf{r})
+    \mathbf{r} \to \mathbf{r}' = \mathbf{r} + \mathbf{u}(\mathbf{r}) \;.
 $$
 The displacement itself has a gauge degree of freedom that corresponds to global shifts,
 since shifting the crystal as a whole should not change the fundamental physics happening inside the crystal.
 Usually we choose a frame of reference where the volume average of $\mathbf{u}$ vanishes
 $$
-    \left\langle\mathbf{u}(\mathbf{r})\right\rangle_\mathcal{V} = 0\;.
+    \left\langle\mathbf{u}(\mathbf{r})\right\rangle_\mathcal{V} = 0\;,
 $$
-Therefore the quantities of interest are changes in the displacement field.
-The gradient of the displacement field $\partial_i u_j$ can be decomposed
+which for a material of homogeneous mass density corresponds to the center of mass frame.
+Therefore the quantities of interest are the derivatives of the displacement field.
+The gradients of the displacement field $\partial_i u_j$ can be decomposed
 into three physically meaningful components:
 $$
     \partial_i u_j = \frac{1}{d} \nabla \cdot \mathbf{u} \;\delta_{ij}
@@ -262,7 +261,7 @@ $$
 Even in the presence of anisotropy the Bulk modulus can be defined as
 $$
 	K = \frac{1}{d^2} C_{iijj} \;.
-$$
+$$ {#eq:bulk-modulus-definition}
 
 <!--
    -There are many ways to parametrize the above energy in terms of elastic constants
@@ -277,23 +276,23 @@ $$
 
 ### Voigt and Mandel notation
 
-Taking a close look at the energy functional [@eq:continuum-lattice-energy] the stiffness tensor $C_{ijkl}$ satisfies the symmetries
+Taking a close look at the energy functional [@eq:continuum-lattice-energy] we notice that the stiffness tensor $C_{ijkl}$ necessarily has to satisfy the symmetries
 $$
-    C_{ijkl} = C_{jikl} = C_{klij}
+    C_{ijkl} = C_{jikl} = C_{klij} \;.
 $$ {#eq:stiffness-tensor-symmetry}
 The first equality is a consequence of the symmetry of the strain tensor.
 In fact $\strain$ has only six independent components in three dimensions.
 The idea of Voigt notation is to rewrite symmetric second-rank tensors as six component vectors
 $$
     \strain^V = (\strain_{11}, \strain_{22}, \strain_{33}, 2\strain_{23}, 2\strain_{13}, 2\strain_{12})
-$$
+$$ {#eq:voigt-vector}
 effectively traversing the matrix in the pattern
 
 \begin{center}
 \input{inc/matrix_mnemonic} \;.
 \end{center}
 
-Fourth-rank tensors can then be written as $6 \times 6$-matrices
+Consequently, fourth-rank tensors can then be written as $6 \times 6$-matrices
 $$
     C^V = \begin{pmatrix}
         C_{1111} & C_{1122} & C_{1133} & C_{1123} & C_{1113} & C_{1112} \\
@@ -320,7 +319,7 @@ Voigt notation is constructed to preserve quadratic forms like the one in the fr
 $$
     \strain : C : \strain = (\strain^V)^T C^V \strain^V \;.
 $$
-This is ensured by the factors of 2 in front of the shear strain components.
+This is ensured by the factors of 2 in front of the shear strain components in [@eq:voigt-vector].
 However, one needs to be careful when dealing with more than one fourth-rank tensors,
 because products between these are in general not preserved under Voigt notation:
 $$
@@ -379,7 +378,7 @@ $$ {#eq:q-int-shortcut}
 We have also defined the *dynamical matrix* $D$ in the continuum theory as
 $$
 	D_{ij}(q) = C_{iklj} q_k q_l
-$$
+$$ {#eq:dynamical-matrix-continuum}
 The equation of motion for $u$ is then simply the eigenvalue equation for $D$
 $$
 	D_{ij} u_j = \rho \omega^2 u_j = \rho c(\hat{q})^2 q^2 u_j \;,
