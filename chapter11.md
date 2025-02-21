@@ -46,8 +46,8 @@ For details on the mathematical subtleties of the renormalization group method I
 ## Field theory and Landau theory {#sec:field-landau-theory}
 
 In statistical mechanics the thermal expectation value of an observable is given by the sum over all states weighted with the probability of the particular state being realized.
-In field theory, where states described by a function of time and space, the field $\phi$,
-the sum over states becomes path integral
+In field theory, where states are described by a function of time and space, the field $\phi$,
+the sum over states becomes a path integral
 $$
     \langle O \rangle = \frac{1}{\mathcal{Z}} \int \mathcal{D}\phi\; O(\phi)\; e^{-\mathcal{S}[\phi]} \;,
 $$ {#eq:observable-path-integral}
@@ -114,6 +114,7 @@ via the saddle point approximation of the integral $\mathcal{Z}$
 $$
     \mathcal{F} \approx \mathcal{S}[\psi] \;,
 $$
+(TODO: rename $\psi$ to $\phi_0$)
 where $\psi$ is now defined by
 $$
     \frac{\delta \mathcal{F}}{\delta \psi} = 0 \;.
@@ -521,7 +522,7 @@ A technical consequence, that is worth mentioning here,
 is that the anomalous dimension, tracked by $Z_\phi$, will now be given by the renormalization of the imaginary time derivative.
 
 
-## Example: Lorentz-invariant $\phi^4$-theory to one loop order {#sec:example-phi4}
+## Example: Lorentz-invariant $\phi^4$-theory {#sec:example-phi4}
 
 In this section we perform the RG procedure for a Lorentz-invariant $O(N)$ symmetric $\phi^4$ theory as baseline example.
 The action for a vector field $\phi$ with $N$ components or "flavors" is given by
@@ -548,12 +549,12 @@ $$
 \end{aligned}
 $$ {#eq:phi4-self-energy-correction}
 again using the shorthand notation from [@eq:q-int-shortcut].
-The integral in $d = 3$ dimensions is
+The integral in $d = 3$ spatial dimensions is
 $$
 \begin{aligned}
-    I_1 = \int_{q,\omega} \frac{1}{\omega^2 + c^2k^2 + r}
-        = \int \frac{d^3k}{(2\pi)^3} \frac12 \frac{1}{\sqrt{c^2k^2 + r}}
-        = \frac{1}{(2\pi)^2} \int_0^\Lambda dk \frac{k^2}{\sqrt{c^2k^2 + r}} \;.
+    I_1 = \int_{q,\omega} \frac{1}{\omega^2 + c^2q^2 + r}
+        = \int_q \frac12 \frac{1}{\sqrt{c^2q^2 + r}}
+        = \frac{1}{(2\pi)^2} \int_0^\Lambda dq \frac{q^2}{\sqrt{c^2q^2 + r}} \;.
 \end{aligned}
 $$
 Since we are only interested in the physics close to criticality ($r=0$) we can expand $I_1$ in small $r$,
@@ -562,11 +563,10 @@ $$
     I_1 = \frac{1}{8\pi^2 c^3} \left(c^2\Lambda^2 - r\log\Lambda\right) \;.
 $$ {#eq:integral-1}
 After rescaling, the $\Lambda^2$ term will still be cutoff dependent.
-It is a large term that introduces a fast, non-universal flow
-towards a shifted pole of the static correction function,
-but we are only interested in the asymptotic, universal flow,
-which will quickly be reached at those scales.
-Therefore we ignore the $\Lambda^2$ term here and in all further analysis.
+It is a large term that introduces a fast flow
+towards a shifted pole of the correction function.
+Since we are only interested in the asymptotic, universal features of the flow,
+we ignore the $\Lambda^2$ term here and in all further analysis.
 
 Similarly the correction to the vertex function $\Gamma$
 has the first non-trivial contribution
@@ -582,6 +582,7 @@ $$
          &= \frac12 \left(\frac{u}{4!}\right)^2 (2^3 N\delta_{ij}\delta_{kl} + 2^5\delta_{ij}\delta_{kl} + 2^5\delta_{ik}\delta_{jl}) \int_{q,\omega} \frac{1}{(\omega^2 + c^2q^2 + r)^2}
 \end{aligned}
 $$
+TODO: address why $\Gamma$ does not depend on external momentum.
 The remaining integral can be calculated from the previous integral $I_1$ by noticing
 $$
     I_2 = \int_{q,\omega} \frac{1}{(\omega^2 + c^2q^2 + r)^2} = -\frac{\partial I_1}{\partial r} = \frac{1}{8\pi^2 c^3} \log\Lambda \;.
