@@ -652,7 +652,7 @@ which can be calculated from the corresponding eigenvalues after linearization.
 The anomalous dimension $\eta$ can be calculated from the RG equation for $Z_\phi$,
 which we did not bother to write down
 because there is no correction to $Z_\phi$ at first order in $\epsilon$ and therefore $\eta = 0$.
-This is the case because the only self-energy diagram at one loop order [@eq:phi4-self-energy-correction]
+This is the case because the only self-energy diagram at one-loop order [@eq:phi4-self-energy-correction]
 happens to be momentum and frequency independent.
 Starting from order $\epsilon^2$ there will be a finite anomalous dimension.
 <!--TODO: maybe cite something here?-->

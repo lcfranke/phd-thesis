@@ -27,18 +27,15 @@
 * show exactly which assumption of Fisher is broken: $\mathcal{F}$ is not connected to $\mathcal{F}_0$ with analytic functions
 
 In analogy to the Larkin-Pikin-action, just adding the imaginary time derivatives
-$$
-\begin{aligned}
+$$\begin{aligned}
     \mathcal{S} = \int d&\tau d^dx \Bigg(\frac12 \phi^T \left(- \partial_\tau^2 - c^2\nabla^2 + r\right) \phi
-        + \frac{u}{4!} (\phi^2)^2
-        + \lambda \phi^2 (\nabla \cdot u) \\
+        + \frac{u}{4!} (\phi^2)^2 + \lambda \phi^2 (\nabla \cdot u) \\
         & + \frac{K}{2} \tr\{E\}^2 + \frac\rho2 \left[
 			(\partial_\tau\u)^2
-			+ \frac{c_l^2}{2}  (\nabla\cdot\u)^2
-			+ c_t^2 \tr\{\tilde\strain^2\}
+			+ c_l^2 (\nabla\cdot\u)^2
+			+ 2c_t^2 \tr\{\tilde\strain^2\}
 		\right]\Bigg)
-\end{aligned}
-$$
+\end{aligned}$$
 
 * Note that there is no $\partial_\tau E$ term
 	- $E$ is not a dynamic mode, global dynamics are neglected
@@ -59,13 +56,11 @@ $$
    -$$
    -->
 After integrating out phonons with the same procedure as in [@sec:larkin-pikin-procedure] we obtain
-$$
-\begin{aligned}
+$$\begin{aligned}
     \mathcal{S} = \int d\tau &d^dx \frac12 \phi^T \left(- \partial_\tau^2 - c^2\nabla^2 + r\right) \phi
 	+ v V^{-1} \left(\int d\tau d^dx \phi^2\right)^2 \\
         &+ \int d\tau d^dx \int d\tau' d^dx' \phi(x,\tau)^2 \Gamma(x-x',\tau-\tau') \phi(x',\tau')^2 \\
-\end{aligned}
-$$
+\end{aligned}$$
 where $v$ is the same as in [@eq:non-local-interaction-constant] and there is another non-local interaction with the vertex function
 $$
 	\Gamma(q,\omega) = \frac{u}{4!} + \frac{\lambda^2}{\rho} \frac{q^2}{\omega^2 + c_l^2q^2} \;.
@@ -79,81 +74,89 @@ This can be most easily seen by taking the non-commuting limits $\lim_{q\to 0} \
 From the argument in the previous section, we can already see that the quantum phase transition
 responds very differently to lattice coupling than the classical transition.
 This section closely follows the contents of [@Sarkar2023].
-$$
-\begin{aligned}
+
+We take the model already introduced in the previous section for an $O(N)$ quantum phase transition,
+coupled to an isotropic elastic medium.
+The only difference is that, since we do not integrate out strain,
+we can ignore the $q = 0$ strain components,
+i.e. we drop all terms depending on $E$ and write
+$$\begin{aligned}
     \mathcal{S} = \int d\tau d^dx \Bigg(\frac12 &\phi^T \left(- \partial_\tau^2 - c^2\nabla^2 + r\right) \phi
-        + \frac{u}{4!} (\phi^2)^2
-        + \lambda \phi^2 (\nabla \cdot u) \\
+        + \frac{u}{4!} (\phi^2)^2 + \lambda \phi^2 (\nabla \cdot u) \\
         &+ \frac\rho2 \left[
 			(\partial_\tau\u)^2
-			+ \frac{c_l^2}{2}  (\nabla\cdot\u)^2
-			+ c_t^2 \tr\{\tilde\strain^2\}
-		\right]\Bigg)
-\end{aligned}
-$$
-$\lambda$ term is marginal in $3+1$ dimensions
+			+ c_l^2 (\nabla\cdot\u)^2
+			+ 2c_t^2 \tr\{\tilde\strain^2\}
+		\right]\Bigg) \;.
+\end{aligned}$$
+In $3+1$ dimensions both the $u$ and the $\lambda$ coupling terms are marginal.
+Following the same procedure that was applied in [@BergmanHalperin1976] and outlined in [@sec:rg-anisotropic],
+we perform a Wilsonian RG by calculating the self-energy and vertex corrections to one-loop,
+followed a rescaling of coordinates to derive RG flow around the Gaussian fixed point.
 
-The fluctuations of the order parameter around the Gaussian fixed point are characterized by the Green function
+The fluctuations of the order parameter field $0$th order are characterized by the diagonal Green function
 $$
 	G^{(0)}_{\alpha \beta}(\q, \omega) = \frac{\delta_{\alpha \beta}}{\omega^2 + c^2 q^2 + r}\;.
 $$
-The fluctuations of the non-uniform strain component with $\q \neq 0$ are governed by the
-phonon Green function,
+The fluctuations of the displacement field with $\q \neq 0$ on the other hand are split into a longitudinal and a transversal contribution
 $$
 	F^{(0)}_{ij}(\q, \omega) = ((\rho \omega^2 + D(\q))^{-1})_{ij} %\\
-		= \frac{1}{\rho} \Big[\frac{\hat q_i \hat q_j}{\omega^2 + c_l^2 q^2} + \frac{\delta_{ij} - \hat q_i \hat q_j}{\omega^2 + c_t^2 q^2} \Big],
+		= \frac{1}{\rho} \Big[\frac{\hat q_i \hat q_j}{\omega^2 + c_l^2 q^2} + \frac{\delta_{ij} - \hat q_i \hat q_j}{\omega^2 + c_t^2 q^2} \Big] \;.
 $$
-As the strain enters the elastic coupling only via its
-trace, only longitudinal phonons couple to $\phi$.
-
-TODO: diagram
-$G^{-1}(\q,\omega) = (G^{(0)}(\q,\omega))^{-1} - \Sigma(\q,\omega)$,
-$F^{-1}(\q,\omega) = (F^{(0)}(\q,\omega))^{-1} - \Pi(\q,\omega)$.
-where $F$ is the phonon propagator.
+As the strain enters the elastic coupling only via its trace,
+analogous to [@sec:rg-anisotropic] this will project on the longitudinal modes.
+The bare and dressed Greens functions are connected by
+$$\begin{aligned}
+	G^{-1}(\q,\omega) &= {G^{(0)}}^{-1}(\q,\omega) - \Sigma(\q,\omega) \;, \\
+	F^{-1}(\q,\omega) &= {F^{(0)}}^{-1}(\q,\omega) - \Pi(\q,\omega) \;.
+\end{aligned}$$
 For notational convenience we define the integrals
-$$
-\begin{aligned}
-	I_{mn}(\q,\omega) &= \int_{q',\omega'} (G^{(0)}(\q - \q',\omega - \omega'))^m (q'^TF^{(0)}(\q',\omega')q')^n \\
-		&= \int_{q',\omega} \frac{1}{((\omega-\omega')^2 + c^2(\q-\q')^2 + r)^m} \left(\frac1\rho \frac{q'^2}{\omega'^2 + c_l^2q'^2}\right)^n
-\end{aligned}
-$$
+$$\begin{aligned}
+	I_{mn}(\q,\omega) &= \int_{q',\omega'} (G^{(0)}(\q - \q',\omega - \omega'))^m
+			(\q'^TF^{(0)}(\q',\omega')\q')^n \\
+		&= \int_{q',\omega} \left(\frac{1}{(\omega-\omega')^2 + c^2(\q-\q')^2 + r}\right)^m
+			\left(\frac1\rho \frac{q'^2}{\omega'^2 + c_l^2q'^2}\right)^n
+\end{aligned}$$
 such that the integrals from [@sec:] are $I_1 = I_{10}$ and $I_2 = I_{20}$.
 These turn out to be independent of external momentum, as can be seen by a simple shift of $\q'$.
 However, $I_{11}$ for example does depends on external momentum.
-We obtain to one loop order the self-energy corrections
-$$
-\begin{aligned}
+
+We obtain to one-loop order the self-energy corrections
+$$\begin{aligned}
+	% TODO: self energy diagram
+	\diagramPhiDressed \quad&=\quad
+		\diagramPhiSelfEnergyV \quad+\quad \diagramPhiSelfEnergyLL \\
 	\Sigma(\q, \omega) &= - 2 (2N + 4) \frac{u}{4!} I_{10} + 4 \lambda^2 I_{11}(\q, \omega),\\
+    \diagramUDressed \quad&=\quad \diagramUSelfEnergyLL \\
 	\Pi_{ij}(\q,\omega) &= 2N \lambda^2 I_{20} q_i q_j ,
-\end{aligned}
-$$
+\end{aligned}$$
 and the vertex corrections
-$$
-\begin{aligned}
+$$\begin{aligned}
 	\frac{u}{4!} &= \frac{u_0}{4!} - (4N + 32) \left(\frac{u_0}{4!}\right)^2 I_{20} + 24\lambda_0^2 \frac{u_0}{4!} I_{21} - 4 \lambda_0^{4} I_{22},\\
-	\lambda &= \lambda_0 - (4N + 8) \frac{u \lambda}{4!} I_{20} + 4\lambda^3 I_{21} ,
-\end{aligned}
-$$
-TODO: Calculation of $I_{11}$
-$$
-\begin{aligned}
+	\lambda &= \lambda_0 - (4N + 8) \frac{u \lambda}{4!} I_{20} + 4\lambda^3 I_{21} \;.
+\end{aligned}$$
+The next step is to calculate the loop integrals.
+Two of the integrals ($I_{10}$ and $I_{20}$) are already known from [@sec:example-phi4].
+Similar to the realization that $I_{20}$ can be written as an $r$-derivative of $I_{20}$,
+we can make our lives easier by writing $I_{21}$ as an $r$-derivative of $I_{11}$
+and $I_{22}$ as an $c_l$-derivative of $I_{21}$.
+In fact we only need to calculate one additional integral, which is
+$$\begin{aligned}
     I_{11}(\q, \omega) &= \frac{1}{\rho} \int \frac{d^3q'd\omega'}{(2\pi)^4} \;
             \frac{1}{(\omega - \omega')^2 + c^2(q - q')^2 + r}
-            \frac{q'^2}{\omega^2 + c_l^2 q^2} \;
-\end{aligned}
+            \frac{q'^2}{\omega^2 + c_l^2 q^2} \;.
+\end{aligned}$$
+We may solve this integral introducing a Feynman parameter, using
 $$
-We may solve this integral introducing a Feynman parameter
+	\frac{1}{AB} = \int_0^1 dx \frac{1}{xA + (1-x) B} \;.
 $$
-	\frac{1}{AB} = \int_0^1 dx \frac{1}{xA + (1-x) B}
-$$
-then completing the square and shifting $\omega' \to \omega' + (1-x)\omega$ we write
-$$
-\begin{aligned}
-    \int d\omega' \; &\frac{1}{(\omega - \omega')^2 + c^2(q - q')^2 + r} \; \frac{1}{\omega'^2 + c_s^2 q'^2} %\\
-        %&= \int_0^1 dx \int d\omega' \; \frac{1}{(x[\omega^2 + c_s^2 k^2] + (1-x)[(\Omega - \omega)^2 + c^2(q - k)^2 + r])^2} \\
-        = \int_0^1 dx \int d\omega' \; \frac{1}{(\omega'^2 + \Delta)^2} \\
-\end{aligned}
-$$
+The $\omega'$ integral may be simplified by completing the square in the denominator
+and shifting $\omega' \to \omega' + (1-x)\omega$
+$$\begin{aligned}
+    \int_{-\infty}^\infty &d\omega' \; \frac{1}{(\omega - \omega')^2 + c^2(\q - \q')^2 + r} \; \frac{1}{\omega'^2 + c_l^2 q'^2} \\
+        &= \int_{-\infty}^\infty d\omega' \int_0^1 dx \; \frac{1}{(x[\omega'^2 + c_l^2 q'^2] + (1-x)[(\omega - \omega')^2 + c^2(\q - \q')^2 + r])^2} \\
+        &= \int_{-\infty}^\infty d\omega' \int_0^1 dx \; \frac{1}{(\omega'^2 + \Delta)^2} \;, \\
+\end{aligned}$$
 where we have defined
 $$
     \Delta = x(1-x)\omega^2 + x c_l^2 q'^2 + (1-x)[c^2(q-q')^2 + r]
@@ -161,107 +164,93 @@ $$
 which is of course independent of $\omega'$.
 Now we can use
 $$
-    \int_{-\infty}^\infty d\omega' \; \frac{1}{(\omega'^2 + \Delta)^2} = \frac\pi2 \frac{1}{\Delta^\frac32}
+    \int_{-\infty}^\infty d\omega' \; \frac{1}{(\omega'^2 + \Delta)^2} = \frac\pi2 \frac{1}{\Delta^\frac32} \;.
 $$
-For the $q$ integral, we first substitute $q = k/\alpha(x)$,
-where $\alpha(x) = \sqrt{x c_s^2 + (1-x)c^2}$,
+For the $q'$ integral, we first substitute $q' = k/\alpha(x)$,
+where $\alpha(x) = \sqrt{x c_l^2 + (1-x)c^2}$,
 and obtain
-$$
-\begin{aligned}
+$$\begin{aligned}
     I_{11} = \frac{\pi}{2\rho} \int_0^1 dx \frac{1}{\alpha(x)^{d+2}}
-		\int d^dk \; \frac{k^2}{[k^2 - 2\beta(x)\k\cdot\q + \dots]^\frac32} \\
-\end{aligned}
-$$
+		\int d^dk \; \frac{k^2}{[k^2 - 2\beta(x)\k\cdot\q + (1-x)(x\omega^2 + c^2q^2+r)]^\frac32} \\
+\end{aligned}$$
 with $\beta(x) = (1-x) c^2/\alpha(x)$.
-We can again complete the square in the denominator and shift $\k \to \k + \beta\q$
-with
-$$
-    \Theta(\Omega, q, x)
-        = - \beta(x)^2 q^2 + (1-x)(x\Omega^2 + c^2q^2+r)
-$$
-We then shift the integration variable and use the fact that
-in the enumerator the $k\cdot q$ term makes the integrand an odd function in $k$,
-thus giving no contribution to the integral.
-$$
-\begin{aligned}
-	\int d^dk \; \frac{k^2}{[k^2 - 2\beta(x)\k\cdot\q + \dots]^\frac32}
-		&= \int d^dk \; \frac{k^2}{[(k-\beta(x)q)^2 + \Theta]^\frac32} \\
+Now we can again complete the square in the denominator
+and shift $\k \to \k + \beta\q$. 
+This creates a $\k\cdot\q$ term in the enumerator which is an odd function in $\k$,
+thus giving no contribution to the integral
+$$\begin{aligned}
+	\int d^dk \; \frac{k^2}{[(k-\beta(x)q)^2 + \Theta]^\frac32}
         &\overset{k\to k + \beta q}{=} \int d^dk \; \frac{(k+\beta(x)q)^2}{[k^2 + \Theta]^\frac32} \\
-        &\quad=\quad \int d^dk \; \frac{k^2 + \beta(x)^2q^2}{[k^2 + \Theta]^\frac32} \\
-        &\quad=\; S_d \int_0^\Lambda dk \; \frac{k^{d-1}(k^2 + \beta(x)^2q^2)}{[k^2 + \Theta]^\frac32} \;,
-\end{aligned}
+        &\quad=\quad \int d^dk \; \frac{k^2 + \beta(x)^2q^2}{[k^2 + \Theta]^\frac32} \;,
+\end{aligned}$$
+where we defined
 $$
-We have now two entirely doable integrals which are for $d=3$
+    \Theta = - \beta(x)^2 q^2 + (1-x)(x\Omega^2 + c^2q^2+r) \;.
 $$
-\begin{aligned}
-    \int_0^\Lambda dk \; \frac{k^2}{(k^2 + \Theta)^\frac32}
-        &= \asinh\left(\frac{\Lambda}{\sqrt{\Theta}}\right) - \frac{\Lambda}{\sqrt{\Theta + \Lambda^2}} \\
-        &\approx \log\left(\frac{2\Lambda}{\sqrt{\Theta}}\right) - 1
-\end{aligned}
-$$
+We now have two integrals with trivial angle dependence.
+Since we work in $d = 3$ spatial dimensions the angular integral thus resolves to $S_3 = 4\pi$
+and the radial integrals have the cutoff dependence
+$$\begin{aligned}
+    \int_0^{\alpha\Lambda} dk \; \frac{k^2}{(k^2 + \Theta)^\frac32}
+        &= \asinh\left(\frac{\alpha\Lambda}{\sqrt{\Theta}}\right)
+			- \frac{\alpha\Lambda}{\sqrt{\Theta + \alpha^2\Lambda^2}}
+        \approx \log\left(\frac{2\alpha\Lambda}{\sqrt{\Theta}}\right) - 1
+\end{aligned}$$
 and
-$$
-\begin{aligned}
-    \int_0^\Lambda dk \; \frac{k^4}{(k^2 + \Theta)^\frac32}
-        &= \frac32 \left(\Lambda \sqrt{\Theta + \Lambda^2} - \Theta \asinh\left(\frac{\Lambda}{\sqrt{\Theta}}\right)\right) \\
-        &\approx \frac32 \left(\Lambda^2 - \Theta \log\left(\frac{2\Lambda}{\sqrt{\Theta}}\right)\right)
-\end{aligned}
-$$
-Now we have to be careful with the cutoff.
-Since we scaled the integration variable with $\alpha$,
-we get our original momentum cutoff back by replacing $\Lambda \to \alpha\Lambda$,
-which is important since $\alpha$ is $x$ dependent.
+$$\begin{aligned}
+    \int_0^{\alpha\Lambda} dk \; \frac{k^4}{(k^2 + \Theta)^\frac32}
+        &= \frac32 \left(\alpha\Lambda \sqrt{\Theta + \alpha^2\Lambda^2} - \Theta \asinh\left(\frac{\alpha\Lambda}{\sqrt{\Theta}}\right)\right) \\
+        &\approx \frac32 \left(\alpha\Lambda^2 - \Theta \log\left(\frac{2\alpha\Lambda}{\sqrt{\Theta}}\right)\right)
+\end{aligned}$$
 So we end up with a rather complicated $x$-integral:
 $$
     I_{11} \sim \frac{K_d}{4\rho} \int_0^1 dx \; \frac{1}{\alpha^{5}}
         \left[\left( \beta^2 q^2 - \frac{3\Theta}{2}\right) \log\left(\frac{2\alpha\Lambda}{\sqrt\Theta}\right)
         + \frac32 \alpha^2 \Lambda^2\right]
 $$
-The last term is not divergent and can be ignored.
-The following integrals will be important
+We use the following integrals
 $$
-    \int_0^1 dx \; \frac{1}{\alpha^3} = \frac{2}{cc_s(c+c_s)}
-$$
-$$
-    \int_0^1 dx \; \frac{5 \beta - 3(1-x)c^2}{2\alpha^5} = \frac{2c}{3c_s(c+c_s)^3}
+    \int_0^1 dx \; \frac{1}{\alpha^3} = \frac{2}{cc_l(c+c_l)}
 $$
 $$
-    \int_0^1 dx \; \frac{(1-x)}{\alpha^5} = -\frac{2c + c_s}{c^3c_s(c+c_s)^3}
+    \int_0^1 dx \; \frac{5 \beta - 3(1-x)c^2}{2\alpha^5} = \frac{2c}{3c_l(c+c_l)^3}
 $$
 $$
-    \int_0^1 dx \; \frac{(1-x)x}{\alpha^5} = -\frac{2c}{c_s(c+c_s)^3}
+    \int_0^1 dx \; \frac{(1-x)}{\alpha^5} = -\frac{2c + c_l}{c^3c_l(c+c_l)^3}
 $$
-We finally arrived at
 $$
-\begin{aligned}
-    I_{11} \sim \frac{K_d}{4\rho} \bigg[& \frac{3}{cc_s(c+c_s)} \Lambda^2 \\
-        &- \left(\frac{2}{cc_s(c+c_s)^3}\Omega^2 - \frac{2}{3 c c_s (c+c_s)^3} c^2q^2 + \frac{2 c + c_s}{c^3 c_s (c+c_s)^2} r\right)\log(\Lambda)\bigg]
-\end{aligned}
+    \int_0^1 dx \; \frac{(1-x)x}{\alpha^5} = -\frac{2c}{c_l(c+c_l)^3}
 $$
-
-Extracting the cutoff dependence from the integrals, we obtain
+and finally arrive at
 $$\begin{aligned}
-	I_{10} &\simeq \frac{1}{8\pi^2 c^3} \left[c^2 \Lambda^2 - r \log \Lambda \right],\\
-	I_{20} &= -\frac{\partial I_{10}}{\partial r},\\
-	I_{11} &\simeq \frac{1}{8\pi^2\rho} \frac{1}{c^3 c_l (c + c_l)}
-		\left[c^2 \Lambda^2 - \frac{2c + c_l}{c + c_l} r \log \Lambda \right] \nonumber \\
-			&\qquad- \frac{1}{4 \pi^2 \rho} \frac{1}{c c_l(c+ c_l)^3} \left( \omega^2 - \frac{1}{3} c^2 q^2 \right)  \log \Lambda \\
-	I_{21} &= - \frac{\partial I_{11}}{\partial r} = \frac{1}{8\pi^2\rho} \frac{2c + c_l}{c^3 c_l (c + c_l)^2}, \\
-	I_{22} &= - \frac{1}{\rho} \frac{\partial I_{21}}{\partial c_l^2} = \frac{1}{8\pi^2\rho^2} \frac{c^2 + 3 c c_l + c_l}{c^3 c_l^3 (c + c_l)^2}.
+    I_{11} \sim \frac{K_d}{4\rho} \bigg[& \frac{3}{cc_l(c+c_l)} \Lambda^2 \\
+        &- \left(\frac{2}{cc_l(c+c_l)^3}\Omega^2 - \frac{2}{3 c c_l (c+c_l)^3} c^2q^2 + \frac{2 c + c_l}{c^3 c_l (c+c_l)^2} r\right)\log(\Lambda)\bigg]
 \end{aligned}$$
-After integrating out a momentum shell $q \in [\Lambda/b,\Lambda]$ with $b > 1$ and $\log b \ll 1$
-we rescale wavevectors and frequencies according to
+As discussed before we can extract the cutoff dependence of the remaining integrals by derivative of $I_{11}$
+$$\begin{aligned}
+	I_{10} &\simeq \frac{1}{8\pi^2 c^3} \left[c^2 \Lambda^2 - r \log\Lambda \right], \\
+	I_{20} &= -\frac{\partial I_{10}}{\partial r} \simeq \frac{1}{8\pi^2 c^3} \log\Lambda, \\
+	I_{11} &\simeq \frac{1}{8\pi^2\rho} \frac{1}{c^3 c_l (c + c_l)}
+		\left[c^2 \Lambda^2 - \frac{2c + c_l}{c + c_l} r \log\Lambda \right] \nonumber \\
+			&\qquad- \frac{1}{4 \pi^2 \rho} \frac{1}{c c_l(c+ c_l)^3} \left( \omega^2 - \frac{1}{3} c^2 q^2 \right)  \log\Lambda \\
+	I_{21} &= - \frac{\partial I_{11}}{\partial r} \simeq \frac{1}{8\pi^2\rho} \frac{2c + c_l}{c^3 c_l (c + c_l)^2} \log\Lambda, \\
+	I_{22} &= - \frac{1}{\rho} \frac{\partial I_{21}}{\partial c_l^2} \simeq \frac{1}{8\pi^2\rho^2} \frac{c^2 + 3 c c_l + c_l}{c^3 c_l^3 (c + c_l)^2} \log\Lambda \;.
+\end{aligned}$$
+These results can be used to integrate out a momentum shell $q \in [\Lambda/b,\Lambda]$
+with $b > 1$ and $\ell = \log b \ll 1$.
+We then rescale wavevectors and frequencies according to
 $$
-	\q = \q'/b, \quad \omega = \omega'/ b^z,
+	\q = \q'/b, \quad \omega = \omega'/ b^z\;.
 $$
-where we find it convenient to rescale frequencies with an arbitrary dynamical exponent $z$.
-In addition, the fields are rescaled,
+For now we leave dynamical exponent $z$ arbitrary,
+keeping in the back of our heads that physically it will have the value $z = 1$.
+The fields scale like
 $$\begin{aligned}
 	\phi(\q,\omega) &= \sqrt{Z_\phi} b^{\frac{d + 3 z}{2}} \phi'(\q',\omega'),\\
 	\u(\q,\omega) &= \sqrt{Z_u} b^{\frac{d + 3 z}{2}} \u'(\q',\omega'),
 \end{aligned}$$
-where $Z_\phi$ and $Z_u$ are wavefunction renormalizations.
-Finally, the parameters are rescaled according to
+where we introduced two wavefunction renormalizations, $Z_\phi$ and $Z_u$.
+Finally, the parameters of the action are rescaled according to
 $$\begin{aligned}
 	c^2 & = c'^2/(Z_\phi b^{(2 z -2)}),\quad
 	c_l^2 = c'^2_l/(Z_u b^{(2 z -2)}),\nonumber\\

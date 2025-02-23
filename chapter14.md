@@ -40,7 +40,7 @@ $$
     \int_{\hat{n}} n_in_jn_kn_l &= \frac{S_d}{d(d+2)} (\delta_{ij}\delta_{kl} + \delta_{ik}\delta_{jl} + \delta_{il}\delta_{jk})
 \end{aligned}
 $$
-we can calculate the one loop self energy correction
+we can calculate the one-loop self energy correction
 $$
     \diagramPhiSelfEnergyV
         \quad=\quad \diagramPhiSelfEnergyVTadpole
