@@ -3,7 +3,10 @@
 
 # Classical criticality on compressible lattices: A historical review {#sec:classical-criticality-review}
 
-This chapter is concerned with the different stages of development of the theory of classical criticality on a compressible lattice,
+TODO: talk about linear vs. quadratic coupling
+
+This chapter is concerned with the different stages of development
+of the theory of classical criticality on a compressible lattice,
 at least as far as we can learn something from it in pursuit of our later goal of describing the corresponding case for quantum phase transitions.
 We will at first approach the subject from the most general and generic considerations
 about the thermodynamics of phase transitions coupling to elastic degrees of freedom,
@@ -19,7 +22,7 @@ Later in @sec:larkin-pikin-quantum-breakdown we also discuss why this approach f
 Finally, in @sec:rg-anisotropic we discuss the renormalization group analysis done by Bergman and Halperin [@BergmanHalperin1976],
 which allows to treat both constant pressure and constant volume in one theory
 and will be used as a blueprint for the RG analysis of quantum criticality
-in [@sec:quantum-criticality-on-a-compressible-lattice].
+in @sec:quantum-criticality-on-a-compressible-lattice.
 Additionally, the Bergman-Halperin approach has a relatively simple way of incorporating lattice anisotropy into the classical theory.
 Even though it was not always realized at the time,
 all these different approaches give essentially the same result,

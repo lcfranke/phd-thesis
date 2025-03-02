@@ -1,12 +1,27 @@
 # Quantum criticality in the presence of dipolar interaction
 
-* towards the above mentioned extension to ferroelectric quantum criticality
-* we will find out that introducing long range interactions changes the universality class 
-    * Khmel'nitskii-Shneerson universality class
+In previous chapters we have seen how a $O(N)$ model behaves under perturbations with different kinds of couplings,
+such as a cubic anisotropy of the self-interaction and of course the coupling to an elastic medium.
+However, the $O(N)$ model is limited in its applicability, even to highly symmetric systems,
+by the fact that is only includes short range interactions.
+It is relevant for example in the case of an antiferromagnetric transition,
+where there is no net dipole moment after sufficient coarse-graining,
+but in the case of ferromagnets or ferroelectrics long range dipolar interaction has a significant
+effect on the critical behaviour, as we will see over the course of this chapter,
 
-\def\u{\tilde{u}}
+The inclusion of dipolar interaction is laying the ground work for describing ferroelectric quantum criticality,
+which will be the topic of [@sec:ferroelectric-qc].
+This chapter covers the work of Khmel'nitskii and Shneerson [@TODO]
+who first did this calculation for an $O(3)$ model in $3+1$ dimensions.
+They show that dipolar interaction changes the universality class
+from Wilson-Fisher to what we will refer to as Khmel'nitskii-Shneerson (KS) universality class.
+The critical behaviour of this model will be the topic of [@sec:phi4-transversal].
 
-## $\phi^4$-theory with only transversal modes
+The inclusion of dipolar interactions also shines a new light on the role of cubic anisotropy.
+In [@sec:cubic-anisotropy-dipolar] we show that anisotropy becomes relevant, indicating an instability.
+
+
+## $\phi^4$-theory with only transversal modes {#sec:phi4-transversal}
 In systems were $N = d$ there can be dipole-dipole interaction, resulting in another contribution to the action
 $$
     \mathcal{S}_\mathrm{dipolar} = s \int_q \frac{(q\cdot\phi)^2}{q^2}
@@ -102,7 +117,7 @@ $$
     r \propto b^{-2} (-\log b)^{-\frac{25}{51}}
 $$
 
-## Relevance of cubic anisotropy in the presence of dipolar interaction
+## Relevance of cubic anisotropy in the presence of dipolar interaction {#sec:cubic-anisotropy-dipolar}
 
 * shown by Khmel'nitskii&Shneerson 1973
 
