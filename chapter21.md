@@ -1,22 +1,19 @@
-\part{Chiral Magnetoelasticity and Surface Twists}
+\part{Chiral Magnetoelasticity}
 
-# Chiral magnets in the micromagnetic framework
+# Chiral magnets and elastic coupling in the micromagnetic framework
 
-# Magnetoelastic couplings in the micromagnetic framework
-TODO: title
+## The minimal micromagnetic model
 
-# Magnetoelastic states
 
-## Chiral magnetostriction in the polarized state
+## Magnetoelastic coupling
+Cite [@Callen_1965] for magnetostriction
+Cite [@Kitchaev_2018] for DMI type symmetry analysis
+
+### Classifictation of magnetoelastic couplings
+
+magnetorotation at surface [@Maekawa_1976]
+
+### Chiral magnetostriction in the polarized state
+
 
 ## Helix orientation in magnetoelastic potential
-
-# Chiral surface twists
-
-## Surface twist in the field polarized/conical/helical state
-
-## Skyrmion surface twist
-
-## Effect of magnetostatics on surface twists
-
-## Effect of magnetoelastic coupling on surface twists
