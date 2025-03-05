@@ -11,7 +11,7 @@ effect on the critical behaviour, as we will see over the course of this chapter
 
 The inclusion of dipolar interaction is laying the ground work for describing ferroelectric quantum criticality,
 which will be the topic of [@sec:ferroelectric-qc].
-This chapter covers the work of Khmel'nitskii and Shneerson [@TODO]
+This chapter covers the work of Khmel'nitskii and Shneerson [@KhmelnitskiiShneerson1973]
 who first did this calculation for an $O(3)$ model in $3+1$ dimensions.
 They show that dipolar interaction changes the universality class
 from Wilson-Fisher to what we will refer to as Khmel'nitskii-Shneerson (KS) universality class.

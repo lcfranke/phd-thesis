@@ -1,6 +1,6 @@
 # Quantum criticality on a compressible lattice
 
-After developing a thourgh understanding of how a classical phase transition changes trough lattice coupling,
+After developing a thorough understanding of how a classical phase transition changes trough lattice coupling,
 we can turn our attention to the quantum phase transition and ask if the story will bi similar.
 An obvious question is if at a quantum critical point the critical exponents are eventually Fisher-renormalized.
 In will turn out that this is not the case and we should not necessarily expect Fisher-renormalization,
@@ -16,10 +16,12 @@ This must necessarily be the case since elastic medium makes this effectively an
 
 The breaking of a symmetry, such as Lorentz invariance, is often associated with a change in universality class.
 We therefore expect a significant change in critical behavior, provided that the elastic coupling is relevant.
-The Larkin-Pikin criterion for non-perturbative elastic coupling has a strait-forward generalization to quantum criticality
+The Larkin-Pikin criterion for non-perturbative elastic coupling has a strait-forward generalization to quantum criticality.
+If specific heat exponent of the quantum transition
 $$
-	\alpha_q = 2 - \nu_q d_\mathrm{eff} = 2 - \nu_q (d+z) \;.
-$$
+	\alpha_q = 2 - \nu_q d_\mathrm{eff} = 2 - \nu_q (d+z) \;,
+$$ {#eq:quantum-criterion}
+is positive, then non-perturbative elastic coupling is expected.
 
 TODO: talk about linear vs. quadratic coupling again, cite works on linear coupling/critical elasticity
 
@@ -28,9 +30,11 @@ TODO: talk about linear vs. quadratic coupling again, cite works on linear coupl
 * motivate approach from classical criticality
     - Bergman-Halperin approach is most transparent and most general (no need to chose boundary conditions)
 
+TODO: change $c_L$ to $c_l$ in figures
+
 ## Breakdown of the Larkin-Pikin procedure at quantum criticality {#sec:larkin-pikin-quantum-breakdown}
 
-TODO: quantum annealed criticality?
+TODO: quantum annealed criticality? [@Chandra2020]
 
 In analogy to the Larkin-Pikin action, just adding the imaginary time derivatives
 $$\begin{aligned}
@@ -131,7 +135,7 @@ $$\begin{aligned}
 		&= \int_{q',\omega} \left(\frac{1}{(\omega-\omega')^2 + c^2(\q-\q')^2 + r}\right)^m
 			\left(\frac1\rho \frac{q'^2}{\omega'^2 + c_l^2q'^2}\right)^n
 \end{aligned}$$
-such that the integrals from [@sec:] are $I_1 = I_{10}$ and $I_2 = I_{20}$.
+such that the integrals from [@sec:example-phi4] are $I_1 = I_{10}$ and $I_2 = I_{20}$.
 These turn out to be independent of external momentum, as can be seen by a simple shift of $\q'$.
 However, $I_{11}$ for example does depends on external momentum.
 
@@ -311,7 +315,7 @@ $$\begin{aligned}
 \end{aligned}$$
 The elastic coupling $\lambda$ explicitly breaks Lorentz invariance causing the flow of $c$.
 This can be also interpreted as a correction to the dynamical exponent $z$.
-If we demand that $z$ always takes the value that makes [@eq:] vanish,
+If we demand that $z$ always takes the value that makes $dc^2/d\ell$ vanish,
 we can derive an RG flow equation for $z$.
 The bare value would of cause be unity, but with a correction of order $\lambda^2$.
 This would be equivalent to changing the RG condition to preserving the $c^2q^2$ term in the action.
@@ -336,7 +340,7 @@ $$\begin{aligned}
 		&= \epsilon \tilde{\lambda}^2
         - 2(N+2) \tilde{u} \tilde{\lambda}^2
 		+ \left(N + 4 - \frac{4}{(1+\vr)^2}\right) \tilde{\lambda}^4,
-\end{aligned}$$
+\end{aligned}$$ {#eq:rg-flow-dimensionless}
 where we have set $d = 3-\epsilon$.
 Remarkably, the so far arbitrary dynamical exponent $z$ drops out of the equations with the above choice of variables.
 This is remarkable, because this means that these equations are independent
@@ -361,7 +365,7 @@ the equations reduce to the RG equations of the $\phi^4$-theory already known fr
 with an unstable Gaussian (G) and a stable Wilson-Fisher (WF) fixed point.
 We may then ask, if the $\tilde{\lambda}^2 = 0$ line is stable or unstable
 with respect to an infinitesimal elastic coupling $\tilde{\lambda}$.
-This can be checked by calculating its scaling dimension around $\tilde{\lambda}^2 = 0$ from [@eq:TODO],
+This can be checked by calculating its scaling dimension around $\tilde{\lambda}^2 = 0$ from [@eq:rg-flow-dimensionless],
 $$
 	\frac{d\log \tilde{\lambda}^2}{d\ell}\Big|_{\tilde{\lambda} = 0}
 		= \frac{1}{\tilde{\lambda}^2} \frac{d\tilde{\lambda}^2}{d\ell}\Big|_{\tilde{\lambda} = 0}
@@ -369,7 +373,7 @@ $$
 $$
 The elastic coupling is marginally relevant (positive scaling dimension of order $\epsilon$)
 with respect to both G and WF, if the right-hand side is larger than zero.
-This coincides with the criterion given in [@eq:TODO], $\alpha_q = 2-\nu (d+z) > 0$.
+This coincides with the criterion given in [@eq:quantum-criterion], $\alpha_q > 0$.
 At $\tilde{\lambda}^2 = 0$ the correlation length exponent reads
 $$
 	1/\nu = \frac{d\log r}{d\ell}|_{\tilde{\lambda} = 0}  = 2 -\frac{N+2}{2\pi^2} \tilde{u}
@@ -384,19 +388,18 @@ relevant for $N < 4$.
 
 For finite elastic coupling $\tilde{\lambda} \neq 0$ we fist consider the flow of the velocity ratio $\vr$.
 Physically, its bare value $\vr_0$ should always be positive.
-Then for $N \geq 1$ the right hand side of [@eq:TODO] is always negative
-and the flow of $\vr$ is towards smaller values, only stopping for $\vr = 0$.
+Then for $N \geq 1$ the RG flow of $\vr$ [@eq:rg-flow-dimensionless] is always negative, only stopping for $\vr = 0$.
 It follows that $c_l$ decreases faster than $c$ under RG.
 
 Interestingly, if we allow for a moment for $N$ to be something else than a positive integer
-[@eq:TODO] has a fixed point at a finite $\vr$ if $N \leq \frac{64}{81} \approx 0.79$.
+[@eq:rg-flow-dimensionless] has a fixed point at a finite $\vr$ if $N \leq \frac{64}{81} \approx 0.79$.
 This is significant in that the absence of a fixed point where both $\vr$ and $\lambda$ remain finite
-seems to be in a sense incidental.
+seems to be in some sense incidental.
 There is no obvious reason why in a theory that has analogs to the velocities $c$ and $c_l$,
 but with slightly different combinatorics or differently formed integrals,
 there should not be an number of non-trivial fixed points.
-However, in the case of the $O(N)$ model as well as in the theory considered in [@sec:ferroelectric-qc],
-which includes long range dipolar interactions, only the trivial fixed point exists.
+However, in the case of the $O(N)$ model<!-- as well as in the theory considered in [@sec:ferroelectric-qc],
+which includes long range dipolar interactions,--> only the trivial fixed point exists.
 
 We conclude that a true fixed point at finite elastic coupling can only exist in the limit $\vr \to 0$.
 Formally, the RG flow equations have two additional solutions
@@ -527,7 +530,8 @@ the large $\ell$ limit.](figures/qccl_figures/rg_numerics_at_crit_dim.pdf){#fig:
 
 At the upper critical dimension $d=3$ both couplings $\tilde{u}$ and $\tilde{\lambda}^2$ are marginal
 and the couplings flows only logarithmically.
-In general, the solution of the three coupled equations [@eq:] is involved but it simplifies in the limit of small $\vr$.
+In general, the solution of the three coupled equations [@eq:rg-flow-dimensionless] is only numerically feasible,
+but it simplifies in the limit of small $\vr$.
 The flow within the $(\tilde{u}, \tilde{\lambda}^2)$ plane is then asymptotically decribed by
 $$\begin{aligned}
     \frac{d\tilde{u}}{d\ell} &\approx -\frac{(N+8) }{2\pi^2} \tilde{u}^2, \\
@@ -580,145 +584,137 @@ in
 
 ## Microscopic and macroscopic instability of the crystal lattice {#sec:CrystalStability}
 
-TODO: rewrite
+So far we have discussed the RG flow of the microscopic fluctuations
+of both order parameter field $\phi$ and the displacement field $u$.
+However, we still need to connect this to the macroscopic, observable, critical behaviour of the system.
 
-The RG flow discussed in the last section characterizes the microscopic
-fluctuations of the $\phi$ field as well as the longitudinal
-acoustic phonons within the bulk of the system. When the flow of the
-dimensionless elastic coupling is towards strong coupling,
-$\tilde{\lambda}^2 \to \infty$, we found that the the longitudinal phonon velocity,
-$c_l$, vanishes at a *finite* RG scale, see for example
-Fig. [6](#fig:numerical_example){reference-type="ref"
-reference="fig:numerical_example"}(b) and
-Fig. [9](#fig:10){reference-type="ref" reference="fig:10"}(c). This
-signals a microscopic elastic instability within the bulk of the
-crystal. Such an instability will generically trigger a first-order
-isostructural transition irrespective of the boundary conditions.
+From the previous section we know that,
+depending on the flavor number $N$ and the initial values of the parameters,
+the flow can be either towards strong coupling $\tilde{\lambda}^2 \to \infty$,
+towards weak coupling $\tilde{\lambda}^2 \to 0$ or, as an edge case,
+if the coupling is exactly on the separatrix shown in [@fig:rg_flow_below_crit_dim_pos_alpha],
+towards a finite fixed point value of $\tilde{\lambda}^2$.
 
-If the RG flow of $\tilde{\lambda}^2$ is either towards weak coupling $\tilde{\lambda}^2 \to 0$
-or towards the fixed point values of G$^*$ or WF$^*$, the longitudinal
-phonon velocity $c_l$, respectively, remains finite at all scales, see
-Fig. [6](#fig:numerical_example){reference-type="ref"
-reference="fig:numerical_example"}(c) and
-Fig. [9](#fig:10){reference-type="ref" reference="fig:10"}(e), or it
-vanishes only asymptotically for $\ell \to \infty$, see
-Fig. [7](#fig:regimes){reference-type="ref" reference="fig:regimes"} and
-Fig. [9](#fig:10){reference-type="ref" reference="fig:10"}(d). This
-implies that at any finite RG scale $\ell$ the microscopic phonon
-degrees of freedom are stable. However, does the crystal in this case
-also remains stable macroscopically?
+If $\alpha \leq 0$ and $\tilde{\lambda}_0^2 \neq 0$
+or $\alpha > 0$ the initial value $\tilde{\lambda}_0^2$ is sufficiently large,
+the dimensionless elastic coupling $\tilde{\lambda}^2$ diverges.
+This does not (necessarily) mean that the dimensionful elastic coupling $\lambda$ becomes large,
+but rather that the longitudinal sound velocity $c_l$ becomes small,
+as can be seen by example in [@fig:numerical_example] panel (b).
+In other words, in an absolute sense the interaction between lattice degrees of freedom does not become stronger,
+but the lattice becomes softer, and therefore responds more strongly to the forces exerted on it.
+At a finite RG scale $c_l$ vanishes, indicating a microscopic instability.
+The bulk crystal becomes unstable against longitudinal fluctuations,
+which results in an isostructural transition.
+Such a transition is generically first order,
+associated with a change in the lattice constant,
+and consequently with a jump in volume.
+<!--TODO: citation? on isostructural transitions-->
 
-The macroscopic elastic stability of a crystal is generally determined
-by the elastic moduli, which are required to be positive. If the bulk
-modulus $K$ vanishes for free boundary conditions, i.e., at constant
-hydrostatic pressure $P$, the crystal becomes unstable. This
-isostructural instability generically results in a first-order
-transition because the Landau potential for the bulk strain possesses a
-cubic term. For vanishing $K$ and isotropic elasticity, however, the
-crystal might still be stabilized by pinned boundary conditions as
-specified by Bergmann and Halperin [@BergmanHalperin1976].
+If $\alpha > 0$, there is a region in parameter space, from where the flow is to weak coupling $\tilde{\lambda}^2 \to 0$.
+In this case sound velocity is still renormalized, but tends to a finite value,
+see [@fig:numerical_example] panel (c).
+There is no microscopic instability since all phonon velocities remain finite.
 
-For isotropic elasticity, the longitudinal and transversal sound
-velocity, see
-Eq. [\[PhononPropagator\]](#PhononPropagator){reference-type="eqref"
-reference="PhononPropagator"}, are given in terms of the bulk and shear
-moduli by $$\begin{aligned}
- \label{PhononVelocities}
-c^2_l = \frac{1}{\rho} \left(K + \frac{4}{3}\mu\right), \quad
-c^2_T = \frac{1}{\rho} \mu.
-\end{aligned}$$ Importantly, at a macroscopic instability where the bulk
-modulus $K$ vanishes and eventually turns negative both phonon
-velocities remain finite. As a result, the isostructural transition of a
-crystal is a genuine mean field transition without critical phonon
-fluctuations[@Cowley1976]. As the transversal phonon modes do not couple
-to the $\phi$ critical degrees of freedom, $c_T$ is invariant under
-RG transformation and so is the shear modulus $\mu$. The RG flow of the
-bulk modulus $K$ is therefore determined by the one of the longitudinal
-velocity $$\begin{aligned}
-K(\ell) = \rho \left(c_l^2(\ell) - \frac{3}{4} c_T^2 \right).
-\end{aligned}$$ Note, in particular, that this holds because we obtained
-at one-loop order $Z_u = 1$ for the wave function renormalization of the
-phonons. As $c_l$ decreases under RG the bulk modulus vanishes at an RG
-scale $\ell^*$ where $c_l^2(\ell^*) = \frac{3}{4} c_T^2$. Due to the
-finite shear modulus, the macroscopic elastic instability of the
-crystal, in general, preempts the microscopic instability.
+In the edge case of flow towards the fixed points G$^*$ or WF$^*$, see [@fig:regimes],
+the value that $c_l$ tends to is $0$.
+However, at any finite RG scale the value bulk system remains asymptotically stable.
+The situation is then analogous to classical theory by [@BergmanHalperin1976] [@sec:rg-anisotropic] in the $\alpha > 0$ case,
+in that the dimensionless coupling approaches a finite fixed point value,
+while the phonon velocity asymptotically vanishes.
+
+The microscopic stability, is however not the same as macroscopic stability.
+Even though in a truly infinite system all modes are stable at finite sound velocity,
+in reality crystal are finite and have collective modes at a scale of the crystal size
+that are not captured by the usual phonon picture.
+The exact nature of these modes depends on geometry and other non-universal factors,
+but in general one finds that some of these modes become unstable when one of the moduli vanishes.
+<!--TODO: citation needed-->
+Therefore the macroscopic stability of the crystal is not determined by the sound velocities,
+but by the elastic moduli, in the isotropic case only $K$ and $\mu$.
+They are connected to the microscopic velocities via [@eq:isotropic-sound-velocities].
+Since the transversal phonons do not couple to the order parameter field,
+the transversal sound velocity is not renormalized,
+neither is the shear modulus.
+Solving for $K$ yields
+$$\begin{aligned}
+	K(\ell) = \rho \left(c_l^2(\ell) - \frac43 c_t^2 \right).
+\end{aligned}$$
+The condition for macroscopic stability is that $K$ must be positive,
+but $K$ vanishes once $c_l^2$ reaches the threshold value $\frac{4\mu}{3\rho}$.
+
+The consequence of a vanishing bulk modulus depends on boundary conditions.
+In the case of free boundary conditions, where the surface elements are allowed to adjust to applied forces,
+the crystal becomes macroscopically unstable.
+This would, analogous to the microscopic instability, trigger a first order isostructural transition.
+
+* because the Landau potential for the bulk strain possesses a cubic term.
+
+On the other extreme we may apply pinned boundary conditions,
+holding every surface element at a fixed position,
+such as suggested in [@BergmanHalperin1976] for the classical equivalent.
+The pinned boundary stabilizes the crystal against the macroscopic instability.
+In this case we expect the critical behaviour to play out as described above for the microscopic degrees of freedom,
+but contrary to the classical phase transition, where one would expect Fisher-renormalized exponent,
+as the system approaches criticality and the sound velocity asymptotically vanishes, if $\alpha > 0$,
+in the quantum phase transition we expect a microscopic instability occur before the critical point is reached,
+even if the system is perfectly isotropic and macroscopically stabilized.
+In the case $\alpha < 0$, however, avoiding the macroscopic instability
+would allow the observation of a renormalized dynamical exponent for the phonons,
+if the initial values of the couplings happen to be close to the separatrix that flows towards G$^*$ or WF$^*$.
+The sound velocity has in this case a power law dependence on the corelation length
+$$
+	c_l \sim e^{-\delta z\,\ell} \sim \xi^{-\delta z}
+$$ {#eq:phonon-velocity-power-law}
+where $z_u = 1 + \delta z$ is listed in [@tbl:qccl-fixed-points].
+
+One might ask now, if pinning every single point on the surface is truly necessary,
+to avoid the $K = 0$ instability, since this is more of a thought experiment than an actual one.
+The answer to this question turns out to be complicated enough to declare it out of scope of this work.
+TODO: think about this paragraph
+
+
+At a macroscopic instability where the bulk
+modulus $K$ vanishes and eventually turns negative both phonon velocities remain finite.
+As a result, the isostructural transition of a crystal is a genuine mean field transition
+without critical phonon fluctuations[@Cowley1976].
+TODO: we know now that this is more complicated
+
+
+The above analysis is of course for the somewhat fictitious case,
+where we step an $\epsilon$ away from the critical dimension.
+The case $\epsilon = 0$ is however quite similar, except that here the corrections are logarithmic.
+For $N < 4$ the flow is towards strong coupling with logarithmically diverging $\tilde{\lambda}^2$.
+
+For $N > 4$ it again depends on the initial conditions
+and the flow is only towards strong coupling for sufficiently large values of $\tilde{\lambda}^2$.
+On the separatrix in [@fig:rg_flow_N_above_4_at_critical_dimension] the elastic coupling now logarithmically vanishes according to
+$$
+	\tilde{\lambda}^2(\ell) \approx \frac{2\pi^2(N-4)}{N(N+8)} \frac{1}{\ell}.
+$$
+Together with the RG equation for the phonon velocity [@eq:rg-flow-dimensionless] as $\epsilon = 0$
+we conclude that the sound velocity also vanishes logarithmically
+$$
+	c_l \sim \left[\log \frac{\xi}{\xi_0}\right]^{- \frac{N-4}{2(N+8)}}
+$$
+as a function of $\xi = \xi_0 e^\ell$, provided $N > 4$.
 
 ![Diagram with a closed loop of the $\phi$ propagator (solid line)
 that generates an internal hydrostatic
 pressure.](figures/qccl_figures/diagrams_ballon.pdf){#fig:ballon width=10%}
 
-When the dimensionless elastic coupling $\tilde{\lambda}^2$ flows to strong
-coupling, there exists always a finite scale $\ell^*$ where
-$K(\ell^*) = 0$ and the crystal becomes macroscopically unstable at
-constant $P$ before the microscopic instability develops. However, such
-a macroscopic instability can also exist even when the flow of $\tilde{\lambda}^2$
-is towards weak coupling. In this case, $c_l$ decreases during the RG
-flow as long as $\tilde{\lambda}^2$ is finite but $c_l$ eventually saturates at a
-finite value, see Fig. [6](#fig:numerical_example){reference-type="ref"
-reference="fig:numerical_example"}(c) and
-Fig. [9](#fig:10){reference-type="ref" reference="fig:10"}(e). If this
-saturation value implies a negative bulk modulus $K(\ell) < 0$, there
-exist even in such a case a critical RG scale $\ell^*$ where the
-macroscopic instability develops. We conclude that a macroscopic elastic
-instability can occur even when the microscopic elastic degrees of
-freedom remain non-critical and the flow of $\tilde{\lambda}^2$ is towards weak
-coupling.
+The $\phi$ degrees of freedom also generate an internal hydrostatic pressure on the bulk strain.
+This pressure is proportional to the closed loop of the $\phi$ propagator, see [@fig:ballon].
+The response of the system also depends on the boundary conditions.
+For pinned boundary conditions, this internal pressure is compensated
+by the external forces imposing the boundary conditions.
 
-A special situation arises when the elastic coupling flows towards
-either the G$^*$ or WF$^*$ fixed points. In this case, the longitudinal
-phonon velocity $c_l(\ell) \sim e^{-\delta z\, \ell}$ vanishes as a
-function of increasing correlation length $\xi = \xi_0 e^\ell$ with a
-power law $$\begin{aligned}
- \label{PhononVelocityPowerLaw}
-c_l &\sim \xi^{-\delta z}
-\end{aligned}$$ with $\delta z = z_{\mathrm{phonon}} - 1 > 0$ where
-$z_{\mathrm{phonon}}$ is listed in Table
-[\[tbl:fixedpt\]](#tbl:fixedpt){reference-type="ref"
-reference="tbl:fixedpt"}. In this case, a critical RG scale $\ell^*$
-also exist where the bulk modulus vanishes. For free boundary conditions
-at constant hydrostatic pressure $P$, the vanishing of the bulk modulus
-will trigger a first-order transition thus preempting the flow towards
-the non-trivial fixed points, G$^*$ or WF$^*$. However, for pinned
-boundary conditions the first-order transition might be avoided such
-that the asymptotic properties of the new fixed points become
-accessible.
+TODO: understand expansivity and role of ballon term
 
-At the upper critical dimension $d=3$, the flow is always towards strong
-coupling for $N \leq 4$. For $N>4$ it depends on the initial conditions,
-and the flow is only towards strong coupling for sufficiently large
-values of $\tilde{\lambda}^2$. The weak coupling flow on the separatrix is governed
-by the asymptotic behavior, see
-Eq. [\[Flowd3\]](#Flowd3){reference-type="eqref" reference="Flowd3"},
-$$\begin{aligned}
-\tilde{\lambda}^2(\ell) &\approx  \frac{2\pi^2(N-4)}{N(N+8)} \frac{1}{\ell}.
-\end{aligned}$$ Plugging this into the RG equation for the phonon
-velocity Eq. [\[eq:RG_eqn_csr\]](#eq:RG_eqn_csr){reference-type="eqref"
-reference="eq:RG_eqn_csr"}, we obtain $$\begin{aligned}
-c_l \sim \left[\log (\xi/\xi_0)\right]^{- \frac{N-4}{2(N+8)}},
-\end{aligned}$$ as a function of $\xi = \xi_0 e^\ell$. On the separatrix
-the phonon velocity thus vanishes logarithmically reminiscent of the
-behavior in
-Eq. [\[PhononVelocityPowerLaw\]](#PhononVelocityPowerLaw){reference-type="eqref"
-reference="PhononVelocityPowerLaw"}, see
-Fig. [9](#fig:10){reference-type="ref" reference="fig:10"}. Below the
-separatrix the flow of $c_l$ is found to saturate at a finite value.
-Whether an elastic first-order transition develops for the weak coupling
-flow again depends on the value of the shear modulus and the boundary
-conditions.
-
-The $\phi$ degrees of freedom also generate an internal hydrostatic
-pressure on the bulk strain. This pressure is proportional to the closed
-loop of the $\phi$ propagator, see
-Fig. [10](#fig:ballon){reference-type="ref" reference="fig:ballon"}. The
-response of the system also depends on the boundary conditions. For
-pinned boundary conditions, this internal pressure is compensated by the
-external forces imposing the boundary conditions. For free boundary
-conditions at constant $P$, the macroscopic bulk strain $E$ will respond
-to the internal pressure. In this manner, the critical $\phi$
-degrees of freedom cause a non-analytic dependence of the expansivity
-$E(r,T)$ on the tuning parameter $r$ and the temperature $T$. This
-results in a bulk thermal expansion $\partial_T E$ with characteristic
-quantum critical signatures [@Zhu2003; @Garst2005]. However, if the bulk
-modulus becomes small and the system is close to the isostructural
-instability Hooke's law will break down and the elastic response will be
-non-linear.
+For free boundary conditions at constant $P$,
+the macroscopic bulk strain $E$ will respond to the internal pressure.
+In this manner, the critical $\phi$ degrees of freedom cause a non-analytic dependence
+of the expansivity $E(r)$ on the tuning parameter $r$.
+This results in a bulk thermal expansion $\partial_r E$ with characteristic quantum critical signatures [@Zhu2003; @Garst2005].
+However, if the bulk modulus becomes small and the system is close to the isostructural instability,
+Hooke's law will break down and the elastic response will be non-linear.

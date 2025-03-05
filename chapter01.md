@@ -392,7 +392,7 @@ $$
 	c_l &= \sqrt{\frac{K + (2 - \frac2d) \mu}{\rho}} \\
 	c_t &= \sqrt{\frac{\mu}{\rho}}
 \end{aligned}
-$$
+$$ {#eq:isotropic-sound-velocities}
 It is important to note that the eigenvalue equation for the phonon does not tell the whole story,
 as it is only valid at finite $q$.
 The macroscopic strain $E$ represents the $q = 0$ mode and follows a very different eigenvalue equation
