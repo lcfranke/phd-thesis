@@ -317,12 +317,14 @@ For example, calculating $\eta$ from the RG equation for $Z_\phi$ and $\nu$ from
 ## The momentum shell RG procedure
 
 ---
+
 TODO: completely rewrite/merge with previous section
 
 The $Z$-factor contributes to the RG equations via
 $$
     Z_\phi \to 1 + \frac{dZ_\phi}{d\ell}\ell + \mathcal{O}(\ell^2)
 $$
+
 ---
 
 As the system approaches criticality,
