@@ -257,7 +257,7 @@ The corresponding stiffness tensor is of the form
 $$
     C_{ijkl} = \left(K - \frac2d\, \mu\right) \delta_{ij} \delta_{kl}
         + \mu (\delta_{ik} \delta_{jl} + \delta_{jk} \delta_{il}) \;.
-$$
+$$ {#eq:isotropic-stiffness-tensor}
 Even in the presence of anisotropy the Bulk modulus can be defined as
 $$
 	K = \frac{1}{d^2} C_{iijj} \;.

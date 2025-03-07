@@ -30,7 +30,7 @@ TODO: talk about linear vs. quadratic coupling again, cite works on linear coupl
 * motivate approach from classical criticality
     - Bergman-Halperin approach is most transparent and most general (no need to chose boundary conditions)
 
-TODO: change $c_L$ to $c_l$ in figures
+TODO: change $c_L$ to $c_l$ in figures, maybe also change figures to fit width
 
 ## Breakdown of the Larkin-Pikin procedure at quantum criticality {#sec:larkin-pikin-quantum-breakdown}
 
@@ -43,7 +43,7 @@ $$\begin{aligned}
         & + \frac{K}{2} \tr\{E\}^2 + \frac\rho2 \left[
 			(\partial_\tau\u)^2
 			+ c_l^2 (\nabla\cdot\u)^2
-			+ 2c_t^2 \tr\{\tilde\strain^2\}
+			+ 2c_t^2 \tr\{\tilde\strain\tilde\strain\}
 		\right]\Bigg) \;.
 \end{aligned}$$
 We have added dynamic terms for the $\phi$ and $u$ fields,
@@ -577,10 +577,18 @@ diverges at a finite RG scale implying that the axis
 $\tilde{\lambda}^2 = 0$ is unstable with respect to a small elastic coupling. For
 $N>4$ the flow is only towards strong coupling provided that the initial
 value of the elastic coupling exceeds the threshold value,
-$$\tilde{\lambda}_0^2 > \frac{N-4}{N} \tilde{u}_0,$$ which also defines the separatrix
-separating the flow to strong and to weak coupling. This is illustrated
-in
-[@fig:rg_flow_N_above_4_at_critical_dimension;@fig:rg_numerics_at_crit_dim].
+$$
+	\tilde{\lambda}_0^2 > \frac{N-4}{N} \tilde{u}_0 \;,
+$$
+which also defines the separatrix separating the flow to strong and to weak coupling.
+This is illustrated in [@fig:rg_flow_N_above_4_at_critical_dimension;@fig:rg_numerics_at_crit_dim].
+
+Note hat at finite $\vr$ the slope of the separatrix will be modified.
+When solving the full set of equations numerically,
+one finds that the threshold value of $\tilde{\lambda}^2$ becomes higher the higher the initial values of $\vr$.
+The separatrix is then a curved sheet in the parameter space spanned by $(\vr, \tilde{u}, \tilde{\lambda}^2)$.
+
+TODO: figure of separatrix sheet?
 
 ## Microscopic and macroscopic instability of the crystal lattice {#sec:CrystalStability}
 

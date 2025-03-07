@@ -7,6 +7,10 @@ bosonic
 combinatorics
 analyticity
 isostructural
+ferroelectrics
+ferromagnets
 expansivity
 Bergman
 Halperin
+Khmel'nitskii
+Shneerson

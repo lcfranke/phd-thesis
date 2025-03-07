@@ -316,6 +316,15 @@ For example, calculating $\eta$ from the RG equation for $Z_\phi$ and $\nu$ from
 
 ## The momentum shell RG procedure
 
+---
+TODO: completely rewrite/merge with previous section
+
+The $Z$-factor contributes to the RG equations via
+$$
+    Z_\phi \to 1 + \frac{dZ_\phi}{d\ell}\ell + \mathcal{O}(\ell^2)
+$$
+---
+
 As the system approaches criticality,
 the correction length diverges and the system becomes more and more self-similar.
 We want to use this fact by mapping the theory onto a scaled version of itself
@@ -544,18 +553,20 @@ For the self-energy correction at one loop order we only have to look at the fir
 $$
 \begin{aligned}
     \diagramPhiSelfEnergyV \quad&=\quad \diagramPhiSelfEnergyVTadpole \quad+\quad \diagramPhiSelfEnergyVRainbow \\
-    \Sigma^{(1)}_{ij} &= - 2 \frac{u}{4!} \left(2\delta_{ij} \int_{q,\omega} G_{kk} + 4\int_{q,\omega} G_{ij}\right) \\
+    \Sigma^{(1L)}_{ij} &= - 2 \frac{u}{4!} \left(2\delta_{ij} \int_{q,\omega} G_{kk} + 4\int_{q,\omega} G_{ij}\right) \\
          &= - \frac{u}{4!}(4N + 8) \int_{q,\omega} \frac{1}{\omega^2 + c^2q^2 + r} \;,
 \end{aligned}
 $$ {#eq:phi4-self-energy-correction}
 again using the shorthand notation from [@eq:q-int-shortcut].
-The integral in $d = 3$ spatial dimensions is
+We also defined the integral
 $$
-\begin{aligned}
+    I_n = \int_{q,\omega} \left(\frac{1}{\omega^2 + c^2q^2 + r}\right)^n
+$$ {#eq:integral-n-definition}
+The integral $I_1$ in $d = 3$ spatial dimensions is
+$$
     I_1 = \int_{q,\omega} \frac{1}{\omega^2 + c^2q^2 + r}
         = \int_q \frac12 \frac{1}{\sqrt{c^2q^2 + r}}
         = \frac{1}{(2\pi)^2} \int_0^\Lambda dq \frac{q^2}{\sqrt{c^2q^2 + r}} \;.
-\end{aligned}
 $$
 Since we are only interested in the physics close to criticality ($r=0$) we can expand $I_1$ in small $r$,
 which is up to first order
@@ -766,13 +777,11 @@ $$
 where $I_2$ is the same as in [@eq:integral-2].
 Finally, we end up with the RG equations
 for $(\tilde{u}, \tilde{v}) = (\frac{1}{2\pi^2 c^3} u, \frac{1}{2\pi^2 c^3} v)$
-$$
-\begin{aligned}
+$$\begin{aligned}
     \frac{dr}{dl} &= 2 r - (N + 2)\tilde{u}r - 3 \tilde{v}r \\
     \frac{d\tilde{u}}{dl} &= \epsilon \tilde{u} - (N+8)\tilde{u}^2 - 6\tilde{u}\tilde{v} \\
     \frac{d\tilde{v}}{dl} &= \epsilon \tilde{v} - 12\tilde{u}\tilde{v} - 9\tilde{v}^2
-\end{aligned}
-$$
+\end{aligned}$$ {#eq:rg-flow-cubic-anisotropy}
 in agreement with the literature [@Cardy_1996].
 The above equations reduce to the equations for an isotropic $\phi^4$-theory for $\tilde{v} = 0$
 as one would expect.
