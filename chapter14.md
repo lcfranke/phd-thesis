@@ -494,13 +494,13 @@ $$\begin{aligned}
                 \frac{3c + c_l}{(c+c_l)^3} \lambda_1^2
                 + \frac{3c + c_t}{(c+c_t)^3} \lambda_2^2
             \right) \lambda_1 \\
-        &\qquad\qquad+ \frac{1}{15\pi^2\rho c^3} \left(
+        &\qquad+ \frac{1}{15\pi^2\rho c^3} \left(
                 \frac{2 c + c_l}{c_l (c+c_l)^2} \lambda_1^2
                 + 2 \frac{2 c + c_t}{c_t (c+c_t)^2} \lambda_2^2
             \right) \lambda_2 \\
     \frac{d\lambda_2}{d\ell} &= \frac\epsilon2 \lambda_2
         - \frac{7}{15\pi^2c^3} \lambda_2 \frac{u}{4!} \\
-        &+ \frac{1}{30\pi^2\rho c^3} \bigg(
+        &\qquad+ \frac{1}{30\pi^2\rho c^3} \bigg(
             \frac{7 c_l^2 + 21 c c_l - 6 c^2}{c_l (c+c_l)^3} \lambda_1^2
             - 2\, \frac{c_t^2 + 3 c c_t + 12 c^2}{c_t (c+c_t)^3} \lambda_2^2
         \bigg) \lambda_2
@@ -518,35 +518,38 @@ $$
                 c_l c_t (c_l+c)^2 (c_t+c)^2 (c_l+c_t)} \lambda_1^2 \lambda_2^2\bigg)
 \end{aligned}
 $$
+<!--As the system of equations has many similarities with the one encountered in [@sec:quantum-criticality-compressible-lattice],-->
+
+We would like to identify any instabilities that may occur,
+therefore it helps to write down stability requirements.
+The system is microscopically stable as long as
+$$
+    c_l^2 > 0 \quad \text{and} \quad c_t^2 > 0 \;.
+$$
+If one of the phonon velocities vanishes the system becomes unstable
+with respect to the corresponding phonon.
+On ther other hand, for macroscopic stability it must hold that
+$$
+    K = \rho\left(c_l^2 \kappa - \frac43 c_t^2\right) > 0
+    \qquad \text{and} \qquad
+    \mu = \rho c_t^2 > 0 \;.
+$$
+If the bulk modulus $K$ vanishes the system becomes unstable with respect to volume changes
+which results in an isostructural transition.
+If however the shear modulus $\mu$ vanishes the system is unstable with respect to changes in shape.
+This indicates a solid-liquid transition, i.e. melting.
+
+To identify these instabilities it is convenient to look at the flow
+of the dimensionless parameters $\vartheta_l = c_l/c$ and $\vartheta_t = c_t/c$.
+If $\mu$ vanishes, so does $c_t$ and so does $\vartheta_t$.
+For them the global stability condition reads
+$$
+    K > 0 \iff c_l^2 > \frac43 c_t^2 \iff \vartheta_l > \frac{2}{\sqrt{3}} \vartheta_t \;.
+$$
 Flow of bulk modulus $K = \rho (c_l^2 - \frac43 c_t^2)$ and shear modulus $\mu = \rho c_t^2$
 $$
 \begin{aligned}
-    \frac{dK}{d\ell} &= - \frac{1}{2\pi^2 c^3} \lambda_B^2 \\
-    \frac{d\mu}{d\ell} &= - \frac{7}{30\pi^2 c^3} \lambda_2^2
+    \frac{dK}{d\ell} &= - \frac{1}{2\pi^2 c^3} \lambda_l^2 \\
+    \frac{d\mu}{d\ell} &= - \frac{7}{30\pi^2 c^3} \lambda_t^2
 \end{aligned}
 $$
-
-#### Stability requirements
-The system is microscopically stable as long as
-$$
-    c_l^2 = \frac{\kappa + 2\mu}{\rho} > 0
-    \qquad \text{and} \qquad
-    c_t^2 = \frac{\mu}{\rho} > 0
-$$
-and macroscopically stable if
-$$
-    K = \kappa + \frac23 \mu > 0
-    \qquad \text{and} \qquad
-    \mu > 0 \;.
-$$
-It is convenient to look at the flow of the dimensionless parameters $\vartheta_l = c_l/c$ and $\vartheta_t = c_t/c$.
-For them the global stability condition reads
-$$
-    %\vartheta_l < \vartheta_t \iff c_l^2 < c_t^2 \implies \kappa < -\mu \implies K < 0
-    K > 0 \iff \kappa > -\frac23\mu \iff c_l^2 > \frac43 c_t^2 \iff \vartheta_l > \frac{2}{\sqrt{3}} \vartheta_t \;.
-$$
-<!--
-   -$$
-   -    c_l^2 = \frac1\rho\left(K + \frac43\mu\right)
-   -$$
-   -->

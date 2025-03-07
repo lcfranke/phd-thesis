@@ -86,7 +86,7 @@ Nonetheless this was done in [@Samanta2022], although the infinite range interac
 The other option if to perform the RG procedure on the original action, including phonons, which is what is done in the following.
 
 
-## RG analysis of a quantum phase transition in an isotropic elastic medium
+## RG analysis of a quantum phase transition in an isotropic elastic medium {#sec:quantum-criticality-compressible-lattice}
 From the argument in the previous section, we can already see that the quantum phase transition
 responds very differently to lattice coupling than the classical transition.
 This section closely follows the contents of [@Sarkar2023].

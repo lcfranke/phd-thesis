@@ -6,6 +6,7 @@ TODO: put ps and qs in vector notation
 
 In the calculation of the self-energy correction for the isotropic ferroelectric with elastic coupling
 in [@sec:rg-isotropic-ferroelectric] the following diagram appears.
+\def\DiagramScale{1.2}
 $$
     \diagramPhiSelfEnergyLLlabeled{i}{j}{k}{l}{i'}{j'}{k'}{l'}{p} %{q}
 $$
