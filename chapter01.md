@@ -22,7 +22,7 @@ $$
 $$
 $\R$ refers to the *Bravais lattice* vectors, which in turn can be decomposed in basis vectors
 $$
-    \R_n \equiv \R_{n_a,n_b,n_c} = n_a \mathbf{a} + n_b \mathbf{b} + n_c \mathbf{c}
+    \R_n \equiv \R_{n_a,n_b,n_c} = n_a \vec{a} + n_b \vec{b} + n_c \vec{c}
 $$
 (in three dimensions), while $\T$ refers to the equilibrium positions of the atoms within the unit cell
 and $\u$ is the deviation from the equilibrium position due to its momentary *displacement*.
@@ -142,9 +142,9 @@ the symmetry for which the phonon is the *Goldstone mode*.
 The $1^\text{st}$ order of the expansion of [@eq:acoustic-phonon-lattice-dispersion] vanishes for symmetry reasons.
 In $2^\text{nd}$ order we have
 $$
-    \big(\nabla_\q\omega_\lambda(0) \cdot \q\big)^2 = - \frac12 \sum_{n,\beta,j} D_{mn,\alpha\beta,ij} ((\R_n-\R_m) \cdot \q)^2
+    \big(\nabla_{\q}\omega_\lambda(0) \cdot \q\big)^2 = - \frac12 \sum_{n,\beta,j} D_{mn,\alpha\beta,ij} ((\R_n-\R_m) \cdot \q)^2
 $$ {#eq:acoustic-phonon-order-two}
-where we usually write $(\nabla_\q\omega(0) \cdot \q)^2 = c_\lambda^2(\hat{\q}) q^2$
+where we usually write $(\nabla_{\q}\omega(0) \cdot \q)^2 = c_\lambda^2(\hat{\q}) q^2$
 with the speed of sound $c_\lambda$.
 [@eq:acoustic-phonon-order-two] shows that *the acoustic branches go linear with $q$ at small $q$*.
 The speed of sound is then given by
@@ -169,32 +169,32 @@ We analyze the shifts and distortions of small volume elements that contain many
 neglecting the relative displacements of atoms within a unit cell (optical modes) and focusing on the low-energy theory for acoustic modes.
 
 ### Displacement and strain
-The displacement field $\mathbf{u}(\mathbf{r})$ represents the displacement vector of a volume element, which at equilibrium would be at a point $\mathbf{r}$, but has been moved to a different point $\mathbf{r}'$
+The displacement field $\u(\r)$ represents the displacement vector of a volume element, which at equilibrium would be at a point $\r$, but has been moved to a different point $\r'$
 $$
-    \mathbf{r} \to \mathbf{r}' = \mathbf{r} + \mathbf{u}(\mathbf{r}) \;.
+    \r \to \r' = \r + \u(\r) \;.
 $$
 The displacement itself has a gauge degree of freedom that corresponds to global shifts,
 since shifting the crystal as a whole should not change the fundamental physics happening inside the crystal.
-Usually we choose a frame of reference where the volume average of $\mathbf{u}$ vanishes
+Usually we choose a frame of reference where the volume average of $\u$ vanishes
 $$
-    \left\langle\mathbf{u}(\mathbf{r})\right\rangle_\mathcal{V} = 0\;,
+    \left\langle\u(\r)\right\rangle_\mathcal{V} = 0\;,
 $$
 which for a material of homogeneous mass density corresponds to the center of mass frame.
 Therefore the quantities of interest are the derivatives of the displacement field.
 The gradients of the displacement field $\partial_i u_j$ can be decomposed
 into three physically meaningful components:
 $$
-    \partial_i u_j = \frac{1}{d} \nabla \cdot \mathbf{u} \;\delta_{ij}
-        + \frac{1}{2} \left(\partial_i u_j + \partial_j u_i - \frac{2}{d} \nabla \cdot \mathbf{u} \;\delta_{ij}\right)
+    \partial_i u_j = \frac{1}{d} \nabla \cdot \u \;\delta_{ij}
+        + \frac{1}{2} \left(\partial_i u_j + \partial_j u_i - \frac{2}{d} \nabla \cdot \u \;\delta_{ij}\right)
         + \frac{1}{2} (\partial_i u_j - \partial_j u_i)
 $$
-The first term represents dilatation, the second term shear, and the third term rotation.
+The first term represents dilation, the second term shear, and the third term rotation.
 The *strain tensor*, which captures the first two terms, includes the symmetric part of the displacement gradient
 $$
     \strain_{ij} = E_{ij} + \frac{1}{2} (\partial_i u_j + \partial_j u_i) \;.
 	% TODO: u -> tilde u?
 $$
-where the diagonal components describe the dilatation and the off-diagonal ones the shear.
+where the diagonal components describe the dilation and the off-diagonal ones the shear.
 Here, we made another decomposition of the strain into a spatially constant tensor $E$,
 corresponding to a linear term in the displacement, and a purely local strain.
 This allows us to apply the additional constraint
@@ -204,7 +204,7 @@ $$ {#eq:local-displacement-average-zero}
 On the other hand, rotation is represented by the antisymmetric tensor
 $$
     \omega_{ij} = \frac{1}{2} (\partial_i u_j - \partial_j u_i) \;.
-$$
+$$ {#eq:elastic-rotations}
 Here, we do not make the distinction between global and local rotations,
 since the spatially constant part $\Omega = \left\langle \omega \right\rangle_\mathcal{V}$
 represents a global rotation and this is required to be a symmetry.
@@ -415,33 +415,82 @@ The Green's function for the macroscopic mode---the acoustic phonon---vanishes a
 The macroscopic mode fills this hole with a different elastic constant.
 In other words, on a microscopic level the medium appears to have different elastic properties than on the macroscopic level.
 
-### Coupling
-In later chapter we will think about strain coupled to vector fields.
-The most generic way to couple a vector and a tensor field is a quadratic coupling of the form
-$$
-    f_\mathrm{int} = \strain_{ij} \lambda_{ijkl} \eta_k\eta_l \;,
-$$
-where $\boldsymbol\eta$ represents some generic vector field.
-In the case of magnetoelastic coupling it would be magnetization $\boldsymbol\eta = \M$,
-in the case of a ferroelectric it can be polarization $\boldsymbol\eta = \mathbf{P}$.
-For now we will be agnostic about the meaning of $\eta$ and concentrate on common features.
-The coupling is parametrized by a fourth-rank tensor $\lambda$.
-In contrast to the stiffness tensor, in general, the second equality in [@eq:stiffness-tensor-symmetry] need not hold.
-In other words $\lambda^V$ may not be a symmetric matrix.
-Specifically, in the case of point group 23, which describes many bulk chiral magnets,
-the magnetoelastic coupling has four independent parameters
-$\lambda_{11}$, $\lambda_{12}$, $\lambda_{21}$ and $\lambda_{44}$,
-while the stiffness tensor, like in any cubic crystal,
-only has three, because $C_{12} = C_{21}$.
+### Coupling of strain to vector fields
 
-<!--TODO: isotropic case, if $\eta$ is real space vector shear coupling is possible-->
-Case $\eta$ real space vector
+TODO: expand to section "Coupling of strain to vector fields", also mention linear coupling
+	- emphesize different symmetry, in general $\lambda_{ijkl} \neq \lambda_{klij}$
+
+Throughout this work we will consider coupling of different degrees of freedom to elasticity.
+Let us assume that these degrees of freedom are represented by some generic vector field $\vphi$.
+For example in the case of magnetoelastic coupling it would be the magnetization $\vphi = \M$
+or, in the case of a ferroelectric, the polarization $\vphi = \vec{P}$.
+Both of these cases will be considered in later chapters,
+but for now we remain agnostic about the exact nature $\vphi$.
+
+From a phenomenological standpoint $\vphi$ and $\strain$ can couple in any way that is allowed by symmetry.
+In this approach one may formally expand the energy functional in these fields
+and keeps at every order only the terms that are invariant under symmetry transformations.
+Of course the contributions get smaller at higher orders in this expansion
+and for topics covered in this work we will only need to go to quadratic order in $\vphi$.
+There can in principle be a linear coupling, most generally written as an energy term of the form
 $$
-	\lambda_{ijkl} = \lambda_{11} \delta_{ij}\delta_{kl}
+	\strain_{ij} \iota_{ijk} \phi_k \;.
+$$
+This coupling may be forbidden, if the vector field obeys an Ising type symmetry,
+i.e. invariance under $\vphi \to -\vphi$, e.g. time reversal symmetry in the case of magnetism.
+On the other hand, if $\vphi$ is a polarization, the above term is known as piezoelectricity
+and is common in materials with sufficiently low symmetry.
+One should also note that the only rank three tensor that is invariant under rotations
+is the antisymmetric tensor $\epsilon_{ijk}$.
+However, since the strain tensor is symmetric, such a contribution to $\iota_{ijk}$ would vanish.
+The above term is therefore necessarily anisotropic.
+
+TODO: coupling to gradients? flexoelectricity?
+$$
+	\strain_{ij} \kappa_{ijkl} \partial_k\phi_l \;.
+$$
+
+If the linear coupling is forbidden by symmetry,
+the leading coupling is expected to be the quadratic one
+$$
+    \strain_{ij} \lambda_{ijkl} \phi_k\phi_l \;,
+$$
+In contrast to the linear coupling, the quadratic coupling is generally present,
+in some form or another, even for highly symmetric systems.
+
+The coupling is parametrized by a fourth-rank tensor $\lambda$.
+Similarly, to the stiffness tensor, it has to satisfy $\lambda_{ijkl} = \lambda_{jikl} = \lambda_{ijlk}$,
+which allows us to use Voigt notation.
+However, in general $\lambda_{ijkl} \neq \lambda_{klij}$.
+In other words, $\lambda^V$ may not be a symmetric matrix.
+
+Specifically, in the case of point group 23, which describes many bulk chiral magnets,
+it is of the form
+$$
+    \lambda^{23,V} = \begin{pmatrix}
+        \lambda_{11} & \lambda_{12} & \lambda_{21} & 0 & 0 & 0 \\
+        \lambda_{21} & \lambda_{11} & \lambda_{12} & 0 & 0 & 0 \\
+        \lambda_{12} & \lambda_{21} & \lambda_{11} & 0 & 0 & 0 \\
+        0 & 0 & 0 & \lambda_{44} & 0 & 0 \\
+        0 & 0 & 0 & 0 & \lambda_{44} & 0 \\
+        0 & 0 & 0 & 0 & 0 & \lambda_{44}
+    \end{pmatrix} \;.
+$$
+with four independent components.
+
+In case of an isotropic solid the number of components of further reduced by the conditions
+$\lambda_{21} = \lambda_{12}$ and $\lambda_{11} - \lambda_{12} = 2\lambda_{44}$.
+As a result $\lambda$ can be written be written in the form as [@eq:isotropic-stiffness-tensor]
+$$
+	\lambda^\mathrm{iso}_{ijkl} = \lambda_{11} \delta_{ij}\delta_{kl}
 		+ \lambda_{44} (\delta_{ik}\delta_{jl} + \delta_{il}\delta_{jk})
 $$
-Case $\eta$ lives in separate space
+All of the above assume that $\vphi$ is a vector,
+that transforms with the same representation as the strain tensor.
+We can also imagine an in a sense even more symmetric case,
+where $\vphi$ can be transformed independently from spatial degrees of freedom.
+In this case we can simply write
 $$
-	\lambda_{ijkl} = \lambda \delta_{ij}\delta_{kl}
+	\lambda_{ij\alpha\beta} = \lambda \delta_{ij}\delta_{\alpha\beta}
 $$
-where $k$ and $l$ may be summed over a different range than $i$ and $j$.
+where the indices $\alpha$ and $\beta$ may be summed over a different range than $i$ and $j$.

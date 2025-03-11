@@ -1,10 +1,12 @@
+micromagnetic
 ferromagnet
 ferrimagnetic
 antiferromagnet
+antisymmetrized
 helimagnet
 chirality
-skyrmion
 skyrmions
+skyrmion
 helicity
 soliton
 solitons
@@ -13,6 +15,7 @@ phonons
 magnon
 magnetoelastic
 magnetochiral
+magnetorotation
 ansatz
 prefactor
 prefactors
@@ -25,3 +28,4 @@ Ising
 Zeemann
 Moriya
 Neumann
+Lifshitz
