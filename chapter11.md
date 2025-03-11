@@ -536,9 +536,9 @@ is that the anomalous dimension, tracked by $Z_\phi$, will now be given by the r
 ## Example: Lorentz-invariant $\phi^4$-theory {#sec:example-phi4}
 
 In this section we perform the RG procedure for a Lorentz-invariant $O(N)$ symmetric $\phi^4$ theory as baseline example.
-The action for a vector field $\phi$ with $N$ components or "flavors" is given by
+The action for a vector field $\vphi$ with $N$ components or "flavors" is given by
 $$
-    \mathcal{S} = \int d^dr\,d\tau \left(\frac12 \phi^T(-\partial_\tau^2 - c^2\nabla^2 + r)\phi + \frac{u}{4!} (\phi\cdot\phi)^2\right) \;.
+    \mathcal{S} = \int d^dr\,d\tau \left(\frac12 \vphi^T(-\partial_\tau^2 - c^2\nabla^2 + r)\vphi + \frac{u}{4!} (\phi^2)^2\right) \;.
 $$
 For $N = 1$ this model is of the Ising universality class, $N = 3$ corresponds to a Heisenberg model.
 
@@ -719,7 +719,7 @@ such as are present in ferromagnets and ferroelectrics.
 
 We now extend the model by including a cubic anisotropy term in the action
 $$
-    \mathcal{S} = \int d^dr\,d\tau \left(\frac12 \phi^T(-\partial_\tau^2 - c^2\nabla^2 + r)\phi + u (\phi\cdot\phi)^2 + v \sum_i \phi_i^4\right) \;.
+    \mathcal{S} = \int d^dr\,d\tau \left(\frac12 \vphi^T(-\partial_\tau^2 - c^2\nabla^2 + r)\vphi + u (\phi^2)^2 + v \sum_i \phi_i^4\right) \;.
 $$
 Note that here we do not include the conventional factor of $4!$
 <!--TODO: maybe remove everywhere-->
@@ -782,9 +782,8 @@ for $(\tilde{u}, \tilde{v}) = (\frac{1}{2\pi^2 c^3} u, \frac{1}{2\pi^2 c^3} v)$
 $$\begin{aligned}
     \frac{dr}{dl} &= 2 r - (N + 2)\tilde{u}r - 3 \tilde{v}r \\
     \frac{d\tilde{u}}{dl} &= \epsilon \tilde{u} - (N+8)\tilde{u}^2 - 6\tilde{u}\tilde{v} \\
-    \frac{d\tilde{v}}{dl} &= \epsilon \tilde{v} - 12\tilde{u}\tilde{v} - 9\tilde{v}^2
+    \frac{d\tilde{v}}{dl} &= \epsilon \tilde{v} - 12\tilde{u}\tilde{v} - 9\tilde{v}^2 \;.
 \end{aligned}$$ {#eq:rg-flow-cubic-anisotropy}
-in agreement with the literature [@Cardy_1996].
 The above equations reduce to the equations for an isotropic $\phi^4$-theory for $\tilde{v} = 0$
 as one would expect.
 Since $\tilde{v} = 0$ is also a fixed point of the last equation,

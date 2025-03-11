@@ -256,12 +256,12 @@ that the free energy depends in a well behaved way on the free energy of the unc
 Naturally, one would like to test these assumptions on a specific microscopic model.
 
 Sticking to the principle already employed in [@sec:intro-critical-phenomena] of always choosing the most generic option,
-we write down a theory that is $O(N)$ symmetric in $\phi$ and rotationally symmetric in space, i.e. isotropic.
+we write down a theory that is $O(N)$ symmetric in $\vphi$ and rotationally symmetric in space, i.e. isotropic.
 As explained in [@sec:continuum-mechanics] the action may then only depend on the trace of tensors constructed from $\strain$.
 All these constraints result in the action
 $$
 \begin{aligned}
-    \mathcal{S} = \int d^dx \bigg(\frac12 &\phi^T(- c^2\nabla^2 + r)\phi + \frac{u}{4!} (\phi^2)^2 \\
+    \mathcal{S} = \int d^dx \bigg(\frac12 &\vphi^T(- c^2\nabla^2 + r)\vphi + \frac{u}{4!} (\phi^2)^2 \\
      &+ \frac12 \left(K - \frac2d\, \mu\right) \tr\{\strain\}^2 + \mu \tr\{\strain\strain\}
      + \lambda \tr\{\strain\} \phi^2
     \bigg) \;,
@@ -295,7 +295,7 @@ and its contribution to the interaction can be accounted for by a shift in the t
 
 At constant pressure, however, $\E$ is a fluctuating degree of freedom that has to be integrated to obtain the partition function
 $$
-	\mathcal{Z} = \int \mathcal{D}\phi \;\mathcal{D}u \;d\E \;e^{-\mathcal{S}}
+	\mathcal{Z} = \int \mathcal{D}\vphi \;\mathcal{D}u \;d\E \;e^{-\mathcal{S}}
 $$
 We define
 $$
@@ -341,7 +341,7 @@ In summary, the longitudinal phonon generates both an effective local and non-lo
 while the macroscopic mode generates an effective non-local self-interaction only at constant pressure.
 As a result, the effective action of the critical modes is
 $$
-    \mathcal{S} = \int d^dx \bigg(\frac12 \phi^T(- c^2\nabla^2 + r)\phi
+    \mathcal{S} = \int d^dx \bigg(\frac12 \vphi^T(- c^2\nabla^2 + r)\vphi
 		+ \bar{u} (\phi^2)^2\bigg)
      + v V^{-1}\left(\int d^dx \phi^2\right)^2 \;,
 $$ {#eq:larkin-pikin-effective-action}
@@ -374,7 +374,7 @@ $$
 This allows writing the action in terms of the already solved problem of the $\phi^4$ theory,
 representing the uncoupled $\F_0$ from the previous section
 $$
-	\mathcal{Z} = \int d\E \int \mathcal{D}\phi\; e^{-\mathcal{S}_0(r+\lambda\E) -\frac{\lambda^2\E^2V}{4v}}
+	\mathcal{Z} = \int d\E \int \mathcal{D}\vphi\; e^{-\mathcal{S}_0(r+\lambda\E) -\frac{\lambda^2\E^2V}{4v}}
 		= \int d\E\; e^{-\mathcal{F}_0(r+\lambda\E) - \frac{\lambda^2\E^2V}{4v}} \;.
 $$
 The effective free energy can be identified with Fishers assumed free energy
@@ -409,7 +409,7 @@ who analyzed the effect of lattice coupling for an Ising transition, meaning the
 that we will not impose here---and find a new fixed point that is associated with Fisher renormalized exponents.
 
 The approach of Bergman and Halperin differs from previous attempts to solve the problem in that they do not integrate out elastic degrees of freedom.
-Indeed it there is no reason why one should not perform the RG procedure on the original action in terms of the fields $\phi$ and $u$.
+Indeed it there is no reason why one should not perform the RG procedure on the original action in terms of the fields $\vphi$ and $\u$.
 This approach has the benefit of showing transparently the effect of the transition on the elastic constants,
 as well as the change in critical behavior.
 It also avoids the subtleties involved with the integration of the macroscopic mode,
@@ -417,7 +417,7 @@ since in momentum shell RG the integration domain always strays far away from th
 As an additional benefit, in Bergman and Halperins approach it becomes feasible to include lattice anisotropy into the model.
 Hence, we write down the action
 $$
-    \mathcal{S} = \int d^dr \bigg(\frac12 \phi^T(- c^2\nabla^2 + r)\phi + \frac{u}{4!} (\phi^2)^2
+    \mathcal{S} = \int d^dr \bigg(\frac12 \vphi^T(- c^2\nabla^2 + r)\vphi + \frac{u}{4!} (\phi^2)^2
 		+ \lambda \tr\strain \phi^2
 		+ \frac12 \strain_{ij} C_{ijkl} \strain_{kl}
     \bigg) \;,
@@ -437,8 +437,8 @@ We write the action in Fourier space
 $$
 \begin{aligned}
     \mathcal{S} = \int_q \bigg(&\frac12 (c^2q^2 + r)\phi_q\phi_{-q}
-		+ \frac{u}{4!} \int_{q',q''} (\phi_q\cdot\phi_{q'}) (\phi_{q''}\cdot\phi_{-q-q'-q''}) \\
-		&+ \lambda \int_{q'} (i\q\cdot\u_q) (\phi_{q'}\cdot\phi_{-q-q'})
+		+ \frac{u}{4!} \int_{q',q''} (\vphi_q\cdot\vphi_{q'}) (\vphi_{q''}\cdot\vphi_{-q-q'-q''}) \\
+		&+ \lambda \int_{q'} (i\q\cdot\u_q) (\vphi_{q'}\cdot\vphi_{-q-q'})
 		+ \frac12 u_{q,i} D_{ij}(q) u_{-q,j}
     \bigg) \;.
 \end{aligned}
@@ -446,15 +446,16 @@ $$
 $D$ is the dynamical matrix as defined in [@eq:dynamical-matrix-continuum].
 Even though the lattice is anisotropic as reflected in the stiffness tensor $C$,
 the interaction still only depends on the trace
-because in this theory $u$ and $\phi$ are assumed to live in different spaces with distinct symmetries.
+because in this theory $\vphi$ and $\u$ are assumed to live in different spaces with distinct symmetries.
 
 The diagrams in the perturbation series now have phonon lines, which we represent as dashed,
 in addition to the critical modes, which still have solid lines.
-For example for the self-energy correction of the critical field $\phi$ we get the additional diagram
+For example for the self-energy correction of the critical field $\vphi$ we get the additional diagram
 $$
 	\diagramPhiSelfEnergyLL\quad
 		= \frac{\lambda^2}{2} \int_{q'} \langle \phi_{q-q'} \phi_{-q+q'} \rangle_0
 			\langle \tr\strain_{q'} \tr\strain_{-q'} \rangle_0 \;.
+	% TODO: add indices?
 $$ {#eq:phi-self-energy-lambda2}
 The strain-strain correlation function can be calculated from
 $\langle u_{i,q} u_{j,-q} \rangle = D^{-1}_{ij}(q)$.

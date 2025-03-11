@@ -1,31 +1,31 @@
 % For math operators see header.tex
 
 % <!-- One letter Symbols -->
-\def\r{\mathbf{r}}
-\def\R{\mathbf{R}}
-\def\q{\mathbf{q}}
-\def\k{\mathbf{k}}
-\def\p{\mathbf{p}}
-\def\m{\mathbf{m}}
-\def\n{\mathbf{n}}
-\def\h{\mathbf{h}}
-\def\u{\mathbf{u}}
-\def\v{\mathbf{v}}
-\def\w{\mathbf{w}}
-\def\K{\mathbf{K}}
-\def\T{\mathbf{T}}
-\def\S{\mathbf{S}}
-\def\M{\mathbf{M}}
+\def\r{\vec{r}}
+\def\R{\vec{R}}
+\def\q{\vec{q}}
+\def\k{\vec{k}}
+\def\p{\vec{p}}
+\def\m{\vec{m}}
+\def\n{\vec{n}}
+\def\h{\vec{h}}
+\def\u{\vec{u}}
+\def\v{\vec{v}}
+\def\w{\vec{w}}
+\def\K{\vec{K}}
+\def\T{\vec{T}}
+\def\S{\vec{S}}
+\def\M{\vec{M}}
 \def\D{\mathcal{D}}
 \def\F{\mathcal{F}}
 \def\O{\mathcal{O}}
 \def\C{\mathcal{C}}
-\def\e{\mathbf{\hat{e}}}
-\def\x{\mathbf{\hat{x}}}
-\def\y{\mathbf{\hat{y}}}
-\def\z{\mathbf{\hat{z}}}
-\def\s{\mathbf{\hat{s}}}
-\def\a{\mathbf{a}}
+\def\e{\vec{\hat{e}}}
+\def\x{\vec{\hat{x}}}
+\def\y{\vec{\hat{y}}}
+\def\z{\vec{\hat{z}}}
+\def\s{\vec{\hat{s}}}
+\def\a{\vec{a}}
 
 % <!-- Other Symbols -->
 \def\deg{{}^\circ}
@@ -50,7 +50,7 @@
 % <!-- Customization -->
 \renewcommand\Re{\mathrm{Re}\,}
 \renewcommand\Im{\mathrm{Im}\,}
-% <!--\renewcommand\epsilon\varepsilon-->
+\renewcommand{\vec}[1]{\bm{#1}}
 
 % <!-- for annotations -->
 \newcommand\cn{{}\textsuperscript{[citation needed]}}

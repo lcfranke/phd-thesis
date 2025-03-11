@@ -11,7 +11,13 @@
    -effect on the critical behaviour, as we will see over the course of this chapter,
    -->
 
-TODO: $\phi$ describes an optical phonon here
+TODO: $\phi$ describes an optical phonon here, mentions that this can be derived
+	by continuing the expansion in [@eq:potential-expansion-quadratic] to the quatric level, keeping only terms
+	that are relevant in the RG sense.
+	The anharmonic coupling then represents the acoustic-optical phonon interaction at the cubic level
+	as well as the optical phonon self-interaction at the quartic level.
+
+TODO: maybe mentions flexoelectricity, also the absence of pietzoelecticity at the linear coupling level
 
 An important ingredient for describing ferroelectric quantum criticality is the inclusion of long range dipolar interaction.
 [@sec:phi4-dipolar] covers the work of Khmel'nitskii and Shneerson [@KhmelnitskiiShneerson1973]
@@ -33,14 +39,14 @@ TODO: describe main results once they are clear
 
 
 ## Quantum criticality in the presence of dipolar interaction {#sec:phi4-dipolar}
-If the order parameter field $\phi$ represents a degree of freedom that is associated with a dipole moment,
+If the order parameter field $\vphi$ represents a degree of freedom that is associated with a dipole moment,
 such is the case in ferroelectrics or ferromagnets,
-there will be a long range dipole-dipole interaction between $\phi$ at different points.
+there will be a long range dipole-dipole interaction between $\vphi$ at different points.
 This gives a contribution to the action that is in the isotropic case of the form
 $$
-    \mathcal{S}_\mathrm{dipolar} = s \int_q \frac{(q\cdot\phi)^2}{q^2} \;.
+    \mathcal{S}_\mathrm{dipolar} = s \int_q \frac{(q\cdot\vphi)^2}{q^2} \;.
 $$
-The above expression contains the scalar product between the reciprocal space vector $\q$ and the order parameter $\phi$,
+The above expression contains the scalar product between the reciprocal space vector $\q$ and the order parameter $\vphi$,
 which is of course only meaningful if the flavor number is equal to the dimension $N = d$.
 
 As a first step we want to know what is the effect of this term in isolation on the critical behaviour,
@@ -49,15 +55,15 @@ We will also discuss how it changes the effect of cubic anisotropy.
 In order to not repeat ourselves too much we will include cubic anisotropy from the start,
 see [@sec:cubic-fixed-point], obtaining the action
 $$\begin{aligned}
-    \mathcal{S} = \int_{\q,\omega} &\frac12 \phi_{\q}^T(\omega^2 + c^2q^2 + r + s \hat{q}\hat{q}^T)\phi_{-\q} \\
+    \mathcal{S} = \int_{\q,\omega} &\frac12 \vphi_{\q}^T(\omega^2 + c^2q^2 + r + s \hat{q}\hat{q}^T)\vphi_{-\q} \\
 		&+ \int_{\q,\omega} \int_{\q',\omega'} \int_{\q'',\omega''} V_{ijkl} \phi_{i,\q} \phi_{j,\q'} \phi_{k,\q''} \phi_{l,-\q-\q'-\q''} \;,
 \end{aligned}$$
 where $\hat{q}_i = q_i/q$ and
 $$
     V_{ijkl} = u \delta_{ij}\delta_{kl} + v g_{ijkl} \;.
 $$
-At the Gaussian level the dipolar term splits the $d$ modes of $\phi$
-into $d-1$ transversal modes ($q\cdot\phi = 0$) and one longitudinal mode ($q\cdot\phi \neq 0$).
+At the Gaussian level the dipolar term splits the $d$ modes of $\vphi$
+into $d-1$ transversal modes ($q\cdot\vphi = 0$) and one longitudinal mode ($q\cdot\vphi \neq 0$).
 The longitudinal mode is the only one that sees the dipolar interaction
 in the form of a shifted gap $r_l = r + s$, while the transversal modes remain unchanged $r_t = r$.
 Assuming $s$ is positive this means the longitudinal mode will be stabilized by dipolar interaction,
@@ -147,7 +153,7 @@ $$\begin{aligned}
     \frac{d\tilde{u}}{dl} &= \epsilon \tilde{u} - \frac{34}{5} \tilde{u}^2
 \end{aligned}$$
 The ladder has the Khmel'nitskii-Shneerson fixed point $\tilde{u}^* = \frac{5\epsilon}{34}$,
-which the critical exponent
+with the critical exponent
 $$
 	\nu_\mathrm{KS}^{-1} = \left(\frac{d\log r}{d\log b}\right)_{\tilde{u}=\tilde{u}^*_\mathrm{KS}}
 		= 2-\frac{25}{51}\epsilon
@@ -179,16 +185,17 @@ it will always eventually end up with runaway flow.
 
 Without dipolar interaction, we saw that above a certain flavor number ($N_c = 4$ at one-loop order),
 the cubic fixed point becomes stable.
-Analogously, in the above equations a new stable fixed point emerges at sufficiently large flavor number.
-Here however, the flavor number is tied to the spatial dimension.
-At one-loop order, it appears that above $d = 8$ dimensions the system is stable again
-with respect to cubic anisotropy, since the flow goes to a positive $\tilde{u}$, positive $\tilde{v}$ fixed point.
-Of course this puts $d+z$ far above the critical dimension and in such cases one would expect mean field theory,
-to be an effective description.
-However, it stands to reason that the critical flavor number will be modified,
-if one includes higher orders.
-If this modification brings the critical flavor number below the upper critical dimension
-is at this point unclear.
+It turns out that, if we add dipolar interaction, there is also a critical flavor number
+above which the RG flow is qualitatively different.
+However, the flavor number is now tied to the spatial dimension.
+At one-loop order, it appears that above $d = 8$ dimensions an equivalent of the cubic fixed point appears.
+Of course this puts $d+z$ far above the upper critical dimension and the Gaussian fixed point is stable.
+
+It stands to reason that the critical flavor number will be modified,
+if one includes higher order corrections into the RG procedure.
+This calculation has so far not been done and,
+if higher loop corrections would lower the critical flavor number below the upper critical dimension
+is at this point an open question.
 
 
 ## RG analysis of an isotropic ferroelectric {#sec:rg-isotropic-ferroelectric}
@@ -198,8 +205,8 @@ In this case the minimal model is an isotropic elastic medium coupled to a Loren
 It couples to the strain tensor $\strain$, representing the acoustic branch, with a generic quadratic term.
 $$\begin{aligned}
     \mathcal{S} = \int d^3r d\tau \Bigg[&
-        \frac12 \phi^T {G^{(0)}}^{-1} \phi + \frac{u}{4!} (\phi\cdot\phi)^2 \\
-        &+ \lambda_1 \tr\{\strain\} \phi^2 + 2\lambda_2 \phi^T\strain\phi \\
+        \frac12 \vphi^T {G^{(0)}}^{-1} \vphi + \frac{u}{4!} (\phi^2)^2 \\
+        &+ \lambda_1 \tr\{\strain\} \phi^2 + 2\lambda_2 \vphi^T\strain\vphi \\
         &+ \frac\rho2 \left((\partial_\tau \mathbf{u})^2 + c_l^2\tr\{\strain\}^2 + 2c_t^2 \tr\{\tilde\strain\tilde\strain\}\right) \Bigg]
 \end{aligned}$$
 where $c_l$ and $c_t$ are the longitudinal and transversal sound velocity (see [@eq:isotropic-sound-velocities]).
@@ -224,7 +231,7 @@ $$
 analogous to the isotropic stiffness tensor [@eq:isotropic-stiffness-tensor].
 The interaction can then be written as
 $$
-    \lambda_1 \phi^2 + 2\lambda_2 \phi^T\strain\phi =
+    \lambda_1 \phi^2 + 2\lambda_2 \vphi^T\strain\vphi =
         \lambda_{ijkl} \strain_{ij} \phi_k \phi_l \;.
 $$
 Importantly, the second term ($\lambda_2$) is not purely determined by shear strain.
@@ -237,10 +244,10 @@ given by inverting the above equation.
 Clearly,  $\tr\{\tilde{\epsilon}\} = 0$.
 We can then rewrite the elastic coupling as
 $$\begin{aligned}
-	\lambda_1\tr\{\strain\} \phi^2 + 2\lambda_2 \phi^T\tilde{\strain}\phi
+	\lambda_1\tr\{\strain\} \phi^2 + 2\lambda_2 \vphi^T\tilde{\strain}\vphi
         &= \left(\lambda_1 + \frac2d\lambda_2\right)\tr\{\strain\} \phi^2
-			+ 2\lambda_2 \phi^T\tilde{\strain}\phi \\
-        &\equiv \lambda_l \phi^2 + 2\lambda_t \phi^T\tilde{\strain}\phi \;.
+			+ 2\lambda_2 \vphi^T\tilde{\strain}\vphi \\
+        &\equiv \lambda_l \phi^2 + 2\lambda_t \vphi^T\tilde{\strain}\vphi \;.
 \end{aligned}$$
 So $\lambda_l = \lambda_1 + 2\lambda_2/d$ is the "longitudinal coupling".
 
@@ -325,7 +332,7 @@ $$
     \mu &= \mu_0 - \frac{1}{4\pi^2c_0^3} \frac{d^2 - 2}{d(d+2)} \lambda_{0,2}^2 \log\Lambda
 \end{aligned}
 $$
-while $\rho = \rho_0$ is not renormalized (there is no nontrivial $Z$ factor as there was for $\phi$).
+while $\rho = \rho_0$ is not renormalized (there is no nontrivial $Z$ factor as there was for $\vphi$).
 
 A similar procedure is used for the corrections on $u$, $\lambda_1$ and $\lambda_2$.
 Here we have to be careful with the different contractions again,

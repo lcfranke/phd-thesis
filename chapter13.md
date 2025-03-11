@@ -38,7 +38,7 @@ TODO: quantum annealed criticality? [@Chandra2020]
 
 In analogy to the Larkin-Pikin action, just adding the imaginary time derivatives
 $$\begin{aligned}
-    \mathcal{S} = \int d&\tau d^dx \Bigg(\frac12 \phi^T \left(- \partial_\tau^2 - c^2\nabla^2 + r\right) \phi
+    \mathcal{S} = \int d&\tau d^dx \Bigg(\frac12 \vphi^T \left(- \partial_\tau^2 - c^2\nabla^2 + r\right) \vphi
 			+ \frac{u}{4!} (\phi^2)^2 + \lambda \phi^2 (\nabla \cdot u) \\
         & + \frac{K}{2} \tr\{E\}^2 + \frac\rho2 \left[
 			(\partial_\tau\u)^2
@@ -46,7 +46,7 @@ $$\begin{aligned}
 			+ 2c_t^2 \tr\{\tilde\strain\tilde\strain\}
 		\right]\Bigg) \;.
 \end{aligned}$$
-We have added dynamic terms for the $\phi$ and $u$ fields,
+We have added dynamic terms for the $\vphi$ and $\u$ fields,
 however one might ask why this action does not contain time derivatives of the global strain $E$.
 It turns out that for an infinite system $E$ is not an eigenmode in the elastic dynamics.
 Rather it is a purely static degree of freedom that only enters via the boundary conditions.
@@ -55,7 +55,7 @@ However, throughout this chapter we assume that boundaries are unimportant.
 
 After integrating out phonons with the same procedure as in [@sec:larkin-pikin-procedure] we obtain
 $$\begin{aligned}
-    \mathcal{S} = \int d\tau &d^dx \frac12 \phi^T \left(- \partial_\tau^2 - c^2\nabla^2 + r\right) \phi
+    \mathcal{S} = \int d\tau &d^dx \frac12 \vphi^T \left(- \partial_\tau^2 - c^2\nabla^2 + r\right) \vphi
 			+ v V^{-1} \left(\int d\tau d^dx \phi^2\right)^2 \\
         &+ \int d\tau d^dx \int d\tau' d^dx' \phi(x,\tau)^2 \Gamma(x-x',\tau-\tau') \phi(x',\tau')^2 \\
 \end{aligned}$$ {#eq:quantum-action-inegrated-phonons}
@@ -97,7 +97,7 @@ The only difference is that, since we do not integrate out strain,
 we can ignore the $q = 0$ strain components,
 i.e. we drop all terms depending on $E$ and write
 $$\begin{aligned}
-    \mathcal{S} = \int d\tau d^dx \Bigg(\frac12 &\phi^T \left(- \partial_\tau^2 - c^2\nabla^2 + r\right) \phi
+    \mathcal{S} = \int d\tau d^dx \Bigg(\frac12 &\vphi^T \left(- \partial_\tau^2 - c^2\nabla^2 + r\right) \vphi
         + \frac{u}{4!} (\phi^2)^2 + \lambda \phi^2 (\nabla \cdot u) \\
         &+ \frac\rho2 \left[
 			(\partial_\tau\u)^2
@@ -270,7 +270,7 @@ For now we let the dynamical exponent $z$ be arbitrary,
 keeping in the back of our heads that physically it will have the bare value $z = 1$.
 The fields scale like
 $$\begin{aligned}
-	\phi(\q,\omega) &= \sqrt{Z_\phi} b^{\frac{d + 3 z}{2}} \phi'(\q',\omega'),\\
+	\vphi(\q,\omega) &= \sqrt{Z_\phi} b^{\frac{d + 3 z}{2}} \vphi'(\q',\omega'),\\
 	\u(\q,\omega) &= \sqrt{Z_u} b^{\frac{d + 3 z}{2}} \u'(\q',\omega'),
 \end{aligned}$$
 where we introduced two wave function renormalizations, $Z_\phi$ and $Z_u$.
@@ -593,7 +593,7 @@ TODO: figure of separatrix sheet?
 ## Microscopic and macroscopic instability of the crystal lattice {#sec:CrystalStability}
 
 So far we have discussed the RG flow of the microscopic fluctuations
-of both order parameter field $\phi$ and the displacement field $u$.
+of both order parameter field $\vphi$ and the displacement field $\u$.
 However, we still need to connect this to the macroscopic, observable, critical behaviour of the system.
 
 From the previous section we know that,
@@ -707,12 +707,12 @@ $$
 $$
 as a function of $\xi = \xi_0 e^\ell$, provided $N > 4$.
 
-![Diagram with a closed loop of the $\phi$ propagator (solid line)
+![Diagram with a closed loop of the $\vphi$ propagator (solid line)
 that generates an internal hydrostatic
 pressure.](figures/qccl_figures/diagrams_ballon.pdf){#fig:ballon width=10%}
 
-The $\phi$ degrees of freedom also generate an internal hydrostatic pressure on the bulk strain.
-This pressure is proportional to the closed loop of the $\phi$ propagator, see [@fig:ballon].
+The $\vphi$ degrees of freedom also generate an internal hydrostatic pressure on the bulk strain.
+This pressure is proportional to the closed loop of the $\vphi$ propagator, see [@fig:ballon].
 The response of the system also depends on the boundary conditions.
 For pinned boundary conditions, this internal pressure is compensated
 by the external forces imposing the boundary conditions.
@@ -721,7 +721,7 @@ TODO: understand expansivity and role of ballon term
 
 For free boundary conditions at constant $P$,
 the macroscopic bulk strain $E$ will respond to the internal pressure.
-In this manner, the critical $\phi$ degrees of freedom cause a non-analytic dependence
+In this manner, the critical $\vphi$ degrees of freedom cause a non-analytic dependence
 of the expansivity $E(r)$ on the tuning parameter $r$.
 This results in a bulk thermal expansion $\partial_r E$ with characteristic quantum critical signatures [@Zhu2003; @Garst2005].
 However, if the bulk modulus becomes small and the system is close to the isostructural instability,
