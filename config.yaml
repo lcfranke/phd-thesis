@@ -3,10 +3,7 @@ title: Thesis Title
 subtitle: \pgfornament[width=7.5em]{88}
 #author: Lars Franke
 author: \myauthorinfo
-institute: |
-  at the Department of Physics \\
-  Institute of Theoretical Solid State Physics (TFP)
-date: January 2025
+date: 2025
 
 lang: en
 fontsize: 12pt

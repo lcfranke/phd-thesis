@@ -1,4 +1,4 @@
-# Continuum theory of magnetoelastic coupling in chiral magnets
+# Theory of magnetoelastic coupling in chiral magnets
 
 ## Microscopic origins of magnetoelastic coupling
 In general the Heisenberg coupling depends on the bond,
@@ -266,7 +266,6 @@ and it then only contains the spatially constant part of the strain
 $$
     \mathcal{H}_\mathrm{int} = E_{ij} \lambda_{ijkl} m_k m_l \;.
 $$
-which is minimized by the expression in [@eq:macro-strain-solution].
 Assuming for example a constant magnetization $\m = (0, 0, 1)$
 as a result of a magnetic field applied in $[001]$ direction,
 we obtain in the following strain
@@ -416,4 +415,4 @@ Effect of eDMI and eEx ($w^s_{ij} = \mathrm{const.}$, $w^a_{ij} = 0$)
    -->
 
 ## DM coupling
-* talk about magnon phonon hybridization in field polarize phase of CSO [@Noramura_2018]
+* talk about magnon phonon hybridization in field polarize phase of CSO [@Nomura_2019]

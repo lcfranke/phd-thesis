@@ -14,3 +14,6 @@ Bergman
 Halperin
 Khmel'nitskii
 Shneerson
+linearizing
+linearization
+renormalizable

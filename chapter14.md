@@ -103,7 +103,7 @@ $$\begin{aligned}
 			&\qquad\quad+ 2\left(u\delta_{ij} + v\delta_{ij} - \frac1d u\delta_{ij} - \frac1d vg_{iklj}\delta_{kl}\right)\Big] \\
         &= 4 I_1 \left[\left(d+1-\frac2d\right)u + \left(3 - \frac3d\right)v\right] \delta_{ij} \;,
 \end{aligned}$$
-where the integral $I_n$ is the as in [@eq:eq:integral-n-definition].
+where the integral $I_n$ is the as in [@eq:integral-n-definition].
 Similarly, we proceed with the vertex correction, which can be written as
 $$\begin{aligned}
     \diagramVCorrectionVV{i}{j}{k}{l}

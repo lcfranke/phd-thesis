@@ -30,6 +30,21 @@
 \end{gathered}
 }
 
+\newcommand{\diagramPhiSelfEnergySunset}{
+\begin{gathered}
+    \begin{tikzpicture}[scale=\DiagramScale]
+        \def\legw{0.7}
+        \def\ldist{1.8}
+        \draw (-\legw,0) -- (0,0) -- (\ldist,0) -- (\ldist+\legw,0);
+        \filldraw [black]
+            (0,0) circle (2pt)
+            (\ldist,0) circle (2pt);
+        \draw (\ldist,0) arc[start angle=0, end angle=180,radius=\ldist/2];
+        \draw (0,0) arc[start angle=180, end angle=360,radius=\ldist/2];
+    \end{tikzpicture}
+\end{gathered}
+}
+
 \newcommand{\diagramPhiSelfEnergyVTadpole}{
 \begin{gathered}
     \begin{tikzpicture}[scale=\DiagramScale,
@@ -179,6 +194,22 @@
         \draw (-1,-1) node[left] {${#2}$} -- (0,0) -- (-1,1) node[left] {${#1}$};
         \draw (\ldist/2,0) circle (\ldist/2);
         \draw (\ldist+1,-1) node[right] {${#4}$} -- (\ldist,0) -- (\ldist+1,1) node[right] {${#3}$};
+    \end{tikzpicture}
+\end{gathered}
+}
+
+\newcommand{\diagramVCorrectionDoubleLoop}[4]{
+\begin{gathered}
+    \begin{tikzpicture}[scale=\DiagramScale]
+        \def\ldist{1.41}
+        \filldraw [black]
+            (0,0) circle (2pt)
+            (\ldist,0) circle (2pt)
+            (2*\ldist,0) circle (2pt);
+        \draw (-1,-1) node[left] {${#2}$} -- (0,0) -- (-1,1) node[left] {${#1}$};
+        \draw (\ldist/2,0) circle (\ldist/2);
+        \draw (3*\ldist/2,0) circle (\ldist/2);
+        \draw (2*\ldist+1,-1) node[right] {${#4}$} -- (2*\ldist,0) -- (2*\ldist+1,1) node[right] {${#3}$};
     \end{tikzpicture}
 \end{gathered}
 }

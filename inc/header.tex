@@ -24,14 +24,20 @@
 
 \def\DiagramScale{0.5}
 
+% make math in headers bold if herder font is bold, without affecting the ToC
+\makeatletter
+\g@addto@macro\bfseries{\boldmath}
+\makeatother
+
 %\usepackage{titling} % for titlepage
 
 \newcommand\myauthorinfo{
   {\small Dissertation of} \\[2em]
   Lars Franke \\[2em]
   %\vspace{1em}
-  {\small at the Department of Physics} \\
-  {\small Institute of Theoretical Solid State Physics (TFP)} \\[1em]
+  {\small at the KIT-Department of Physics}
+  %\\ {\small Institute of Theoretical Solid State Physics (TFP)}
+  \\[1em]
   \pgfornament[width=2.5em]{80} \\[1em]
   {\small Supervised by \textit{Prof. Dr. Markus Garst} (TFP)} \\
   {\small Co-supervised by \textit{Prof. Dr. Jörg Schmalian} (TKM)} \\[0.5em]
