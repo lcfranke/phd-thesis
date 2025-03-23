@@ -193,7 +193,7 @@ The *strain tensor*, which captures the first two terms, includes the symmetric 
 $$
     \strain_{ij} = E_{ij} + \frac{1}{2} (\partial_i u_j + \partial_j u_i) \;.
 	% TODO: u -> tilde u?
-$$
+$$ {#eq:strain-definition}
 where the diagonal components describe the dilation and the off-diagonal ones the shear.
 Here, we made another decomposition of the strain into a spatially constant tensor $E$,
 corresponding to a linear term in the displacement, and a purely local strain.
@@ -227,29 +227,30 @@ through a set of generalized spring constants, given by the *stiffness tensor* $
 $$
     \sigma_{ij} = C_{ijkl} \strain_{kl} \;,
 $$ {#eq:hooks-law}
-where Einstein sum notation is implied.
+where the sum over repeated indices is implied.
 This linear equation can be derived by minimizing a quadratic energy functional
 $$
-    f = \frac{1}{2} \strain_{ij} C_{ijkl} \strain_{kl} - \sigma_{ij} \strain_{ij}
+    \en = \int d^dr \ed = \int d^dr \left(\frac{1}{2} \strain_{ij} C_{ijkl} \strain_{kl}
+		- \sigma_{ij} \strain_{ij}\right) \;,
 $$ {#eq:continuum-lattice-energy}
-using the condition
+where $\ed$ is the energy density.
+For the strain field that minimizes the energy it holds
 $$
-    \frac{\delta f}{\delta \strain_{ij}} = 0 \;.
+    \frac{\delta \ed}{\delta \strain_{ij}} = 0 \;.
 $$
 For more compact notation and avoiding the introduction of an overwhelming amount of indices
 we can use the $:$-product that contracts two indices of the involved tensors
 $$
-    f = \frac12\; \strain : C : \strain - \stress : \strain \;,
+    \ed = \frac12\; \strain : C : \strain - \stress : \strain \;,
 $$
-where $(C:\strain)_{ij} = C_{ijkl} \strain_{kl}$, $\stress:\strain = \stress_{ij} \strain_{ij}$ and later we use $(C:D)_{ijkl} = C_{ijmn}D_{mnkl}$.
+where $(C:\strain)_{ij} = C_{ijkl} \strain_{kl}$, $\stress:\strain = \stress_{ij} \strain_{ij}$.
 
 In the special case of an isotropic solid the energy can be expressed using only rotationally invariant quantities.
 Since the strain tensor transforms like a tensor under rotations,
 at the quadratic level there are only two such objects, which are $\tr\{\strain\}^2$ and $\tr\{\strain\strain\}$.
-<!--TODO: maybe introduce lame parameters kappa and mu?-->
 The energy is then typically parametrized as
 $$
-    f = \frac12 \left(K - \frac2d\, \mu\right) \tr\{\strain\}^2 + \mu \tr\{\strain\strain\} \;,
+    \ed = \frac12 \left(K - \frac2d\, \mu\right) \tr\{\strain\}^2 + \mu \tr\{\strain\strain\} \;,
 $$ {#eq:isotropic-strain-energy}
 where $K$ is called bulk modulus and
 $\mu$ is called shear modulus.
@@ -263,16 +264,6 @@ $$
 	K = \frac{1}{d^2} C_{iijj} \;.
 $$ {#eq:bulk-modulus-definition}
 
-<!--
-   -There are many ways to parametrize the above energy in terms of elastic constants
-   -TODO: connection with Poisson ratio $\nu = -s_{12}/s_{11}$ (with complience tensor $s = C^{-1}$) and Zener ratio $A = 2C_{44}/(C_{11} - C_{12})$
-   -
-   -complete polarizations
-   -
-   -* $C_{11}$ $C_{12}$ $C_{44}$
-   -* $\kappa$ $\nu$ $A$
-   -* $K$ $\mu$ $A$
-   -->
 
 ### Voigt and Mandel notation
 
@@ -315,7 +306,7 @@ $$
 where $A = 1$ corresponds to the case of an isotropic crystal of the form [@eq:isotropic-strain-energy],
 in which case we can identify $K = (C_{11} + 2C_{12})/3$ and $\mu = C_{44}$.
 
-Voigt notation is constructed to preserve quadratic forms like the one in the free energy
+Voigt notation is constructed to preserve quadratic forms like the one in the energy
 $$
     \strain : C : \strain = (\strain^V)^T C^V \strain^V \;.
 $$
@@ -360,42 +351,74 @@ For example, in a cubic crystal the stiffness tensor component $C_{44} = \mu$ re
 not twice the shear modulus.
 
 ### Dynamics, microscopic and macroscopic modes {#sec:dynamics-micro-macro}
-
-Ignoring externally applied stress we have
+When describing the dynamics of the displacement field we minimize the actions instead of the energy,
+including a time derivative of $\u$.
+Ignoring externally applied stress the action is
 $$
-\begin{aligned}
-	\mathcal{S}
-	% TODO: talk about free energy vs. energy density earlier
-		&= \int dtd^dx\;\frac12 \left((\partial_t u_i)^2 + \partial_i u_j C_{ijkl} \partial_k u_l\right)\\
-		&= \int_{q,\omega} \frac12 u_i(q,\omega) \left(\rho\omega^2\delta_{ij} + D_{ij}(q)\right) u_j(-q,-\omega))
-\end{aligned}
+	\mathcal{S} = \int dtd^dx \mathcal{L}
+		= \int dtd^dx\; \frac12 \left((\partial_t u_i)^2 - \strain_{ij} C_{ijkl} \strain_{kl}\right) \;.
+$$ {#eq:phonon-action}
+The problem is simple to solve in Fourier space.
+We use the Fourier transformation of the displacement field
 $$
-where we used the shortcut
+    \u(\r, t) = \int_{q,\omega} e^{i(\q\cdot\r - \omega t)} \u(\q, \omega) \qquad
+    \u(\q, \omega) = \int dt dr e^{-i(\q\cdot\r - \omega t)} \u(\r, t)
 $$
-    \int_{q,\omega} = \int_{-\infty}^\infty \frac{d\omega}{2\pi}\int \frac{d^dq}{(2\pi)^d} \;.
+where we have defined the shorthand notation
+$$
+    \int_{\q,\omega} = \int_{-\infty}^\infty \frac{d\omega}{2\pi}\int \frac{d^dq}{(2\pi)^d} \;.
 $$ {#eq:q-int-shortcut}
-<!--TODO: Fourier transform formula for $u$-->
-We have also defined the *dynamical matrix* $D$ in the continuum theory as
+For simplicity we ignore the global strain $E$ for the moment,
+since it does not enter the equation of motion for $\u$ anyway.
+The transformed action is then
 $$
-	D_{ij}(q) = C_{iklj} q_k q_l
+	\mathcal{S}	= \int_{\q,\omega} \frac12 u_i(\q,\omega)
+		\left(\rho\omega^2\delta_{ij} - D_{ij}(\q)\right) u_j(-\q,-\omega)
+$$
+where we have defined the *dynamical matrix* $D$ in the continuum theory as
+$$
+	D_{ij}(\q) = C_{iklj} q_k q_l
 $$ {#eq:dynamical-matrix-continuum}
 The equation of motion for $u$ is then simply the eigenvalue equation for $D$
+and is diagonalized by the acoustic phonon modes,
+with a linear dispersion given by the respective sound velocities
 $$
-	D_{ij} u_j = \rho \omega^2 u_j = \rho c(\hat{q})^2 q^2 u_j \;,
+	\rho \omega^2 u_i = D_{ij}(\q) u_j = \rho c(\hat{q})^2 q^2 u_i \;,
 $$
-with some phonon velocity $c$ for each branch
+where $c$ is the phonon velocity for the respective branch
 that in general depends on the direction of the momentum
-in a way that is determined by the exact form of the stiffness tensor $C$.
-In the isotropic case the dependence of $c$ on the direction of $q$ disappears and we obtain
-$$
-\begin{aligned}
+in a way that is determined by the stiffness tensor $C$.
+In the isotropic case the dependence on the direction of $\q$ disappears and we obtain
+the velocity of the single longitudinal phonon and the $d-1$ fold degenerate transversal phonon
+$$\begin{aligned}
 	c_l &= \sqrt{\frac{K + (2 - \frac2d) \mu}{\rho}} \\
-	c_t &= \sqrt{\frac{\mu}{\rho}}
-\end{aligned}
-$$ {#eq:isotropic-sound-velocities}
-It is important to note that the eigenvalue equation for the phonon does not tell the whole story,
-as it is only valid at finite $q$.
-The macroscopic strain $E$ represents the $q = 0$ mode and follows a very different eigenvalue equation
+	c_t &= \sqrt{\frac{\mu}{\rho}} \;.
+\end{aligned}$$ {#eq:isotropic-sound-velocities}
+It is important to note that the phonon modes do not tell the whole story.
+In a finite crystal that has size of the length scale $L$,
+the phonon picture is only a good description for $q \gg 1/L$.
+When looking at effects that are on the order of the system size
+one has to include the effects of geometry and boundary conditions.
+The problem of a finite isotropic elastic body is then described by the Navier-Lame equation
+<!--TODO: ´-->
+$$
+	\rho\partial_t^2 \u = \left(K + \left(1-\frac2d\right) \mu\right) \nabla (\nabla\cdot\u)
+		+ \mu \nabla^2 \u \;.
+$$
+The low energy solution will then be macroscopic dynamic modes.
+
+If we assume an infinitely large crystal, the phonon picture is valid at any finite $q$.
+However, the macroscopic regime is still present at $q = 0$ in the form of the macroscopic strain $E$,
+that was defined in [@eq:strain-definition].
+Note that there are no time derivatives of $E$ in the action in [@eq:phonon-action].
+We can image an infinite crystal being strained by a force that acts on it at every point in space,
+however, there is no path from the strained to the unstrained infinite crystal in terms of dynamics
+within a finite amount of time.
+Imagine switching on the force evenly across the crystal. TODO
+
+In the end the infinite crystal is just a limit.
+
+The eigenvalue equation for $E$
 $$
 	C : E = \kappa E\;,
 $$
@@ -416,10 +439,6 @@ The macroscopic mode fills this hole with a different elastic constant.
 In other words, on a microscopic level the medium appears to have different elastic properties than on the macroscopic level.
 
 ### Coupling of strain to vector fields
-
-TODO: expand to section "Coupling of strain to vector fields", also mention linear coupling
-	- emphesize different symmetry, in general $\lambda_{ijkl} \neq \lambda_{klij}$
-
 Throughout this work we will consider coupling of different degrees of freedom to elasticity.
 Let us assume that these degrees of freedom are represented by some generic vector field $\vphi$.
 For example in the case of magnetoelastic coupling it would be the magnetization $\vphi = \M$
@@ -445,10 +464,12 @@ is the antisymmetric tensor $\epsilon_{ijk}$.
 However, since the strain tensor is symmetric, such a contribution to $\iota_{ijk}$ would vanish.
 The above term is therefore necessarily anisotropic.
 
-TODO: coupling to gradients? flexoelectricity?
-$$
-	\strain_{ij} \kappa_{ijkl} \partial_k\phi_l \;.
-$$
+<!--
+   -TODO: coupling to gradients? flexoelectricity?
+   -$$
+   -    \strain_{ij} \kappa_{ijkl} \partial_k\phi_l \;.
+   -$$
+   -->
 
 If the linear coupling is forbidden by symmetry,
 the leading coupling is expected to be the quadratic one
