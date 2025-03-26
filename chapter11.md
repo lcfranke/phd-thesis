@@ -180,16 +180,16 @@ we employ the tool of the renormalization group (RG).
 The name is somewhat misleading, since mathematically there is no group structure here,
 only a semigroup, and this structure is not a focus of the method.
 Also, even though renormalization is an important part of a nontrivial RG analysis,
-we can and will introduce the core idea or RG without actually renormalizing anything.
-<!--TODO: can RG be done without divergences? i don't think so-->
-
+it is only one step of the procedure.
 Despite the unfortunate naming, RG is a powerful tool for investigation of critical phenomena.
 After all, most theories are not exactly solvable like the Gaussian model.
-As soon as interactions are introduced the problem we have to resort to perturbation theory in order to make progress.
-However, if perturbations are small it makes sense to use the Gaussian theory as a point of reference
+As soon as interactions are introduced the problem
+we usually have to resort to perturbation theory in order to make progress.
+If perturbations are small it makes sense to use the Gaussian theory as a point of reference
 and describe the system relative to its Gaussian counterpart.
 
-Let us consider a generic $O(N)$ symmetric model, where a rotation of the vector $\vphi$ leaves the action invariant,
+Let us consider a generic $O(N)$ symmetric model,
+where a rotation of the vector $\vphi$ leaves the action invariant,
 all odd orders must vanish, except in the presence of external fields,
 which explicitly break the symmetry.
 We therefore consider the action
@@ -210,6 +210,7 @@ At the critical point, where intrinsic length scales disappear this transformati
 Away from the critical point the transformation will map to a renormalized theory,
 where the function $\vphi$ and the parameters $r$, $c$, $u$, $\dots$ are changed appropriately.
 
+<!--TODO: maybe revert this part to a scalar field theory-->
 Let $\vphi(x) = b^{-s_\phi}\vphi'(bx)$, where $s_\phi$ is the *scaling dimension* of $\vphi$.
 Consequently, all the parameters of the action have scaling dimensions.
 We can then restore the original for of the action by defining
@@ -256,7 +257,9 @@ in which case $u$ will eventually become negligible at large enough scales
 and we end up with a Gaussian theory again.
 In the marginal case, $d = 4$, we can not make a statement about the effect the $\phi^4$ term has
 on the critical behavior from this superficial argument.
-<!--We will be able to say more about this in a later section.-->
+The qualitative change in the critical behavior defines the *upper critical dimension* of the theory,
+the dimension above which the Gaussian theory is valid.
+For the $O(N)$ model the upper critical dimension is $4$ as we have seen.
 
 In general, when including the effects of the interactions,
 the correlation function may scale differently from the Gaussian theory at the critical point.
@@ -267,24 +270,27 @@ $$
 where $\eta$ is the *anomalous dimension*.
 We can have $\eta \neq 0$, if the $q^2$ term in the above action is renormalized by some interaction,
 which we have not included so far.
-Therefore, $\eta$ will be given by the flow in $c^2$.
-Later in this text however, we will have imaginary time derivatives in the action,
-which can also be renormalized.
-Then the anomalous dimension is expressed as a so called $Z$-factor, with $Z_\phi = b^\eta$,
-and a flow in $c^2$ indicates a change in the anisotropy in space time.
-As we have seen, in a Gaussian theory we have $Z_\phi = 1$.
-The number $\eta$ is one of the critical exponents.
-TODO: rewrite, $G' = Z_\phi G$
+To make the appearance of an anomalous dimension more transparent,
+we introduce a so called *$Z$-factor*, with $G \to Z_\phi G$,
+which is then renormalized and obtains its own scaling dimension
+$$
+	Z'_\phi = b^\eta Z_\phi \;,
+$$
+where $Z_\phi$ is a so far arbitrary number.
+Its bare value is usually set to unity.
 
+The number $\eta$ is one of the *critical exponents*,
+which is a relatively small set of numbers that capture the universal critical behavior of the phase transition.
 From the above arguments we can already calculate all the critical exponents for the Gaussian theory.
 The anomalous dimension, as described above is defined by
 $$
     \eta = \frac{d\log Z_\phi}{d\log b}
 $$ {#eq:exponent-eta-definition}
 and has the Gaussian value $\eta_G = 0$.
-The correlation length exponent, defined by $\xi \propto r^{-\nu}$, is
+The correlation length exponent, defined by $\xi \propto r^{-\nu}$,
+can be calculated with the following formula and has the Gaussian value
 $$
-    \nu = \left(\frac{d\log r}{d\log b}\right)^{-1} \qquad \nu_G = \frac12
+    \nu = \left(\frac{d\log r}{d\log b}\right)^{-1} \qquad \nu_G = \frac12 \;.
 $$ {#eq:exponent-nu-definition}
 The specifically heat exponent, defined by $\C \propto r^{-\alpha}$
 is connected to the correlation length exponent via the *hyperscaling relation*
@@ -292,10 +298,14 @@ $$
     \alpha = 2 - \nu d \qquad \alpha_G = 2-\frac d2 \;.
 $$
 Notably, $\alpha_G = 0$ in $d = 4$ dimensions.
-Hyperscaling is a consequence of the free energy, $\log\mathcal{Z}$,
+Hyperscaling is a consequence of the free energy, $\F$,
 being an extensive quantity, while the only relevant length scale is the correlation length $\xi$.
-Therefore it must hold $\log\mathcal{Z} \propto \xi^{-d} \propto r^{\nu d}$,
-but also $\log\mathcal{Z} \propto r^{2-\alpha}$ via [@eq:density-density-correlation].
+Therefore it must hold $\F \propto \xi^{-d} \propto r^{\nu d}$,
+but also $\F \propto r^{2-\alpha}$ via [@eq:density-density-correlation].
+In a setup where there is another length scale,
+for example introduced by dangerously irrelevant operators,
+hyperscaling may not hold.
+However, we will not study these cases in this text.
 
 The analysis in later chapters will focus on the three exponents $\alpha$, $\nu$ and $\eta$,
 but for completeness the remaining canonical exponents are given here.
@@ -319,8 +329,9 @@ In $d = 4$ dimensions, this means $\beta_G = 1$.
    -with a power law of the form $\langle \phi \rangle \propto h^{\frac1\delta}$,
    -we get
    -$$
-   -    \frac{\delta}{1+\delta} = \frac1d \frac{d\log h}{d\log b} = \frac{d + 2 - \eta}{2d} \qquad \delta_G = 3
+   -    %\frac{1}{\delta} = \frac{d - 2 + \eta}{2} \qquad \delta_G = \frac{d+2}{d-2}
    -    % TODO: this is just wrong so far
+   -    \delta = \frac{s_\phi}{d-\s_\phi} \qquad \delta_G = \frac{d+2}{d-2}
    -$$
    -->
 <!--
@@ -332,24 +343,10 @@ In $d = 4$ dimensions, this means $\beta_G = 1$.
    -->
 Overall, we can conclude that with all the scaling relations
 calculating two exponents from the RG equations is enough in order to fix the complete critical behavior.
-For example, calculating $\eta$ from the RG equation for $Z_\phi$ and $\nu$ from the RG equation for $r$
-
+We will usually solve the system to find $Z_\phi(b)$ and $r(b)$
+and calculate the exponents $\eta$ and $\nu$ from there.
 
 ### The momentum shell RG procedure
-
-<!--
-   ----
-   -
-   -TODO: completely rewrite/merge with previous section
-   -
-   -The $Z$-factor contributes to the RG equations via
-   -$$
-   -    Z_\phi \to 1 + \frac{dZ_\phi}{d\ell}\ell + \mathcal{O}(\ell^2)
-   -$$
-   -
-   ----
-   -->
-
 As the system approaches criticality,
 the correction length diverges and the system becomes more and more self-similar.
 We want to use this fact by mapping the theory onto a scaled version of itself
@@ -369,9 +366,8 @@ We split the fields into modes that are on a momentum space shell between the or
 which we want to integrate out, and the longer wavelength modes, which will remain
 $$
     \phi_q = \phi_q^< + \phi_q^> \;,
-    % TODO: maybe rewrite with Heavyside function
 $$
-with the piecewise defined functions
+where we have defined the functions
 <!--
    -$$
    -    \phi_k^< = \begin{cases}
@@ -386,9 +382,9 @@ with the piecewise defined functions
    -->
 $$
     \phi_q^< = \phi_q \Theta(\Lambda/b - q) \qquad
-    \phi_q^> = \phi_q \Theta(q - \Lambda/b) \;,
+    \phi_q^> = \phi_q \Theta(q - \Lambda/b) \;.
 $$
-where $\Theta$ is the Heavyside function.
+$\Theta$ refers to the Heavyside function.
 We will treat these as independent fields and integrate out $\phi^>$,
 <!--
    -Inserting this into the action we can rearrange it as
@@ -442,7 +438,7 @@ $$
 $$
 The linked cluster theorem states that we only have to include fully connected diagrams.
 Furthermore, after renormalization, only one particle irreducible diagrams have to be considered.
-We do not go into the details here, since these principles have been written down in textbook in many different ways [@Zinn_Justin_2021;@TODO].
+We do not go into the details here, since these principles have been written down in textbook in many different ways [@Zinn_Justin_2021;@Altland_2023;@Cardy_1996].
 
 Finally, we arrive at the modified action.
 If we take all the corrections at the order of $\phi^2$ we get the *dressed Green's function* $G$.
@@ -454,15 +450,17 @@ where $\Sigma$ is the sum of all one particle irreducible diagrams that allow fo
 $$
 	\Sigma = \diagramPhiSelfEnergyV + \diagramPhiSelfEnergySunset + \dots
 $$
-TODO: add indices?
 And interactions such as $u$ get a vertex correction
 $$
-    u \delta_{ij} \delta_{kl} = u_0\delta_{ij} \delta_{kl} + \Gamma_{ijkl} \;.
+    u = u_0 + \Gamma \;,
 $$
 where
 $$
-	\Gamma_{ijkl} = \diagramVCorrectionVV{i}{j}{k}{l} + \diagramVCorrectionDoubleLoop{i}{j}{k}{l} + \dots
+	\Gamma = \diagramVCorrectionVV{}{}{}{} + \diagramVCorrectionDoubleLoop{}{}{}{} + \dots
 $$
+TODO: talk about divergencies and cutoff dependence, renormalization
+
+TODO: rewrite
 In order to bring the theory back the original phase space we need to scale the momenta
 such that $\Lambda/b$ is the new cutoff.
 So we write $q' = q/b$ and $\phi'_q = \phi_{q/b}$.
@@ -567,10 +565,9 @@ Generally, at the critical point the is some power law $\omega = k^z$,
 where $z$ is called the dynamical exponent.
 In our case, we have $z = 1$.
 In contrast a ferromagnet would have $z = 2$.
-The scaling is then determined by the so called effecive dimension $d_\mathrm{eff} = d + z$.
+The scaling is then determined by the so called *effecive dimension* $d_\mathrm{eff} = d + z$.
 As a consequence, in the case $z = 1$ the upper critical dimension of the $\phi^4$-theory
 is at $d = 3$ spatial dimensions.
-TODO: explain upper critical dimension somewhere
 
 Also the scaling relations are modified, e.g.
 $$
@@ -649,32 +646,28 @@ and ignore the $\Lambda^2$ term from here on.
 
 The vertex correction $\Gamma$
 has the one-loop contribution contribution
-$$
-\diagramVCorrectionVV{}{}{}{}
+$$\diagramVCorrectionVV{}{}{}{}
     = \diagramVCorrectionVVLoop{}{}{}{}{}{}{}{}
     + \diagramVCorrectionVVPenguin{}{}{}{}{}{}{}{}
     + \diagramVCorrectionVVBox{}{}{}{}{}{}{}{}
-$$
-$$
-\begin{aligned}
+$$$$\begin{aligned}
     \Gamma^{(1L)}_{ijkl} &= \frac12 u^2 \left(2^3\delta_{ij} \delta_{kl} \int_{q,\omega} G_{mn} G_{mn} + 2^5\delta_{ij} \int_{q,\omega} G_{km} G_{ml} + 2^5 \int_{q,\omega} G_{ik} G_{jl}\right) \\
          &= \frac12 u^2 (2^3 N\delta_{ij}\delta_{kl} + 2^5\delta_{ij}\delta_{kl} + 2^5\delta_{ik}\delta_{jl}) \int_{q,\omega} \frac{1}{(\omega^2 + c^2q^2 + r)^2}
-\end{aligned}
-$$
-TODO: address why $\Gamma$ does not depend on external momentum.
+\end{aligned}$$
+Here we have already set the external momentum and frequency to zero,
+since, assuming momentum dependent contributions are analytical,
+this would only generate irrelevant terms.
 The remaining integral can be calculated from the previous integral $I_1$ by noticing
 $$
     I_2 = \int_{q,\omega} \frac{1}{(\omega^2 + c^2q^2 + r)^2} = -\frac{\partial I_1}{\partial r} = \frac{1}{8\pi^2 c^3} \log\Lambda \;.
 $$ {#eq:integral-2}
 Having calculated the corrections to the self-energy and the vertex function,
 we can execute step 2 of the RG procedure to write the scaling relations for the parameters of the action
-$$
-\begin{aligned}
+$$\begin{aligned}
     \tilde{r}' &= b^{2z} \left(r - (N+2) \frac{u}{2\pi^2 c^3} \tilde{r} \log b\right) \\
     u' &= b^{3z-d} \left(u - (N+8) \frac{u^2}{2\pi^2 c^3} \log b\right) \\
     c'^2 &= b^{2z-2} c^2
-\end{aligned}
-$$
+\end{aligned}$$
 With $z=1$ the equation for $c$ becomes trivial.
 This should not be surprising,
 since the action was Lorentz-invariant from the start.
@@ -736,7 +729,6 @@ because there is no correction to $Z_\phi$ at first order in $\epsilon$ and ther
 This is the case because the only self-energy diagram at one-loop order [@eq:phi4-self-energy-correction]
 happens to be momentum and frequency independent.
 Starting from order $\epsilon^2$ there will be a finite anomalous dimension.
-<!--TODO: maybe cite something here?-->
 
 The Gaussian critical exponents have been derived already in [@sec:rg-idea].
 Here, we calculate the WF exponents.
@@ -758,6 +750,7 @@ $$
 and the other critical exponents can be calculated in first order in $\epsilon$ in a similar fashion.
 Note that $\alpha_\mathrm{WF}$ changes sign as a function of $N$ at a critical flavor number $N_c = 4$.
 
+### RG flow at the upper critical dimension
 At the upper critical dimension ($\epsilon = 0$) we can solve the RG flow equations analytically.
 The equation for $\tilde{u}$ reduces to
 $$
@@ -776,20 +769,32 @@ it turns out that $\tilde{r}$ has no longer a pure power law dependence on $b$,
 but instead acquires a logarithmic correction
 $$
     r(\ell) \propto e^{2\ell} {((N+8)\ell + \tilde{u}_0^{-1})}^{-\frac{N+2}{N+8}}
-		\sim b^{2} (\log b)^{-\frac{N+2}{N+8}} \equiv b^{\frac1\nu} (\log b)^{\frac1{\tilde{\nu}}}
-$$
+		\sim b^{2} (\log b)^{-\frac{N+2}{N+8}} %\equiv b^{\frac1\nu} (\log b)^{\frac1{\hat{\nu}}}
+$$ {#eq:r-log-corrections-phi4}
 So the scaling is no longer captured by a single critical exponent $\nu = \frac12$,
 but additionally one needs to specify the logarithmic scaling
-with an exponent $\tilde{\nu} = -(N+2)/(N+8)$.
-Similar extensions can be defined for the other critical exponents.
-<!--TODO: calculate $\tilde\alpha$-->
+with an exponent $\hat{\nu}$ such that $\xi \propto r^{-\nu} (\log r)^{\hat{\nu}}$.
+To determine $\hat{\nu}$ we take the $\log$ on both sides of [@eq:r-log-corrections-phi4]
+$$
+	\log r \propto 2 \log b - \frac{N+2}{N+8} \log\log b
+$$
+and neglect the $\log\log$ term.
+Substituting this back into [@eq:r-log-corrections-phi4] and evaluating $b$ at the correlation length, we obtain
+$$
+	\xi \propto r^{-\frac12} (\log r)^{\frac{N+2}{2(N+8)}} \;.
+$$
+Comparing with the above ansatz we find $\hat{\nu} = \frac{N+2}{2(N+8)}$.
+Similar extensions can be defined for the other critical exponents
+and there are analogs of scaling relations [@Kenna_2006],
+but one has to keep in mind that hyperscaling may not hold at the upper critical dimension [@Luijten_1997].
 
 ## Cubic anisotropy and cubic fixed point {#sec:cubic-fixed-point}
 One might ask how important the $O(N)$ symmetry of the interaction is for the above results,
 or equivalently, how the RG flow changes, if we include some sort of anisotropy.
 To explore this question we extend the theory with cubic anisotropy.
-This will become important later when we discuss the effect of dipolar interactions,
-such as are present in ferromagnets and ferroelectrics.
+This example is discussed in [@Cardy_1996],
+but we point out some details that will become important later,
+when we discuss the effect of dipolar interactions.
 <!--The RG analysis of cubic anisotropy is also discussed in [@Cardy_1996].-->
 The action of this extended model is
 $$
@@ -800,7 +805,10 @@ The bare propagator is of course the same as in the isotropic theory
 $$
    G^{(0)}_{ij}(q, \omega) = \frac{\delta_{ij}}{\omega^2 + c^2q^2 + r} \;.
 $$
-<!--TODO: maybe revisit paper that was cited in Chandra 2020-->
+Here we benefit from the particularity of the cubic anisotropy,
+that is does not generate anisotropic corrections to the propagator.
+In fact, a second rank tensor can not be anisotropic under cubic symmetry.
+
 The two interactions $u$ and $v$ can be written as a single vertex
 $$
     V_{ijkl} = u \delta_{ij}\delta_{kl} + v g_{ijkl} \;,
@@ -826,17 +834,17 @@ $$
     g_{iklj}\delta_{kl} = g_{ijkl}\delta_{kl} = \delta_{ij} \;,
 $$
 where summation over repeated indices is implied.
-For the vertex correction we will also need
+For the calculation of the vertex correction we will also need
 $$
     g_{ijkl}g_{klmn} = g_{ijmn} \;.
 $$
 To make the contractions more explicit
 we label the diagrams with indices
 $$
-\diagramVCorrectionVV{i}{j}{k}{l}
-    = \diagramVCorrectionVVLoop{i}{j}{k}{l}{i'}{j'}{k'}{l'}
-+ \diagramVCorrectionVVPenguin{i}{j}{k}{l}{i'}{j'}{k'}{l'}
-+ \diagramVCorrectionVVBox{i}{j}{k}{l}{i'}{j'}{k'}{l'}
+\diagramVCorrectionVV{i\!}{j\!}{\!k}{\!l}
+    = \diagramVCorrectionVVLoop{i\!}{j\!}{\!k}{\!l}{i'}{j'}{k'}{l'}
++ \diagramVCorrectionVVPenguin{i\!}{j\!}{\!k}{\!l}{i'}{j'}{k'}{l'}
++ \diagramVCorrectionVVBox{i\!}{j\!}{\!k}{\!l}{i'}{j'}{k'}{l'}
 $$
 $$
 \begin{aligned}
