@@ -1,7 +1,10 @@
 renormalization
 renormalizations
 renormalized
+renormalizable
+renormalizing
 hyperscaling
+perturbatively
 dimensionful
 bosonic
 combinatorics
@@ -16,4 +19,6 @@ Khmel'nitskii
 Shneerson
 linearizing
 linearization
-renormalizable
+semigroup
+Heavyside
+tricritical

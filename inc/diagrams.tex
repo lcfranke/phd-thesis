@@ -18,6 +18,19 @@
 \end{gathered}
 }
 
+\newcommand{\diagramPhiSelfEnergyGeneral}{
+\begin{gathered}
+    \begin{tikzpicture}[scale=\DiagramScale]
+        \def\legw{0.7}
+        \def\ldist{1.41}
+        \draw (-\legw,0) -- (0,0);
+		\draw (\ldist,0) -- (\ldist+\legw,0);
+		\draw (\ldist/2,0) circle (\ldist/2);
+		\fill[pattern=north west lines] (\ldist/2,0) circle (\ldist/2);
+    \end{tikzpicture}
+\end{gathered}
+}
+
 \newcommand{\diagramPhiSelfEnergyV}{
 \begin{gathered}
     \begin{tikzpicture}[scale=\DiagramScale]
@@ -51,9 +64,6 @@
         wavy/.style={decorate,decoration={snake, segment length=1.5mm, amplitude=0.5mm,post length=0mm}}]
         \def\ldist{1.41}
         \def\intw{1}
-        %\filldraw [black]
-            %(0,0) circle (2pt)
-            %(0,-\intw) circle (2pt);
         \draw (-0.7,-\intw) -- (0,-\intw) -- (0.7,-\intw);
         \draw[wavy] (0,0) -- (0,-\intw);
         \draw (0,\ldist/2) circle (\ldist/2);
@@ -66,9 +76,6 @@
     \begin{tikzpicture}[scale=\DiagramScale,
         wavy/.style={decorate,decoration={snake, segment length=1.5mm, amplitude=0.5mm,post length=0mm}}]
         \def\ldist{2}
-        %\filldraw [black]
-            %(0,0) circle (2pt)
-            %(\ldist,0) circle (2pt);
         \draw (-0.7,0) -- (0,0) -- (\ldist,0) -- (\ldist+0.7,0);
         \draw[wavy] (\ldist,0) arc[start angle=0, end angle=180,radius=\ldist/2];
     \end{tikzpicture}
@@ -409,7 +416,6 @@
             (\ldist,-1) circle (2pt)
             (\ldist,1) circle (2pt);
         \draw[dashed] (-1,0) node[left] {${#1} {#2}$} -- (0,0);
-        %\draw (-1,-1) node[left] {${#2}$} -- (0,0) -- (-1,1) node[left] {${#1}$};
         \draw (\ldist+1,-1) node[right] {${#4}$} -- (\ldist,-1) -- (0,0)
             -- (\ldist,1) -- (\ldist+1,1) node[right] {${#3}$};
         \draw[dashed] (\ldist,-1) -- (\ldist,1);
@@ -426,7 +432,6 @@
             (0,0) circle (2pt)
             (\ldist,0) circle (2pt);
         \draw[dashed] (-1,0) node[left] {${#1} {#2}$} -- (0,0);
-        %\draw (-1,-1) node[left] {${#2}$} -- (0,0) -- (-1,1) node[left] {${#1}$};
         \draw (\ldist/2,0) circle (\ldist/2);
         \draw (\ldist+1,-1) node[right] {${#4}$} -- (\ldist,0) -- (\ldist+1,1) node[right] {${#3}$};
     \end{tikzpicture}
@@ -441,7 +446,6 @@
         \filldraw [black]
             (0,0) circle (2pt);
         \draw[dashed] (-1,0) node[left] {${#1} {#2}$} -- (0,0);
-        %\draw (-1,-1) node[left] {${#2}$} -- (0,0) -- (-1,1) node[left] {${#1}$};
         \draw (\ldist/2,0) circle (\ldist/2);
         \draw[wavy] (\ldist,0) -- (\ldist+1,0);
         \draw (\ldist+2,-1) node[right] {${#4}$} -- (\ldist+1,0) -- (\ldist+2,1) node[right] {${#3}$};
@@ -456,7 +460,6 @@
         \def\ldist{1}
         \def\intw{0}
         \filldraw [black]
-            %(0,0) circle (2pt)
             (\intw,0) circle (2pt)
                 node[label={[label distance=-0.1cm]90:${#5}$}] {}
                 node[label={[label distance=-0.1cm]270:${#7}$}] {}
@@ -465,8 +468,6 @@
             (\intw+\ldist,1) circle (0pt)
                 node[label={[label distance=-0.3cm]135:${#6}$}] {};
         \draw[dashed] (-1,0) node[left] {${#1} {#2}$} -- (0,0);
-        %\draw (-1,-1) node[left] {${#2}$} -- (0,0) -- (-1,1) node[left] {${#1}$};
-        %\draw[wavy] (0,0) -- (\intw,0);
         \draw (\intw+\ldist+1,-1) node[right] {${#4}$} -- (\intw+\ldist,-1) -- (\intw,0)
             -- (\intw+\ldist,1) -- (\intw+\ldist+1,1) node[right] {${#3}$};
         \draw[wavy] (\intw+\ldist,-1) -- (\intw+\ldist,1);
@@ -479,12 +480,13 @@
 \newcommand{\diagramTreelevelLL}{
 \begin{gathered}
     \begin{tikzpicture}[scale=\DiagramScale]
+		\def\intw{1.5}
         \filldraw [black]
             (0,0) circle (2pt)
-            (1,0) circle (2pt);
+            (\intw,0) circle (2pt);
         \draw (-1,-1) -- (0,0) -- (-1,1);
-        \draw[dashed] (0,0) -- (1,0);
-        \draw (2,-1) -- (1,0) -- (2,1);
+        \draw[dashed] (0,0) -- (\intw,0);
+        \draw (\intw+1,-1) -- (\intw,0) -- (\intw+1,1);
     \end{tikzpicture}
 \end{gathered}
 }

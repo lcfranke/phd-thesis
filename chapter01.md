@@ -302,7 +302,7 @@ For example, in a cubic crystal there are only three independent parameters $C_{
 The cubic anisotropy can then be quantified using the *Zener ratio*
 $$
     A = \frac{2C_{44}}{C_{11} - C_{12}}
-$$
+$$ {#eq:zener-ratio}
 where $A = 1$ corresponds to the case of an isotropic crystal of the form [@eq:isotropic-strain-energy],
 in which case we can identify $K = (C_{11} + 2C_{12})/3$ and $\mu = C_{44}$.
 

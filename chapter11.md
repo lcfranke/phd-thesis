@@ -164,12 +164,33 @@ $$
 $$ {#eq:landau-minimization}
 In other words, $\phi_0$ is a solution of the Euler-Lagrange equation of the *Landau theory* defined by the free energy functional
 $$
-    \mathcal{F} = \int d^dx \left( h\phi_0 + \frac{r}{2} \phi_0^2 + \frac{c^2}{2} (\nabla\phi_0)^2 + \dots \right) \;.
+    \mathcal{F} = \int d^dx \left( -h\phi_0 + \frac{r}{2} \phi_0^2 + \frac{c^2}{2} (\nabla\phi_0)^2 + \dots \right) \;.
 $$
 Using [@eq:landau-minimization] we can eliminate $\phi_0$
 and are left with a function $\mathcal{F}(h, r, c, \dots)$ of the parameters,
 which can then be used to calculate thermodynamic quantities,
 such as $\chi$ and $\C$.
+
+TODO: extend to show landau theory has phase transition, define ordered and disordered phase
+
+Assuming homogeneous order parameter
+$$
+	%\mathscr{F} = 
+	\frac{\mathcal{F}}{V} = h\phi_0 + \frac{r}{2} \phi_0^2 + \dots
+$$
+At finite $h$ minimizing $\mathcal{f}$ yields $\phi_0 \approx h/r$.
+At $h = 0$
+only has a stable minimum at $\phi_0 = 0$ for $r > 0$,
+if $r < 0$ the system is unstable against changes in $\phi_0$.
+We then need to take into account the next order in the expansion
+$$
+	\frac{\mathcal{F}}{V} = h\phi_0 + \frac{r}{2} \phi_0^2 + u \phi_0^4 + \dots
+$$
+<!--
+   -$$
+   -    \frac{\partial\mathcal{f}}{\partial_{\phi_0}} = h + r \phi_0 + \frac{u}{6} \phi_0^3 + \dots = 0
+   -$$
+   -->
 
 
 ## The renormalization group idea {#sec:rg-idea}
@@ -217,7 +238,7 @@ We can then restore the original for of the action by defining
 $$\begin{aligned}
     \vphi(x) &= b^{-s_\phi}\vphi'(x') \\
     r &= b^{2s_\phi-d}r' \\
-    c^2 &= b^{2s_\phi-d-2}c'^2 \\
+    c^2 &= b^{2s_\phi-d+2}c'^2 \\
     u &= b^{4s_\phi-3d}u'
 \end{aligned}$$
 after which we obtain again [@eq:action-general-dots], but with primed symbols.
@@ -320,7 +341,7 @@ with $\langle \phi \rangle \propto r^\beta$.
 From the scaling relation for $\phi$ we know $\phi'(x') = b^{(d-2+\eta)/2} \phi(x)$.
 If we evaluate this at $b^* = \xi$ we get
 $$
-    \beta = (d - 2 + \eta) \nu /2 \qquad \beta_G = \frac{d-2}{2} \;.
+    \frac\beta\nu = (d - 2 + \eta) /2 \qquad \beta_G = \frac{d-2}{2} \;.
 $$
 In $d = 4$ dimensions, this means $\beta_G = 1$.
 <!--TODO: $\delta$-->
@@ -588,10 +609,10 @@ The action for a vector field $\vphi$ with $N$ components or "flavors" is given 
 $$
     \mathcal{S} = \int d^dr\,d\tau \left(\frac12 \vphi^T(-\partial_\tau^2 - c^2\nabla^2 + r)\vphi + u (\phi^2)^2\right) \;.
 $$
-For $N = 1$ this model is of the Ising universality class, $N = 3$ corresponds to a Heisenberg model.
-
-The $\phi^4$ interaction is the most generic extension to the Gaussian model.
-It is also interesting because this interaction $u$ is marginal in $3+1$ dimensions,
+$N$ is called the *flavor number*.
+For $N = 1$ this model is of Ising-type,
+$N = 3$ corresponds to a Heisenberg model.
+The $\phi^4$ interaction is interesting because it is marginal in $3+1$ dimensions,
 a common case in reality.
 
 The propagator is an $N\times N$ matrix. Here, the bare propagator is already diagonal
