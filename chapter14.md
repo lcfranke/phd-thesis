@@ -332,7 +332,7 @@ $$
     \mu &= \mu_0 - \frac{1}{4\pi^2c_0^3} \frac{d^2 - 2}{d(d+2)} \lambda_{0,2}^2 \log\Lambda
 \end{aligned}
 $$
-while $\rho = \rho_0$ is not renormalized (there is no nontrivial $Z$ factor as there was for $\vphi$).
+while $\rho = \rho_0$ is not renormalized (there is no non-trivial $Z$ factor as there was for $\vphi$).
 
 A similar procedure is used for the corrections on $u$, $\lambda_1$ and $\lambda_2$.
 Here we have to be careful with the different contractions again,
