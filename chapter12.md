@@ -1,5 +1,4 @@
 \def\E{\mathcal{E}}
-\def\F{\mathcal{F}}
 
 # Classical criticality on compressible lattices: A historical review {#sec:classical-criticality-review}
 
@@ -8,16 +7,22 @@ of the theory of classical criticality on a compressible lattice,
 meaning transitions at finite temperature where thermal fluctuations dominate.
 As has been discussed in [@sec:coupling-of-strain-to-vector-fields]
 there are many ways in which coupling to strain can be realized.
-At lowest order, there is a bilinear coupling,
+
+At lowest order---if symmetry allows it---there can be a bilinear coupling,
 which leads to a strong hybridization between acoustic phonons and critical fluctuations.
-<!--TODO: cite some papers that discuss linear coupling in the classical transition
-    See Duenweg: Levanyuk_Sobyanin, Cowley-->
+This elevates strain to a primary order parameter and hence the transition is dominated by critical elasticity[@Levanyuk_1970;@Cowley_1976].
+However, as discussed in [@sec:continuum-mechanics] this is only possible with a combination of inversion symmetry breaking and anisotropy.
+
 Here we focus on the case where the bilinear coupling is forbidden by symmetry.
-Therefore the dominating elastic coupling is the strain-density coupling
+Therefore the dominating elastic coupling is quadratic in the critical field,
 $$
     \mathcal{L}_\mathrm{int} \sim \strain \phi^2 \;,
 $$
-which is marginal in the RG sense in 4 dimensions.
+and is marginal in 4 dimensions.
+<!--Strain is only a secondary order parameter in this setting.-->
+The fundamental question that we are concerned with in this chapter is
+how the nature of a continuous transition changes in the presence of the above coupling.
+
 We will address the content of several seminal work 
 as far as we can learn something from it in pursuit of our later goal
 of understanding the corresponding case for quantum phase transitions.
@@ -56,7 +61,7 @@ but we write down only the ones that are important for the follow arguments.
 We have also omitted logarithmic corrections, which only become important when $\alpha_0 = 0$,
 such is the case for an $O(N)$ model in $d=4$ dimensions, as seen in [@sec:example-phi4].
 In such cases we may write $\C \propto (\log r)^{-\tilde{\alpha}}$
-and if $\tilde\alpha > 0$ the specific head diverges logarithmically.
+and if $\tilde\alpha > 0$ the specific heat diverges logarithmically.
 Here, we only discuss $\alpha_0 \neq 0$, but the results are strait forwardly generalized [@Fisher1968;@LarkinPikin1969].
 
 Taking into account elastic coupling the system is described by the full free energy $\mathcal{F}(r, \sigma)$,
@@ -81,7 +86,6 @@ These must be positive for the system to be thermodynamically stable,
 i.e. for the free energy to be at a minimum.
 Examples include the specific heat, the magnetic susceptibility
 or in the case stress and strain the compressibility, which we now proceed to calculate.
-<!--TODO: there is an asymmetry between generalized force and generalized coordinate-->
 
 When applying hydrostatic pressure,
 equivalent to a uniform stress $\sigma_{ij} = \sigma \delta_{ij}$,
@@ -126,7 +130,7 @@ Historically, @Domb1956 and @Fisher1968
 assumed the free energy $\mathcal{F}$ of the coupled system to be of the form
 $$
     \mathcal{F}(r, \sigma) = \mathcal{F}_0(f(r, \sigma)) + g(r, \sigma)
-$$
+$$ {#eq:fisher-free-energy}
 where, crucially, $f$ and $g$ have to be analytic functions that have a series expansion.
 We will question this assumption later on.
 
@@ -151,30 +155,30 @@ by calculating the specific heat at constant stress
 $$
     \C_\sigma = -\left(\frac{\partial^2 \mathcal{F}}{\partial \tilde{r}^2}\right)_\sigma
         = -\mathcal{F}_0''(f) \left(\frac{\partial f}{\partial \tilde{r}}\right)_\sigma^2
-            - \mathcal{F}_0'(f) \left(\frac{\partial^2 f}{\partial \tilde{r}^2}\right)_\sigma
+            - 2\mathcal{F}_0'(f) \left(\frac{\partial^2 f}{\partial \tilde{r}^2}\right)_\sigma
             - \left(\frac{\partial^2 g}{\partial \tilde{r}^2}\right)_\sigma \;.
 $$
 Now using the expansion of $f$
 and the known form of $\mathcal{F}_0$ in [@eq:non-analytic-landau-theory] we can see
 that the first term is still the only singular one and goes like $\tilde{r}^{-\alpha_0}$ in leading order,
-hence the universal critical behavior is unchanged.
-However, this holds only if the transition remains continuous.
-As was pointed out by @Domb1956,
+hence the critical exponent is unchanged.
+However, as was pointed out by @Domb1956,
 if we insert the assumed form of the free energy into the definition of the compressibility,
 we obtain the analogous expression
 $$
     \kappa = -\left(\frac{\partial^2 \mathcal{F}}{\partial \sigma^2}\right)_r
         = - \mathcal{F}_0''(f) \left(\frac{\partial f}{\partial \sigma}\right)_r^2
-            - \mathcal{F}_0'(f) \frac{\partial^2 f}{\partial \sigma^2}
+            - 2\mathcal{F}_0'(f) \frac{\partial^2 f}{\partial \sigma^2}
             - \frac{\partial^2 g}{\partial \sigma^2} \;.
 $$
+TODO: $df/d\sigma$ has to be 1st order and constant
 A similar line of reasoning as for $\C_\sigma$ can be used here
 to show that $\kappa \propto \tilde{r}^{-\alpha_0}$.
 This follows from $\partial r_c/\partial \sigma \neq 0$,
 since that implies $\partial f/\partial \sigma(r_c, \sigma)) \neq 0$.
 We can deduce that if $\alpha_0 > 0$ the compressibility will become infinite,
 or equivalently the thermal bulk modulus $K = \kappa^{-1}$ will vanish,
-causing an isostructural first order transition.
+a signature of a first order transition, which is generically first order.
 
 Note that even if $\alpha_0 < 0$,
 the first term may just happen to be significant enough to destabilize the system,
@@ -223,15 +227,29 @@ $$
     -(2-\alpha_0) A f^{1-\alpha_0} b_0(\sigma)
         = (B b_1(\sigma) - c_1(\sigma))\tilde{r}
 $$
-We conclude that the effective tuning parameter $f$ is related to the bare tuning parameter $\tilde{r}$ via
+We conclude that the effective tuning parameter $f$ is related to the bare tuning parameter $\tilde{r}$ in leading order via
 $$
-    f \propto \tilde{r}^\frac{1}{1-\alpha_0}
+    f \propto \tilde{r}^\frac{1}{1-\alpha_0} \;.
 $$
 As a result the coupled system at constant strain
-then shows Fisher-renormalized critical exponents
-TODO: why sign for $\alpha$? needs to got to higher order $f \propto \tilde{r}^\frac{1}{1-\alpha_0}(1 + \tilde{r}^\frac{\alpha_0}{1-\alpha_0} + \dots)$, substitute into entropy, reason may be that derivative is wrt $r$
+then shows Fisher-renormalized critical exponents.
+This is because the leading singular contribution to the free energy is now given by
 $$
-    \alpha = -\frac{\alpha_0}{1-\alpha_0} \qquad
+	\F \propto f^{2-\alpha_0} \propto r^{\frac{2-\alpha_0}{1-\alpha_0}}\;.
+$$
+Therefore effective specific heat exponent is
+$$
+	\alpha = 2 - \frac{2-\alpha_0}{1-\alpha_0}
+		%= \frac{2-2\alpha_0-(2-\alpha_0)}{1-\alpha_0}
+		= -\frac{\alpha_0}{1-\alpha_0}
+$$
+<!--
+   -from Fisher paper:
+   -    needs to got to higher order $f \propto \tilde{r}^\frac{1}{1-\alpha_0}(1 + \tilde{r}^\frac{\alpha_0}{1-\alpha_0} + \dots)$,
+   -    substitute into entropy, reason may be that derivative is wrt $r$
+   -->
+The other critical exponents are similarly renormalized
+$$
     \beta = \frac{\beta_0}{1-\alpha_0} \qquad
     \gamma = \frac{\gamma_0}{1-\alpha_0} \qquad
     \dots
@@ -334,7 +352,8 @@ This is easier seen in momentum space, where the shift
 $$
     \u_q \to \u_q - \frac{1}{iq} \frac{\lambda}{\rho c_l^2} \tilde{(\phi^2)}_q
 $$
-is not possible for $q = 0$, leaving a "bosonic hole"
+is not possible for $q = 0$, since the second term diverges in this limit.
+On the other hand the gradient term vanishes for $q=0$, leaving a "bosonic hole"
 $$
 %\begin{aligned}
     %&\int \mathcal{D}u \exp\left(-\int d^dx \frac{\rho c_l^2}{2} \left(\nabla\u + \frac{\lambda}{\rho c_l^2} \phi^2\right)^2 \right) \\
@@ -377,20 +396,60 @@ which is essentially just reversing the integration of $\E$
 $$
     \exp\left(v V^{-1} (\psi^2)^2\right) = \int d\E \exp\left(-\frac{\lambda^2\E^2V}{4v} - \lambda\E\psi^2\right) \;.
 $$
+The last term represents simply a renormalization of the tuning parameter of the original action.
 This allows writing the action in terms of the already solved problem of the $\phi^4$ theory,
 representing the uncoupled $\F_0$ from the previous section
 $$
     \mathcal{Z} = \int d\E \int \mathcal{D}\vphi\; e^{-\mathcal{S}_0(r+\lambda\E) -\frac{\lambda^2\E^2V}{4v}}
-        = \int d\E\; e^{-\mathcal{F}_0(r+\lambda\E) - \frac{\lambda^2\E^2V}{4v}} \;.
+        = \int d\E\; e^{-\mathcal{F}_0(r+2\lambda\E) - \frac{\lambda^2\E^2V}{4v}} \;.
 $$
-The effective free energy can be identified with Fishers assumed free energy
-with the functions $f(r, \E) = r + \lambda\E$ and $g(r, \E) = - \lambda^2\E^2V/4v$.
+At this point we can apply a saddle point approximation to the $\E$ integral
+and treat the remaining problem within the framework of Landau theory.
+The effective free energy can be identified with Fishers assumed free energy [@eq:fisher-free-energy]
+with the functions $f(r, \E) = r + 2\lambda\E$ and $g(r, \E) = \lambda^2\E^2V/4v$.
 Clearly the assumption of analyticity is fulfilled for both of them,
-hence, we know to expect Fisher-renormalized exponents, if $\alpha_0 > 0$,
-which is the case for the $O(N)$ model in three dimensions for $N < 4$ in one-loop order,
-but only for $N = 1$ when including higher orders.\cn
+hence, we know to expect Fisher-renormalized exponents at constant volume, if $\alpha_0 > 0$,
+which is the case for the $O(N)$ model in three dimensions for $N < 4$ in one-loop order.
+At constant pressure we expect a first order transition.
 
-TODO: first order transition? graphs
+To see how this plays out in this specific model, first at constant pressure,
+we minimize the free energy with respect to the parameter $\E$.
+$$
+	\frac{\partial \F}{\partial \E} = 2\lambda\F_0'(r + 2\lambda \E) + \frac{\lambda^2\E V}{2v} = 0
+$$
+Pressure would enter via a linear term $-\sigma \E$ at this point,
+but we ignore it here because the effect is a trivial shift.
+Solving for $\E$ we find the strain
+$$
+	 \E = -\frac{4v}{\lambda V} \F_0'(r + 2\lambda \E) \;.
+$$
+The significance of this equation is more easily seen by using the shifted variable $x = f(r, \E) = r + 2\lambda \E$.
+Together with the relation $\F_0'(x) \propto x^{1-\alpha_0}$ from assumption [@eq:non-analytic-landau-theory]
+$$
+	r = x - a x^{1-\alpha_0}
+$$
+where $a$ is some constant, which we need not bother to write down.
+The important result is that the right hand side is a non-monotonic function of $x$ for $\alpha_0 > 0$ as is shown in [@fig:larkin_pikin_graph].
+<!--
+   -Inserting into $\F$ and expressing it as a function of $x$ we obtain
+   -$$
+   -    \F(x) = \F_0(x) + \frac{4v}{V} \F_0'(x)^2
+   -$$
+   -->
+Thus the auxiliary variable $x$---and thus also $\E$---is not uniquely defined by the physical parameter $r$.
+In a certain interval of $r$ values there are two solutions for $x$ (three if you take the sign into account).
+Therefore we have a first order transition if $\alpha_0 > 0$, characterized by a jump in volume, signified by the strain variable $\E$.
+
+![Relation between the auxiliary parameter $x$ and the tuning parameter $r$ at constant pressure.
+  In a region close to the critical point the value of $x$ is not unique. Graph is for $\alpha_0 = \frac13$.](figures/larkin_pikin_parameter.pdf){#fig:larkin_pikin_graph width=50%}
+
+The exact point where the transition changes to first order can be found by the condition (see [@Chandra2020] for details)
+$$
+	\frac{\partial r}{\partial x} = 1 - a x^{-\alpha_0} = 0 \;,
+$$
+where the second term can then be identified with the specific heat $\C(x)$ and 
+
+TODO: constant volume
 
 So we have learned that a classical Ising transition in three spatial dimensions,
 on a compressible lattice will at constant pressure show a first order transition before it reaches the critical point,
@@ -420,7 +479,7 @@ Indeed it there is no reason why one should not perform the RG procedure on the 
 This approach has the benefit of showing transparently the effect of the transition on the elastic constants,
 as well as the change in critical behavior.
 It also avoids the subtleties involved with the integration of the macroscopic mode,
-since in momentum shell RG the integration domain always strays far away from the singularity at $q = 0$.
+since in momentum shell RG the integration domain is always kept far away from the singularity at $q = 0$.
 As an additional benefit, in Bergman and Halperins approach it becomes feasible to include lattice anisotropy into the model.
 Hence, we write down the action
 $$
@@ -429,7 +488,7 @@ $$
         + \frac12 \strain_{ij} C_{ijkl} \strain_{kl}
     \bigg) \;,
 $$ {#eq:bergman-halperin-action}
-which is slightly more general than [@eq:larkin-pikin-action] in that it allows an anisotropic stiffness tensor.
+which is slightly more general than [@eq:larkin-pikin-action] in that it allows for an anisotropic stiffness tensor.
 Even though the lattice is anisotropic,
 the interaction still only depends on the trace
 because in this theory $\vphi$ and $\u$ are assumed to live in different spaces with distinct symmetries.
@@ -745,17 +804,23 @@ The corresponding fixed point values are given in [@tbl:bergman-halperin-fixed-p
 
 TODO: show stability of Fr-WF fixed point
 
+linearized equations around Fr-WF
+$$
+    \frac{d}{d\ell} \begin{pmatrix} \delta \bar{u} \\ \delta \tilde{\lambda}^2 \end{pmatrix}
+		% TODO: actual matrix elements
+        = \begin{pmatrix} -\frac{(N+8)\epsilon}{3N} & -\frac{2\epsilon}{N} \\: matrix elements
+			-\frac{4(N-4)\epsilon}{3N} & -\frac{(N-4)\epsilon}{N} \end{pmatrix}
+        \begin{pmatrix} \delta \bar{u} \\ \delta \tilde{\lambda}^2 \end{pmatrix}
+$$
+Fisher renormalized exponents
+
 TODO: the Fr-WF exists only at $N < 4$
 
 The full RG flow is shown in [@fig:bergman-halperin-flow].
 
-![RG flow of the classical $\phi^4$-theory coupled to a compressible lattice in $4-\epsilon$ dimensions, with $\epsilon > 0$, for $N < 4$ flavors, as calculated by @BergmanHalperin1976.](figures/qccl_figures/rg_flow_bergman_halperin.pdf){#fig:bergman-halperin-flow}
+![RG flow of the classical $\phi^4$-theory coupled to a compressible lattice in $4-\epsilon$ dimensions, with $\epsilon > 0$, for $N < 4$ flavors, as calculated by @BergmanHalperin1976.](figures/qccl_figures/rg_flow_bergman_halperin.pdf){#fig:bergman-halperin-flow width=50%}
 
 TODO: RG flow for $N > 4$
-
-* new fixed point with Fisher renormalized exponents
-* flow of elastic constants is determined by $\lambda$
-
 
 If $N < 4$ and the initial elastic coupling $\tilde{\lambda}_0$ is finite, the flow will eventually be towards the Fr-WF fixed point,
 where $\tilde{\lambda}$ tends towards a finite value.
@@ -775,7 +840,7 @@ $$
 
 A detailed write up of the history of classical transitions coupled to elastic degrees of freedom
 containing also more tangential literature can be in @Duenweg2000.
-However, since such a umfängliche zusammenfassung seem to exists only in German,
+However, since such a comprehensive overview seem to exists only in German,
 we reiterate some of the points here.
 
 There are two approaches in the literature:

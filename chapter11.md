@@ -292,6 +292,9 @@ Can have drastic, qualitative effects on the critical behavior.
 The dimension at which the interaction becomes irrelevant is called the *upper critical dimension* of the theory,
 above which the Gaussian theory is exact.
 For the $O(N)$ model the upper critical dimension is $4$ as we have seen.
+There is also a lower critical dimension at which the phase transition is completely suppressed by fluctuations,
+which become more dominant at lower dimensions.
+However, we will not discuss low dimensions in this text.
 
 In general, when including the effects of the interactions,
 the correlation function may scale differently from the Gaussian theory at the critical point.
@@ -355,17 +358,19 @@ $$
     \frac\beta\nu = (d - 2 + \eta) /2 \qquad \beta_G = \frac{d-2}{2} \;.
 $$
 In $d = 4$ dimensions, this means $\beta_G = 1$.
-<!--TODO: $\delta$-->
-<!--
-   -On the other hand, considering the effect of an externally applied field at the critical point $r=0$,
-   -with a power law of the form $\langle \phi \rangle \propto h^{\frac1\delta}$,
-   -we get
-   -$$
-   -    %\frac{1}{\delta} = \frac{d - 2 + \eta}{2} \qquad \delta_G = \frac{d+2}{d-2}
-   -    % TODO: this is just wrong so far
-   -    \delta = \frac{s_\phi}{d-\s_\phi} \qquad \delta_G = \frac{d+2}{d-2}
-   -$$
-   -->
+
+Considering the effect of an externally applied field at the critical point $r=0$,
+the power law of the form $\langle \phi \rangle \propto h^{\frac1\delta}$ defines the exponent $\delta$.
+We can calculate it from the fact that $\langle \phi \rangle$ scales with $b^{s_\phi}$,
+while $h$ can be connected to the correlation length in analogy with the definition of $\nu$.
+We find
+$$
+	\left(\frac{d\log h}{d\log b}\right)^{-1} = d - s_\phi = \frac{d + 2 + \eta}{2}
+$$
+and as a result the general expression for $\delta$ and its Gaussian value are
+$$
+	\delta = \frac{d-s_\phi}{s_\phi} = \frac{d + 2 - \eta}{d - 2 + \eta} \qquad \delta_G = \frac{d+2}{d-2}
+$$
 <!--
    -TODO: maybe point out pattern\
    -$\partial_h \log\mathcal{Z}|_{h=0} \propto r^\beta$\
@@ -504,10 +509,10 @@ $$
 $$
 This defines the primed parameters, which we may express in terms of an infinitesimal rescaling $b = 1 + d\ell$,
 e.g.
-$$
-    r' = b^{2} (r - \Sigma|_{k=0}) = r + \frac{dr}{d\ell} d\ell + \O(d\ell^2) \;,
+$$\begin{aligned}
+    r' = b^{2} (r - \Sigma|_{k=0}) = r + \frac{dr}{d\ell} d\ell + \O(d\ell^2) \;, \\
     u' = b^{4-d} (u + \Gamma) = u + \frac{du}{d\ell} d\ell + \O(d\ell^2) \;.
-$$
+\end{aligned}$$
 TODO: primes/no primes?
 
 The change in the model parameters under an infinitesimal RG transformation is thus,
@@ -516,8 +521,8 @@ Interpreting these as first order differential equations generates the RG flow f
 with $\ell = \log b > 0$.
 The result of this calculation are thus the RG flow equations, e.g.
 $$
-    \frac{dr}{d\ell} = 2 r + \frac{d\Sigma}{d\ell}\Big|_{k=0} \;,
-    \frac{du}{d\ell} = \epsilon r + \frac{d\Gamma}{d\ell} \;.
+    \frac{dr}{d\ell} = 2 r + \frac{d\Sigma}{d\ell}\Big|_{k=0} \;, \qquad
+    \frac{du}{d\ell} = \epsilon u + \frac{d\Gamma}{d\ell} \;.
 $$
 We can use the fact that we only care about the $\log b$-derivatives,
 to make our lives easier when calculating diagrams,
@@ -550,6 +555,9 @@ At zero temperature the coherence time may be infinite.
 <!--Excitations decay at a characteristic time scale, that is determined by the energy gap.-->
 At finite temperature there will additionally be thermal fluctuations,
 making the initial quantum state unknown.
+
+TODO: phase diagram with quantum-classical crossover lines where $\tau_\phi \approx \beta$
+
 <!--
    -TODO: coherence vs. thermalization time
    -
@@ -729,7 +737,6 @@ $$\begin{aligned}
     \frac{d\tilde{u}}{d\ell} &= \epsilon \tilde{u} - (N+8) \tilde{u}^2 \;,
 \end{aligned}$$ {#eq:phi4-rg-equations}
 where we set $\epsilon = 3-d$ and $z = 1$.
-<!--TODO: explain $\epsilon$ expansion-->
 
 In analyzing RG equations the first step is to identify fixed points, 
 where the $\ell$ derivatives of all parameters vanish.
@@ -839,7 +846,9 @@ Similar extensions can be defined for the other critical exponents
 and there are analogs of scaling relations [@Kenna_2006],
 but one has to keep in mind that hyperscaling may not hold at the upper critical dimension [@Luijten_1997].
 
+
 ## Cubic anisotropy and cubic fixed point {#sec:cubic-fixed-point}
+
 One might ask how important the $O(N)$ symmetry of the interaction is for the above results,
 or equivalently, how the RG flow changes, if we include some sort of anisotropy.
 To explore this question we extend the theory with cubic anisotropy.
@@ -961,7 +970,8 @@ since the second eigenvalue is positive for $N > 4$.
 For the C fixed point
 $$
     \frac{d}{d\ell} \begin{pmatrix} \delta \tilde{u} \\ \delta \tilde{v} \end{pmatrix}
-        = \begin{pmatrix} -\frac{(N+8)\epsilon}{3N} & -\frac{2\epsilon}{N} \\ -\frac{4(N-4)\epsilon}{3N} & -\frac{(N-4)\epsilon}{N} \end{pmatrix}
+        = \begin{pmatrix} -\frac{(N+8)\epsilon}{3N} & -\frac{2\epsilon}{N} \\
+			-\frac{4(N-4)\epsilon}{3N} & -\frac{(N-4)\epsilon}{N} \end{pmatrix}
         \begin{pmatrix} \delta \tilde{u} \\ \delta \tilde{v} \end{pmatrix}
 $$
 with the two eigenvalues
