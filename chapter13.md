@@ -1,8 +1,8 @@
 # Quantum criticality on a compressible lattice
 
 After developing a thorough understanding of how a classical phase transition changes trough lattice coupling,
-we can turn our attention to the quantum phase transition and ask if the story will bi similar.
-An obvious question is if at a quantum critical point the critical exponents are eventually Fisher-renormalized.
+we can turn our attention to the quantum phase transition and ask how the story will be different.
+An obvious question is, if at a quantum critical point the critical exponents are eventually Fisher-renormalized.
 In will turn out that this is not the case and we should not necessarily expect Fisher-renormalization,
 as will be explained in [@sec:larkin-pikin-quantum-breakdown].
 
@@ -10,7 +10,7 @@ A natural extension of the theory investigated by [@LarkinPikin1969] and [@Bergm
 is to couple the Lorentz invariant model that was already analyzed in [@sec:example-phi4]
 in the same manner as the in the classical theory, with a quadratic coupling.
 This means we restrict ourselves to the case $z=1$
-and for other dynamical exponents $z$ the results may differ.
+and for other dynamical exponents the results may differ.
 An important feature of the elastic coupling is that it explicitly breaks Lorentz invariance.
 This must necessarily be the case since elastic medium makes this effectively an 'aether' theory.
 
@@ -21,18 +21,21 @@ If specific heat exponent of the quantum transition
 $$
 	\alpha_q = 2 - \nu_q d_\mathrm{eff} = 2 - \nu_q (d+z) \;,
 $$ {#eq:quantum-criterion}
-is positive, then non-perturbative elastic coupling is expected.
+is positive, then non-perturbative elastic coupling is expected[@Anfuso2008].
+<!--more general version of the criterion in [@Chandra2020]-->
 
-TODO: talk about linear vs. quadratic coupling again, cite works on linear coupling/critical elasticity
+An RG analysis of this theory is presented [@sec:quantum-criticality-compressible-lattice]
+and is an original part of this thesis, but was also published[@Sarkar2023].
+
+Analogous to the classical transition we concentrate on the case where the leading coupling is quadratic in the order parameter.
+The case of linear coupling at quantum criticality was addressed is @Zacharias_2015.
 
 * relevant for antiferromagnetic quantum phase transition in pressure tuned TlCuCl3 [@Ruegg_2008]
 	- maybe move to end when results are known
-* motivate approach from classical criticality
-    - Bergman-Halperin approach is most transparent and most general (no need to chose boundary conditions)
 
 TODO: change $c_L$ to $c_l$ in figures, maybe also change figures to fit width
 
-## Breakdown of the Larkin-Pikin procedure at quantum criticality {#sec:larkin-pikin-quantum-breakdown}
+## Breakdown of the Larkin-Pikin mechanism at quantum criticality {#sec:larkin-pikin-quantum-breakdown}
 
 TODO: quantum annealed criticality? [@Chandra2020]
 
@@ -53,13 +56,14 @@ Rather it is a purely static degree of freedom that only enters via the boundary
 In a finite system, where boundary effects become relevant, the situation can be far more complicated.
 However, throughout this chapter we assume that boundaries are unimportant.
 
-After integrating out phonons with the same procedure as in [@sec:larkin-pikin-procedure] we obtain
+After integrating out phonons analogous to [@sec:larkin-pikin-mechanism] we obtain
 $$\begin{aligned}
     \mathcal{S} = \int d\tau &d^dx \frac12 \vphi^T \left(- \partial_\tau^2 - c^2\nabla^2 + r\right) \vphi
 			+ v V^{-1} \left(\int d\tau d^dx \phi^2\right)^2 \\
         &+ \int d\tau d^dx \int d\tau' d^dx' \phi(x,\tau)^2 \Gamma(x-x',\tau-\tau') \phi(x',\tau')^2 \\
 \end{aligned}$$ {#eq:quantum-action-inegrated-phonons}
-where $v$ is the same as in [@eq:non-local-interaction-constant] and there is another non-local interaction with the vertex function
+where $v$ is the same as in [@eq:non-local-interaction-constant]
+and there is another non-local interaction with the vertex function in Fourier space given by
 $$
 	\Gamma(q,\omega) = \frac{u}{4!} + \frac{\lambda^2}{\rho} \frac{q^2}{\omega^2 + c_l^2q^2} \;.
 $$
@@ -79,6 +83,8 @@ since the non-analytic coupling can not be gotten rid of using the Hubbard-Strat
 Instead the Hubbard-Stratonovich field would have to depend on space and time, effectively reintroducing the strain field.
 Hence, there is no hidden thermodynamic variable, such as was assumed in [@sec:thermodynamics-compressible-lattice].
 
+As a consequence, the question of how the critical behavior is changed by lattice coupling is now open again.
+Is there a quantum equivalent of Fisher-renormalization?
 To learn about the critical behavior of the quantum system we must resort to RG.
 As in the classical theory one could perform an RG procedure on the action with phonons already integrated out [@eq:quantum-action-inegrated-phonons],
 but this is complicated considerably by the non-analytic vertex function.
@@ -86,11 +92,12 @@ Nonetheless this was done in [@Samanta2022], although the infinite range interac
 The other option if to perform the RG procedure on the original action, including phonons, which is what is done in the following.
 
 
-## RG analysis of a quantum phase transition in an isotropic elastic medium {#sec:quantum-criticality-compressible-lattice}
-From the argument in the previous section, we can already see that the quantum phase transition
-responds very differently to lattice coupling than the classical transition.
-This section closely follows the contents of [@Sarkar2023].
-
+## RG analysis of quantum criticality in an isotropic elastic medium {#sec:quantum-criticality-compressible-lattice}
+<!--
+   -From the argument in the previous section, we can already see that the quantum phase transition
+   -responds very differently to lattice coupling than the classical transition.
+   -This section closely follows the contents of [@Sarkar2023].
+   -->
 We take the model already introduced in the previous section for an $O(N)$ quantum phase transition,
 coupled to an isotropic elastic medium.
 The only difference is that, since we do not integrate out strain,
@@ -125,6 +132,7 @@ As the strain enters the elastic coupling only via its trace,
 analogous to [@sec:rg-anisotropic] this will project on the longitudinal modes.
 The bare and dressed Greens functions are connected by
 $$\begin{aligned}
+	% TODO: maybe add diagrams?
 	G^{-1}(\q,\omega) &= {G^{(0)}}^{-1}(\q,\omega) - \Sigma(\q,\omega) \;, \\
 	F^{-1}(\q,\omega) &= {F^{(0)}}^{-1}(\q,\omega) - \Pi(\q,\omega) \;.
 \end{aligned}$$
@@ -141,12 +149,10 @@ However, $I_{11}$ for example does depends on external momentum.
 
 We obtain to one-loop order the self-energy corrections
 $$\begin{aligned}
-	% TODO: self energy diagram
-	\diagramPhiDressed \quad&=\quad
-		\diagramPhiSelfEnergyV \quad+\quad \diagramPhiSelfEnergyLL \\
-	\Sigma(\q, \omega) &= - 2 (2N + 4) \frac{u}{4!} I_{10} + 4 \lambda^2 I_{11}(\q, \omega),\\
-    \diagramUDressed \quad&=\quad \diagramUSelfEnergyLL \\
-	\Pi_{ij}(\q,\omega) &= 2N \lambda^2 I_{20} q_i q_j ,
+	\Sigma(\q, \omega) &=\quad \diagramPhiSelfEnergyV \quad+\quad \diagramPhiSelfEnergyLL \\
+		&= - 2 (2N + 4) \frac{u}{4!} I_{10} + 4 \lambda^2 I_{11}(\q, \omega),\\
+    \Pi_{ij}(\q,\omega) &=\quad \diagramUSelfEnergyLL \\
+		&= 2N \lambda^2 I_{20} q_i q_j ,
 \end{aligned}$$
 and the vertex corrections
 $$\begin{aligned}
@@ -226,19 +232,13 @@ $$
         \left[\left( \beta^2 q^2 - \frac{3\Theta}{2}\right) \log\left(\frac{2\alpha\Lambda}{\sqrt\Theta}\right)
         + \frac32 \alpha^2 \Lambda^2\right]
 $$
-We use the following integrals TODO: shorten
-$$
-    \int_0^1 dx \; \frac{1}{\alpha^3} = \frac{2}{cc_l(c+c_l)}
-$$
-$$
-    \int_0^1 dx \; \frac{5 \beta - 3(1-x)c^2}{2\alpha^5} = \frac{2c}{3c_l(c+c_l)^3}
-$$
-$$
-    \int_0^1 dx \; \frac{(1-x)}{\alpha^5} = -\frac{2c + c_l}{c^3c_l(c+c_l)^3}
-$$
-$$
-    \int_0^1 dx \; \frac{(1-x)x}{\alpha^5} = -\frac{2c}{c_l(c+c_l)^3}
-$$
+We use the following integrals
+$$\begin{aligned}
+    \int_0^1 dx \; \frac{1}{\alpha^3} &= \frac{2}{cc_l(c+c_l)} &
+    \int_0^1 dx \; \frac{5 \beta - 3(1-x)c^2}{2\alpha^5} &= \frac{2c}{3c_l(c+c_l)^3} \\
+    \int_0^1 dx \; \frac{(1-x)}{\alpha^5} &= -\frac{2c + c_l}{c^3c_l(c+c_l)^3} &
+    \int_0^1 dx \; \frac{(1-x)x}{\alpha^5} &= -\frac{2c}{c_l(c+c_l)^3}
+\end{aligned}$$
 <!--
    -and finally arrive at
    -$$\begin{aligned}
@@ -246,7 +246,8 @@ $$
    -        &- \left(\frac{2}{cc_l(c+c_l)^3}\Omega^2 - \frac{2}{3 c c_l (c+c_l)^3} c^2q^2 + \frac{2 c + c_l}{c^3 c_l (c+c_l)^2} r\right)\log(\Lambda)\bigg]
    -\end{aligned}$$
    -->
-As discussed before we can extract the cutoff dependence of the remaining integrals by derivative of $I_{11}$
+As discussed before we can extract the cutoff dependence of the remaining integrals from derivatives of $I_{11}$.
+Finally, we arrive at
 $$\begin{aligned}
 	I_{10} &\simeq \frac{1}{8\pi^2 c^3} \left[c^2 \Lambda^2 - r \log\Lambda \right], \\
 	I_{20} &= -\frac{\partial I_{10}}{\partial r} \simeq \frac{1}{8\pi^2 c^3} \log\Lambda, \\
@@ -268,13 +269,13 @@ $$
 $$
 For now we let the dynamical exponent $z$ be arbitrary,
 keeping in the back of our heads that physically it will have the bare value $z = 1$.
-The fields scale like
+The scaling transformation acts on the fields in the form
 $$\begin{aligned}
 	\vphi(\q,\omega) &= \sqrt{Z_\phi} b^{\frac{d + 3 z}{2}} \vphi'(\q',\omega'),\\
 	\u(\q,\omega) &= \sqrt{Z_u} b^{\frac{d + 3 z}{2}} \u'(\q',\omega'),
 \end{aligned}$$
 where we introduced two wave function renormalizations, $Z_\phi$ and $Z_u$.
-Finally, the parameters of the action are rescaled according to
+The parameters of the action are rescaled according to
 $$\begin{aligned}
 	c^2 & = c'^2/(Z_\phi b^{(2 z -2)}),\quad
 	c_l^2 = c'^2_l/(Z_u b^{(2 z -2)}),\nonumber\\
@@ -619,7 +620,8 @@ associated with a change in the lattice constant,
 and consequently with a jump in volume.
 <!--TODO: citation? on isostructural transitions-->
 
-If $\alpha > 0$, there is a region in parameter space, from where the flow is to weak coupling $\tilde{\lambda}^2 \to 0$.
+If $\alpha > 0$, there is a region in parameter space,
+from where the flow is to weak coupling $\tilde{\lambda}^2 \to 0$.
 In this case sound velocity is still renormalized, but tends to a finite value,
 see [@fig:numerical_example] panel (c).
 There is no microscopic instability since all phonon velocities remain finite.
@@ -681,19 +683,15 @@ to avoid the $K = 0$ instability, since this is more of a thought experiment tha
 The answer to this question turns out to be complicated enough to declare it out of scope of this work.
 TODO: think about this paragraph
 
-
 At a macroscopic instability where the bulk
 modulus $K$ vanishes and eventually turns negative both phonon velocities remain finite.
 As a result, the isostructural transition of a crystal is a genuine mean field transition
 without critical phonon fluctuations[@Cowley1976].
 TODO: we know now that this is more complicated
+TODO: this is only for the critical endpoint, remove?
 
-
-The above analysis is of course for the somewhat fictitious case,
-where we step an $\epsilon$ away from the critical dimension.
-The case $\epsilon = 0$ is however quite similar, except that here the corrections are logarithmic.
+The case $\epsilon = 0$ is quite similar, except that here the corrections are logarithmic.
 For $N < 4$ the flow is towards strong coupling with logarithmically diverging $\tilde{\lambda}^2$.
-
 For $N > 4$ it again depends on the initial conditions
 and the flow is only towards strong coupling for sufficiently large values of $\tilde{\lambda}^2$.
 On the separatrix in [@fig:rg_flow_N_above_4_at_critical_dimension] the elastic coupling now logarithmically vanishes according to

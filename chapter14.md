@@ -17,7 +17,9 @@ TODO: $\phi$ describes an optical phonon here, mentions that this can be derived
 	The anharmonic coupling then represents the acoustic-optical phonon interaction at the cubic level
 	as well as the optical phonon self-interaction at the quartic level.
 
-TODO: maybe mentions flexoelectricity, also the absence of pietzoelecticity at the linear coupling level
+TODO: maybe mentions flexoelectricity, also the absence of piezoelecticity at the linear coupling level;
+      flexoelectricity does not cause critical elasticity b.c. $\langle \partial \phi \partial \phi \rangle \propto \xi^{-\eta}$,
+	  which goes to $0$ as $\xi$ diverges, provided that $\eta > 0$, which is usually the case
 
 An important ingredient for describing ferroelectric quantum criticality is the inclusion of long range dipolar interaction.
 [@sec:phi4-dipolar] covers the work of Khmel'nitskii and Shneerson [@KhmelnitskiiShneerson1973]
@@ -29,16 +31,20 @@ indicating an instability, where the effective quartic self-interaction vanishes
 
 We then move on to discuss the main topic of the chapter, the RG flow of the isotropic ferroelectric with lattice coupling, in [@sec:rg-isotropic-ferroelectric],
 which combines the well known KS physics with the insights we gained in [@sec:quantum-criticality-on-a-compressible-lattice].
-Besides dipolar interaction, there is the important difference that for the ferroelectric the order parameter field, 
+Again, we restrict the analysis to quadratic coupling, meaning that we are considering materials that are not piezoelectric in the paraelectric phase.
+Besides dipolar interaction, there is the important difference to the generic model that the order parameter,
 representing an optical phonon, is now a real space vector
 and is therefore bound to transform the same as the displacement field $u$ under rotations.
-This reduces the symmetry and allows for a coupling to shear strain,
+This reduces the symmetry and allows for an isotropic coupling to shear strain,
 which leads to a renormalization of the transversal acoustic phonon velocity, not just the longitudinal one.
 This has important consequences for the critical behaviour.
 TODO: describe main results once they are clear
 
+The contents of [@sec:rg-isotropic-ferroelectric] are original to this thesis and have not been published yet.
+
 
 ## Quantum criticality in the presence of dipolar interaction {#sec:phi4-dipolar}
+
 If the order parameter field $\vphi$ represents a degree of freedom that is associated with a dipole moment,
 such is the case in ferroelectrics or ferromagnets,
 there will be a long range dipole-dipole interaction between $\vphi$ at different points.
@@ -68,6 +74,7 @@ The longitudinal mode is the only one that sees the dipolar interaction
 in the form of a shifted gap $r_l = r + s$, while the transversal modes remain unchanged $r_t = r$.
 Assuming $s$ is positive this means the longitudinal mode will be stabilized by dipolar interaction,
 so only the transversal modes become critical as $r$ vanishes.
+<!--TODO: mention that $s$ is relevant in RG sense, same as $r$-->
 In general the bare propagator is given by [@Roussev_2003]
 $$
     G_{ij}^{(0)}(q, \omega)
@@ -155,27 +162,34 @@ $$\begin{aligned}
 The ladder has the Khmel'nitskii-Shneerson fixed point $\tilde{u}^* = \frac{5\epsilon}{34}$,
 with the critical exponent
 $$
-	\nu_\mathrm{KS}^{-1} = \left(\frac{d\log r}{d\log b}\right)_{\tilde{u}=\tilde{u}^*_\mathrm{KS}}
-		= 2-\frac{25}{51}\epsilon
+	\nu_\mathrm{KS} = \left(\frac{d\log r}{d\log b}\right)_{\tilde{u}=\tilde{u}^*_\mathrm{KS}}^{-1}
+		= 2+\frac{25}{51}\epsilon
 $$
 and consequently
 $$
 	\alpha_\mathrm{KS} = 2 - (d+z)\nu_\mathrm{KS} = \frac{1}{102} \epsilon + \O(\epsilon^2)
 $$
-Note that this is different from the Wilson-Fisher universality class,
+Note that these exponent are different from the Wilson-Fisher universality class,
 where we would expect for $N = 3$ a correlation length exponent of
-$\nu_\mathrm{WF}^{-1} = 2 - \frac{5}{11}\epsilon$.
+$\nu_\mathrm{WF} = 2 + \frac{5}{11}\epsilon$
+and a specific heat exponent $\alpha_\mathrm{WF} = \frac{1}{22}\epsilon$.
+In both classes $\alpha$ is positive for $\epsilon > 0$.
 
 At the upper critical dimension $\epsilon = 0$,
 we have logarithmic corrections.
 The RG flow equation for $r$ can then be solved exactly and we obtain
 $$
-    r \propto b^{-2} (-\log b)^{-\frac{25}{51}}
+    r \propto b^2 (\log b)^{-\frac{25}{51}}
 $$
-cmp. [@KhmelnitskiiShneerson1973].
+We can extract the log correction to the correlation length in a similar fashion as in [@sec:example-phi4],
+by taking the $\log$ on both sides ignoring $\log\log$ terms and solving for $b$ evaluated at the correlation length.
+The result is
+$$
+	\xi \propto r^{-\frac12} (\log r)^{\frac{25}{51}} \;.
+$$
+This matches the result of @KhmelnitskiiShneerson1973.
 
 ### Relevance of cubic anisotropy in the presence of dipolar interaction {#sec:cubic-anisotropy-dipolar}
-
 The above equations have only two fix points corresponding to the Gaussian and Khmelnitskii-Shneerson.
 Both of them are unstable.
 This indicates that if the system starts with a non-vanishing cubic anisotropy,
@@ -199,6 +213,7 @@ is at this point an open question.
 
 
 ## RG analysis of an isotropic ferroelectric {#sec:rg-isotropic-ferroelectric}
+
 We now seek to describe a ferroelectric transition coupled to an elastic medium.
 As usual we use the minimal, most symmetric model that captures most of the physics.
 In this case the minimal model is an isotropic elastic medium coupled to a Lorentz invariant $\phi^4$ theory
@@ -554,9 +569,9 @@ $$
     K > 0 \iff c_l^2 > \frac43 c_t^2 \iff \vartheta_l > \frac{2}{\sqrt{3}} \vartheta_t \;.
 $$
 Flow of bulk modulus $K = \rho (c_l^2 - \frac43 c_t^2)$ and shear modulus $\mu = \rho c_t^2$
-$$
-\begin{aligned}
+$$\begin{aligned}
     \frac{dK}{d\ell} &= - \frac{1}{2\pi^2 c^3} \lambda_l^2 \\
     \frac{d\mu}{d\ell} &= - \frac{7}{30\pi^2 c^3} \lambda_t^2
-\end{aligned}
-$$
+\end{aligned}$$
+
+## Uniaxial ferroelectrics
