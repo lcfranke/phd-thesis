@@ -23,22 +23,22 @@ and is marginal in 4 dimensions.
 The fundamental question that we are concerned with in this chapter is
 how the nature of a continuous transition changes in the presence of the above coupling.
 
-We will address the content of several seminal work 
+We will address the content of several seminal works
 as far as we can learn something from it in pursuit of our later goal
 of understanding the corresponding case for quantum phase transitions.
-At first we approach the subject from the most general considerations
+At first, we approach the subject from the most general considerations
 about the thermodynamics of phase transitions coupling to elastic degrees of freedom,
 treating them effectively as hidden variables [@Fisher1968].
 These early developments are discussed in @sec:thermodynamics-compressible-lattice
 together with arguments about the non-perturbative nature of the elastic coupling [@Rice1954;@Domb1956].
 Going further to specific microscopic models,
 we will look at Larkin and Pikins approach of integrating out strain [@LarkinPikin1969],
-mapping the problem on an effective Landau theory that suggests a first order transition at constant pressure,
+mapping the problem on an effective Landau theory that suggests a first-order transition at constant pressure,
 while confirming Fisher's theory in the case of constant volume.
 Here, the subtleties of the macroscopic elastic mode become important and lead to a strong dependence on boundary conditions.
 Later in @sec:larkin-pikin-quantum-breakdown we also discuss why this approach fails for the quantum phase transition.
 Finally, in @sec:rg-anisotropic we discuss the renormalization group analysis done by @BergmanHalperin1976,
-which allows to treat both constant pressure and constant volume in one theory
+which treats both constant pressure and constant volume in one theory
 and will be used as a blueprint for the RG analysis of quantum criticality
 in @sec:quantum-criticality-on-a-compressible-lattice.
 
@@ -50,19 +50,19 @@ should be contrasted to the critical behavior of the "rigid" system,
 in the limiting case of vanishing elastic coupling.
 We assume the rigid system shows a continuous phase transition of a certain universality class,
 associated with critical exponents system $\alpha_0$, $\beta_0$, $\gamma_0$, $\dots$.
-For simplicity we consider the transition at zero field.
+For simplicity, we consider the transition at zero field.
 The free energy as a function of the tuning parameter is then generically of the form
 $$
-    \mathcal{F}_0(r) =- A r^{2-\alpha_0} + B r + \dots
+    \mathcal{F}_0(r) =- A r^{2-\alpha_0} + B r + \dots \;,
 $$ {#eq:non-analytic-landau-theory}
 such that $\C_0 = -\partial_r^2 \mathcal{F}_0 \propto r^{-\alpha_0}$.
 There may be many other terms in the free energy,
-but we write down only the ones that are important for the follow arguments.
+but we write down only the ones that are important for the following arguments.
 We have also omitted logarithmic corrections, which only become important when $\alpha_0 = 0$,
 such is the case for an $O(N)$ model in $d=4$ dimensions, as seen in [@sec:example-phi4].
 In such cases we may write $\C \propto (\log r)^{-\tilde{\alpha}}$
 and if $\tilde\alpha > 0$ the specific heat diverges logarithmically.
-Here, we only discuss $\alpha_0 \neq 0$, but the results are strait forwardly generalized [@Fisher1968;@LarkinPikin1969].
+Here, we only discuss $\alpha_0 \neq 0$, but the results are straightforwardly generalized [@Fisher1968;@LarkinPikin1969].
 
 Taking into account elastic coupling the system is described by the full free energy $\mathcal{F}(r, \sigma)$,
 which is now a function of applied stress $\sigma$.
@@ -81,11 +81,11 @@ They can be viewed as a generalization of pressure and volume,
 which would be sufficient in the absence of shear forces.
 We usually assign special meaning to the derivative of the generalized coordinate
 with respect to the generalized force,
-which indicates a "stiffness" of the system with respect to an external force.
+which indicates a "stiffness" of the system on application of an external force.
 These must be positive for the system to be thermodynamically stable,
 i.e. for the free energy to be at a minimum.
 Examples include the specific heat, the magnetic susceptibility
-or in the case stress and strain the compressibility, which we now proceed to calculate.
+or in the case of stress and strain the compressibility, which we now proceed to calculate.
 
 When applying hydrostatic pressure,
 equivalent to a uniform stress $\sigma_{ij} = \sigma \delta_{ij}$,
@@ -97,14 +97,14 @@ $$
 $$
 Here, we use the symbol $\E$ for the thermodynamic strain variable,
 while $\strain$ is reserved for the microscopic tensor field.
-At constant pressure/stress we can define the compressibility
+At constant pressure/stress, we can define the compressibility
 which is essentially the strain-strain correlation function
 $$
     \kappa = - \frac{\partial\E}{\partial\sigma}
         = -\frac{\partial^2 \mathcal{F}}{\partial \sigma^2}
         = \langle\tr\{\strain\}^2\rangle - \langle\tr\{\strain\}\rangle^2 \;.
 $$
-When operating at constant volume however,
+When operating at constant volume, however,
 the strain $\E$ of the system has to be set by ensuring appropriate boundary conditions,
 which causes internal stresses $\sigma(\E)$ to develop.
 The free energy $\F = \F(r, \sigma(\E))$ in now indirectly a function $\E$
@@ -120,7 +120,7 @@ $$
 $$
 It can be identified with the microscopic bulk modulus using hooks law ([@eq:hooks-law]).
 In either case, constant pressure or volume, the condition of thermodynamic stability
-requires $\F$ to be convex and therefore $\kappa$ and $K$ need to be positive.
+requires $\F$ to be convex, and therefore $\kappa$ and $K$ need to be positive.
 In other words, when the pressure is increased at the boundaries,
 the system must shrink in volume.
 
@@ -159,7 +159,7 @@ $$
             - 2\mathcal{F}_0'(f) \left(\frac{\partial^2 f}{\partial r^2}\right)_\sigma
             - \left(\frac{\partial^2 g}{\partial r^2}\right)_\sigma \;,
 $$
-where the index $\sigma$ refers derivatives with fixed stress.
+where the index $\sigma$ refers to derivatives with fixed stress.
 By assumption $\partial f/\partial r$ in non-zero
 and using the known form of $\mathcal{F}_0$ in [@eq:non-analytic-landau-theory] we can see
 that the first term is still the only singular one and goes like $\tilde{r}^{-\alpha_0}$ in leading order,
@@ -179,15 +179,15 @@ to show that $\kappa \propto \tilde{r}^{-\alpha_0}$.
 We can deduce that if $\alpha_0 > 0$ the compressibility will become infinite,
 or equivalently the thermal bulk modulus $K = \kappa^{-1}$ will vanish.
 The system is then unstable with respect to volume changes,
-leading to an phase transition of the lattice.
+leading to a phase transition of the lattice.
 Since here we have made no statement about the symmetry of the medium,
 the nature of this transition is inaccessible on this level,
-but in an isotropic medium this would correspond to an isostructural transition,
-which is generically first order.
+but in an isotropic medium, this would correspond to an isostructural transition,
+which is generically first-order.
 
 Note that even if $\alpha_0 < 0$,
 the first term in [@eq:singular-compressibility] may just happen to be significant enough to destabilize the system,
-but it is not guarantied and will depend on non-universal factors.
+but it is not guaranteed and will depend on non-universal factors.
 
 Going back to the case of constant strain,
 we consider the constrained system at a particular strain $\E_c$.
@@ -221,7 +221,7 @@ $$
             = \left(B -(2-\alpha_0) A f^{1-\alpha_0}\right) \frac{\partial f}{\partial \sigma}
             = \E_c - \frac{\partial g}{\partial \sigma}
 $$
-Expanding both $\partial f/\partial \sigma$ and the right hand side in $\tilde{r}$
+Expanding both $\partial f/\partial \sigma$ and the right-hand side in $\tilde{r}$
 $$
     \frac{\partial f}{\partial \sigma} = b_0(\sigma) + b_1(\sigma) \tilde{r} + \O(\tilde{r}^2) \qquad
     \frac{\partial g}{\partial \sigma} = c_0(\sigma) + c_1(\sigma) \tilde{r} + \O(\tilde{r}^2)
@@ -242,7 +242,7 @@ This is because the leading singular contribution to the free energy is now give
 $$
 	\F \propto f^{2-\alpha_0} \propto r^{\frac{2-\alpha_0}{1-\alpha_0}}\;.
 $$
-Therefore effective specific heat exponent is
+Therefore the effective specific heat exponent is
 $$
 	\alpha = 2 - \frac{2-\alpha_0}{1-\alpha_0}
 		%= \frac{2-2\alpha_0-(2-\alpha_0)}{1-\alpha_0}
@@ -257,10 +257,10 @@ The other critical exponents are similarly renormalized
 $$
     \beta = \frac{\beta_0}{1-\alpha_0} \qquad
     \gamma = \frac{\gamma_0}{1-\alpha_0} \qquad
-    \dots
+    \dots \;.
 $$
 In summary, if at constant stress/pressure the system has a diverging specific heat ($\alpha_0 > 0$),
-then at constant strain/volume the specific heat has the Fisher-renormalized exponent $\alpha$
+then at constant strain/volume, the specific heat has the Fisher-renormalized exponent $\alpha$
 and will remain finite.
 If $\alpha_0 < 0$ then the leading order critical exponents are unaffected.
 
@@ -275,7 +275,7 @@ This suggests that fluctuations in strain can be thought of as a kind of disorde
 ## Larkin-Pikin mechanism
 Fisher's theory predicts the critical behavior of the coupled system depending on the thermodynamic ensemble.
 However, this result is based on the assumption
-that the free energy depends in a well behaved way on the free energy of the uncoupled system.
+that the free energy depends in a well-behaved way on the free energy of the uncoupled system.
 Naturally, one would like to test these assumptions on a specific microscopic model.
 
 Sticking to the principle already employed in [@sec:intro-critical-phenomena] of always choosing the most generic option,
@@ -316,11 +316,11 @@ $$
 \end{aligned}
 $$
 The longitudinal and transversal sound velocities are given by [@eq:isotropic-sound-velocities]
-In the following we ignore the transversal/shear terms,
+In the following, we ignore the transversal/shear terms,
 because the coupling is only with the trace of $\strain$.
 
 First, we integrate out the global strain macroscopic strain $\E = \tr\{E\}$.
-Now the distinction between ensembles becomes again important.
+Again, the distinction between ensembles becomes important.
 At constant volume $\E$ is just a constant
 and its contribution to the interaction can be accounted for by a shift in the tuning parameter $r$.
 
@@ -339,7 +339,7 @@ $$
             - \frac{\lambda^2}{2K} (\psi^2)^2 \;.
 $$ {#eq:complete-square-global-strain}
 Now we can eliminate $\psi^2$ in the first term
-on the right hand side by a simple shift in the integration variable.
+on the right-hand side by a simple shift in the integration variable.
 The result of the $\E$ integral is a constant factor that can be ignored
 and only the non-local interaction $(\psi^2)^2$ remains.
 
@@ -359,7 +359,7 @@ $$
     \u_q \to \u_q - \frac{1}{iq} \frac{\lambda}{\rho c_l^2} \tilde{(\phi^2)}_q
 $$
 is not possible for $q = 0$, since the second term diverges in this limit.
-On the other hand the gradient term vanishes for $q=0$, leaving a "bosonic hole"
+On the other, hand the gradient term vanishes for $q=0$, leaving a "bosonic hole"
 $$
 %\begin{aligned}
     %&\int \mathcal{D}u \exp\left(-\int d^dx \frac{\rho c_l^2}{2} \left(\nabla\u + \frac{\lambda}{\rho c_l^2} \phi^2\right)^2 \right) \\
@@ -409,15 +409,15 @@ $$
     \mathcal{Z} = \int d\E \int \mathcal{D}\vphi\; e^{-\mathcal{S}_0(r+\lambda\E) -\frac{\lambda^2\E^2V}{4v}}
         = \int d\E\; e^{-\mathcal{F}_0(r+2\lambda\E) - \frac{\lambda^2\E^2V}{4v}} \;.
 $$
-At this point we can apply a saddle point approximation to the $\E$ integral
+At this point, we can apply a saddle point approximation to the $\E$ integral
 and treat the remaining problem within the framework of Landau theory.
-The effective free energy can be identified with Fishers assumed free energy [@eq:fisher-free-energy]
+The effective free energy can be identified with [@eq:fisher-free-energy]
 with the functions $f(r, \E) = r + 2\lambda\E$ and $g(r, \E) = \lambda^2\E^2V/4v$.
-Clearly the assumption of analyticity is fulfilled for both of them,
+Clearly, the assumption of analyticity is fulfilled for both of them,
 hence, we know to expect Fisher-renormalized exponents at constant volume, if $\alpha_0 > 0$,
 which is the case for the $O(N)$ model in three dimensions for $N < 4$ in one-loop order.
-At constant pressure we expect a first order transition.
 
+At constant pressure, we expect a first-order transition from thermodynamic arguments.
 To see how this plays out in this specific model, first at constant pressure,
 we minimize the free energy with respect to the parameter $\E$.
 $$
@@ -435,7 +435,7 @@ $$
 	r = x - a x^{1-\alpha_0}
 $$
 where $a$ is some constant, which we need not bother to write down.
-The important result is that the right hand side is a non-monotonic function of $x$ for $\alpha_0 > 0$ as is shown in [@fig:larkin_pikin_graph].
+The important result is that the right-hand side is a non-monotonic function of $x$ for $\alpha_0 > 0$ as is shown in [@fig:larkin_pikin_graph].
 <!--
    -Inserting into $\F$ and expressing it as a function of $x$ we obtain
    -$$
@@ -443,13 +443,13 @@ The important result is that the right hand side is a non-monotonic function of 
    -$$
    -->
 Thus the auxiliary variable $x$---and thus also $\E$---is not uniquely defined by the physical parameter $r$.
-In a certain interval of $r$ values there are two solutions for $x$ (three if you take the sign into account).
-Therefore we have a first order transition if $\alpha_0 > 0$, characterized by a jump in volume, signified by the strain variable $\E$.
+In a certain range of the tuning parameter $r$ there are two solutions for $x$ (three if signs are taken into account).
+Therefore we have a first-order transition if $\alpha_0 > 0$, characterized by a jump in volume, signified by the strain variable $\E$.
 
 ![Relation between the auxiliary parameter $x$ and the tuning parameter $r$ at constant pressure.
   In a region close to the critical point the value of $x$ is not unique. Graph is for $\alpha_0 = \frac13$.](figures/larkin_pikin_parameter.pdf){#fig:larkin_pikin_graph width=50%}
 
-The exact point where the transition changes to first order can be found by the condition (see [@Chandra2020] for details)
+The exact point where the transition changes to first-order can be found by the condition (see [@Chandra2020] for details)
 $$
 	\frac{\partial r}{\partial x} = 1 - a x^{-\alpha_0} = 0 \;,
 $$
@@ -457,11 +457,7 @@ where the second term can then be identified with the specific heat $\C(x)$.
 
 <!--TODO: constant volume-->
 
-So we have learned that a classical Ising transition in three spatial dimensions,
-on a compressible lattice will at constant pressure show a first order transition before it reaches the critical point,
-at constant volume it will show Fisher-renormalized Ising exponents instead of the normal Ising exponents.
-
-Instead of the introducing the Hubbard-Stratonovich field,
+Instead of introducing the Hubbard-Stratonovich field,
 one could take the theory as framed in [@eq:larkin-pikin-effective-action] and perform an RG analysis.
 This was done in @Sak1974 and @BrunoSak1980,
 obtaining an RG flow that is consistent with the results of @LarkinPikin1969.
@@ -481,12 +477,12 @@ who analyzed the effect of lattice coupling for an Ising transition, meaning the
 that we will not impose here---and find a new fixed point that is associated with Fisher renormalized exponents.
 
 The approach of Bergman and Halperin differs from previous attempts to solve the problem in that they do not integrate out elastic degrees of freedom.
-Indeed it there is no reason why one should not perform the RG procedure on the original action in terms of the fields $\vphi$ and $\u$.
+Indeed there is no reason why one should not perform the RG procedure on the original action in terms of the fields $\vphi$ and $\u$.
 This approach has the benefit of showing transparently the effect of the transition on the elastic constants,
 as well as the change in critical behavior.
 It also avoids the subtleties involved with the integration of the macroscopic mode,
 since in momentum shell RG the integration domain is always kept far away from the singularity at $q = 0$.
-As an additional benefit, in Bergman and Halperins approach it becomes feasible to include lattice anisotropy into the model.
+As an additional benefit, in Bergman and Halperin's approach it becomes feasible to include lattice anisotropy into the model.
 Hence, we write down the action
 $$
     \mathcal{S} = \int d^dr \bigg(\frac12 \vphi^T(- c^2\nabla^2 + r)\vphi + u (\phi^2)^2
@@ -517,7 +513,7 @@ $$\begin{aligned}
     \bigg) \;.
 \end{aligned}$$
 $D$ is the dynamical matrix as defined in [@eq:dynamical-matrix-continuum].
-From a scaling analysis we can see that,
+From a scaling analysis, we can see that,
 if we fix both the gradient term of the critical field
 as well as the dynamical matrix term to fix the scaling dimension of the displacement field,
 for $\lambda$ it follows
@@ -525,7 +521,7 @@ $$
     \lambda' = b^{-2s_\phi - s_u - 1 + d}\lambda = b^{\frac{4-d}{2}} \lambda,
 $$
 thus the elastic coupling $\lambda$ is marginal in $4$ dimensions, just like $u$.
-We therefore perform the an $\epsilon$ expansion to one-loop order
+We therefore perform an $\epsilon$ expansion to one-loop order
 to determine how the coupling $\lambda$ influences the RG flow.
 
 The diagrams in the perturbation series now have phonon lines, which we represent as dashed,
@@ -565,7 +561,8 @@ Note that $Q > 0$ and it is a necessity for lattice stability that $C_{11} > C_{
 hence the sign of the anisotropic contribution to $c_l$ depends strictly on the sign of $1-A$.
 
 Now we can go about calculating the diagram [@eq:phi-self-energy-lambda2].
-First we must realize that it actually independent of the external momentum $q$.
+First, we must realize that it is independent of the external momentum $q$.
+<!-- TODO: is it? -->
 We can then expand in $q$ and write
 $$
     \frac{1}{\rho c_l^2\left(\frac{q-q'}{|q-q'|}\right)} + q_i \partial_{q'_i}\frac{1}{\rho c_l^2(\hat{q}')}
@@ -573,14 +570,14 @@ $$
         + \mathcal{O}(q^3) \,.
 $$
 The linear term must vanish just from symmetry.
-The second term can be reducing using the cubic symmetry
+The second term can be reduced using the cubic symmetry
 which forces the cross terms to vanish
 $\partial_{q'_i}\partial_{q'_j} \to \delta_{ij} \nabla_{q'}^2/d$.
 Thinking about the angular dependence in terms of spherical harmonics,
 we can conclude that the gradients will kill the 0th harmonic,
 which is the only one that would survive the angular integral.
-As a consequence the diagram is independent of external momentum
-and integrand separates into a purely angle dependent factor and a factor that only depends on the absolute values of momentum
+As a consequence, the diagram is independent of external momentum
+and integrand separates into a purely angle-dependent factor and a factor that only depends on the absolute values of momentum
 $$
     \diagramPhiSelfEnergyLL\quad
         = \frac{2\lambda^2}{\rho \clav} \int_{\q} G_0(\q)
@@ -592,9 +589,9 @@ $$
     \frac{1}{\clav} \equiv \int_{\hat{q}} \frac{1}{c_l^2(\hat{q})}
         \equiv \int \frac{d\Omega}{S_d} \frac{1}{c_l^2(\hat{q})} \;,
 $$
-At first glance this separation seem like a convenient technicality,
-but actually this is what makes the RG treatment of anisotropy feasible in the fist place.
-In fact all of the integrals we encounter in this classical theory will separate in this manner,
+At first glance, this separation seems like a convenient technicality,
+but it is what makes the RG treatment of anisotropy feasible in the first place.
+In fact, all of the integrals we encounter in this classical theory will separate in this manner,
 allowing us to treat anisotropy independently from the other couplings.
 <!--
    -In general the above integral is still hard to solve,
@@ -615,7 +612,7 @@ $$
 $$
 Since both of the diagrams turned out not to depend on external momentum,
 only the tuning parameter $r$ is renormalized.
-Next we consider the self-energy correction to the phonons.
+Next, we consider the self-energy correction to the phonons.
 We define the longitudinal displacement field propagator $F(\q) = \hat{q}_iD_{ij}^{-1}(\q)\hat{q}_j$ by projecting the inverse of the dynamical matrix on the wavevector.
 In the same fashion as for the critical modes we frame the renormalization of the phonon propagator with the phonon self-energy correction $\Pi$ in terms of a Dyson equation
 $$
@@ -638,7 +635,7 @@ $$
 $$
 The stiffness of the lattice is therefore lowered by the critical fluctuations.
 Here we can already discern the possibility of a lattice instability,
-but the fate of the lattice really depends on the flow of the elastic coupling $\lambda$.
+but the fate of the lattice depends on the flow of the elastic coupling $\lambda$.
 
 Moving on to the vertex corrections, there are now two new diagrams with phonon lines
 contributing to the vertex function of $u$
@@ -657,8 +654,8 @@ $$
 $$
 where the definition of $I_2$ is the same as in [@eq:integral-2].
 In the last term (the 'box' diagram) we have to average over the fourth power in the sound velocity,
-which complicates things somewhat,
-because in the presence of anisotropy this is different from $\clav^2$
+which complicates things somewhat
+because in the presence of anisotropy it is different from $\clav^2$
 $$
     \frac{1}{\rho^2 \left\langle c_l^4 \right\rangle}
         = \int_{\hat{q}} \left(\frac{1}{\rho c_l^2}\right)^2
@@ -699,14 +696,13 @@ $$\begin{aligned}
     u &= u'/(Z_\phi^2 b^{4-d}), &
     \lambda &= \lambda'/(Z_\phi \sqrt{Z_u} b^{(4-d)/2}).
 \end{aligned}$$
-Then calculating the derivative with respect to $\ell = \log b$
-we derive the RG flow equations.
-From renormalization of the tuning parameter $r$ we obtain
+RG flow equations are then calculated by differentiating with respect to $\ell = \log b$.
+For the tuning parameter $r$ we obtain
 $$
     \frac{dr}{d\ell} = 2r - \frac{N + 2}{2\pi^2 c^3} \frac{u}{4!} r
         + \frac{1}{4\pi^2\rho \clav c^3} \lambda^2 r
 $$ {#eq:bergman-halperin-r-rgeq}
-From the renormalization of the dynamical matrix, we obtain for the RG flow equations of the elastic constants
+From the renormalization of the dynamical matrix, we obtain the RG flow equations of the elastic constants
 $$\begin{aligned}
     \frac{dC_{11}}{d\ell} &= - \frac{N}{4\pi^2} \frac{\lambda^2}{c^3} \\
     \frac{dC_{12}}{d\ell} &= - \frac{N}{4\pi^2} \frac{\lambda^2}{c^3} \\
@@ -722,7 +718,7 @@ $$
     \frac{dK}{d\ell} = - \frac{N}{4\pi^2} \frac{\lambda^2}{c^3}
 $$
 The corresponding microscopic parameter is the longitudinal sound velocity,
-for which the sound velocity can be derived in a similar fashion from [@eq:anisotropic-cl] and [@eq:bergman-halperin-C-flow]
+for which the sound velocity can be derived similarly from [@eq:anisotropic-cl] and [@eq:bergman-halperin-C-flow]
 $$
     \frac{dc_l^2}{d\ell} = - \frac{N}{4\pi^2} \frac{\lambda^2}{\rho c^3} \;.
 $$
@@ -730,7 +726,7 @@ Interestingly, the anisotropic contribution to $c_l^2$ does not flow at all.
 In fact it is only $C_{11}$ that changes with an RG transformation,
 which suggests that the details of the anisotropy do not matter much for the critical behavior,
 as long as it can be expressed in terms of RG invariants such as $A$.
-It also follows from the fact that physically $\lambda$ has to be real valued and $c$ has to be positive,
+It also follows from the fact that physically $\lambda$ has to be real-valued and $c$ has to be positive,
 the isotropic contribution to $c_l^2$ will decrease with RG (or remain constant if $\lambda = 0$), while the anisotropic one remains the same.
 Therefore, the relative anisotropy
 $$
@@ -741,8 +737,8 @@ $$
     \frac{dR}{d\ell} = \frac{N}{4\pi^2} \frac{\lambda^2}{C_{11} c^3} R \;.
 $$
 All of the above RG flow equations depend on the elastic coupling $\lambda$.
-Thus, to determine the fate of the system we need so find the flow in $\lambda$.
-From the vertex corrections we obtain the RG flow equations for the couplings,
+Thus, to determine the fate of the system we need to find the flow in $\lambda$.
+From the vertex corrections, we obtain the RG flow equations for the couplings,
 <!--
    -$$\begin{aligned}
    -    \frac{du}{d\ell} &= \epsilon u
@@ -775,7 +771,7 @@ in the isotropic limit using the linear transformation
 $$
     \bar{u} = \tilde{u} - \tilde{\lambda}^2 \;.
 $$
-Note that this transformation coincides exactly with the renormalization of the self interaction
+Note that this transformation coincides exactly with the renormalization of the self-interaction
 found in [@eq:renormalized-self-interaction].
 $$\begin{aligned}
     \frac{d\bar{u}}{d\ell} &= \epsilon\bar{u}
@@ -811,7 +807,7 @@ The corresponding fixed point values are given in [@tbl:bergman-halperin-fixed-p
 The naming of the fixed points is suggestive
 and we will show in the following how the Fisher-renormalized fixed points
 are indeed associated with Fisher-renormalized critical exponents.
-Since there is not wave function renormalization at this level,
+Since there is no wave function renormalization at this level,
 the anomalous dimension $\eta$ vanishes for all fixed points.
 To calculate the remaining critical exponents we insert the fixed point values into [@eq:bergman-halperin-r-rgeq].
 For Fr-WF we obtain
@@ -837,8 +833,8 @@ Since the matrix is already triangular we can just read off the eigenvalues.
 We find that the Fr-WF fixed point is stable for $N < 4$.
 The full RG flow for this case is shown in [@fig:bergman-halperin-flow].
 This is not entirely surprising since we expect Fisher-renormalized exponents only if $\alpha > 0$.
-At one-loop order $\alpha_\mathrm{WF}$ is positive only for $N < 4$.
-In fact the $\tilde{\lambda}^2$ value of Fr-WF becomes negative at $N > 4$ corresponding to an imaginary coupling,
+At one-loop order, $\alpha_\mathrm{WF}$ is positive only for $N < 4$.
+The $\tilde{\lambda}^2$ value of Fr-WF becomes negative at $N > 4$ corresponding to an imaginary coupling,
 which is unphysical.
 
 ![RG flow of the classical $\phi^4$-theory coupled to a compressible lattice in $4-\epsilon$ dimensions, with $\epsilon > 0$, for $N < 4$ flavors, as calculated by @BergmanHalperin1976.](figures/qccl_figures/rg_flow_bergman_halperin.pdf){#fig:bergman-halperin-flow width=50%}
@@ -850,7 +846,7 @@ The solution of [@eq:bergman-halperin-C-flow] is then a simple exponential funct
 $$
 	C_{11} \sim b^{-\frac{4-N}{(N+8)}\epsilon} \;.
 $$
-In other words $C_{11}$ tend to zero as a power low.
+In other words $C_{11}$ tends to zero as a power low.
 The consequences for the stability of the crystal lattice will become apparent
 in the subsequent flow of the bulk modulus $K$ and the sound velocity $c_l$.
 
@@ -864,34 +860,34 @@ the bulk modulus vanishes at a finite RG scale.
 The vanishing of an elastic modulus causes a macroscopic instability.
 In case the bulk modulus vanishes the associated instability is isostructural,
 meaning the lattice symmetry is unchanged.
-The instability is resolved by a phase transition which is generically first order
-and associated with a jump in the lattice constant, except in special fine tuned cases.
+The instability is resolved by a phase transition which is generically first-order
+and associated with a jump in the lattice constant, except in special fine-tuned cases.
 However, @BergmanHalperin1976 point out that such a transition can be avoided
 by applying appropriate boundary conditions.
 It turns out that it is now enough to fix the volume to avoid the instability,
 since the system becomes unstable with respect to surface modes.
-They propose that fixing the position of every surface atom, so called "pinned" boundary conditions,
-will stabilize the crystal even at negative bulk modulus.
-The question, if it is truly necessary to fix *every* surface atom is subtle and out of scope for this text.
+They propose that fixing the position of every surface atom, so-called "pinned" boundary conditions,
+will stabilize the crystal even with a negative bulk modulus.
+Whether or not it is truly necessary to fix *every* surface atom is a subtle question and beyond the scope of this text.
 Suffice it to say that one can think of conditions,
 in which the macroscopic instability can be avoided.
 <!--TODO: merge with section [@sec:crystal-stability]?-->
 
 There remains the question of microscopic stability, i.e. the stability of phonon modes.
-In an isotropic system it holds $c_l = \sqrt{C_{11}/\rho}$ and both vanish asymptotically.
-However, in an anisotropic system $c_l$ is modified by a direction dependent,
+In an isotropic system, it holds $c_l = \sqrt{C_{11}/\rho}$ and both vanish asymptotically.
+However, in an anisotropic system, $c_l$ is modified by a direction-dependent,
 RG invariant contribution, see [@eq:anisotropic-cl].
 If $A > 1$ the anisotropy will lower the sound velocity, an effect that is largest in $[111]$ and equivalent directions.
 It follows that the sound velocity will vanish on lines in phase space.
 We expect a transition the likes of which have been discussed by @Cowley1976.
-This is remarkable fact: Even though the anisotropy index $A$ is invariant,
-we still found that there is an instability with respect to anisotropy,
+This is a remarkable fact: Even though the anisotropy index $A$ is invariant,
+we still found that there is an instability with respect to anisotropy
 because the isotropic contribution to the sound velocity vanishes asymptotically,
 thus the relative anisotropy $R$ diverges.
 
 If $A < 1$ it follows that $c_l(\hat{q}) \geq \sqrt{C_{11}/\rho}$
 with only the sound velocity along $[100]$ direction and equivalent vanishes asymptotically.
-Hence there is no microscopic instability at finite scale.
+Hence there is no microscopic instability at any finite scale.
 
 On the other hand, if $N > 4$ and consequently $\alpha_\mathrm{WF} < 0$, the WF fixed point is stable,
 as can be seen in the linearized RG equations
@@ -902,61 +898,61 @@ $$
 			0 & \frac{4-N}{N+8}\epsilon \end{pmatrix}
         \begin{pmatrix} \delta \bar{u} \\ \delta \tilde{\lambda}^2 \end{pmatrix} \;.
 $$
-As a result the elastic coupling will vanish asymptotically
+As a result, the elastic coupling will vanish asymptotically
 and the flow in the elastic constants effectively stops.
 It may be the case that, if $\lambda_0$ is sufficiently large,
 at the scale at which the $\lambda$ becomes negligible
-the elastic constants are already renormalized beyond the point of any of the above mentioned instabilities.
+the elastic constants are already renormalized beyond any of the above-mentioned instabilities.
 However, this is non-universal, as it depends on the bare values of the parameters.
 
 ## Discussion
 
-Over the course of this chapter we have seen three approaches,
+Over the course of this chapter, we have seen three approaches,
 that illuminate the question of how a classical, finite temperature transition is changed by elastic coupling in varying degrees of detail.
 Here we discuss the relation between these approaches and the different aspects of the problem that they were able to solve.
-A much more detailed write up of the history of classical transitions coupled to elastic degrees of freedom
+A much more detailed write-up of the history of classical transitions coupled to elastic degrees of freedom
 containing also more tangential literature can be in @Duenweg2000.
-However, since such a comprehensive overview seems to exists only in German,
+However, since such a comprehensive overview seems to exist only in German,
 we reiterate some of the points here.
 
-The first approach---in this chapter and historically---is based thermodynamic relations,
-which suggest a fist order transition at constant pressure [@Rice1954].
-It can be shown that with some reasonable assumptions on the form of the free energy the compressibility diverges with same exponent as the specific heat [@Domb1956].
+The first approach---in this chapter and historically---is based on thermodynamic relations,
+which suggests a fist order transition at constant pressure [@Rice1954].
+It can be shown that with some reasonable assumptions on the form of the free energy the compressibility diverges with the same exponent as the specific heat [@Domb1956].
 <!--Both works argue with Ising type transition, so implicitly assume $\alpha > 0$.-->
 For the case of constant volume one has to do a little more work,
 but it can be shown that the critical exponents will be renormalized [@Fisher1968].
 These arguments are fairly general without referring to any specific model.
-However, @Fisher1968 assumed in his work that in case of constant pressure the transition is the unmodified continuous one expect for a shifted critical point,
+However, @Fisher1968 assumed in his work that in case of constant pressure the transition is the unmodified continuous one except for a shifted critical point,
 which seems to be at odds with the earlier statements.
 Another question that this approach leaves open is the nature of the structural transition.
 
 To see how this plays in detail @LarkinPikin1969 looked at a concrete, microscopic model,
 of an Ising-type model coupled to an isotropic medium.
 They integrate out the elastic degrees of freedom at constant pressure, taking into account the singularity at $q = 0$,
-which allows to express the problem in terms of a reparametrized version free energy of original Ising criticality.
-The reparametrization gives a clear picture of how the first order transition that was predicted at constant pressure arises.
-At the same time it validates assumptions proposed in @Fisher1968.
+which allows them to express the problem in terms of a reparametrized version free energy of original Ising criticality.
+The reparametrization gives a clear picture of how the first-order transition that was predicted at constant pressure arises.
+At the same time, it validates assumptions proposed in @Fisher1968.
 
 <!--@Aharony_1973 ignores $q = 0$ singularity (at constant volume) and arrives at the wrong conclusion that Ising criticality is unmodified-->
 
 Another famous work that discusses this problem is @Baker_1970,
-which is unique in that it discusses an exactly solvable model, by only allowing nearest neighbor interaction for the elastic degrees of freedom in a cubic lattice.
+which is unique in that it discusses an exactly solvable model, by only allowing nearest-neighbor interaction for the elastic degrees of freedom in a cubic lattice.
 However, as a consequence in has zero shear modulus (Ikea-board instability).
 Plugging this into [@eq:non-local-interaction-constant] we see that the non-local interaction vanishes in the case of constant pressure, if we set $\mu = 0$,
 thus the Ising criticality is unmodified.
 The Larkin-Pikin mechanism is thus something that is unique to solids and not present in fluids, which have $\mu = 0$.
-At constant volume the system still shows Fisher-renormalized exponents.
+At constant volume, the system still shows Fisher-renormalized exponents.
 A later publication by the same authors [@Baker_1971] includes a finite shear modulus, at the cost of exact solvability.
 
-The appearance of Fisher-renormalized exponents becomes mode transparent in the renormalization group formalism.
+The appearance of Fisher-renormalized exponents becomes more transparent in the renormalization group formalism.
 The Larkin-Pikin action ([@eq:larkin-pikin-effective-action]) has been analyzed in this framework in @Sak1974 (also see [@BrunoSak1980]).
 They find a Fisher-renormalized fixed point that is accessible at constant volume ($v > 0$) and inaccessible at constant pressure ($v < 0$).
 
 The question of the nature of the elastic transition was addressed by @BergmanHalperin1976.
 They simply take the original action, including elastic degrees of freedom,
 and perform the RG procedure on the displacement field as well, making the effect of the critical fluctuations on the elastic constants transparent.
-They also includes lattice anisotropy in a cubic system and in the extreme case of a vanishing Zener index $A = 0$, reproduce the results of @Baker_1970.
-They also provide a more precise notion of the boundary conditions that are necessary to realize the "constant volume" case,
+They also include lattice anisotropy in a cubic system and in the extreme case of a vanishing Zener index $A = 0$, reproduce the results of @Baker_1970.
+Additionally, they provide a more precise notion of the boundary conditions that are necessary to realize the "constant volume" case,
 by requiring all surface atoms to be pinned to their position, to avoid instabilities caused by surface modes.
 
 <!--[@de_Moura_1976] also include anisotropy but integrate out strain, same results-->
