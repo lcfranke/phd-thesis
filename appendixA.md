@@ -8,7 +8,7 @@ In the calculation of the self-energy correction for the isotropic ferroelectric
 in [@sec:rg-isotropic-ferroelectric] the following diagram appears.
 \def\DiagramScale{1.2}
 $$
-    \diagramPhiSelfEnergyLLlabeled{i}{j}{k}{l}{i'}{j'}{k'}{l'}{p} %{q}
+    \diagramPhiSelfEnergyLLlabeled{k}{k'}{l}{l'}{ij}{i'j'}{p}{q}
 $$
 It resolves to the expression
 $$

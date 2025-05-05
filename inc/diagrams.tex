@@ -1,25 +1,30 @@
 \newcommand{\diagramPhiBare}{
 \begin{gathered}
+\vcenter{\hbox{
     \begin{tikzpicture}[scale=\DiagramScale]
         \def\legw{0.9}
         \draw (-\legw,0) -- (0,0) -- (\legw,0);
     \end{tikzpicture}
+}}
 \end{gathered}
 }
 
 \newcommand{\diagramPhiDressed}{
 \begin{gathered}
+\vcenter{\hbox{
     \begin{tikzpicture}[scale=\DiagramScale]
         \def\legw{0.9}
         \def\gapSize{0.08}
         \draw (-\legw,0) -- (0,0) -- (\legw,0);
         \draw (-\legw,\gapSize) -- (0,\gapSize) -- (\legw,\gapSize);
     \end{tikzpicture}
+}}
 \end{gathered}
 }
 
 \newcommand{\diagramPhiSelfEnergyGeneral}{
 \begin{gathered}
+\vcenter{\hbox{
     \begin{tikzpicture}[scale=\DiagramScale]
         \def\legw{0.7}
         \def\ldist{1.41}
@@ -28,11 +33,13 @@
 		\draw (\ldist/2,0) circle (\ldist/2);
 		\fill[pattern=north west lines] (\ldist/2,0) circle (\ldist/2);
     \end{tikzpicture}
+}}
 \end{gathered}
 }
 
 \newcommand{\diagramPhiSelfEnergyV}{
 \begin{gathered}
+\vcenter{\hbox{
     \begin{tikzpicture}[scale=\DiagramScale]
         \def\legw{0.7}
         \filldraw [black] (0,0) circle (2pt);
@@ -40,11 +47,13 @@
         \draw (0,0) to [out=135,in=180,looseness=1.4] (0,1.6);
         \draw (0,0) to [out=45,in=0,looseness=1.4] (0,1.6);
     \end{tikzpicture}
+}}
 \end{gathered}
 }
 
 \newcommand{\diagramPhiSelfEnergySunset}{
 \begin{gathered}
+\vcenter{\hbox{
     \begin{tikzpicture}[scale=\DiagramScale]
         \def\legw{0.7}
         \def\ldist{1.8}
@@ -55,11 +64,13 @@
         \draw (\ldist,0) arc[start angle=0, end angle=180,radius=\ldist/2];
         \draw (0,0) arc[start angle=180, end angle=360,radius=\ldist/2];
     \end{tikzpicture}
+}}
 \end{gathered}
 }
 
 \newcommand{\diagramPhiSelfEnergyVTadpole}{
 \begin{gathered}
+\vcenter{\hbox{
     \begin{tikzpicture}[scale=\DiagramScale,
         wavy/.style={decorate,decoration={snake, segment length=1.5mm, amplitude=0.5mm,post length=0mm}}]
         \def\ldist{1.41}
@@ -68,23 +79,27 @@
         \draw[wavy] (0,0) -- (0,-\intw);
         \draw (0,\ldist/2) circle (\ldist/2);
     \end{tikzpicture}
+}}
 \end{gathered}
 }
 
 \newcommand{\diagramPhiSelfEnergyVRainbow}{
 \begin{gathered}
+\vcenter{\hbox{
     \begin{tikzpicture}[scale=\DiagramScale,
         wavy/.style={decorate,decoration={snake, segment length=1.5mm, amplitude=0.5mm,post length=0mm}}]
         \def\ldist{2}
         \draw (-0.7,0) -- (0,0) -- (\ldist,0) -- (\ldist+0.7,0);
         \draw[wavy] (\ldist,0) arc[start angle=0, end angle=180,radius=\ldist/2];
     \end{tikzpicture}
+}}
 \end{gathered}
 }
 
 % — ü—
 \newcommand{\diagramPhiSelfEnergyLL}{
 \begin{gathered}
+\vcenter{\hbox{
     \begin{tikzpicture}[scale=\DiagramScale]
         \def\legw{0.7}
         \def\ldist{1.41}
@@ -96,27 +111,30 @@
         \draw (\ldist,0) arc[start angle=0, end angle=180,radius=\ldist/2];
         \draw[dashed] (0,0) arc[start angle=180, end angle=360,radius=\ldist/2];
     \end{tikzpicture}
+}}
 \end{gathered}
 }
 
 % — ü—
-\newcommand{\diagramPhiSelfEnergyLLlabeled}[9]{
+\newcommand{\diagramPhiSelfEnergyLLlabeled}[8]{
 \begin{gathered}
+\vcenter{\hbox{
     \begin{tikzpicture}[scale=\DiagramScale]
         \def\legw{1}
         \def\ldist{1.41}
         \filldraw [black]
             (0,0) circle (2pt)
-                node[label={[label distance=0.15cm]90:${\scriptstyle #4}$}] {}
-                node[label={[label distance=0.15cm]270:${\scriptstyle #1 #2}$}] {}
+                node[label={[label distance=0.15cm]90:${\scriptstyle #3}$}] {}
+                node[label={[label distance=0.19cm]267:${\scriptstyle #5}$}] {}
             (\ldist,0) circle (2pt)
-                node[label={[label distance=0.15cm]90:${\scriptstyle #8}$}] {}
-                node[label={[label distance=0.15cm]270:${\scriptstyle #5 #6}$}] {};
-        \draw (-\legw,0) node[left] {${\scriptstyle #3}$} -- node[above] {${#9}$} (0,0);
-        \draw (\ldist,0) -- node[above] {${#9}$} (\ldist+\legw,0) node[right] {${\scriptstyle #7}$};
-        \draw (\ldist,0) arc[start angle=0, end angle=180,radius=\ldist/2] { node[pos=0.5,above] {${#9}-q$} };
-        \draw[dashed] (0,0) arc[start angle=180, end angle=360,radius=\ldist/2] { node[pos=0.5,below] {$q$} };
+                node[label={[label distance=0.15cm]90:${\scriptstyle #4}$}] {}
+                node[label={[label distance=0.19cm]273:${\scriptstyle #6}$}] {};
+        \draw (-\legw,0) node[left] {${\scriptstyle #1}$} -- node[above] {${#7}$} (0,0);
+        \draw (\ldist,0) -- node[above] {${#7}$} (\ldist+\legw,0) node[right] {${\scriptstyle #2}$};
+		\draw (\ldist,0) arc[start angle=0, end angle=180,radius=\ldist/2] { node[pos=0.5,above] {${#7}-{#8}$} };
+        \draw[dashed] (0,0) arc[start angle=180, end angle=360,radius=\ldist/2] { node[pos=0.5,below] {${#8}$} };
     \end{tikzpicture}
+}}
 \end{gathered}
 }
 
@@ -125,28 +143,33 @@
 % ---
 \newcommand{\diagramUBare}{
 \begin{gathered}
+\vcenter{\hbox{
     \begin{tikzpicture}[scale=\DiagramScale]
         \def\legw{0.9}
         \draw[dashed] (-\legw,0) -- (0,0) -- (\legw,0);
-    \end{tikzpicture}
+	\end{tikzpicture}
+}}
 \end{gathered}
 }
 
 % ===
 \newcommand{\diagramUDressed}{
 \begin{gathered}
+\vcenter{\hbox{
     \begin{tikzpicture}[scale=\DiagramScale]
         \def\legw{0.9}
         \def\gapSize{0.08}
         \draw[dashed] (-\legw,0) -- (0,0) -- (\legw,0);
         \draw[dashed] (-\legw,\gapSize) -- (0,\gapSize) -- (\legw,\gapSize);
     \end{tikzpicture}
+}}
 \end{gathered}
 }
 
 % --o--
 \newcommand{\diagramUSelfEnergyLL}{
 \begin{gathered}
+\vcenter{\hbox{
     \begin{tikzpicture}[scale=\DiagramScale]
         \def\legw{0.7}
         \def\ldist{1.41}
@@ -158,6 +181,7 @@
         \draw (\ldist,0) arc[start angle=0, end angle=180,radius=\ldist/2];
         \draw (0,0) arc[start angle=180, end angle=360,radius=\ldist/2];
     \end{tikzpicture}
+}}
 \end{gathered}
 }
 
@@ -165,6 +189,7 @@
 % >·<
 \newcommand{\diagramVDressed}[4]{
 \begin{gathered}
+\vcenter{\hbox{
     \begin{tikzpicture}[scale=\DiagramScale]
         \def\sqr{0.4/1.41}
         \draw [pattern=north west lines]
@@ -174,24 +199,28 @@
         \draw (1,-1) node[right] {${#4}$} -- (\sqr,-\sqr);
         \draw (1,1) node[right] {${#3}$} -- (\sqr,\sqr);
     \end{tikzpicture}
+}}
 \end{gathered}
 }
 
 % ><
 \newcommand{\diagramVBare}[4]{
 \begin{gathered}
+\vcenter{\hbox{
     \begin{tikzpicture}[scale=\DiagramScale]
         \filldraw [black]
             (0,0) circle (2pt);
         \draw (-1,-1) node[left] {${#2}$} -- (0,0) -- (-1,1) node[left] {${#1}$};
         \draw (1,-1) node[right] {${#4}$} -- (0,0) -- (1,1) node[right] {${#3}$};
     \end{tikzpicture}
+}}
 \end{gathered}
 }
 
 % >o<
 \newcommand{\diagramVCorrectionVV}[4]{
 \begin{gathered}
+\vcenter{\hbox{
     \begin{tikzpicture}[scale=\DiagramScale]
         \def\ldist{1.41}
         \filldraw [black]
@@ -201,12 +230,14 @@
         \draw (\ldist/2,0) circle (\ldist/2);
         \draw (\ldist+1,-1) node[right] {${#4}$} -- (\ldist,0) -- (\ldist+1,1) node[right] {${#3}$};
     \end{tikzpicture}
+}}
 \end{gathered}
 }
 
 % >oo<
 \newcommand{\diagramVCorrectionDoubleLoop}[4]{
 \begin{gathered}
+\vcenter{\hbox{
     \begin{tikzpicture}[scale=\DiagramScale]
         \def\ldist{1.41}
         \filldraw [black]
@@ -218,12 +249,14 @@
         \draw (3*\ldist/2,0) circle (\ldist/2);
         \draw (2*\ldist+1,-1) node[right] {${#4}$} -- (2*\ldist,0) -- (2*\ldist+1,1) node[right] {${#3}$};
     \end{tikzpicture}
+}}
 \end{gathered}
 }
 
 % >~o~<
 \newcommand{\diagramVCorrectionVVLoop}[8]{
 \begin{gathered}
+\vcenter{\hbox{
     \begin{tikzpicture}[scale=\DiagramScale,
         wavy/.style={decorate,decoration={snake, segment length=1.5mm, amplitude=0.5mm,post length=0mm}}]
         \def\ldist{1.41}
@@ -244,12 +277,14 @@
         \draw (2*\intw+\ldist+1,-1) node[right] {${#4}$} -- (2*\intw+\ldist,0)
             -- (2*\intw+\ldist+1,1) node[right] {${#3}$};
     \end{tikzpicture}
+}}
 \end{gathered}
 }
 
 % >~<s=
 \newcommand{\diagramVCorrectionVVPenguin}[8]{
 \begin{gathered}
+\vcenter{\hbox{
     \begin{tikzpicture}[scale=\DiagramScale,
         wavy/.style={decorate,decoration={snake, segment length=1.5mm, amplitude=0.5mm,post length=0mm}}]
         \def\ldist{1.41}
@@ -269,12 +304,14 @@
             -- (\intw+\ldist,1) -- (\intw+\ldist+1,1) node[right] {${#3}$};
         \draw[wavy] (\intw+\ldist,-1) -- (\intw+\ldist,1);
     \end{tikzpicture}
+}}
 \end{gathered}
 }
 
 % =s=s=
 \newcommand{\diagramVCorrectionVVBox}[8]{
 \begin{gathered}
+\vcenter{\hbox{
     \begin{tikzpicture}[scale=\DiagramScale,
         wavy/.style={decorate,decoration={snake, segment length=1.5mm, amplitude=0.5mm,post length=0mm}}]
         \def\ldist{2}
@@ -292,6 +329,7 @@
         \draw[wavy] (0,-1) -- (0,1);
         \draw[wavy] (\ldist,-1) -- (\ldist,1);
     \end{tikzpicture}
+}}
 \end{gathered}
 }
 
@@ -299,6 +337,7 @@
 % ><|=
 \newcommand{\diagramVCorrectionVLL}[4]{
 \begin{gathered}
+\vcenter{\hbox{
     \begin{tikzpicture}[scale=\DiagramScale,
         wavy/.style={decorate,decoration={snake, segment length=1.5mm, amplitude=0.5mm,post length=0mm}}]
         \def\ldist{1}
@@ -311,12 +350,14 @@
             -- (\ldist,1) -- (\ldist+1,1) node[right] {${#3}$};
         \draw[dashed] (\ldist,-1) -- (\ldist,1);
     \end{tikzpicture}
+}}
 \end{gathered}
 }
 
 % >~<|=
 \newcommand{\diagramVCorrectionVLLPenguin}[8]{
 \begin{gathered}
+\vcenter{\hbox{
     \begin{tikzpicture}[scale=\DiagramScale,
         wavy/.style={decorate,decoration={snake, segment length=1.5mm, amplitude=0.5mm,post length=0mm}}]
         \def\ldist{1}
@@ -335,12 +376,14 @@
             -- (\intw+\ldist,1) -- (\intw+\ldist+1,1) node[right] {${#3}$};
         \draw[dashed] (\intw+\ldist,-1) -- (\intw+\ldist,1);
     \end{tikzpicture}
+}}
 \end{gathered}
 }
 
 % =s=|=
 \newcommand{\diagramVCorrectionVLLBox}[8]{
 \begin{gathered}
+\vcenter{\hbox{
     \begin{tikzpicture}[scale=\DiagramScale,
         wavy/.style={decorate,decoration={snake, segment length=1.5mm, amplitude=0.5mm,post length=0mm}}]
         \def\ldist{2}
@@ -358,12 +401,14 @@
         \draw[wavy] (0,-1) -- (0,1);
         \draw[dashed] (\ldist,-1) -- (\ldist,1);
     \end{tikzpicture}
+}}
 \end{gathered}
 }
 
 
 \newcommand{\diagramVCorrectionLLLL}[4]{
 \begin{gathered}
+\vcenter{\hbox{
     \begin{tikzpicture}[scale=\DiagramScale,
         wavy/.style={decorate,decoration={snake, segment length=1.5mm, amplitude=0.5mm,post length=0mm}}]
         \def\ldist{2}
@@ -377,12 +422,14 @@
         \draw[dashed] (0,-1) -- (0,1);
         \draw[dashed] (\ldist,-1) -- (\ldist,1);
     \end{tikzpicture}
+}}
 \end{gathered}
 }
 
 
 \newcommand{\diagramLDressed}[4]{
 \begin{gathered}
+\vcenter{\hbox{
     \begin{tikzpicture}[scale=\DiagramScale]
         \def\sqr{0.4/1.41}
         \draw [pattern=north west lines]
@@ -391,23 +438,27 @@
         \draw (1,-1) node[right] {${#4}$} -- (\sqr,-\sqr);
         \draw (1,1) node[right] {${#3}$} -- (\sqr,\sqr);
     \end{tikzpicture}
+}}
 \end{gathered}
 }
 
 \newcommand{\diagramLBare}[4]{
 \begin{gathered}
+\vcenter{\hbox{
     \begin{tikzpicture}[scale=\DiagramScale]
         \filldraw [black]
             (0,0) circle (2pt);
         \draw[dashed] (-1,0) node[left] {${#1} {#2}$} -- (0,0);
         \draw (1,-1) node[right] {${#4}$} -- (0,0) -- (1,1) node[right] {${#3}$};
     \end{tikzpicture}
+}}
 \end{gathered}
 }
 
 
 \newcommand{\diagramLCorrectionLLL}[4]{
 \begin{gathered}
+\vcenter{\hbox{
     \begin{tikzpicture}[scale=\DiagramScale,
         wavy/.style={decorate,decoration={snake, segment length=1.5mm, amplitude=0.5mm,post length=0mm}}]
         \def\ldist{1}
@@ -420,12 +471,14 @@
             -- (\ldist,1) -- (\ldist+1,1) node[right] {${#3}$};
         \draw[dashed] (\ldist,-1) -- (\ldist,1);
     \end{tikzpicture}
+}}
 \end{gathered}
 }
 
 
 \newcommand{\diagramLCorrectionVL}[4]{
 \begin{gathered}
+\vcenter{\hbox{
     \begin{tikzpicture}[scale=\DiagramScale]
         \def\ldist{1.41}
         \filldraw [black]
@@ -435,11 +488,13 @@
         \draw (\ldist/2,0) circle (\ldist/2);
         \draw (\ldist+1,-1) node[right] {${#4}$} -- (\ldist,0) -- (\ldist+1,1) node[right] {${#3}$};
     \end{tikzpicture}
+}}
 \end{gathered}
 }
 
 \newcommand{\diagramLCorrectionVLLoop}[8]{
 \begin{gathered}
+\vcenter{\hbox{
     \begin{tikzpicture}[scale=\DiagramScale,
         wavy/.style={decorate,decoration={snake, segment length=1.5mm, amplitude=0.5mm,post length=0mm}}]
         \def\ldist{1.41}
@@ -450,11 +505,13 @@
         \draw[wavy] (\ldist,0) -- (\ldist+1,0);
         \draw (\ldist+2,-1) node[right] {${#4}$} -- (\ldist+1,0) -- (\ldist+2,1) node[right] {${#3}$};
     \end{tikzpicture}
+}}
 \end{gathered}
 }
 
 \newcommand{\diagramLCorrectionVLPenguin}[8]{
 \begin{gathered}
+\vcenter{\hbox{
     \begin{tikzpicture}[scale=\DiagramScale,
         wavy/.style={decorate,decoration={snake, segment length=1.5mm, amplitude=0.5mm,post length=0mm}}]
         \def\ldist{1}
@@ -472,6 +529,7 @@
             -- (\intw+\ldist,1) -- (\intw+\ldist+1,1) node[right] {${#3}$};
         \draw[wavy] (\intw+\ldist,-1) -- (\intw+\ldist,1);
     \end{tikzpicture}
+}}
 \end{gathered}
 }
 
@@ -479,6 +537,7 @@
 % tree level >--<
 \newcommand{\diagramTreelevelLL}{
 \begin{gathered}
+\vcenter{\hbox{
     \begin{tikzpicture}[scale=\DiagramScale]
 		\def\intw{1.5}
         \filldraw [black]
@@ -488,5 +547,6 @@
         \draw[dashed] (0,0) -- (\intw,0);
         \draw (\intw+1,-1) -- (\intw,0) -- (\intw+1,1);
     \end{tikzpicture}
+}}
 \end{gathered}
 }
