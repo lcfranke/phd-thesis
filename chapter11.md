@@ -3,34 +3,34 @@
 
 # Introduction to the theory of critical phenomena {#sec:intro-critical-phenomena}
 
-In most situations in our every day lives,
+In most situations in our everyday lives,
 regular thermodynamics is sufficient to explain what is happening around us.
-This is because a fundamental assumption of thermodynamics is satisfied:
+The reason is that a fundamental assumption of thermodynamics is satisfied:
 Fluctuations do not matter in the thermodynamic limit.
-However, in the vicinity of a continuous phase transitions this is different.
+However, in the vicinity of continuous phase transitions, this is different.
 Here, fluctuations do change the macroscopic behavior of the system.
 These fluctuations become correlated over longer and longer length scales,
-until at the critical point the correlation length diverges
-and beyond this point the system acquires long range order.
+until at the critical point, the correlation length diverges
+and beyond this point, the system acquires long-range order.
 
 As the system approaches the critical point from the disordered phase,
 correlated regions are forming and getting larger.
-At the scale of the correlation length the system behaves according to renormalized system parameters,
-as for example a region of correlated Ising spins will behave quantitatively different than a single Ising spin.
-The macroscopic details of the system and its interactions get lost at these large length scales.
-This is the cause for the phenomenon of universality:
+At the scale of the correlation length, the system behaves according to renormalized system parameters,
+for example, an ensemble of correlated Ising spins will behave differently from a single Ising spin.
+The macroscopic details of the system and its interactions get lost at large length scales.
+The phenomenon of universality emerges:
 Approaching a critical point, the system asymptotically shows behavior
-that is only determined by symmetry and dimension.
+that is solely determined by symmetry and dimension.
 These two factors determine the *universality class* of a continuous phase transition.
-As an example the Ising transition at zero field turns out to be in the same universality class
+For example, the Ising transition at zero field turns out to be in the same universality class
 as the critical endpoint of a liquid-vapor transition.
 This is a remarkable proposition.
-It allows us to freely chose the model within a given universality class,
-which we may investigate and make exact statement about universal properties that hold for the entire class.
+It allows us to freely choose the model within a given universality class,
+which we may investigate and make exact statements about universal properties that hold for the entire class.
 
 The purpose of this chapter is to give a brief introduction to a theoretical approach
 for describing critical phenomena,
-focusing on concepts that are needed in later chapters.
+focusing on concepts needed in later chapters.
 The physics of classical phase transitions
 in the Landau theory and renormalization group approach will be introduced in [@sec:field-landau-theory;@sec:rg-idea],
 as it gives important context for the discussion in [@sec:classical-criticality-review].
@@ -43,21 +43,21 @@ which will become relevant when discussing dipolar interaction.
 
 For a more in-depth discussion of the physics of quantum phase transitions
 with historical and experimental perspectives see [@Sachdev_2011].
-For details on the mathematical subtleties of the renormalization group method I recommend [@Zinn_Justin_2021].
+For details on the mathematical subtleties of the renormalization group method, I recommend [@Zinn_Justin_2021].
 
 
 ## Statistical field theory and Landau theory {#sec:field-landau-theory}
 
-In statistical mechanics the thermal expectation value of an observable is given by the sum over all states
+In statistical mechanics, the thermal expectation value of an observable is given by the sum over all states
 weighted with the probability of the particular state being realized.
-In field theory, where states are described by a function of space and depending on context also of time, the field $\phi$.
+In field theory, where states are described by a function of space and, depending on context, also of time, the field $\phi$.
 The "sum over states" is then given by a path integral
 $$
     \langle O \rangle = \frac{1}{\mathcal{Z}} \int \mathcal{D}\phi\; O(\phi)\; e^{-\mathcal{S}[\phi]} \;,
 $$ {#eq:observable-path-integral}
 where $O(\phi)$ is the value of the observable in the particular state $\phi$,
-$\mathcal{S}$ is the *action* and $\mathcal{Z}$,
-the normalization factor, is called the *partition function*.
+$\mathcal{S}$ is the *action* and $\mathcal{Z}$---
+the normalization factor---is called the *partition function*.
 It is given by
 $$
     \mathcal{Z} = \int \mathcal{D}\phi\; e^{-\mathcal{S}[\phi]} \;.
@@ -65,12 +65,7 @@ $$ {#eq:partition-function}
 The symbol $\mathcal{D}\phi$ represents the integration over all possible field configurations.
 It can be understood as the limit of infinitely many integrals over independent variables,
 representing the field values at discrete points in space.
-<!--
-   -The mathematical rigor of this limit is at the time of writing still a subject of active research.
-   -We not discuss these subtleties here and instead simply profit from its usefulness.
-   -TODO: rewrite these two sentences
-   -->
-The expectation values of operators that are products of field can be written as derivatives
+The expectation values of operators that are products of fields can be written as derivatives
 of $\mathcal{F} = - \log\mathcal{Z}$, where $\mathcal{F}$ is called the *free energy*.
 
 The action is assumed to be an analytical in the field $\phi$,
@@ -81,7 +76,7 @@ $$
     \mathcal{S}[\phi] = \int d^dx \left(\mathrm{const.} + h\phi + \frac{r}{2} \phi^2 + \frac{c^2}{2} (\nabla\phi)^2 + \dots\right) \;.
 $$ {#eq:general-action-expansion}
 The constant in $0^\text{th}$ order only leads to a constant factor
-in both enumerator and denominator of [@eq:observable-path-integral] that cancels
+in both the numerator and denominator of [@eq:observable-path-integral] that cancels
 and therefore doesn't change observable outcomes.
 The $1^\text{st}$ order describes an external field $h$,
 which changes the equilibrium value of $\phi$ and 
@@ -100,7 +95,7 @@ In a theory with translation invariance, it $\chi$ is only a function of $x-y$
 $$
 	G(x - y) = \chi(x, y)|_{h=0}
 $$
-To make this notion more concrete let us look at an example that is analytically solvable.
+To make this notion more concrete let us look at an analytically solvable example.
 If the action only has quadratic terms,
 $$
 \begin{aligned}
@@ -126,10 +121,10 @@ $$
 $$
 This shows that at finite $r$ the system has an intrinsic length scale,
 the correlation length $\xi = r^{-\frac12}$.
-It is defined by the long distance behavior of the correlation function
+It is defined by the long-distance behavior of the correlation function
 $\langle \phi(x) \phi(0) \rangle \propto e^{-\frac{x}{\xi}}$ as $x\to\infty$.
 If $r$ vanishes, the correlation length diverges,
-there is no intrinsic length scale anymore.
+and there is no intrinsic length scale anymore.
 The correlation function then becomes a power law at large distances.
 Specifically $x^{-1}$ in three dimensions,
 more generally $x^{2-d}$ in $d$ dimensions.
@@ -206,22 +201,22 @@ only a semigroup, and this structure is not a focus of the method.
 Also, even though in what has become the standard formulation of this theory
 renormalization is an important part of a non-trivial RG analysis,
 it is only one step of the procedure.
-Despite the unfortunate naming, RG is a powerful tool for investigation of critical phenomena.
+Despite the unfortunate naming, RG is a powerful tool for the investigation of critical phenomena.
 After all, most theories are not exactly solvable like the Gaussian model.
-As soon as interactions are introduced the problem
-we usually have to resort to perturbation theory in order to make progress.
+As soon as interactions are introduced to the problem
+we usually have to resort to perturbation theory to make progress.
 If perturbations are small it makes sense to use the Gaussian theory as a point of reference
 and describe the system relative to its Gaussian counterpart.
 
 Let us consider a generic $O(N)$ symmetric model,
 where a rotation of the vector $\vphi$ leaves the action invariant,
 all odd orders must vanish, except in the presence of external fields,
-which explicitly break the symmetry.
+which explicitly breaks the symmetry.
 We therefore consider the action
 $$
     \mathcal{S}[\phi] = \int d^dx \left(\frac{r}{2} \phi^2 - \frac{c^2}{2} \vphi^T\nabla^2\vphi + u (\phi^2)^2 + \dots\right)
 $$ {#eq:action-general-dots}
-where $u$ as well as all higher order coefficients are small.
+where $u$ as well as all higher-order coefficients are small.
 We have integrated by parts to compactly rewrite the gradient term.
 Usually, a theory like this is derived by taking the scaling limit of a microscopic theory.
 The validity of this theory can then only be safely assumed up to some small length scale $a$,
@@ -232,13 +227,13 @@ If for the moment we ignore the existence of this cutoff,
 assuming that the above theory is valid at all scales
 a rescaling transformation $x = b x'$ does not change the phase space.
 At the critical point, where intrinsic length scales disappear this transformation should not change anything.
-Away from the critical point the transformation will map to a renormalized theory,
+Away from the critical point, the transformation will map to a renormalized theory,
 where the function $\vphi$ and the parameters $r$, $c$, $u$, $\dots$ are changed appropriately.
 
 <!--TODO: maybe revert this part to a scalar field theory-->
 Let $\vphi(x) = b^{-s_\phi}\vphi'(bx)$, where $s_\phi$ is the *scaling dimension* of $\vphi$.
 Consequently, all the parameters of the action have scaling dimensions.
-We can then restore the original for of the action by defining
+We can then restore the original form of the action by defining
 $$\begin{aligned}
     \vphi(x) &= b^{-s_\phi}\vphi'(x') \\
     r &= b^{2s_\phi-d}r' \\
@@ -246,7 +241,7 @@ $$\begin{aligned}
     u &= b^{4s_\phi-3d}u'
 \end{aligned}$$
 after which we obtain again [@eq:action-general-dots], but with primed symbols.
-So the above parameters of the action are, in general, scale dependent.
+So the above parameters of the action are, in general, scale-dependent.
 
 We must now make a choice.
 Since a constant factor in front of the action does not affect any observable outcomes,
@@ -271,24 +266,24 @@ $$
     \frac{d\log r}{d\log b} = 2\;,
 $$
 which means $r$ is relevant in any dimension.
-In other cases the scaling dimension may depend on the dimension, such as
+In other cases, the scaling dimension may depend on the dimension, such as
 $$
     \frac{d\log u}{d\log b} = 4-d\;.
 $$
 We see that $u$ is relevant in $d < 4$.
-In this case the $\phi^4$ term will have a strong influence on the critical behavior.
+In this case, the $\phi^4$ term will have a strong influence on the critical behavior.
 It is irrelevant for $d > 4$,
 in which case $u$ will eventually become negligible at large enough scales
 and we end up with a Gaussian theory again.
 In the marginal case, $d = 4$, we can not make a statement about the effect the $\phi^4$ term has
 on the critical behavior from this superficial argument.
 
-In general, the number relevant parameters is also the number of experimental knobs
-which must be adjusted in order to tune the system to the transition.
-The number off irrelevant parameters gives the dimension of a hypersurface in parameter space
+In general, the number of relevant parameters is also the number of experimental knobs
+which must be adjusted to tune the system to the transition.
+The number of irrelevant parameters gives the dimension of a hypersurface in parameter space
 called the *critical surface* on which the physics are equivalent to the critical point.
-Thus, the question, if an interaction becomes is relevant or irrelevant in the RG sense,
-Can have drastic, qualitative effects on the critical behavior.
+Thus, if an interaction is relevant or irrelevant in the RG sense,
+has drastic effects on the critical behavior.
 The dimension at which the interaction becomes irrelevant is called the *upper critical dimension* of the theory,
 above which the Gaussian theory is exact.
 For the $O(N)$ model the upper critical dimension is $4$ as we have seen.
@@ -303,11 +298,11 @@ $$
     2s_\phi = d - 2 + \eta
 $$
 where $\eta$ is the *anomalous dimension*.
-We can have $\eta \neq 0$, if the $q^2$ term in the above action is renormalized by some interaction,
+We can have $\eta \neq 0$ if the $q^2$ term in the above action is renormalized by some interaction,
 which we have not included so far.
 To make the appearance of an anomalous dimension more transparent,
-we introduce a so called *$Z$-factor*, with $G \to Z_\phi G$,
-which is then renormalized and obtains its own scaling dimension
+we introduce a so-called *$Z$-factor*, with $G \to Z_\phi G$,
+which is then renormalized and also has a scaling dimension
 $$
 	Z'_\phi = b^\eta Z_\phi \;,
 $$
@@ -316,7 +311,7 @@ Its bare value is usually set to unity.
 
 The number $\eta$ is one of the *critical exponents*,
 which is a relatively small set of numbers that capture the universal critical behavior of the phase transition.
-From the above arguments we can already calculate all the critical exponents for the Gaussian theory.
+From the above arguments, we can already calculate all the critical exponents for the Gaussian theory.
 The anomalous dimension, as described above is defined by
 $$
     \eta = \frac{d\log Z_\phi}{d\log b}
@@ -342,8 +337,8 @@ for example introduced by dangerously irrelevant operators,
 hyperscaling may not hold.
 However, we will not study these cases in this text.
 
-The analysis in later chapters will focus on the three exponents $\alpha$, $\nu$ and $\eta$,
-but for completeness the remaining canonical exponents are given here.
+The analysis in later chapters will focus on the three exponents $\alpha$, $\nu$, and $\eta$,
+but for completeness, the remaining canonical exponents are given here.
 The susceptibility scales like $\chi \propto r^{-\gamma}$
 and previously we established $\chi \propto \xi^{2-\eta} \propto r^{-(2-\eta)\nu}$,
 therefore
@@ -367,7 +362,7 @@ We find
 $$
 	\left(\frac{d\log h}{d\log b}\right)^{-1} = d - s_\phi = \frac{d + 2 + \eta}{2}
 $$
-and as a result the general expression for $\delta$ and its Gaussian value are
+and as a result, the general expression for $\delta$ and its Gaussian value are
 $$
 	\delta = \frac{d-s_\phi}{s_\phi} = \frac{d + 2 - \eta}{d - 2 + \eta} \qquad \delta_G = \frac{d+2}{d-2}
 $$
@@ -379,7 +374,7 @@ $$
    -$\partial_r^2 \log\mathcal{Z}|_{h=0} \propto r^\alpha$
    -->
 Overall, we can conclude that with all the scaling relations
-calculating two exponents from the RG equations is enough in order to fix the complete critical behavior.
+calculating two exponents from the RG equations is enough to fix the complete critical behavior.
 We will usually solve the system to find $Z_\phi(b)$ and $r(b)$
 and calculate the exponents $\eta$ and $\nu$ from there.
 
@@ -388,7 +383,7 @@ As the system approaches criticality,
 the correction length diverges and the system becomes more and more self-similar.
 We want to use this fact by mapping the theory onto a scaled version of itself
 and analyze the properties of this mapping
-in order to find out how the system parameters are renormalized within correlated domains.
+to find out how the system parameters are renormalized within correlated domains.
 There are many ways to produce such mappings,
 but a common way is to go to momentum space and integrate out the small wavelength/large momentum modes.
 The integrals involved are algebraically divergent in $d < 4$ dimensions
@@ -397,7 +392,7 @@ The latter case can be remedied by renormalizing and we use an $\epsilon$-expans
 to go to $d = 4 - \epsilon$ dimensions using perturbation theory in $\epsilon$, see [@Wilson_1972].
 
 Here, it becomes important that the momentum integral in $\mathcal{S}$ only goes up to some cutoff $\Lambda$.
-In a solid with lattice constant $a$ it is reasonable to assume $\Lambda \sim \frac1a$,
+In a solid with lattice constant $a$, it is reasonable to assume $\Lambda \sim \frac1a$,
 but it should not matter much, since we are only interested in the cutoff independent physics.
 We split the fields into modes that are on a momentum space shell between the original and rescaled cutoff $\Lambda/b < \Lambda$,
 which we want to integrate out, and the longer wavelength modes, which will remain
@@ -445,13 +440,13 @@ $$
     \mathcal{S}'[\phi^<] = \mathcal{S}_G[\phi^<] - \log \left\langle e^{-\mathcal{S}_\mathrm{int}[\phi^<, \phi^>]} \right\rangle_0^> - \log \mathcal{Z}_G\;.
 $$ {#eq:reexponentiation-action}
 The average $\langle\dots\rangle_0^>$ here is with respect to the Gaussian theory only for the high energy modes $\phi^>$.
-In general it is not possible to calculate the integral in the expectation value exactly.
-Instead we calculate perturbatively the contributions to the action $\mathcal{S}'$ generated by the interaction term.
+In general, it is not possible to calculate the integral in the expectation value exactly.
+Instead, we calculate perturbatively the contributions to the action $\mathcal{S}'$ generated by the interaction term.
 Assuming the interaction is small, we can expand the exponential function
 $$
     \left\langle e^{\mathcal{S}_\mathrm{int}[\phi^<, \phi^>]} \right\rangle_0^> = \sum_n \frac{1}{n!}\left\langle \left(\mathcal{S}_\mathrm{int}[\phi^<, \phi^>]\right)^n\right\rangle_0^> \,.
 $$
-From this expansion we can see that in principle corrections at any order in $\phi^<$ can appear,
+From this expansion, we can see that in principle corrections at any order in $\phi^<$ can appear,
 however, we only need to take into account those that are relevant or marginal in the RG sense.
 What is left is to calculate the average over the $\phi^>$ fields using Wick's theorem
 $$
@@ -467,7 +462,7 @@ $$
 $$
 It turns out that many of these pairings evaluate to the same contribution.
 They can be organized in Feynman diagrams with external lines representing the $\phi^<$ fields.
-And internal lines representing the bare two point functions $G_0$,
+And internal lines representing the bare two-point functions $G_0$,
 connected with vertices representing the interaction.
 For example with $\phi^4$ interaction $u$ from [@eq:action-general-dots] will can be represented as
 $$
@@ -475,7 +470,7 @@ $$
 $$
 The linked cluster theorem states that we only have to include fully connected diagrams.
 Furthermore, after renormalization, only one particle irreducible diagrams have to be considered.
-We do not go into the details here, since these principles have been written down in textbook in many different ways [@Zinn_Justin_2021;@Altland_2023;@Cardy_1996].
+We do not go into the details here, since these principles have been written down in textbooks in many different ways [@Zinn_Justin_2021;@Altland_2023;@Cardy_1996].
 
 Finally, we arrive at the modified action.
 If we take all the corrections at the order of $\phi^2$ we get the *dressed Green's function* $G$.
@@ -483,7 +478,7 @@ The difference between the bare and dressed Green's function is called the *self
 $$
     G^{-1} = G_0^{-1} - \Sigma \;,
 $$
-where $\Sigma$ is the sum of all one particle irreducible diagrams that allow for two external lines to be attached
+where $\Sigma$ is the sum of all one-particle irreducible diagrams that allow for two external lines to be attached
 $$
 	\Sigma ~=~ \diagramPhiSelfEnergyGeneral
 		~=~ \diagramPhiSelfEnergyV ~+~ \diagramPhiSelfEnergySunset ~+~ \dots
@@ -496,12 +491,12 @@ where in terms of diagrams the vertex function $\Gamma$ is
 $$
 	\Gamma \quad= \diagramVDressed{}{}{}{} = \diagramVCorrectionVV{}{}{}{} + \diagramVCorrectionDoubleLoop{}{}{}{} + \quad\dots
 $$
-Since in this text we will generally stay in the vicitnity of the upper critical dimension,
+Since in this text, we will generally stay in the vicinity of the upper critical dimension,
 where terms with additional gradients are irrelevant, we will neglect the momentum dependence of $\Gamma$.
 Hence, all the diagrams in the above expansion can be calculated with external momentum set to zero.
 
-In order to bring the theory back the original phase space and complete the RG procedure,
-we need perform a scale transition, such that $\Lambda/b$ is the new cutoff.
+To bring the theory back to the original phase space and complete the RG procedure,
+we need to perform a scale transition, such that $\Lambda/b$ is the new cutoff.
 So we write $q = q'/b$ and $\phi_q = \sqrt{Z_\phi} b^{\frac{d-2}{2}} \phi'_{q'}$.
 If the theory is *renormalizable*, we end up with the same action as before, just with the primed quantities
 $$
@@ -517,9 +512,9 @@ TODO: primes/no primes?
 
 The change in the model parameters under an infinitesimal RG transformation is thus,
 fully parametrized by their derivatives with respect to $\ell$, often called the $\beta$-functions.
-Interpreting these as first order differential equations generates the RG flow for finite transformations,
+Interpreting these as first-order differential equations generates the RG flow for finite transformations,
 with $\ell = \log b > 0$.
-The result of this calculation are thus the RG flow equations, e.g.
+The result of this calculation is thus a set of RG flow equations, e.g.
 $$
     \frac{dr}{d\ell} = 2 r + \frac{d\Sigma}{d\ell}\Big|_{k=0} \;, \qquad
     \frac{du}{d\ell} = \epsilon u + \frac{d\Gamma}{d\ell} \;.
@@ -545,15 +540,15 @@ and given enough time between observations these states will be entirely uncorre
 The principle of ergodicity then tells us that every state
 that is possible under conservation laws will eventually be realized
 and therefore contributes to the partition function and observables calculated from it.
-In systems that evolve according to the laws of quantum mechanics
+In systems that evolve according to the laws of quantum mechanics,
 randomness is a more fundamental fact of nature.
 The quantum state evolves coherently
-and experiences quantum fluctuations in accordance the uncertainty principle.
+and experiences quantum fluctuations in accordance with the uncertainty principle.
 The quantum state evolves coherently in time up until a characteristic time scale
 called the coherence time $\tau_\phi$.
 At zero temperature the coherence time may be infinite.
 <!--Excitations decay at a characteristic time scale, that is determined by the energy gap.-->
-At finite temperature there will additionally be thermal fluctuations,
+At finite temperatures there will additionally be thermal fluctuations,
 making the initial quantum state unknown.
 
 TODO: phase diagram with quantum-classical crossover lines where $\tau_\phi \approx \beta$
@@ -585,12 +580,12 @@ $$
 $$
 Thermal averages of operators can thus be seen as analytic continuations
 of time evolved operators evaluated at the imaginary axis.
-In the path integral formulation this is expressed with the introduction of a time-like parameter $\tau$,
+In the path integral formulation, this is expressed with the introduction of a time-like parameter $\tau$,
 which despite the name "imaginary time" takes on real values
 $$
     \mathcal{Z} = \int \mathcal{D}\phi \; e^{-\mathcal{S}} = \int \mathcal{D}\phi \; e^{-\int_0^\beta d\tau L} \;.
 $$
-Since in this text we only consider the zero temperature limit,
+Since in this text, we only consider the zero temperature limit,
 where coherence time is unbounded and inverse temperature diverges,
 the $\tau$ integral in the action is on the interval $(0, \infty)$.
 The field $\phi(x, \tau)$ is now a function of $\tau$ and we expand also in its derivatives.
@@ -603,14 +598,14 @@ Here, we work under the assumption that the time dimension obeys similar symmetr
 i.e. time-reversal, hence the first non-trivial term is the second derivative.
 This does not necessarily need to be true.
 Time reversal and inversion symmetry can in principle be broken.
-In these cases the leading order could have only one derivatives.
-An example would be a ferromagnet, where time reversal symmetry is broken.
+In these cases, the leading order could have only one derivative.
+An example would be a ferromagnet, where time-reversal symmetry is broken.
 However, we restrict ourselves to the most generic case, where the above action is valid.
 
 The velocity $c$ now relates space and time dimensions.
-In the absence of any Lorentz invariance breaking terms it can be removed
+In the absence of any Lorentz invariance breaking terms, it can be removed
 by a scaling of the space or time coordinates.
-In later chapters however, we will introduce such Lorentz invariance breaking terms by coupling to elasticity.
+In later chapters, however, we will introduce such Lorentz invariance breaking terms by coupling to elasticity.
 <!--
    -A technical consequence, that is worth mentioning here,
    -is that the anomalous dimension, tracked by $Z_\phi$,
@@ -618,13 +613,13 @@ In later chapters however, we will introduce such Lorentz invariance breaking te
    -->
 
 As a consequence of the symmetries chosen,
-at the critical point ($r = 0$) the low energy excitations will have a spectrum
+at the critical point ($r = 0$) the low-energy excitations will have a spectrum
 described by $\omega \propto q$.
-Generally, at the critical point the is some power law $\omega \propto q^z$,
+Generally, at the critical point, the is some power law $\omega \propto q^z$,
 where $z$ is called the dynamical exponent.
-In our case, we have $z = 1$, which applies to e.g. an antiferromagnetric quantum phase transition.
-In contrast a ferromagnet would have $z = 2$.
-The scaling is then determined by the so called *effecive dimension* $d_\mathrm{eff} = d + z$.
+In our case, we have $z = 1$, which applies to e.g. an antiferromagnetic quantum phase transition.
+In contrast, a ferromagnet would have $z = 2$.
+The scaling is then determined by the so-called *effective dimension* $d_\mathrm{eff} = d + z$.
 As a consequence, in the case $z = 1$ the upper critical dimension of the $\phi^4$-theory
 is at $d = 3$ spatial dimensions.
 Additionally, the scaling relations are modified, such as the hyperscaling relation
@@ -633,12 +628,12 @@ $$
 $$
 Since by assumption the correlation length diverges, meaning $\nu > 0$, and for obvious reasons $z > 0$,
 the classical exponent $\alpha$ is always larger than the quantum exponent $\alpha_q$.
-In this sense quantum fluctuations are generally more singular than thermal ones.
+In this sense, quantum fluctuations are generally more singular than thermal ones.
 
 
 ## Example: Lorentz-invariant $\phi^4$-theory {#sec:example-phi4}
 
-In this section we perform the RG procedure for a Lorentz-invariant $O(N)$ symmetric $\phi^4$ theory as baseline example.
+In this section, we perform the RG procedure for a Lorentz-invariant $O(N)$ symmetric $\phi^4$ theory as a baseline example.
 The action for a vector field $\vphi$ with $N$ components or "flavors" is given by
 $$
     \mathcal{S} = \int d^dr\,d\tau \left(\frac12 \vphi^T(-\partial_\tau^2 - c^2\nabla^2 + r)\vphi + u (\phi^2)^2\right) \;.
@@ -655,7 +650,7 @@ $$
         = \frac{\delta_{ij}}{\omega^2 + c^2q^2 + r}
 $$
 We perform the RG procedure outlined in the last section to one-loop order.
-First we calculate the self-energy correction,
+First, we calculate the self-energy correction,
 which at one-loop order consists only of one diagram.
 However, we have to be careful about the different contractions,
 since the interaction contains two scalar products
@@ -685,7 +680,7 @@ $$
     I_1 = \frac{1}{8\pi^2 c^3} \left(c^2\Lambda^2 - r\log\Lambda\right) \;.
 $$ {#eq:integral-1}
 We have here calculated the integral for limits from 0 to an arbitrary cutoff $\Lambda$ for notational simplicity,
-but in the end we only need to integrate over the momentum shell $(\Lambda/b, \Lambda)$.
+but in the end, we only need to integrate over the momentum shell $(\Lambda/b, \Lambda)$.
 $$
 	\left(c^2\Lambda^2 - r\log\Lambda\right) \to \left(c^2\Lambda^2(1-b^2) - r\log b\right)
 $$
@@ -693,9 +688,9 @@ The $\log$ term is therefore not really cutoff dependent,
 the $\Lambda^2$ term, however, is.
 It is a large term that introduces a fast flow
 towards a shifted pole of the correction function.
-In other words it changes the critical values of $r$ from $0$ to some value $r_c$.
+In other words, it changes the critical values of $r$ from $0$ to some value $r_c$.
 Since we are only interested in the asymptotic, universal features of the RG flow,
-not in cutoff dependent physics,
+not in cutoff-dependent physics,
 we simply absorb this shift into $\tilde{r} = r - r_c$
 and ignore the $\Lambda^2$ term from here on.
 
@@ -710,7 +705,7 @@ $$$$\begin{aligned}
          &= \frac12 u^2 (2^3 N\delta_{ij}\delta_{kl} + 2^5\delta_{ij}\delta_{kl} + 2^5\delta_{ik}\delta_{jl}) \int_{q,\omega} \frac{1}{(\omega^2 + c^2q^2 + r)^2}
 \end{aligned}$$
 Here we have already set the external momentum and frequency to zero,
-since, assuming momentum dependent contributions are analytical,
+since, assuming momentum-dependent contributions are analytical,
 this would only generate irrelevant terms.
 The remaining integral can be calculated from the previous integral $I_1$ by noticing
 $$
@@ -730,7 +725,7 @@ Corrections calculated from diagrams that contain only Lorentz-invariant vertice
 cannot break the invariance.
 Therefore, the $q^2$ term in the action must scale as the $\omega^2$ term.
 
-The other two parameters however are modified and taking the derivative with respect to $\ell = \log b$
+The other two parameters, however, are modified and taking the derivative with respect to $\ell = \log b$
 results in the RG flow equations for $\tilde{r}$ and $\tilde{u} = u/(2\pi^2 c^3)$
 $$\begin{aligned}
     \frac{d\tilde{r}}{d\ell} &= 2 \tilde{r} - (N+2) \tilde{r} \tilde{u} \\
@@ -742,7 +737,7 @@ In analyzing RG equations the first step is to identify fixed points,
 where the $\ell$ derivatives of all parameters vanish.
 Only the first equation depends on the tuning parameter $\tilde{r}$
 and always has a fixed point at $\tilde{r}^* = 0$.
-The second equation on the other hand has two fixed points values for $\tilde{u}$:
+The second equation on the other hand has two fixed points:
 The *Gaussian (G) fixed point* ($\tilde{u}^* = 0$) and the *Wilson-Fisher (WF) fixed point* ($\tilde{u}^* = \epsilon/(N+8)$).
 
 We can get a qualitative picture of the RG flow by linearizing the above equations around the fixed points and investigate their stability.
@@ -752,12 +747,12 @@ $$
     \frac{d}{d\ell} \delta\tilde{u} = \epsilon \delta\tilde{u} \;,
 $$
 with a positive eigenvalue $\epsilon$ indicating an unstable fixed point in the $\tilde{u}$ direction.
-If we do the same for the WF fixed point on the other hand, we obtain
+If we do the same for the WF fixed point, on the other hand, we obtain
 $$
     \frac{d}{d\ell} \delta\tilde{u} = (\epsilon - (N+8) \tilde{u}^*) \delta\tilde{u} = -\epsilon \delta\tilde{u} \;,
 $$
 where the negative eigenvalue $-\epsilon$ indicates a stable fixed point:
-If the systems initial value $\tilde{u}_0$ is close to the WF value, it will get closer after an RG transformation.
+If the system's initial value $\tilde{u}_0$ is close to the WF value, it will get closer after an RG transformation.
 The flow in $\tilde{r}$ and $\tilde{u}$ around these points is shown in [@fig:rg-flow-wf-r-u].
 
 ![RG flow of the parameters $\tilde{u}$ and $\tilde{r}$ of the $\phi^4$-theory in $d = 3-\epsilon$ dimensions,
@@ -769,7 +764,7 @@ There are two distinct domains in the parameter space.
 One where for large $\ell$ the tuning parameter $\tilde{r}$ goes to positive infinity, representing the disordered phase,
 and one where it goes to negative identify, representing the ordered phase.
 $\tilde{u}$ on the other hand is attracted to its WF value as long as its initial value is positive.
-This is effectively a post-hoc explanation for the phenomenon of universality.
+This is effectively a post hoc explanation for the phenomenon of universality.
 No matter the exact initial values of $\tilde{u}$,
 the system will eventually flow towards the same effective parameters.
 
@@ -778,10 +773,10 @@ which will be realized physically if close to the transition
 the system is driven into the vicinity of the respective fixed point.
 The critical exponents can be calculated from the corresponding eigenvalues after linearization.
 The anomalous dimension $\eta$ can be calculated according to [@eq:exponent-eta-definition] from the RG equation for $Z_\phi$,
-which we did not bother to write down,
+which we did not bother to write down
 because there is no correction to $Z_\phi$ at first order in $\epsilon$ and therefore $\eta = 0$.
 This is the case because the only self-energy diagram at one-loop order [@eq:phi4-self-energy-correction]
-happens to be momentum and frequency independent.
+happens to be momentum and frequency-independent.
 Starting from order $\epsilon^2$ there will be a non-trivial anomalous dimension.
 
 The Gaussian critical exponents have been derived already in [@sec:rg-idea].
@@ -853,7 +848,7 @@ One might ask how important the $O(N)$ symmetry of the interaction is for the ab
 or equivalently, how the RG flow changes, if we include some sort of anisotropy.
 To explore this question we extend the theory with cubic anisotropy.
 This example is discussed in [@Cardy_1996],
-but we point out some details that will become important later,
+but we point out some details that will become important later
 when we discuss the effect of dipolar interactions.
 <!--The RG analysis of cubic anisotropy is also discussed in [@Cardy_1996].-->
 The action of this extended model is
@@ -867,16 +862,16 @@ $$
 $$
 Here we benefit from the particularity of the cubic anisotropy,
 that is does not generate anisotropic corrections to the propagator.
-In fact, a second rank tensor can not be anisotropic under cubic symmetry.
+In fact, a second-rank tensor can not be anisotropic under cubic symmetry.
 
 The two interactions $u$ and $v$ can be written as a single vertex
 $$
     V_{ijkl} = u \delta_{ij}\delta_{kl} + v g_{ijkl} \;,
 $$
 where $g_{ijlk}$ is $1$ for $i=j=k=l$ and zero otherwise.
-The diagrams contributing to self energy and vertex corrections look the same as in the isotropic theory.
+The diagrams contributing to self-energy and vertex corrections look the same as in the isotropic theory.
 However, we must now carefully write down the correct tensor contractions
-and identify the all terms with the isotropic and anisotropic part of the vertex function
+and identify all terms with the isotropic and anisotropic part of the vertex function
 $$
     \Gamma_{ijkl} = \Gamma_u \delta_{ij}\delta_{kl} + \Gamma_v g_{ijkl}\;.
 $$
@@ -894,7 +889,7 @@ $$
     g_{iklj}\delta_{kl} = g_{ijkl}\delta_{kl} = \delta_{ij} \;,
 $$
 where summation over repeated indices is implied.
-For the calculation of the vertex correction we will also need
+For the calculation of the vertex correction, we will also need
 $$
     g_{ijkl}g_{klmn} = g_{ijmn} \;.
 $$
@@ -935,7 +930,7 @@ since it corresponds to a set of $N$ completely decoupled Ising models,
 and $(\tilde{u}^*, \tilde{v}^*) = (\frac{\epsilon}{3N}, \frac{\epsilon(N-4)}{9N})$,
 which we call the Cubic (C) fixed point.
 
-Analysing the stability of the fixed points is crucial for determining the critical behavior.
+Analyzing the stability of the fixed points is crucial for determining the critical behavior.
 Since we have now two coupled equations, after linearization around a fixed point we get a matrix,
 describing the flow close to the fixed points.
 The eigenvalues determine the stability along the principle directions, given by the eigenvectors.
@@ -957,7 +952,7 @@ $$
         \begin{pmatrix} \delta \tilde{u} \\ \delta \tilde{v} \end{pmatrix} \;,
 $$
 where we can simply read the eigenvalues off the diagonal.
-The stability depends on the flavor number $N$,
+The stability depends on the flavor number $N$
 since the second eigenvalue is positive for $N > 4$.
 <!--
    -I fixed point
@@ -984,11 +979,11 @@ Below a critical flavor number $N_c = 4$ (see [@fig:rg-flow-cubic-below-nc]),
 the WF fixed point is stable.
 The C fixed point on the other hand is repulsive and effectively separates the parameter space into two regions.
 For positive or not too large negative initial values of $v$ the cubic anisotropy term becomes irrelevant.
-For strong negative anisotropy on the other hand, the system experiences runaway flow,
+For strong negative anisotropy, on the other hand, the system experiences runaway flow,
 where cubic anisotropy eventually destabilizes the system at the quartic level.
-From a Landau theory perspective this would mean a vanishing quartic term
+From a Landau theory perspective, this would mean a vanishing quartic term
 necessitating the inclusion of a $\phi^6$ term.
-This generically describes a first order transition.
+This generically describes a first-order transition.
 
 ![Stability of WF fixed point below critical $N$](figures/cubic_anisotropy_figures/cubic_anisotopy_rg_flow_below_Nc_neg_v_mod_sw.pdf){#fig:rg-flow-cubic-below-nc width=50%}
 
@@ -997,8 +992,8 @@ the C fixed point is at a positive value of $\tilde{v}$ and becomes stable.
 The WF fixed point becomes repulsive and for negative initial values of $\tilde{v}$
 the situation is again one of runaway flow.
 If the initial value of $v$ is positive the system will now be attracted to C
-and as a result we would observe the critical exponents associated with C.
-For the correlation length exponent this means
+and as a result, we would observe the critical exponents associated with C.
+For the correlation length exponent, this means
 $$
     \nu_C = \frac12 + \frac{N-1}{6N} \epsilon + \mathcal{O}(\epsilon^2) \;.
 $$
@@ -1006,7 +1001,7 @@ Consequently for the specific heat exponent
 $$
     \alpha_C = \frac{4-N}{6N} \epsilon + \mathcal{O}(\epsilon^2) \;.
 $$
-There is still not $Z_\phi$ at first order in $\epsilon$, therefore $\eta = 0$.
+There is still no $Z_\phi$ at first order in $\epsilon$, therefore $\eta = 0$.
 
 ![Stable cubic fixed point above critical $N$](figures/cubic_anisotropy_figures/cubic_anisotopy_rg_flow_above_Nc_neg_v_mod_sw.pdf){#fig:rg-flow-cubic-above-nc width=50%}
 

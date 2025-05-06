@@ -1,17 +1,17 @@
 # Theory of elasticity
-In the following chapter concepts from elasticity theory that will be used throughout this text are introduced.
+In this chapter, concepts from elasticity theory are introduced that will be used throughout this text.
 We start from an atomistic view of displacements and lattice vibrations,
 then move on to develop an understanding of continuum mechanics.
 Many of these concepts can also be found in classic textbooks
-such as [@LandauLifshitz7],
-but also some non-standard notation used in later chapters is introduced here.
+such as [@LandauLifshitz7].
+However, some non-standard notation used in later chapters is also introduced here.
 
 ## Lattice oscillations in the harmonic approximation
 In an idealized picture, a crystal consists of a perfectly regular lattice of atoms.
 Classically, we describe the positions of atoms in the solid with a vector $\r_n$, with some label $n$.
 Regularity here means it can be created by repetition of an arrangement of atoms,
 called the *unit cell*.
-If the arrangement with the smallest number of atom that can be used to create the lattice in this way,
+If the arrangement with the smallest number of atoms that generates the lattice in this way,
 called the *primitive unit cell*, still contains more than one atom,
 it is convenient to label the positions as $\r_{n,\alpha}$,
 where the Greek letter indices label the atoms within one unit cell,
@@ -20,7 +20,7 @@ The vector decomposes as follows
 $$
     \r_{n,\alpha} = \R_n + \T_\alpha + \u_{n,\alpha} \;.
 $$
-$\R$ refers to the *Bravais lattice* vectors, which in turn can be decomposed in basis vectors
+$\R$ refers to the *Bravais lattice* vectors, which in turn can be decomposed into basis vectors
 $$
     \R_n \equiv \R_{n_a,n_b,n_c} = n_a \vec{a} + n_b \vec{b} + n_c \vec{c}
 $$
@@ -101,9 +101,9 @@ $$
 $$
 Such a theory could now be quantized by declaring $\phi$ and $\pi$ to be field operators
 and assuming canonical commutation relations.
-For the purpose of this text however, the classical description will suffice.
+In this text, however, the classical description will suffice.
 
-In order to understand the character of the eigenmodes of the dynamical matrix,
+To understand the character of the eigenmodes of the dynamical matrix,
 let us think about a plane displacement wave traveling through the crystal.
 Consider the equation of motion [@eq:crystal-equation-of-motion],
 with the ansatz
@@ -115,7 +115,7 @@ where $w^{(\lambda)}_{\mu,i}$ is a polarization vector belonging to a certain br
 If all atoms in the unit cell are displaced in phase,
 such that $w$ no longer depends on $\alpha$,
 the mode is called an acoustic mode.
-From the equation of motion we then get
+From the equation of motion, we then get
 $$
     \omega_{\lambda}^2(\q) w^{(\lambda)}_i e^{i\q\cdot\R_n}
         = \sum_{m,\beta} D_{mn,\alpha\beta,ij} w^{(\lambda)}_j e^{i\q\cdot\R_m} \;.
@@ -151,9 +151,9 @@ The speed of sound is then given by
 $$
     c_\lambda^2(\hat{\q}) = -\sum_{\R\beta} D_{\alpha\beta,ii}(\R) (\R\cdot\hat{\q})^2
 $$
-For the optical branches a similar expansion is possible, but they acquire a gap in the $0^\mathrm{th}$ order.
+For the optical branches, a similar expansion is possible, but they acquire a gap in the $0^\mathrm{th}$ order.
 The linear order on the other hand still vanishes with the same symmetry argument.
-As a result we can write the following dispersion relations for a long wavelength theory
+As a result, we can write the following dispersion relations for a long wavelength theory
 $$
     \omega_\gamma(\q) = \begin{cases}
         c_\gamma(\hat{\q}) q & \text{for acoustic branches} \\
@@ -163,7 +163,7 @@ $$
 <!--TODO: make connection to continuum limit explicit?-->
 
 ## Continuum mechanics
-In the context of a sufficiently long wavelength theory it is justified to "zoom out" and consider the continuum version of elasticity.
+In the context of a sufficiently long wavelength theory, it is justified to "zoom out" and consider the continuum version of elasticity.
 Here, the system is treated as a continuous medium rather than focusing on individual atomic displacements.
 We analyze the shifts and distortions of small volume elements that contain many unit cells,
 neglecting the relative displacements of atoms within a unit cell (optical modes) and focusing on the low-energy theory for acoustic modes.
@@ -173,9 +173,9 @@ The displacement field $\u(\r)$ represents the displacement vector of a volume e
 $$
     \r \to \r' = \r + \u(\r) \;.
 $$
-The displacement itself has a gauge degree of freedom that corresponds to global shifts,
+The displacement itself has a gauge degree of freedom that corresponds to global shifts
 since shifting the crystal as a whole should not change the fundamental physics happening inside the crystal.
-Usually we choose a frame of reference where the volume average of $\u$ vanishes
+Usually, we choose a frame of reference where the volume average of $\u$ vanishes
 $$
     \left\langle\u(\r)\right\rangle_\mathcal{V} = 0\;,
 $$
@@ -208,7 +208,7 @@ $$ {#eq:elastic-rotations}
 Here, we do not make the distinction between global and local rotations,
 since the spatially constant part $\Omega = \left\langle \omega \right\rangle_\mathcal{V}$
 represents a global rotation and this is required to be a symmetry.
-In other words, in a consistent lattice theory the energy can not depend on $\Omega$.
+In other words, in a consistent lattice theory, the energy can not depend on $\Omega$.
 <!--TODO: maybe cite papers by Keating?-->
 Therefore we can enforce the constraint
 $$
@@ -238,14 +238,14 @@ For the strain field that minimizes the energy it holds
 $$
     \frac{\delta \ed}{\delta \strain_{ij}} = 0 \;.
 $$
-For more compact notation and avoiding the introduction of an overwhelming amount of indices
+For more compact notation and to avoid the introduction of an overwhelming amount of indices
 we can use the $:$-product that contracts two indices of the involved tensors
 $$
     \ed = \frac12\; \strain : C : \strain - \stress : \strain \;,
 $$
 where $(C:\strain)_{ij} = C_{ijkl} \strain_{kl}$, $\stress:\strain = \stress_{ij} \strain_{ij}$.
 
-In the special case of an isotropic solid the energy can be expressed using only rotationally invariant quantities.
+In the special case of an isotropic solid, the energy can be expressed using only rotationally invariant quantities.
 Since the strain tensor transforms like a tensor under rotations,
 at the quadratic level there are only two such objects, which are $\tr\{\strain\}^2$ and $\tr\{\strain\strain\}$.
 The energy is then typically parametrized as
@@ -259,7 +259,7 @@ $$
     C_{ijkl} = \left(K - \frac2d\, \mu\right) \delta_{ij} \delta_{kl}
         + \mu (\delta_{ik} \delta_{jl} + \delta_{jk} \delta_{il}) \;.
 $$ {#eq:isotropic-stiffness-tensor}
-Even in the presence of anisotropy the Bulk modulus can be defined as
+Even in the presence of anisotropy, the Bulk modulus can be defined as
 $$
 	K = \frac{1}{d^2} C_{iijj} \;.
 $$ {#eq:bulk-modulus-definition}
@@ -272,8 +272,8 @@ $$
     C_{ijkl} = C_{jikl} = C_{klij} \;.
 $$ {#eq:stiffness-tensor-symmetry}
 The first equality is a consequence of the symmetry of the strain tensor.
-In fact $\strain$ has only six independent components in three dimensions.
-The idea of Voigt notation is to rewrite symmetric second-rank tensors as six component vectors
+As a result of this symmetry $\strain$ has only six independent components in three dimensions.
+The idea of Voigt notation is to rewrite symmetric second-rank tensors as six-component vectors
 $$
     \strain^V = (\strain_{11}, \strain_{22}, \strain_{33}, 2\strain_{23}, 2\strain_{13}, 2\strain_{12})
 $$ {#eq:voigt-vector}
@@ -295,10 +295,10 @@ $$
     \end{pmatrix} \;.
 $$
 We will simply write $C_{ij} \equiv C^V_{ij}$. There is no ambiguity because of the different number of indices.
-The second equality in [@eq:stiffness-tensor-symmetry] tells us that $C^V$ must also be a symmetric matrix, reducing the number of independent components further to a maximum of 21.
-For specific crystal structures the corresponding symmetries allow more detailed statements about the form of such tensors.
-<!--TODO: maybe cite source for specific forms?-->
-For example, in a cubic crystal there are only three independent parameters $C_{11}$, $C_{12}$ and $C_{44}$.
+The second equality in [@eq:stiffness-tensor-symmetry] tells us that $C^V$ must also be a symmetric matrix, further reducing the number of independent components to a maximum of 21.
+For specific crystal structures, the corresponding symmetries allow more detailed statements about the form of such tensors.
+
+For example, in a cubic crystal, there are only three independent parameters $C_{11}$, $C_{12}$, and $C_{44}$.
 The cubic anisotropy can then be quantified using the *Zener ratio*
 $$
     A = \frac{2C_{44}}{C_{11} - C_{12}}
@@ -311,12 +311,12 @@ $$
     \strain : C : \strain = (\strain^V)^T C^V \strain^V \;.
 $$
 This is ensured by the factors of 2 in front of the shear strain components in [@eq:voigt-vector].
-However, one needs to be careful when dealing with more than one fourth-rank tensors,
+However, one needs to be careful when dealing with more than one fourth-rank tensor,
 because products between these are in general not preserved under Voigt notation:
 $$
     C_1^V C_2^V\neq (C_1 : C_2)^V \qquad \text{and} \qquad (C^{-1})^V \neq (C^V)^{-1}\;.
 $$
-For these scenarios we introduce Mandel notation,
+For these scenarios, we introduce Mandel notation,
 effectively shifting a factor of $\sqrt{2}$ from shear vector components
 to the corresponding matrix components, defining
 $$
@@ -342,12 +342,12 @@ but now we can use it for matrix products and inversion as well
 $$
     C_1^M C_2^M = (C_1 : C_2)^M \qquad (C^{-1})^M = (C^M)^{-1} \;.
 $$
-In conclusion, Mandel notation is more general and more convenient.
+In conclusion, Mandel notation is more general and convenient.
 However, the literature standard is Voigt notation.
 To avoid confusion with literature values
 in this text the component without explicit superscript $C_{ij}$
 will still refer to Voigt notation.
-For example, in a cubic crystal the stiffness tensor component $C_{44} = \mu$ refers to the shear modulus,
+For example, in a cubic crystal, the stiffness tensor component $C_{44} = \mu$ refers to the shear modulus,
 not twice the shear modulus.
 
 ### Dynamics, microscopic and macroscopic modes {#sec:dynamics-micro-macro}
@@ -368,7 +368,7 @@ where we have defined the shorthand notation
 $$
     \int_{\q,\omega} = \int_{-\infty}^\infty \frac{d\omega}{2\pi}\int \frac{d^dq}{(2\pi)^d} \;.
 $$ {#eq:q-int-shortcut}
-For simplicity we ignore the global strain $E$ for the moment,
+For simplicity, we ignore the global strain $E$ for the moment,
 since it does not enter the equation of motion for $\u$ anyway.
 The transformed action is then
 $$
@@ -388,14 +388,14 @@ $$
 where $c$ is the phonon velocity for the respective branch
 that in general depends on the direction of the momentum
 in a way that is determined by the stiffness tensor $C$.
-In the isotropic case the dependence on the direction of $\q$ disappears and we obtain
+In the isotropic case, the dependence on the direction of $\q$ disappears and we obtain
 the velocity of the single longitudinal phonon and the $d-1$ fold degenerate transversal phonon
 $$\begin{aligned}
 	c_l &= \sqrt{\frac{K + (2 - \frac2d) \mu}{\rho}} \\
 	c_t &= \sqrt{\frac{\mu}{\rho}} \;.
 \end{aligned}$$ {#eq:isotropic-sound-velocities}
 It is important to note that the phonon modes do not tell the whole story.
-In a finite crystal that has size of the length scale $L$,
+In a finite crystal of size $L$,
 the phonon picture is only a good description for $q \gg 1/L$.
 When looking at effects that are on the order of the system size
 one has to include the effects of geometry and boundary conditions.
@@ -405,18 +405,18 @@ $$
 	\rho\partial_t^2 \u = \left(K + \left(1-\frac2d\right) \mu\right) \nabla (\nabla\cdot\u)
 		+ \mu \nabla^2 \u \;.
 $$
-The low energy solution will then be macroscopic dynamic modes.
+The low-energy solution will then be macroscopic dynamic modes.
 
-If we assume an infinitely large crystal, the phonon picture is valid at any finite $q$.
+Assuming an infinitely large crystal, the phonon picture is valid at any finite $q$.
 However, the macroscopic regime is still present at $q = 0$ in the form of the macroscopic strain $E$,
-that was defined in [@eq:strain-definition].
+which was defined in [@eq:strain-definition].
 Note that there are no time derivatives of $E$ in the action in [@eq:phonon-action].
 We can image an infinite crystal being strained by a force that acts on it at every point in space,
 however, there is no path from the strained to the unstrained infinite crystal in terms of dynamics
 within a finite amount of time.
 Imagine switching on the force evenly across the crystal. TODO
 
-In the end the infinite crystal is just a limit.
+In the end, the infinite crystal is just a limit.
 
 The eigenvalue equation for $E$
 $$
@@ -428,34 +428,34 @@ there is a singlet with eigenvalue $(C_{11} + 2C_{12})/3$ (the bulk modulus),
 a duplet with $C_{11} - C_{12}$, and a triplet with $2C_{44}$
 (the eigenvalues are the ones of $C^M$, not $C^V$).
 In the isotropic case where $A = 1$ the duplet and triplet merge to a 5-fold mode with eigenvalue $2\mu$.
-<!--TODO: point out that these modes are not dynamic modes-->
+<!--TODO: point out that these modes are not dynamic -->
 
-This introduces and important subtlety with the handling of acoustic phonon in field theory:
-If one was to write the global and local strain as a single field,
+This introduces an important subtlety with the handling of acoustic phonon in field theory:
+If one were to write the global and local strain as a single field,
 the corresponding Green's function would be non-analytic around $q = 0$,
 causing problems when integrating said function over a domain that contains the origin.
-The Green's function for the macroscopic mode---the acoustic phonon---vanishes at $q = 0$.
+The Green's function for the microscopic mode---the acoustic phonon---vanishes at $q = 0$.
 The macroscopic mode fills this hole with a different elastic constant.
-In other words, on a microscopic level the medium appears to have different elastic properties than on the macroscopic level.
+In other words, on a microscopic scale, the medium appears to have different elastic properties than on the scale of the crystal.
 
 ### Coupling of strain to vector fields
-Throughout this work we will consider coupling of different degrees of freedom to elasticity.
+Throughout this work, we will consider the coupling of different degrees of freedom to elasticity.
 Let us assume that these degrees of freedom are represented by some generic vector field $\vphi$.
-For example in the case of magnetoelastic coupling it would be the magnetization $\vphi = \M$
+For example, in the case of magnetoelastic coupling, it would be the magnetization $\vphi = \M$
 or, in the case of a ferroelectric, the polarization $\vphi = \vec{P}$.
 Both of these cases will be considered in later chapters,
-but for now we remain agnostic about the exact nature $\vphi$.
+but for now, we remain agnostic about the exact nature $\vphi$.
 
-From a phenomenological standpoint $\vphi$ and $\strain$ can couple in any way that is allowed by symmetry.
-In this approach one may formally expand the energy functional in these fields
-and keeps at every order only the terms that are invariant under symmetry transformations.
-Of course the contributions get smaller at higher orders in this expansion
+From a phenomenological standpoint, $\vphi$ and $\strain$ can couple in any way that is allowed by symmetry.
+In this approach, one may formally expand the energy functional in these fields
+and keep at every order only the terms that are invariant under symmetry transformations.
+Of course, the contributions get smaller at higher orders in this expansion
 and for topics covered in this work we will only need to go to quadratic order in $\vphi$.
 There can in principle be a linear coupling, most generally written as an energy term of the form
 $$
 	\strain_{ij} \iota_{ijk} \phi_k \;.
 $$
-This coupling may be forbidden, if the vector field obeys an Ising type symmetry,
+This coupling may be forbidden, if the vector field obeys an Ising-type symmetry,
 i.e. invariance under $\vphi \to -\vphi$, e.g. time reversal symmetry in the case of magnetism.
 On the other hand, if $\vphi$ is a polarization, the above term is known as piezoelectricity
 and is common in materials with sufficiently low symmetry.
@@ -499,9 +499,9 @@ $$
 $$
 with four independent components.
 
-In case of an isotropic solid the number of components of further reduced by the conditions
+In the case of an isotropic solid the number of components is further reduced by the conditions
 $\lambda_{21} = \lambda_{12}$ and $\lambda_{11} - \lambda_{12} = 2\lambda_{44}$.
-As a result $\lambda$ can be written be written in the form as [@eq:isotropic-stiffness-tensor]
+As a result, $\lambda$ can be written be written in the form as [@eq:isotropic-stiffness-tensor]
 $$
 	\lambda^\mathrm{iso}_{ijkl} = \lambda_{11} \delta_{ij}\delta_{kl}
 		+ \lambda_{44} (\delta_{ik}\delta_{jl} + \delta_{il}\delta_{jk})
@@ -510,7 +510,7 @@ All of the above assume that $\vphi$ is a vector,
 that transforms with the same representation as the strain tensor.
 We can also imagine an in a sense even more symmetric case,
 where $\vphi$ can be transformed independently from spatial degrees of freedom.
-In this case we can simply write
+In this case, we can simply write
 $$
 	\lambda_{ij\alpha\beta} = \lambda \delta_{ij}\delta_{\alpha\beta}
 $$

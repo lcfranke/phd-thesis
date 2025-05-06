@@ -16,7 +16,7 @@ This must necessarily be the case since elastic medium makes this effectively an
 
 The breaking of a symmetry, such as Lorentz invariance, is often associated with a change in universality class.
 We therefore expect a significant change in critical behavior, provided that the elastic coupling is relevant.
-The Larkin-Pikin criterion for non-perturbative elastic coupling has a strait-forward generalization to quantum criticality.
+The Larkin-Pikin criterion for non-perturbative elastic coupling has a straightforward generalization to quantum criticality.
 If specific heat exponent of the quantum transition
 $$
 	\alpha_q = 2 - \nu_q d_\mathrm{eff} = 2 - \nu_q (d+z) \;,
@@ -615,7 +615,7 @@ but the lattice becomes softer, and therefore responds more strongly to the forc
 At a finite RG scale $c_l$ vanishes, indicating a microscopic instability.
 The bulk crystal becomes unstable against longitudinal fluctuations,
 which results in an isostructural transition.
-Such a transition is generically first order,
+Such a transition is generically first-order,
 associated with a change in the lattice constant,
 and consequently with a jump in volume.
 <!--TODO: citation? on isostructural transitions-->
@@ -656,7 +656,7 @@ but $K$ vanishes once $c_l^2$ reaches the threshold value $\frac{4\mu}{3\rho}$.
 The consequence of a vanishing bulk modulus depends on boundary conditions.
 In the case of free boundary conditions, where the surface elements are allowed to adjust to applied forces,
 the crystal becomes macroscopically unstable.
-This would, analogous to the microscopic instability, trigger a first order isostructural transition.
+This would, analogous to the microscopic instability, trigger a first-order isostructural transition.
 
 * because the Landau potential for the bulk strain possesses a cubic term.
 

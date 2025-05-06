@@ -32,7 +32,7 @@ treating them effectively as hidden variables [@Fisher1968].
 These early developments are discussed in @sec:thermodynamics-compressible-lattice
 together with arguments about the non-perturbative nature of the elastic coupling [@Rice1954;@Domb1956].
 Going further to specific microscopic models,
-we will look at Larkin and Pikins approach of integrating out strain [@LarkinPikin1969],
+we will look at Larkin and Pikin's approach of integrating out strain [@LarkinPikin1969],
 mapping the problem on an effective Landau theory that suggests a first-order transition at constant pressure,
 while confirming Fisher's theory in the case of constant volume.
 Here, the subtleties of the macroscopic elastic mode become important and lead to a strong dependence on boundary conditions.
@@ -57,7 +57,7 @@ $$
 $$ {#eq:non-analytic-landau-theory}
 such that $\C_0 = -\partial_r^2 \mathcal{F}_0 \propto r^{-\alpha_0}$.
 There may be many other terms in the free energy,
-but we write down only the ones that are important for the following arguments.
+but we write down only the important ones for the following arguments.
 We have also omitted logarithmic corrections, which only become important when $\alpha_0 = 0$,
 such is the case for an $O(N)$ model in $d=4$ dimensions, as seen in [@sec:example-phi4].
 In such cases we may write $\C \propto (\log r)^{-\tilde{\alpha}}$
@@ -839,7 +839,7 @@ which is unphysical.
 
 ![RG flow of the classical $\phi^4$-theory coupled to a compressible lattice in $4-\epsilon$ dimensions, with $\epsilon > 0$, for $N < 4$ flavors, as calculated by @BergmanHalperin1976.](figures/qccl_figures/rg_flow_bergman_halperin.pdf){#fig:bergman-halperin-flow width=50%}
 
-If $N < 4$ and the initial elastic coupling $\tilde{\lambda}_0$ is nonzero, the flow will eventually be towards the Fr-WF fixed point,
+If $N < 4$ and the initial elastic coupling $\tilde{\lambda}_0$ is non-zero, the flow will eventually be towards the Fr-WF fixed point,
 where $\tilde{\lambda}$ tends towards a finite value.
 The flow of the elastic constants, which only depends on $\tilde{\lambda}$, can then be approximated with a constant elastic coupling.
 The solution of [@eq:bergman-halperin-C-flow] is then a simple exponential function and with $\ell = \log b$ we find
@@ -961,3 +961,5 @@ A slight generalization of the work by @BergmanHalperin1976 including cubic anis
 As we have discussed in [@sec:cubic-fixed-point] the WF fixed point is stable with respect to cubic anisotropy,
 exactly under the conditions at which we expect Fisher-renormalization. <!--TOOD: check-->
 Therefore the results are not significantly changed.
+
+<!--- Overall, -->
