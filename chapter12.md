@@ -14,7 +14,7 @@ This elevates strain to a primary order parameter and hence the transition is do
 However, as discussed in [@sec:continuum-mechanics] this is only possible with a combination of inversion symmetry breaking and anisotropy.
 
 Here we focus on the case where the bilinear coupling is forbidden by symmetry.
-Therefore the dominating elastic coupling is quadratic in the critical field,
+Therefore, the dominating elastic coupling is quadratic in the critical field,
 $$
     \mathcal{L}_\mathrm{int} \sim \strain \phi^2 \;,
 $$
@@ -290,7 +290,7 @@ $$
     \bigg) \;,
 \end{aligned}
 $$ {#eq:larkin-pikin-action}
-equivalent to the model employed by @LarkinPikin1969
+equivalent to the model employed by @LarkinPikin1969,
 and we will follow their approach here.
 Their approach starts by integrating out strain,
 deriving a modified action with an effective density-density coupling mediated by strain
@@ -477,7 +477,7 @@ who analyzed the effect of lattice coupling for an Ising transition, meaning the
 that we will not impose here---and find a new fixed point that is associated with Fisher renormalized exponents.
 
 The approach of Bergman and Halperin differs from previous attempts to solve the problem in that they do not integrate out elastic degrees of freedom.
-Indeed there is no reason why one should not perform the RG procedure on the original action in terms of the fields $\vphi$ and $\u$.
+Indeed, there is no reason why one should not perform the RG procedure on the original action in terms of the fields $\vphi$ and $\u$.
 This approach has the benefit of showing transparently the effect of the transition on the elastic constants,
 as well as the change in critical behavior.
 It also avoids the subtleties involved with the integration of the macroscopic mode,
@@ -515,7 +515,7 @@ $$\begin{aligned}
 $D$ is the dynamical matrix as defined in [@eq:dynamical-matrix-continuum].
 From a scaling analysis, we can see that,
 if we fix both the gradient term of the critical field
-as well as the dynamical matrix term to fix the scaling dimension of the displacement field,
+and the dynamical matrix term to fix the scaling dimension of the displacement field,
 for $\lambda$ it follows
 $$
     \lambda' = b^{-2s_\phi - s_u - 1 + d}\lambda = b^{\frac{4-d}{2}} \lambda,
@@ -581,7 +581,7 @@ and integrand separates into a purely angle-dependent factor and a factor that o
 $$
     \diagramPhiSelfEnergyLL\quad
         = \frac{2\lambda^2}{\rho \clav} \int_{\q} G_0(\q)
-        = \frac{2\lambda^2}{\rho \clav} I_1 \,,
+        = \frac{2\lambda^2}{\rho \clav} I_1 \;,
 $$
 with $I_1$ as in [@eq:integral-1] and
 where we defined the averaged sound velocity
@@ -591,8 +591,8 @@ $$
 $$
 At first glance, this separation seems like a convenient technicality,
 but it is what makes the RG treatment of anisotropy feasible in the first place.
-In fact, all of the integrals we encounter in this classical theory will separate in this manner,
-allowing us to treat anisotropy independently from the other couplings.
+In fact, all the integrals we encounter in this classical theory will separate in this manner,
+allowing us to treat anisotropy independently of the other couplings.
 <!--
    -In general the above integral is still hard to solve,
    -but for small anisotropy we can expand around $A = 1$
@@ -723,7 +723,7 @@ $$
     \frac{dc_l^2}{d\ell} = - \frac{N}{4\pi^2} \frac{\lambda^2}{\rho c^3} \;.
 $$
 Interestingly, the anisotropic contribution to $c_l^2$ does not flow at all.
-In fact it is only $C_{11}$ that changes with an RG transformation,
+In fact, it is only $C_{11}$ that changes with an RG transformation,
 which suggests that the details of the anisotropy do not matter much for the critical behavior,
 as long as it can be expressed in terms of RG invariants such as $A$.
 It also follows from the fact that physically $\lambda$ has to be real-valued and $c$ has to be positive,
@@ -868,7 +868,7 @@ It turns out that it is now enough to fix the volume to avoid the instability,
 since the system becomes unstable with respect to surface modes.
 They propose that fixing the position of every surface atom, so-called "pinned" boundary conditions,
 will stabilize the crystal even with a negative bulk modulus.
-Whether or not it is truly necessary to fix *every* surface atom is a subtle question and beyond the scope of this text.
+Whether it is truly necessary to fix *every* surface atom is a subtle question and beyond the scope of this text.
 Suffice it to say that one can think of conditions,
 in which the macroscopic instability can be avoided.
 <!--TODO: merge with section [@sec:crystal-stability]?-->
@@ -887,7 +887,7 @@ thus the relative anisotropy $R$ diverges.
 
 If $A < 1$ it follows that $c_l(\hat{q}) \geq \sqrt{C_{11}/\rho}$
 with only the sound velocity along $[100]$ direction and equivalent vanishes asymptotically.
-Hence there is no microscopic instability at any finite scale.
+Hence, there is no microscopic instability at any finite scale.
 
 On the other hand, if $N > 4$ and consequently $\alpha_\mathrm{WF} < 0$, the WF fixed point is stable,
 as can be seen in the linearized RG equations

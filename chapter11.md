@@ -169,21 +169,22 @@ and are left with a function $\mathcal{F}(h, r, c, \dots)$ of the parameters,
 which can then be used to calculate thermodynamic quantities,
 such as $\chi$ and $\C$.
 
-TODO: extend to show landau theory has phase transition, define ordered and disordered phase
+<!--TODO: extend to show landau theory has phase transition, define ordered and disordered phase-->
 
-Assuming homogeneous order parameter
-$$
-	%\mathscr{F} = 
-	\frac{\mathcal{F}}{V} = h\phi_0 + \frac{r}{2} \phi_0^2 + \dots
-$$
-At finite $h$ minimizing $\mathcal{f}$ yields $\phi_0 \approx h/r$.
-At $h = 0$
-only has a stable minimum at $\phi_0 = 0$ for $r > 0$,
-if $r < 0$ the system is unstable against changes in $\phi_0$.
-We then need to take into account the next order in the expansion
-$$
-	\frac{\mathcal{F}}{V} = h\phi_0 + \frac{r}{2} \phi_0^2 + u \phi_0^4 + \dots
-$$
+<!--
+   -Assuming homogeneous order parameter
+   -$$
+   -    \frac{\mathcal{F}}{V} = h\phi_0 + \frac{r}{2} \phi_0^2 + \dots
+   -$$
+   -At finite $h$ minimizing $\mathcal{F}/V$ yields $\phi_0 \approx h/r$.
+   -At $h = 0$
+   -only has a stable minimum at $\phi_0 = 0$ for $r > 0$,
+   -if $r < 0$ the system is unstable against changes in $\phi_0$.
+   -We then need to take into account the next order in the expansion
+   -$$
+   -    \frac{\mathcal{F}}{V} = h\phi_0 + \frac{r}{2} \phi_0^2 + u \phi_0^4 + \dots
+   -$$
+   -->
 <!--
    -$$
    -    \frac{\partial\mathcal{f}}{\partial_{\phi_0}} = h + r \phi_0 + \frac{u}{6} \phi_0^3 + \dots = 0
@@ -508,7 +509,7 @@ $$\begin{aligned}
     r' = b^{2} (r - \Sigma|_{k=0}) = r + \frac{dr}{d\ell} d\ell + \O(d\ell^2) \;, \\
     u' = b^{4-d} (u + \Gamma) = u + \frac{du}{d\ell} d\ell + \O(d\ell^2) \;.
 \end{aligned}$$
-TODO: primes/no primes?
+<!--TODO: primes/no primes?-->
 
 The change in the model parameters under an infinitesimal RG transformation is thus,
 fully parametrized by their derivatives with respect to $\ell$, often called the $\beta$-functions.
@@ -551,7 +552,7 @@ At zero temperature the coherence time may be infinite.
 At finite temperatures there will additionally be thermal fluctuations,
 making the initial quantum state unknown.
 
-TODO: phase diagram with quantum-classical crossover lines where $\tau_\phi \approx \beta$
+<!--TODO: phase diagram with quantum-classical crossover lines where $\tau_\phi \approx \beta$-->
 
 <!--
    -TODO: coherence vs. thermalization time

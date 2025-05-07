@@ -414,13 +414,11 @@ Note that there are no time derivatives of $E$ in the action in [@eq:phonon-acti
 We can image an infinite crystal being strained by a force that acts on it at every point in space,
 however, there is no path from the strained to the unstrained infinite crystal in terms of dynamics
 within a finite amount of time.
-Imagine switching on the force evenly across the crystal. TODO
-
-In the end, the infinite crystal is just a limit.
-
-The eigenvalue equation for $E$
+Nonetheless, if we view the infinite system as a limit of a finite system
+that has relaxed to a minimum of the energy functional,
+small perturbations from the minimum are characterized by the eigenvalue equation
 $$
-	C : E = \kappa E\;,
+	C : E = \kappa E \;,
 $$
 which in general has $6$ eigenmodes.
 As an example, in a cubic solid in three dimensions
