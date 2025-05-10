@@ -195,7 +195,7 @@ Both of them are unstable.
 This indicates that if the system starts with a non-vanishing cubic anisotropy,
 it will always eventually end up with runaway flow.
 
-![RG flow in the presence of cubic anisotropy and dipolar interaction](figures/cubic_anisotropy_figures/cubic_anisotopy_with_dipolar_rg_flow_3d_mod_sw.pdf)
+![RG flow in the presence of cubic anisotropy and dipolar interaction](figures/cubic_anisotropy_figures/cubic_anisotopy_with_dipolar_rg_flow_3d_mod_sw.pdf){#fig:rg_flow_cubic_dipolar width=60%}
 
 Without dipolar interaction, we saw that above a certain flavor number ($N_c = 4$ at one-loop order),
 the cubic fixed point becomes stable.

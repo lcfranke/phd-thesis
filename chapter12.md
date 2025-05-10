@@ -764,7 +764,7 @@ $$\begin{aligned}
     \frac{d\tilde{\lambda}^2}{d\ell} &= \epsilon \tilde{\lambda}^2
         - 2(N+2) \tilde{u} \tilde{\lambda}^2
         + (N+4) \tilde{\lambda}^4
-\end{aligned}$$
+\end{aligned}$$ {#eq:bergman-halperin-rg-eq-dimless}
 In general a coupled system of nonlinear differential equations like this is hard to solve.
 However, as @BergmanHalperin1976 point out the equations can be decoupled
 in the isotropic limit using the linear transformation
@@ -837,7 +837,7 @@ At one-loop order, $\alpha_\mathrm{WF}$ is positive only for $N < 4$.
 The $\tilde{\lambda}^2$ value of Fr-WF becomes negative at $N > 4$ corresponding to an imaginary coupling,
 which is unphysical.
 
-![RG flow of the classical $\phi^4$-theory coupled to a compressible lattice in $4-\epsilon$ dimensions, with $\epsilon > 0$, for $N < 4$ flavors, as calculated by @BergmanHalperin1976.](figures/qccl_figures/rg_flow_bergman_halperin.pdf){#fig:bergman-halperin-flow width=50%}
+![RG flow of the classical $\phi^4$-theory coupled to a compressible lattice in $4-\epsilon$ dimensions, with $\epsilon > 0$, for $N < 4$ flavors, as calculated by @BergmanHalperin1976.](figures/qccl_figures/rg_flow_bergman_halperin.pdf){#fig:bergman-halperin-flow width=60%}
 
 If $N < 4$ and the initial elastic coupling $\tilde{\lambda}_0$ is non-zero, the flow will eventually be towards the Fr-WF fixed point,
 where $\tilde{\lambda}$ tends towards a finite value.
