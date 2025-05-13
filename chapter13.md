@@ -368,11 +368,12 @@ $$\begin{aligned}
         + \frac{1}{2\pi^2\rho} \frac{3 c + c_l}{c^3 (c+c_l)^3} \lambda^2
         - \frac{N+2}{2\pi^2} \frac{u}{c^3} \right) \lambda \;.
 \end{aligned}$$
-The elastic coupling $\lambda$ explicitly breaks Lorentz invariance causing the flow of $c$.
-This can be also interpreted as a correction to the dynamical exponent $z$.
-If we demand that $z$ always takes the value that makes $dc^2/d\ell$ vanish,
+In contrast to the classical theory we find a non-trivial RG flow not just $c_l$ but also for $c$.
+The flow of $c$ is caused by the explicit breaking of Lorentz invariance in the elastic coupling term.
+Alternatively, we can reformulate the above RG flow as a running dynamical exponent $z$.
+If we change the RG condition such that we demand $dc^2/d\ell$ to vanish, while $z$ is allowed to change,
 we can derive an RG flow equation for $z$.
-The bare value would of cause be unity, but with a correction of order $\lambda^2$.
+The bare value would of course be unity, but with a correction of order $\lambda^2$.
 This would be equivalent to changing the RG condition to preserving the $c^2q^2$ term in the action.
 We will however stick to our original RG condition.
 
@@ -398,9 +399,8 @@ $$\begin{aligned}
           + \left(N + 4 - \frac{4}{(1+\vr)^2}\right) \tilde{\lambda}^4,
 \end{aligned}$$ {#eq:rg-flow-dimensionless}
 where we have set $d = 3-\epsilon$.
-Remarkably, the so far arbitrary dynamical exponent $z$ drops out of the equations with the above choice of variables.
-This is remarkable, because this means that these equations are independent
-of the above-mentioned change in the RG condition.
+Remarkably, the so far arbitrary dynamical exponent $z$ drops out of the equations with the above choice of variables,
+which means these equations are independent of the above-mentioned change in the RG condition.
 In a sense that makes the dimensionless representation the most natural representation of the RG flow.
 
 Note that from the above RG equations we can reproduce the isotropic limit
@@ -412,7 +412,8 @@ Since quantum fluctuations are inherently dynamical, it seems fitting that their
 Neglecting phonon dynamics is enough to restore the classical equations.
 However, we will see that neglecting dynamics is in fact not permissible.
 
-The RG flow equations for $Z_\phi$ and the tuning parameter $r$ in terms of theses dimensionless variables are
+To calculate the critical exponents, we also need to know the RG flow equations for $Z_\phi$ and $r$,
+which are in terms of the dimensionless variables
 $$\begin{aligned}
      \frac{d \log Z_\phi}{d \ell} & =- \frac{4\vr}{(1 + \vr)^3} \tilde{\lambda}^2 \\
      \frac{d\log r}{d\ell} &= 2z
@@ -427,10 +428,9 @@ This choice will, however, not affect the results, and we set $z = 1$ in the fol
 Compared to the classical case ([@eq:bh-rg-u-lambda-flow]) where at least in the isotropic case the flow of the couplings can be solved independently,
 in the equations derived above the situation is complicated by the dependence on $\vr$ in all terms
 that stem from the elastic coupling $\tilde{lambda}$.
-<!--To get a qualitative picture of the flow we first look at the stability of the $\tilde{lambda} = 0$ axis.-->
-
-For a vanishing elastic coupling $\tilde{\lambda} = 0$,
-the equations reduce to the RG equations of the $\phi^4$-theory already known from [@sec:example-phi4]
+To get a qualitative picture of the flow,
+it is instructive to first look at the flow close to the $\tilde{\lambda} = 0$ surface,
+where the RG equations reduce to the one of the $O(N)$ model already known from [@sec:example-phi4]
 with an unstable Gaussian (G) and a stable Wilson-Fisher (WF) fixed point.
 We may then ask if the system is stable or unstable
 with respect to an infinitesimal elastic coupling $\tilde{\lambda}$.
@@ -445,16 +445,17 @@ if the right-hand side is larger than zero.
 We show that positive scaling dimension of $\tilde{\lambda}^2$ coincides with the criterion given in [@eq:quantum-criterion], $\alpha_q > 0$.
 The correlation length exponent of any fixed point on the $\tilde{\lambda}^2 = 0$ surface is given by
 $$
-     1/\nu = \frac{d\log r}{d\ell}|_{\tilde{\lambda} = 0}  = 2 - (N+2) \tilde{u}^* \;.
+     1/\nu = \frac{d\log r}{d\ell}|_{\tilde{\lambda} = 0} = 2 - (N+2) \tilde{u}^* \;.
 $$
 Assuming hyperscaling the specific heat exponent is then
 $$\begin{aligned}
      \alpha_q|_{\tilde{\lambda}^2 = 0} = \frac{\epsilon}{2} - (N+2) \tilde{u}^* \;.
 \end{aligned}$$
-Therefore positive $\alpha_q$ corresponds to an flow away from the $\tilde{\lambda}^2 = 0$ surface.
+Therefore positive $\alpha_q$ corresponds to a flow away from the $\tilde{\lambda}^2 = 0$ surface.
 Remembering the values for G and WF fixed points from [@sec:example-phi4],
 we see that for $\epsilon > 0$ at G this condition is always fulfilled,
-and at WF the elastic coupling is relevant for $N < 4$.
+thus, the elastic coupling is relevant,
+and at WF it is relevant for $N < 4$ and irrelevant for $N > 4$.
 
 For finite elastic coupling $\tilde{\lambda} \neq 0$ we first consider the flow of the velocity ratio $\vr$.
 Physically, its bare value $\vr_0$ should always be positive.
@@ -484,10 +485,10 @@ with finite values for $\tilde{u}$ and $\tilde{\lambda}^2$.
 
 Since these new fixed points exist only in the limit $\vr \to 0$, we can see from [@eq:dimensionless-Z-r-rg-equations]
 that all contributions from elastic coupling to the flow of $Z_\phi$ and $\r$ vanish.
-Thus, G${}^*$ and WF${}^*$ will have the identical critical exponents to their unmodified counterparts G and WF.
+Thus, G${}^*$ and WF${}^*$ will have the identical critical exponents to their counterparts G and WF.
 <!--There is still no anomalous dimension at one-loop order, even though their is a non-trivial $Z$-fractor renormalization.-->
-However, as we see later, the new fixed points can be characterized
-by a renormalized dynamical exponent for the phonon degrees of freedom, $z_u \neq 1$.
+However, as we see later, the new fixed points are characterized
+by a renormalized dynamical exponent of the phonon.
 
 
   Fixed point                        $\vr$                     $\tilde{u}$               $\tilde{\lambda}^2$                           $z_u$                   $\frac{d\log\tilde{\lambda}^2}{d\ell}|_{\tilde{\lambda} = \tilde{\lambda}^*}$
@@ -590,7 +591,7 @@ Eventually, the flow is governed by the WF.](figures/qccl_figures/rg_numerics_th
 
 An equivalent scenario plays out above the upper critical dimension
 if the systems initial value lie on the separatrix where the flow is towards the G${}^*$ fixed point.
-Each modified fixed point is thus characterized by a modified dynamical exponent which is listed in [@tbl:qccl-fixed-points].
+Each of the new fixed point is thus characterized by a modified dynamical exponent which is listed in [@tbl:qccl-fixed-points].
 In any case the renormalization of the dynamical exponent $\delta z$ is given by the $\alpha_q$ exponent of the corresponding stable fixed point.
 The connection between the dynamical and specific head exponent
 can be understood in terms of the perturbative argument brought forth in [@sec:thermodynamics-compressible-lattice]
@@ -661,13 +662,13 @@ $$
      \tilde{\lambda}_0^2 > \frac{N-4}{N} \tilde{u}_0 \;.
 $$
 The separatrix seen earlier in the $\epsilon>0$ and $N > 4$ case thus survives the $\epsilon \to 0$ limit as shown in [@fig:rg_flow_N_above_4_at_critical_dimension].
-Note hat at finite $\vr$ the separatrix will be modified analogous to the finite $\epsilon$ case.
+Note hat at finite $\vr$ the separatrix will be modified, analogous to the finite $\epsilon$ case.
 
 The renormalization of the dynamical exponent also becomes a logarithmic correction at the upper critical dimension.
 If we start from initial coupling on the separatrix,
-the phonon velocity $c_l$ vanishes logarithmically,
+then $c_l$ vanishes logarithmically
 $$
-     c_l \sim (\log b)^{-\frac{N-4}{2(N+8)}} \sim \left(\log \frac{\xi}{\xi_0}\right)^{-\frac{N-4}{2(N+8)}}
+     c_l \sim (\log b)^{-\frac{N-4}{2(N+8)}} \sim \left(\log \frac{\xi}{\xi_0}\right)^{-\frac{N-4}{2(N+8)}} \;,
 $$
 see [@fig:rg_numerics_at_crit_dim].
 Thus, there is a logarithmic correction to the dynamical exponent,
