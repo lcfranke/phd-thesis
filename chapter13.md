@@ -1,40 +1,40 @@
 # Quantum criticality on a compressible lattice
 
-After developing a thorough understanding of how a classical phase transition changes trough lattice coupling,
+After developing a thorough understanding of how a classical phase transition changes through lattice coupling,
 we can turn our attention to the quantum phase transition and ask how the story will be different.
-An obvious question is, if the Larkin-Pikin mechanism still applies and the quantum theory can be described
-as is the case in the rigid $O(N)$ universality class by a classical model in higher dimension.
-It will turn out that this is not the case as will be explained in [@sec:larkin-pikin-quantum-breakdown].
+An obvious question is whether the Larkin-Pikin mechanism still applies, and whether the quantum theory can be described,
+as is the case in the rigid $O(N)$ universality class, by a classical model in higher dimensions.
+It will turn out that this is not the case, as will be explained in [@sec:larkin-pikin-quantum-breakdown].
 
-Analogous to the classical transition we concentrate here on the case
+Analogous to the classical transition, we concentrate here on the case
 where the leading coupling is quadratic in the order parameter.
-The case of linear coupling, analogous to the classical, case the hybridization of strain and order parameter
+In the case of linear coupling, analogous to the classical case, there is a strong hybridization of strain and order parameter,
 and the transition is governed by critical elasticity [@Zacharias_2015] with the respective consequences for the lattice [@Cowley_1976].
 <!--TODO: maybe cite nematic quantum criticality as example? @Reiss2020 @Paul2017-->
 
 A natural extension of the theory investigated by [@LarkinPikin1969] and [@BergmanHalperin1976]
 is to couple the Lorentz invariant model that was already analyzed in [@sec:example-phi4]
-in the same manner as the in the classical theory, with a quadratic coupling.
+in the same manner as in the classical theory, with a quadratic coupling.
 This means we restrict ourselves to the case $z=1$
-and for other dynamical exponents the results may differ.
+and for other dynamical exponents, the results may differ.
 An important feature of the elastic coupling is that it explicitly breaks Lorentz invariance.
-This must necessarily be the case since elastic medium makes this effectively an 'aether' theory.
+This must necessarily be the case since the elastic medium makes this effectively an 'aether' theory.
 The theory investigated here is directly relevant for the antiferromagnetic quantum phase transition
-in pressure tuned \ch{TlCuCl_3} [@Ruegg_2008].
+in pressure-tuned \ch{TlCuCl_3} [@Ruegg_2008].
 
-The breaking of a symmetry such as Lorentz invariance
+The breaking of a symmetry, such as Lorentz invariance,
 is often but not always associated with a change in universality class.
 This is sufficient motivation to check if critical behavior is significantly changed,
 provided that the elastic coupling is relevant.
 The criterion for non-perturbative elastic coupling has a straightforward generalization to quantum criticality.
 The scaling is governed by the effective dimension $d_\mathrm{eff} = d+z$.
-If specific heat exponent of the quantum transition
+If the specific heat exponent of the quantum transition
 $$
      \alpha_q = 2 - \nu_q d_\mathrm{eff} = 2 - \nu_q (d+z) \;,
 $$ {#eq:quantum-criterion}
 is positive, then non-perturbative elastic coupling is expected [@Anfuso2008].
 An equivalent criterion has been discussed by [@Han_2021].
-In [@tbl:universality-classes-alpha] some universality classes are shown with their specific heat exponents
+In [@tbl:universality-classes-alpha], some universality classes are shown with their specific heat exponents
 and our expectation for the non-perturbative nature of elastic coupling from the above criterion.
 
   Model                         $d_\mathrm{eff}$   $\alpha_q$    Non-perturbative coupling
@@ -48,15 +48,15 @@ and our expectation for the non-perturbative nature of elastic coupling from the
 
   Table: Selected universality classes and their specific head exponent. {#tbl:universality-classes-alpha}
 
-Since in the classical theory the approach of @BergmanHalperin1976 gave the most transparent picture
+Since in the classical theory, the approach of @BergmanHalperin1976 gave the most transparent picture
 of the effect of elastic coupling, we shall favor an analogous approach,
-not integrating out phonon but instead treating them on the same footing as the critical fluctuations.
+not integrating out the phonons, but instead treating them on the same footing as the critical fluctuations.
 An RG analysis of this theory is presented in [@sec:quantum-criticality-compressible-lattice]
 and is an original part of this thesis, but was also published [@Sarkar2023].
-We also discuss in detail the consequence for the lattice in [@sec:crystal-stability].
+We also discuss in detail the consequences for the lattice in [@sec:crystal-stability].
 
 ## Breakdown of the Larkin-Pikin mechanism at quantum criticality {#sec:larkin-pikin-quantum-breakdown}
-To extend the Larkin-Pikin model to quantum criticality we use imaginary time formalism,
+To extend the Larkin-Pikin model to quantum criticality, we use imaginary time formalism,
 adding imaginary time derivatives for both critical modes $\vphi = (\phi_1, \dots, \phi_N)$ and displacement field.
 The strain is decomposed into the macroscopic modes $E$ and derivatives of the displacement field.
 The full action is then
@@ -72,7 +72,7 @@ $$\begin{aligned}
 One might ask why this action does not contain time derivatives of the macroscopic strain $E$.
 In fact, we will assume that $E$ does not depend on time at all.
 This assumption is well-founded in an infinite system
-where $E$ is not dynamic as was discussed in [@sec:continuum-mechanics].
+where $E$ is not dynamic, as was discussed in [@sec:continuum-mechanics].
 In case of a finite system, $E$ is just a placeholder for a set of macroscopic modes
 with wavelengths on the order of the system size,
 the character of which depends sensitively on geometry and boundary conditions.
@@ -80,7 +80,7 @@ However, the infinite system is complicated enough, so we will restrict ourselve
 
 It is tempting to try and apply the Larkin-Pikin procedure from [@sec:larkin-pikin-mechanism] to this problem,
 as the classical problem could, at least for the isotropic case, be completely solved by this mechanism.
-However, after integrating out phonons we obtain the much more complicated effective action
+However, after integrating out phonons, we obtain the much more complicated effective action
 $$\begin{aligned}
     \mathcal{S} = \int d\tau &d^dx \frac12 \vphi^T \left(- \partial_\tau^2 - c^2\nabla^2 + r\right) \vphi
                + v V^{-1} \left(\int d\tau d^dx \phi^2\right)^2 \\
@@ -107,27 +107,27 @@ However, there is no time component of the displacement field, and it is not cle
 If we take into account the quantum nature of elastic fluctuations, the integration of strain leaves us the non-analytic vertex function above.
 Assuming that this interaction changes the critical behavior, and we will show later that it does,
 the theory can no longer be written in terms of the free energy of the rigid system
-using the Hubbard-Stratonovich transformation to a macroscopic strain like variable.
+using the Hubbard-Stratonovich transformation to a macroscopic strain-like variable.
 Instead, the Hubbard-Stratonovich field would have to depend on space and time, effectively reintroducing the strain field.
 Hence, there is no hidden thermodynamic variable, such as was assumed in [@sec:thermodynamics-compressible-lattice].
-We conclude that Larkin-Pikin procedure does not work for quantum criticality,
-neither does Fishers hidden variable approach.
+We conclude that the Larkin-Pikin procedure does not work for quantum criticality,
+nor does Fisher's hidden variable approach.
 
 The question of how the critical behavior is changed by lattice coupling is now open again.
 Is there a quantum equivalent of Fisher-renormalization?
-To learn about the critical behavior of the quantum system we must resort to RG.
-As in the classical theory one could perform an RG procedure on the action with phonons already integrated out [@eq:quantum-action-integrated-phonons] [@Sak1974],
+To learn about the critical behavior of the quantum system, we must resort to RG.
+As in the classical theory, one could perform an RG procedure on the action with phonons already integrated out [@eq:quantum-action-integrated-phonons] [@Sak1974],
 but this is complicated considerably by the non-analytic vertex function.
 
 It might be possible to make statements about the critical behavior
-if one was able to solve the theory without the infinite range interaction $v$, with the action
+if we were able to solve the theory without the infinite range interaction $v$, with the action
 $$\begin{aligned}
     \mathcal{S}_\Gamma
 		= \int d\tau &d^dx \frac12 \vphi^T \left(- \partial_\tau^2 - c^2\nabla^2 + r\right) \vphi \\
         &+ \int d\tau d^dx \int d\tau' d^dx' \phi(x,\tau)^2 \Gamma(x-x',\tau-\tau') \phi(x',\tau')^2
 \end{aligned}$$ {#eq:quantum-action-only-gamma}
-This theory was studied by @Samanta2022, by expanding the vertex function in spherical harmonics.
-This generates an infinite number of interaction terms which are hard to manage.
+This theory was studied by @Samanta2022 by expanding the vertex function in spherical harmonics.
+This generates an infinite number of interaction terms, which are hard to manage.
 
 \def\E{\mathcal{E}}
 $$
@@ -137,7 +137,7 @@ $$
 There is a "missing link": We don't know how the critical behavior of $\F_\Gamma$
 depends on $\F_0$, the free energy of the rigid theory.
 
-The other option if to perform the RG procedure on the original action, including phonons, which is what is done in the following.
+The other option is to perform the RG procedure on the original action, including phonons, which is what is done in the following.
 
 
 ## RG analysis of quantum criticality in an isotropic elastic medium {#sec:quantum-criticality-compressible-lattice}
@@ -150,7 +150,7 @@ We take the model already introduced in the previous section for an $O(N)$ quant
 coupled to an isotropic elastic medium.
 The only difference is that, since we do not integrate out strain,
 we can ignore the $q = 0$ strain components,
-i.e. we drop all terms depending on $E$ and write
+i.e., we drop all terms depending on $E$ and write
 $$\begin{aligned}
     \mathcal{S} = \int d\tau d^dx \Bigg(\frac12 &\vphi^T \left(- \partial_\tau^2 - c^2\nabla^2 + r\right) \vphi
         + u (\phi^2)^2 + \lambda \phi^2 (\nabla \cdot u) \\
@@ -160,10 +160,10 @@ $$\begin{aligned}
                + 2c_t^2 \tr\{\tilde\strain^2\}
           \right]\Bigg) \;.
 \end{aligned}$$
-In $3+1$ dimensions both the $u$ and the $\lambda$ coupling terms are marginal.
+In $3+1$ dimensions, both the $u$ and the $\lambda$ coupling terms are marginal.
 Following the same procedure that was applied in [@BergmanHalperin1976] and outlined in [@sec:rg-anisotropic],
 we perform a Wilsonian RG by calculating the self-energy and vertex corrections to one-loop,
-followed a rescaling of coordinates to derive RG flow around the Gaussian fixed point.
+followed by a rescaling of coordinates to derive RG flow around the Gaussian fixed point.
 
 ### Calculation of the corrections
 
@@ -172,20 +172,20 @@ by the diagonal Green function
 $$
      G^{(0)}_{\alpha \beta}(\q, \omega) = \frac{\delta_{\alpha \beta}}{\omega^2 + c^2 q^2 + r}\;.
 $$
-The fluctuations of the displacement field with $\q \neq 0$ on the other hand are split into a longitudinal and a transversal contribution
+The fluctuations of the displacement field with $\q \neq 0$, on the other hand, are split into a longitudinal and a transversal contribution
 $$
      F^{(0)}_{ij}(\q, \omega) = (\rho \omega^2 + D(\q))^{-1}_{ij}
           = \frac{1}{\rho} \Big[\frac{\hat q_i \hat q_j}{\omega^2 + c_l^2 q^2} + \frac{\delta_{ij} - \hat q_i \hat q_j}{\omega^2 + c_t^2 q^2} \Big] \;.
 $$
 As the strain enters the elastic coupling only via its trace,
-analogous to [@sec:rg-anisotropic] this will project on the longitudinal modes.
+analogous to [@sec:rg-anisotropic], this will project on the longitudinal modes.
 The bare and dressed Greens functions are connected by
 $$\begin{aligned}
      % TODO: maybe add diagrams?
      G^{-1}(\q, \omega) &= {G^{(0)}}^{-1}(\q, \omega) - \Sigma(\q, \omega) \;, \\
      F^{-1}(\q, \omega) &= {F^{(0)}}^{-1}(\q, \omega) - \Pi(\q, \omega) \;.
 \end{aligned}$$
-For notational convenience we define the integrals
+For notational convenience, we define the integrals
 $$\begin{aligned}
      I_{mn}(\q, \omega) &= \int_{q', \omega'} (G^{(0)}(\q - \q',\omega - \omega'))^m
                (\q'^TF^{(0)}(\q', \omega')\q')^n \\
@@ -268,7 +268,7 @@ $$\begin{aligned}
         &\quad=\quad \int d^dk \; \frac{k^2 + \beta(x)^2q^2}{[k^2 + \Theta]^\frac32} \;.
 \end{aligned}$$
 We now have two integrals with trivial angle dependence.
-Since we work in $d = 3$ spatial dimensions the angular integral thus resolves to $S_3 = 4\pi$.
+Since we work in $d = 3$ spatial dimensions, the angular integral thus resolves to $S_3 = 4\pi$.
 For the radial integrals, we can make our lives easier by only considering the cutoff dependence
 since only these will enter the RG equations.
 Thus, we get the integrals
@@ -284,14 +284,14 @@ $$\begin{aligned}
         &= \frac32 \left(\alpha\Lambda \sqrt{\Theta + \alpha^2\Lambda^2} - \Theta \asinh\left(\frac{\alpha\Lambda}{\sqrt{\Theta}}\right)\right) \\
         &\approx \frac32 \left(\alpha\Lambda^2 - \Theta \log\left(\frac{2\alpha\Lambda}{\sqrt{\Theta}}\right)\right) \;.
 \end{aligned}$$
-After this only the $x$-integral is left.
+After this, only the $x$-integral is left.
 The complete integral is then given by
 $$
     I_{11} \simeq \frac{K_d}{4\rho} \int_0^1 dx \; \frac{1}{\alpha^{5}}
         \left[\left(\beta^2 q^2 - \frac{3\Theta}{2}\right) \log\left(\frac{2\alpha\Lambda}{\sqrt\Theta}\right)
         + \frac32 \alpha^2 \Lambda^2\right] \;.
 $$
-where the symbol $\simeq$ denotes equality up to cutoff independent terms.
+where the symbol $\simeq$ denotes equality up to cutoff-independent terms.
 Using the integrals
 $$\begin{aligned}
     \int_0^1 dx \; \frac{1}{\alpha^3} &= \frac{2}{cc_l(c+c_l)} &
@@ -300,7 +300,7 @@ $$\begin{aligned}
     \int_0^1 dx \; \frac{(1-x)x}{\alpha^5} &= -\frac{2c}{c_l(c+c_l)^3}
 \end{aligned}$$
 the above expression can be completely resolved.
-We finally give the result for $I_{11}$ as well as all the other derived integrals appearing the self-energy and vertex correction
+We finally give the result for $I_{11}$ as well as all the other derived integrals appearing in the self-energy and vertex correction
 $$\begin{aligned}
      I_{10} &\simeq \frac{1}{8\pi^2 c^3} \left[c^2 \Lambda^2 - r \log\Lambda \right], \\
      I_{20} &= -\frac{\partial I_{10}}{\partial r} \simeq \frac{1}{8\pi^2 c^3} \log\Lambda, \\
@@ -310,7 +310,7 @@ $$\begin{aligned}
      I_{21} &= - \frac{\partial I_{11}}{\partial r} \simeq \frac{1}{8\pi^2\rho} \frac{2c + c_l}{c^3 c_l (c + c_l)^2} \log\Lambda, \\
      I_{22} &= - \frac{1}{\rho} \frac{\partial I_{21}}{\partial c_l^2} \simeq \frac{1}{8\pi^2\rho^2} \frac{c^2 + 3 c c_l + c_l}{c^3 c_l^3 (c + c_l)^2} \log\Lambda \;.
 \end{aligned}$$
-Compared to the classical theory the evaluation of these integrals turned out to be quite involved,
+Compared to the classical theory, the evaluation of these integrals turned out to be quite involved,
 even in the case of isotropic elasticity.
 The non-trivial dependence on the velocities of both critical and elastic modes is yet another consequence of Lorentz symmetry breaking.
 
@@ -321,7 +321,7 @@ We then rescale momentum and frequencies according to
 $$
      \q = \q'/b, \quad \omega = \omega'/ b^z\;.
 $$
-For now we let the dynamical exponent $z$ be arbitrary,
+For now, we let the dynamical exponent $z$ be arbitrary,
 keeping in the back of our heads that physically it will have the bare value $z = 1$.
 The scaling transformation acts on the fields in the form
 $$\begin{aligned}
@@ -368,23 +368,23 @@ $$\begin{aligned}
         + \frac{1}{2\pi^2\rho} \frac{3 c + c_l}{c^3 (c+c_l)^3} \lambda^2
         - \frac{N+2}{2\pi^2} \frac{u}{c^3} \right) \lambda \;.
 \end{aligned}$$
-In contrast to the classical theory we find a non-trivial RG flow not just $c_l$ but also for $c$.
+In contrast to the classical theory, we find a non-trivial RG flow not just for $c_l$ but also for $c$.
 The flow of $c$ is caused by the explicit breaking of Lorentz invariance in the elastic coupling term.
 Alternatively, we can reformulate the above RG flow as a running dynamical exponent $z$.
 If we change the RG condition such that we demand $dc^2/d\ell$ to vanish, while $z$ is allowed to change,
 we can derive an RG flow equation for $z$.
 The bare value would of course be unity, but with a correction of order $\lambda^2$.
 This would be equivalent to changing the RG condition to preserving the $c^2q^2$ term in the action.
-We will however stick to our original RG condition.
+We will, however, stick to our original RG condition.
 
-Analogous to [@sec:rg-anisotropic] the above equations can be simplified by introducing dimensionless parameters
+Analogous to [@sec:rg-anisotropic], the above equations can be simplified by introducing dimensionless parameters
 $$\begin{aligned}
     \vr &= \frac{c_l}{c}, \qquad 
     \tilde{u} = \frac{1}{2\pi^2} \frac{u}{c^3}, \qquad 
     \tilde{\lambda}^2 = \frac{\lambda^2}{4\pi^2\rho c_l^2 c^3},
 \end{aligned}$$
-where the new parameters $\vr$ represents the ratio of the velocities of phonons to critical modes.
-In this representation the RG flow is governed by only three equations
+where the new parameter $\vr$ represents the ratio of the velocities of phonons to critical modes.
+In this representation, the RG flow is governed by only three equations
 $$\begin{aligned}
     \frac{d\vr}{d\ell}
           &= \frac12 \left(\frac{16}{3} \frac{\vr^2}{(1+\vr)^3} - N\vr \right) \tilde{\lambda}^2, \\
@@ -401,16 +401,16 @@ $$\begin{aligned}
 where we have set $d = 3-\epsilon$.
 Remarkably, the so far arbitrary dynamical exponent $z$ drops out of the equations with the above choice of variables,
 which means these equations are independent of the above-mentioned change in the RG condition.
-In a sense that makes the dimensionless representation the most natural representation of the RG flow.
+In a sense, that makes the dimensionless representation the most natural representation of the RG flow.
 
-Note that from the above RG equations we can reproduce the isotropic limit
+Note that from the above RG equations, we can reproduce the isotropic limit
 of the equations derived by @BergmanHalperin1976 in [@eq:bergman-halperin-rg-eq-dimless]
 by taking the limit $\rho \to 0$ of a vanishing mass density,
 which is equivalent to $c_l \to \infty$ or $\vr \to \infty$,
 while keeping the dimensionless couplings constant.
 Since quantum fluctuations are inherently dynamical, it seems fitting that their effect is connected to the relative velocities, which characterize the dynamics of each mode.
 Neglecting phonon dynamics is enough to restore the classical equations.
-However, we will see that neglecting dynamics is in fact not permissible.
+However, we will see that neglecting dynamics is not permissible.
 
 To calculate the critical exponents, we also need to know the RG flow equations for $Z_\phi$ and $r$,
 which are in terms of the dimensionless variables
@@ -421,16 +421,16 @@ $$\begin{aligned}
         + \frac{2\vr^2(3 + \vr)}{(1+\vr)^3} \tilde{\lambda}^2 \;. \\
 \end{aligned}$$ {#eq:dimensionless-Z-r-rg-equations}
 Note that $r$ is not dimensionless and the appearance of $z$ in its $\beta$-function is a result of the choice of RG condition.
-Had we chosen to keep the gradient term fixed this would correspond to a reparametrization that effectively scales $r$ with a factor of $c^2$.
+Had we chosen to keep the gradient term fixed, this would correspond to a reparametrization that effectively scales $r$ with a factor of $c^2$.
 This choice will, however, not affect the results, and we set $z = 1$ in the following.
 
 ### Fixed points
-Compared to the classical case ([@eq:bh-rg-u-lambda-flow]) where at least in the isotropic case the flow of the couplings can be solved independently,
-in the equations derived above the situation is complicated by the dependence on $\vr$ in all terms
+Compared to the classical case ([@eq:bh-rg-u-lambda-flow]), where at least in the isotropic case the flow of the couplings can be solved independently,
+in the equations derived above, the situation is complicated by the dependence on $\vr$ in all terms
 that stem from the elastic coupling $\tilde{lambda}$.
 To get a qualitative picture of the flow,
 it is instructive to first look at the flow close to the $\tilde{\lambda} = 0$ surface,
-where the RG equations reduce to the one of the $O(N)$ model already known from [@sec:example-phi4]
+where the RG equations reduce to the ones of the $O(N)$ model already known from [@sec:example-phi4]
 with an unstable Gaussian (G) and a stable Wilson-Fisher (WF) fixed point.
 We may then ask if the system is stable or unstable
 with respect to an infinitesimal elastic coupling $\tilde{\lambda}$.
@@ -442,22 +442,22 @@ $$
 $$
 The elastic coupling is marginally relevant (positive scaling dimension of order $\epsilon$),
 if the right-hand side is larger than zero.
-We show that positive scaling dimension of $\tilde{\lambda}^2$ coincides with the criterion given in [@eq:quantum-criterion], $\alpha_q > 0$.
+We show that a positive scaling dimension of $\tilde{\lambda}^2$ coincides with the criterion given in [@eq:quantum-criterion], $\alpha_q > 0$.
 The correlation length exponent of any fixed point on the $\tilde{\lambda}^2 = 0$ surface is given by
 $$
      1/\nu = \frac{d\log r}{d\ell}|_{\tilde{\lambda} = 0} = 2 - (N+2) \tilde{u}^* \;.
 $$
-Assuming hyperscaling the specific heat exponent is then
+Assuming hyperscaling, the specific heat exponent is then
 $$\begin{aligned}
      \alpha_q|_{\tilde{\lambda}^2 = 0} = \frac{\epsilon}{2} - (N+2) \tilde{u}^* \;.
 \end{aligned}$$
-Therefore positive $\alpha_q$ corresponds to a flow away from the $\tilde{\lambda}^2 = 0$ surface.
+Therefore, positive $\alpha_q$ corresponds to a flow away from the $\tilde{\lambda}^2 = 0$ surface.
 Remembering the values for G and WF fixed points from [@sec:example-phi4],
 we see that for $\epsilon > 0$ at G this condition is always fulfilled,
 thus, the elastic coupling is relevant,
 and at WF it is relevant for $N < 4$ and irrelevant for $N > 4$.
 
-For finite elastic coupling $\tilde{\lambda} \neq 0$ we first consider the flow of the velocity ratio $\vr$.
+For finite elastic coupling $\tilde{\lambda} \neq 0$, we first consider the flow of the velocity ratio $\vr$.
 Physically, its bare value $\vr_0$ should always be positive.
 Then for $N \geq 1$ the RG flow of $\vr$ [@eq:rg-flow-dimensionless] is always negative,
 only stopping for $\vr = 0$.
@@ -466,12 +466,12 @@ It follows that $c_l$ decreases faster than $c$ under RG.
 Interestingly, if we allow for a moment for $N$ to be something else than a positive integer
 [@eq:rg-flow-dimensionless] has a fixed point at a finite $\vr$ if $N \leq \frac{64}{81} \approx 0.79$.
 This is significant in that the absence of a fixed point where both $\vr$ and $\lambda$ remain finite
-seems to be in some sense incidental.
+seems to be, in some sense, incidental.
 There is no obvious reason why in a theory that has analogs to the velocities $c$ and $c_l$,
 but with slightly different combinatorics or differently formed integrals,
 there should not be non-trivial fixed points.
 However, in the case of the $O(N)$ model<!-- as well as in the theory considered in [@sec:ferroelectric-qc],
-which includes long range dipolar interactions,--> only the trivial fixed point exists.
+which includes long-range dipolar interactions,--> only the trivial fixed point exists.
 
 We conclude that a true fixed point at finite elastic coupling can only exist in the limit $\vr \to 0$.
 Formally, the RG flow equations have two additional solutions
@@ -479,14 +479,14 @@ with a finite value for the dimensionless elastic coupling $\tilde{\lambda}^2$,
 corresponding to fixed points G${}^*$ and WF${}^*$, see [@tbl:qccl-fixed-points].
 However, only one of them is positioned at a real value of $\tilde{\lambda}$;
 which one depends on the sign of $\epsilon$.
-Above the critical dimension ($\epsilon < 0$) there is a modified Gaussian fixed point G${}^*$ on the $\tilde{u} = 0$ axis.
+Above the critical dimension ($\epsilon < 0$), there is a modified Gaussian fixed point G${}^*$ on the $\tilde{u} = 0$ axis.
 Below the critical dimension ($\epsilon > 0$) there is a modified Wilson-Fisher fixed point WF${}^*$,
 with finite values for $\tilde{u}$ and $\tilde{\lambda}^2$.
 
 Since these new fixed points exist only in the limit $\vr \to 0$, we can see from [@eq:dimensionless-Z-r-rg-equations]
 that all contributions from elastic coupling to the flow of $Z_\phi$ and $\r$ vanish.
 Thus, G${}^*$ and WF${}^*$ will have the identical critical exponents to their counterparts G and WF.
-<!--There is still no anomalous dimension at one-loop order, even though their is a non-trivial $Z$-fractor renormalization.-->
+<!--There is still no anomalous dimension at one-loop order, even though there is a non-trivial $Z$-fractor renormalization.-->
 However, as we see later, the new fixed points are characterized
 by a renormalized dynamical exponent of the phonon.
 
@@ -501,7 +501,7 @@ by a renormalized dynamical exponent of the phonon.
   Table: Fixed points of the $O(N)$ model coupled to an isotropic elastic medium, with values of the dimensionless couplings,
   the renormalized dynamical exponent of the phonons $z_u$ and the scaling dimension of the dimensionless elastic coupling $\tilde{\lambda}$. {#tbl:qccl-fixed-points}
 
-The stability of a given fixed point and the direction of the RG flow within the $(\tilde{u}, \tilde{\lambda}^2)$ plane around it is determined by the matrix
+The stability of a given fixed point and the direction of the RG flow within the $(\tilde{u}, \tilde{\lambda}^2)$ plane around it are determined by the matrix
 $$
      \frac{d}{d\ell} \begin{pmatrix}
           \delta\tilde{u} \\
@@ -514,13 +514,13 @@ $$
           \delta\tilde{\lambda}^2
      \end{pmatrix}.
 $$
-For $\epsilon > 0$ there are two scenarios for the RG flow corresponding to positive and negative $\alpha_q$.
+For $\epsilon > 0$, there are two scenarios for the RG flow corresponding to positive and negative $\alpha_q$.
 For $N < 4$, we have a positive $\alpha_{q,\mathrm{WF}}$, leading to relevant elastic coupling as expected.
 The RG flow for this case in the small $\vr$ limit is shown in [@fig:rg_flow_N_below_4_3p01].
 There is no stable fixed point, and instead we get runaway flow in $\tilde{\lambda}$.
 We will talk about the meaning of runaway flow later on.
 
-![RG flow for $\epsilon > 0$ and $1\leq N < 4$ in the $\vr \ll 1$ limit. The G and WF fixed point are unstable
+![RG flow for $\epsilon > 0$ and $1\leq N < 4$ in the $\vr \ll 1$ limit. The G and WF fixed points are unstable
   with respect to the dimensionless elastic coupling $\tilde{\lambda}^2$ resulting in runaway flow.](figures/qccl_figures/rg_flow_below_crit_dim_pos_alpha.pdf){#fig:rg_flow_N_below_4 width=60%}
 
 For $N > 4$, where $\alpha_{q,\mathrm{WF}}$ is negative, the WF fixed point is stable.
@@ -545,35 +545,35 @@ The flow in the small $\vr$ limit is shown in [@fig:rg_flow_N_below_4_3p01].
 
 ![RG flow above the upper critical dimension ($\epsilon < 0$) for $\vr \ll 1$ representative for all values $N \geq 1$.
 The self-interaction $\tilde{u}$ is irrelevant and G is stable with respect to $\tilde{\lambda}^2$.
-Still the flow is towards strong coupling if the elastic coupling $\tilde{\lambda}^2$ exceeds a threshold value,
+Still, the flow is towards strong coupling if the elastic coupling $\tilde{\lambda}^2$ exceeds a threshold value,
 with a separatrix extending from the repulsive fixed point G$^*$.](figures/qccl_figures/rg_flow_above_crit_dim.pdf){#fig:rg_flow_N_below_4_3p01 width=60%}
 
 To investigate the meaning of the instability that was encountered
 for $\epsilon > 0$ and $N < 4$ already at infinitesimal elastic coupling
 and in the other cases above some threshold value,
 an example of a numerically determined solution is shown in [@fig:numerical_example].
-In the RG flow diagrams the instability manifests as a diverging dimensionless coupling $\tilde{\lambda}$.
+In the RG flow diagrams, the instability manifests as a diverging dimensionless coupling $\tilde{\lambda}$.
 A diverging $\tilde{\lambda}$ means that in terms of the dimensionful parameters $\lambda$, $c$, and $c_l$
 either $\lambda$ diverges or at least one of the velocities vanishes.
 Since we have already established the $\vr \to 0$ limit, it would be $c_l$ that vanishes.
-It turns out that as can be seen in the examples, in the scenario of runaway flow, both $\lambda$ and $c_l$ decrease.
+It turns out that, as can be seen in the examples, in the scenario of runaway flow, both $\lambda$ and $c_l$ decrease.
 Since the flow in $c_l$ is driven by the elastic coupling at large enough initial $\lambda$, $c_l$ decreases faster
 and vanishes at a finite RG scale.
-If the initial $\lambda$ is small enough then the vanishes asymptotically, but fast enough such that the flow of $c_l$ tends to finite value.
+If the initial $\lambda$ is small enough, then the vanishes asymptotically, but fast enough such that the flow of $c_l$ tends to a finite value.
 
 ![RG flow of the dimensionful parameters $c_l$ and $\lambda$ as well as the dimensionless variable $\tilde{\lambda}$
 for $\epsilon=0.01$ and $N=5$ using initial values $c_0=1$, $c_{0,l}=0.1$, $u_0 = 0.5$,
 and (b) $\lambda_0 = 0.015$ above the separatrix leading to runaway flow and a vanishing phonon velocity,
 (c) $\lambda_0 = 0.009$ below the separatrix, and the flow is towards the WF fixed point with $c_l$ saturating at a finite value.](figures/qccl_figures/rg_numerics_instability.pdf){#fig:numerical_example width=65%}
 
-An interesting case happens at the boundary between region of runaway flow and the basin of attraction of the WF fixed point.
+An interesting case happens at the boundary between the region of runaway flow and the basin of attraction of the WF fixed point.
 If initial values are on or sufficiently close to the separatrix shown in [@fig:separatrix-finite-vr],
 the flow is towards the WF${}^*$ fixed point.
 While approaching WF${}^*$ the phonon velocity $c_l$ vanishes asymptotically with a power law of $b$
 $$
      c_l(\ell) \sim e^{-\frac{4-N}{2(N+8)}\epsilon \ell} \equiv b^{-\delta z} \;.
 $$
-This can be seen as modification of the phonon dispersion relation $\omega = c_l q$.
+This can be seen as a modification of the phonon dispersion relation $\omega = c_l q$.
 The relation between correlation time and correlation length, which defines the dynamical exponent, is then $\tau \propto c_l^{-1}(\xi) \xi = \xi^z$.
 The dynamical exponent of the phonon $z_u = 1 + \delta z$ is thus modified by the correction
 $$
@@ -590,32 +590,32 @@ leading to a power-law dependence of the phonon velocity shown in (b) with the e
 Eventually, the flow is governed by the WF.](figures/qccl_figures/rg_numerics_three_fixed_points.pdf){#fig:regimes width=65%}
 
 An equivalent scenario plays out above the upper critical dimension
-if the systems initial value lie on the separatrix where the flow is towards the G${}^*$ fixed point.
-Each of the new fixed point is thus characterized by a modified dynamical exponent which is listed in [@tbl:qccl-fixed-points].
-In any case the renormalization of the dynamical exponent $\delta z$ is given by the $\alpha_q$ exponent of the corresponding stable fixed point.
+if the system's initial values lie on the separatrix where the flow is towards the G${}^*$ fixed point.
+Each of the new fixed points is thus characterized by a modified dynamical exponent, which is listed in [@tbl:qccl-fixed-points].
+In any case, the renormalization of the dynamical exponent $\delta z$ is given by the $\alpha_q$ exponent of the corresponding stable fixed point.
 The connection between the dynamical and specific head exponent
 can be understood in terms of the perturbative argument brought forth in [@sec:thermodynamics-compressible-lattice]
 that the bulk modulus and thus the phonon velocity receive a correction that is proportional to the specific heat
 $$
      \delta c_l^2 \propto \delta K \propto \frac{\partial \F}{\partial \strain^2} \propto \lambda^2 \left\langle \phi^2 \phi^2 \right\rangle \propto r^{-\alpha_q} \;.
 $$
-Put in terms of the correction length the connection is
+Put in terms of the correction length, the connection is
 $$
      \delta c_l \propto \xi^{-\frac{\alpha_q}{2\nu}}
 $$
 So we should expect the correction to the dynamical exponent to be $\alpha_q/2\nu$,
-but since we only work in first order in $\epsilon$ and both $\alpha_\mathrm{G}$ and $\alpha_\mathrm{WF}$ linear in $\epsilon$
+but since we only work in first order in $\epsilon$ and both $\alpha_\mathrm{G}$ and $\alpha_\mathrm{WF}$ are linear in $\epsilon$
 our RG analysis is not sensitive to this factor.
 <!--TODO: something is wrong with this argument-->
 
 ### RG flow at the upper critical dimension
 As we have seen in [@sec:example-phi4] the corrections to scaling exponents at finite $\epsilon$
 translate into logarithmic corrections at the upper critical dimension.
-Additionally, the $\epsilon = 0$ sometimes allows for analytic solution of the RG flow equations,
-with can be interpreted more directly than the numerical examples we have seen so far.
+Additionally, the $\epsilon = 0$ sometimes allows for analytic solutions of the RG flow equations,
+which can be interpreted more directly than the numerical examples we have seen so far.
 
 The RG flow is still complicated by the flowing velocity ratio $\vr$.
-However, in the limit of small $\vr$ the equations simplify to
+However, in the limit of small $\vr$, the equations simplify to
 $$\begin{aligned}
     \frac{d\tilde{u}}{d\ell} &\approx -\frac{(N+8) }{2\pi^2} \tilde{u}^2, \\
     \frac{d\tilde{\lambda}^2}{d\ell} &\approx -\frac{(N+2)}{\pi^2} \tilde{u}\tilde{\lambda}^2 + \frac{N}{2\pi^2} \tilde{\lambda}^4.
@@ -628,9 +628,8 @@ $$ {#eq:u-solution-logarithmic}
 where $\tilde{u}_0$ is the bare value, $\tilde{u}(0) = \tilde{u}_0$.
 We may redefine the RG scale with a linear transformation
 $$
-     \tilde{\ell} = (N+8) \tilde{u}_0 \ell + 1 \;,
+     \tilde{\ell} = (N+8) \tilde{u}_0 \ell + 1 \;.
 $$
-which has no effect on scaling.
 Thus, we conclude that $\tilde{u} \sim \tilde{\ell}^{-1} \sim (\log b)^{-1}$ is marginally irrelevant.
 
 At $\tilde{u}_0 = 0$ one finds a that $\tilde{\lambda}^2$ flow as
@@ -656,16 +655,16 @@ $$
 $$
 The behavior is quite similar to the finite $\epsilon$ case:
 For $N \leq 4$, $\tilde{\lambda}^2$ is marginally relevant and diverges at a finite $\ell$.
-For $N > 4$ the divergent behavior is only observed for sufficiently strong initial elastic coupling,
+For $N > 4$, the divergent behavior is only observed for sufficiently strong initial elastic coupling,
 where the criterion can be read off the above solution
 $$
      \tilde{\lambda}_0^2 > \frac{N-4}{N} \tilde{u}_0 \;.
 $$
 The separatrix seen earlier in the $\epsilon>0$ and $N > 4$ case thus survives the $\epsilon \to 0$ limit as shown in [@fig:rg_flow_N_above_4_at_critical_dimension].
-Note hat at finite $\vr$ the separatrix will be modified, analogous to the finite $\epsilon$ case.
+Note that at finite $\vr$ the separatrix will be modified, analogous to the finite $\epsilon$ case.
 
 The renormalization of the dynamical exponent also becomes a logarithmic correction at the upper critical dimension.
-If we start from initial coupling on the separatrix,
+If the initial couplings are on the separatrix,
 then $c_l$ vanishes logarithmically
 $$
      c_l \sim (\log b)^{-\frac{N-4}{2(N+8)}} \sim \left(\log \frac{\xi}{\xi_0}\right)^{-\frac{N-4}{2(N+8)}} \;,
@@ -690,11 +689,11 @@ $\tau \sim \xi^{z}(\log \xi/\xi_0)^{-\hat{z}}$, where $\hat{z} = \frac{N-4}{2(N+
   Below the separatrix (e) $c_l$ tends to a finite value.](figures/qccl_figures/rg_numerics_at_crit_dim.pdf){#fig:rg_numerics_at_crit_dim width=65%}
 
 ## Microscopic and macroscopic instability of the crystal lattice {#sec:crystal-stability}
-So far we have discussed the RG flow of the parameters that govern the microscopic fluctuations
+So far, we have discussed the RG flow of the parameters that govern the microscopic fluctuations
 of both order parameter field $\vphi$ and the displacement field $\u$.
 However, we still need to connect this to the macroscopic, observable, critical behaviour of the system.
 
-From the previous section we know that,
+From the previous section, we know that,
 depending on the flavor number $N$ and the initial values of the parameters,
 the flow can be either towards strong coupling $\tilde{\lambda}^2 \to \infty$,
 towards weak coupling $\tilde{\lambda}^2 \to 0$ or, as an edge case,
@@ -707,33 +706,33 @@ $$
     \frac{d c_l^2}{d \ell}
         = - N \tilde{\lambda}^2 c_l^2 \;.
 $$
-As we have observed before the right-hand side of this equation is always negative,
+As we have observed before, the right-hand side of this equation is always negative,
 and the flow is always to smaller values.
 
-If $\tilde{\lambda}^2$ diverges the flow accelerates until $c_l$ vanishes at a finite RG scale.
+If $\tilde{\lambda}^2$ diverges, the flow accelerates until $c_l$ vanishes at a finite RG scale.
 Note that a diverging dimensionless coupling $\tilde{\lambda}$
 this does not necessarily imply that the dimensionful elastic coupling $\lambda$ becomes large,
 but rather that the longitudinal phonon velocity $c_l$ becomes small.
-In other words, in an absolute sense the interaction between lattice degrees of freedom does not become stronger,
+In other words, in an absolute sense, the interaction between lattice degrees of freedom does not become stronger,
 but the lattice becomes softer, and therefore responds more strongly to the forces exerted on it.
 
 With the phonon velocity $c_l$ vanishing,
 the bulk crystal becomes unstable against longitudinal fluctuations,
-which results a phase transition of the lattice.
+which results in a phase transition of the lattice.
 Since we are assuming an isotropic medium
 and therefore the phonon velocity vanishes in all directions simultaneously
 this transition would be isostructural,
 meaning that on both sides of the transition the crystal symmetry is the same.
-Isostructural transition are generically first order
+Isostructural transitions are generically first-order
 and are associated with a jump in the lattice constant,
 except for special points that require fine-tuning.
 The nature of such transitions was discussed in detail by @Cowley_1976.
 
 However, we may ask if this microscopic instability is ever reached.
-At finite phonon velocity the system is microscopically stable.
-Microscopic stability, is however not the same as macroscopic stability.
+At finite phonon velocity, the system is microscopically stable.
+Microscopic stability is, however, not the same as macroscopic stability.
 Even though in a truly infinite system all modes are stable at finite phonon velocity,
-in reality crystal are finite and have collective modes at a scale of the crystal size
+in reality, crystals are finite and have collective modes at a scale of the crystal size
 that are not captured by the usual phonon picture.
 The exact nature of these modes depends on geometry and boundary conditions.
 
@@ -744,7 +743,7 @@ but by the elastic moduli, in the isotropic case only $K$ and $\mu$.
 They are connected to the microscopic velocities via [@eq:isotropic-sound-velocities].
 Since the transversal phonons do not couple to the order parameter field,
 the transversal phonon velocity is not renormalized,
-neither is the shear modulus.
+nor is the shear modulus.
 Solving for $K$ yields
 $$\begin{aligned}
      K(\ell) = \rho \left(c_l^2(\ell) - \frac43 c_t^2 \right).
@@ -752,22 +751,22 @@ $$\begin{aligned}
 Thus $K$ vanishes once $c_l$ reaches a threshold value given by $c_{l,\mathrm{cr}}^2 = 4\mu/3\rho$.
 This would, analogous to the microscopic instability, trigger a first-order isostructural transition.
 
-On the other extreme we may apply pinned boundary conditions,
+On the other extreme, we may apply pinned boundary conditions,
 holding every surface element at a fixed position,
 such as suggested by @BergmanHalperin1976 for the classical equivalent.
 The pinned boundary stabilizes the crystal against the macroscopic instability.
-In this case we expect the critical behaviour to be determined by the microscopic degrees of freedom.
+In this case, we expect the critical behaviour to be determined by the microscopic degrees of freedom.
 
 One may ask if pinning every single point on the surface is truly necessary to avoid the $K = 0$ instability,
-since this experimentally unfeasible and thus is more a thought experiment than an actual one.
+since this is experimentally unfeasible and thus is more a thought experiment than an actual one.
 The answer to this question is mostly unanswered and will depend on geometry.
-For simple geometry like a cube one can show that fixing two faces is enough to avoid unstable modes,
+For simple geometries like a cube, one can show that fixing two faces is enough to avoid unstable modes,
 even at vanishing bulk modulus.
 <!--TODO: this should be substantiated-->
 
-Since in any scenario the sound velocity is lowered close to the transition,
+Since in any scenario, the sound velocity is lowered close to the transition,
 the discussion of the macroscopic instability also applies there.
-If the flow is to weak coupling $\tilde{\lambda}^2 \to 0$.
+If the flow is towards weak coupling $\tilde{\lambda}^2 \to 0$.
 The phonon velocity is still renormalized, but tends to a finite value.
 There is no microscopic instability since all phonon velocities remain finite.
 However, if the phonon velocity is lowered below the threshold value,
@@ -777,10 +776,10 @@ In the special case of flow on the separatrix towards
 the finite $\tilde{\lambda}^2$ fixed points G$^*$ or WF$^*$, which is possible for $N > 4$,
 the value that $c_l$ tends asymptotically to $0$.
 This case is similar to the classical theory ([@sec:rg-anisotropic]) in the $N < 4$ case,
-At any finite RG scale the value bulk system remains microscopically stable,
+At any finite RG scale, the value bulk system remains microscopically stable,
 but the system is guaranteed to encounter the macroscopic instability if boundary conditions allow it.
 However, contrary to the classical phase transition, where one finds Fisher-renormalized exponent,
-for the quantum transition the exponents are Wilson-Fisher-type
+for the quantum transition, the exponents are Wilson-Fisher-type
 except for the dynamical exponent for the phonon $z_u$,
 which is renormalized as the phonon velocity vanishes as a power law
 $$
@@ -789,9 +788,9 @@ $$ {#eq:phonon-velocity-power-law}
 where $z_u = 1 + \delta z$.
 
 The case $\epsilon = 0$ is quite similar, except that here the corrections are logarithmic.
-For $N < 4$ the flow is towards strong coupling with logarithmically diverging $\tilde{\lambda}^2$.
+For $N < 4$, the flow is towards strong coupling with logarithmically diverging $\tilde{\lambda}^2$.
 The microscopic instability is still present, but at an exponentially large RG scale.
-For $N > 4$ it again depends on the initial values of the parameters.
+For $N > 4$, it again depends on the initial values of the parameters.
 Flow is only towards strong coupling for sufficiently large values of $\tilde{\lambda}^2$.
 For initial couplings on the separatrix in [@fig:rg_flow_N_above_4_at_critical_dimension]
 the $\tilde{\lambda}^2$ logarithmically vanishes according to
@@ -836,5 +835,5 @@ where $c_l$ is renormalized below the threshold value.
 
 In conclusion, we find the critical behavior near the quantum critical point to be quite different from the classical transition.
 In contrast to the finite temperature transition, the zero temperature transition does not show Fisher-renormalization, but instead is microscopically unstable for $\alpha_q > 0$.
-In the inverse case $\alpha_q < 0$, we find that for small coupling Wilson-Fisher physics are restored, analogous to the classical case,
-while for not too small coupling we predict a microscopic instability or with coupling at the threshold between the two cases a renormalized dynamical exponent.
+In the inverse case $\alpha_q < 0$, we find that for small coupling, Wilson-Fisher physics is restored, analogous to the classical case,
+while for not too small coupling we predict a microscopic instability, or with coupling at the threshold between the two cases, a renormalized dynamical exponent.
