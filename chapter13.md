@@ -12,7 +12,7 @@ In the case of linear coupling, analogous to the classical case, there is a stro
 and the transition is governed by critical elasticity [@Zacharias_2015] with the respective consequences for the lattice [@Cowley_1976].
 <!--TODO: maybe cite nematic quantum criticality as example? @Reiss2020 @Paul2017-->
 
-A natural extension of the theory investigated by [@LarkinPikin1969] and [@BergmanHalperin1976]
+A natural extension of the theory investigated by @LarkinPikin1969 and @BergmanHalperin1976
 is to couple the Lorentz invariant model that was already analyzed in [@sec:example-phi4]
 in the same manner as in the classical theory, with a quadratic coupling.
 This means we restrict ourselves to the case $z=1$
@@ -33,7 +33,7 @@ $$
      \alpha_q = 2 - \nu_q d_\mathrm{eff} = 2 - \nu_q (d+z) \;,
 $$ {#eq:quantum-criterion}
 is positive, then non-perturbative elastic coupling is expected [@Anfuso2008].
-An equivalent criterion has been discussed by [@Han_2021].
+An equivalent criterion has been discussed by @Han_2021.
 In [@tbl:universality-classes-alpha], some universality classes are shown with their specific heat exponents
 and our expectation for the non-perturbative nature of elastic coupling from the above criterion.
 
@@ -98,7 +98,7 @@ The latter corresponds to the renormalization of the self-interaction that we en
 Larkin-Pikin physics could be recovered by taking the classical limit only for phonons
 by taking the mass density to vanish $\rho \to 0$.
 The integration would then be exactly as described in [@sec:larkin-pikin-mechanism].
-The consequences of this limit have been explored in [@Chandra2020].
+The consequences of this limit have been explored by @Chandra2020.
 Alternatively, if there was a manifestly Lorentz invariant coupling to strain,
 in terms of a four-displacement $\phi^2 \partial_\mu u^\mu$,
 this would result in a truly quantum version of the Larkin-Pikin mechanism.
@@ -118,26 +118,32 @@ Is there a quantum equivalent of Fisher-renormalization?
 To learn about the critical behavior of the quantum system, we must resort to RG.
 As in the classical theory, one could perform an RG procedure on the action with phonons already integrated out [@eq:quantum-action-integrated-phonons] [@Sak1974],
 but this is complicated considerably by the non-analytic vertex function.
+This approach was explored on a similar theory without the infinite range interaction $v$
+by @Samanta2022 by expanding the vertex function in spherical harmonics,
+at the cost of generating an infinite number of interaction terms, which are hard to manage.
+The other option is to perform the RG procedure on the original action,
+including phonons, which is what is done in the following.
 
-It might be possible to make statements about the critical behavior
-if we were able to solve the theory without the infinite range interaction $v$, with the action
-$$\begin{aligned}
-    \mathcal{S}_\Gamma
-		= \int d\tau &d^dx \frac12 \vphi^T \left(- \partial_\tau^2 - c^2\nabla^2 + r\right) \vphi \\
-        &+ \int d\tau d^dx \int d\tau' d^dx' \phi(x,\tau)^2 \Gamma(x-x',\tau-\tau') \phi(x',\tau')^2
-\end{aligned}$$ {#eq:quantum-action-only-gamma}
-This theory was studied by @Samanta2022 by expanding the vertex function in spherical harmonics.
-This generates an infinite number of interaction terms, which are hard to manage.
+<!--
+   -It might be possible to make statements about the critical behavior
+   -if we were able to solve the theory without the infinite range interaction $v$, with the action
+   -$$\begin{aligned}
+   -    \mathcal{S}_\Gamma
+   -        = \int d\tau &d^dx \frac12 \vphi^T \left(- \partial_\tau^2 - c^2\nabla^2 + r\right) \vphi \\
+   -        &+ \int d\tau d^dx \int d\tau' d^dx' \phi(x,\tau)^2 \Gamma(x-x',\tau-\tau') \phi(x',\tau')^2
+   -\end{aligned}$$ {#eq:quantum-action-only-gamma}
+   -->
 
-\def\E{\mathcal{E}}
-$$
-	\mathcal{Z} = \int D\phi e^{\mathcal{S}_\Gamma[\phi] + v V^{-1} \left(\int d\tau d^dx \phi^2\right)^2}
-		= \int D\phi e^{\F_\Gamma(r + 2\lambda \E) +  - \frac{\lambda^2\E^2V}{4v}}
-$$
-There is a "missing link": We don't know how the critical behavior of $\F_\Gamma$
-depends on $\F_0$, the free energy of the rigid theory.
+<!--
+   -\def\E{\mathcal{E}}
+   -$$
+   -    \mathcal{Z} = \int D\phi e^{\mathcal{S}_\Gamma[\phi] + v V^{-1} \left(\int d\tau d^dx \phi^2\right)^2}
+   -        = \int D\phi e^{\F_\Gamma(r + 2\lambda \E) +  - \frac{\lambda^2\E^2V}{4v}}
+   -$$
+   -There is a "missing link": We don't know how the critical behavior of $\F_\Gamma$
+   -depends on $\F_0$, the free energy of the rigid theory.
+   -->
 
-The other option is to perform the RG procedure on the original action, including phonons, which is what is done in the following.
 
 
 ## RG analysis of quantum criticality in an isotropic elastic medium {#sec:quantum-criticality-compressible-lattice}
@@ -161,7 +167,7 @@ $$\begin{aligned}
           \right]\Bigg) \;.
 \end{aligned}$$
 In $3+1$ dimensions, both the $u$ and the $\lambda$ coupling terms are marginal.
-Following the same procedure that was applied in [@BergmanHalperin1976] and outlined in [@sec:rg-anisotropic],
+Following the same procedure that was outlined in [@sec:rg-anisotropic],
 we perform a Wilsonian RG by calculating the self-energy and vertex corrections to one-loop,
 followed by a rescaling of coordinates to derive RG flow around the Gaussian fixed point.
 
