@@ -1,3 +1,4 @@
+% -
 \newcommand{\diagramPhiBare}{
 \begin{gathered}
 \vcenter{\hbox{
@@ -9,6 +10,7 @@
 \end{gathered}
 }
 
+% =
 \newcommand{\diagramPhiDressed}{
 \begin{gathered}
 \vcenter{\hbox{
@@ -22,6 +24,7 @@
 \end{gathered}
 }
 
+% -\Sigma-
 \newcommand{\diagramPhiSelfEnergyGeneral}{
 \begin{gathered}
 \vcenter{\hbox{
@@ -37,6 +40,7 @@
 \end{gathered}
 }
 
+% _o_
 \newcommand{\diagramPhiSelfEnergyV}{
 \begin{gathered}
 \vcenter{\hbox{
@@ -51,6 +55,7 @@
 \end{gathered}
 }
 
+% -Ø-
 \newcommand{\diagramPhiSelfEnergySunset}{
 \begin{gathered}
 \vcenter{\hbox{
@@ -68,6 +73,7 @@
 \end{gathered}
 }
 
+% _i_
 \newcommand{\diagramPhiSelfEnergyVTadpole}{
 \begin{gathered}
 \vcenter{\hbox{
@@ -83,6 +89,7 @@
 \end{gathered}
 }
 
+% _n_
 \newcommand{\diagramPhiSelfEnergyVRainbow}{
 \begin{gathered}
 \vcenter{\hbox{
@@ -137,8 +144,6 @@
 }}
 \end{gathered}
 }
-
-
 
 % ---
 \newcommand{\diagramUBare}{
@@ -405,7 +410,7 @@
 \end{gathered}
 }
 
-
+% =|=|=
 \newcommand{\diagramVCorrectionLLLL}[4]{
 \begin{gathered}
 \vcenter{\hbox{
@@ -426,7 +431,7 @@
 \end{gathered}
 }
 
-
+% >·--
 \newcommand{\diagramLDressed}[4]{
 \begin{gathered}
 \vcenter{\hbox{
@@ -442,6 +447,7 @@
 \end{gathered}
 }
 
+% >--
 \newcommand{\diagramLBare}[4]{
 \begin{gathered}
 \vcenter{\hbox{
@@ -455,7 +461,7 @@
 \end{gathered}
 }
 
-
+% =!>--
 \newcommand{\diagramLCorrectionLLL}[4]{
 \begin{gathered}
 \vcenter{\hbox{
@@ -475,7 +481,7 @@
 \end{gathered}
 }
 
-
+% >o--
 \newcommand{\diagramLCorrectionVL}[4]{
 \begin{gathered}
 \vcenter{\hbox{
@@ -492,6 +498,7 @@
 \end{gathered}
 }
 
+% >~o--
 \newcommand{\diagramLCorrectionVLLoop}[8]{
 \begin{gathered}
 \vcenter{\hbox{
@@ -509,6 +516,7 @@
 \end{gathered}
 }
 
+% =)>--
 \newcommand{\diagramLCorrectionVLPenguin}[8]{
 \begin{gathered}
 \vcenter{\hbox{
@@ -533,7 +541,6 @@
 \end{gathered}
 }
 
-
 % tree level >--<
 \newcommand{\diagramTreelevelLL}{
 \begin{gathered}
@@ -546,6 +553,25 @@
         \draw (-1,-1) -- (0,0) -- (-1,1);
         \draw[dashed] (0,0) -- (\intw,0);
         \draw (\intw+1,-1) -- (\intw,0) -- (\intw+1,1);
+    \end{tikzpicture}
+}}
+\end{gathered}
+}
+
+% o--
+\newcommand{\diagramStressLBallon}{
+\begin{gathered}
+\vcenter{\hbox{
+    \begin{tikzpicture}[scale=\DiagramScale,
+        wavy/.style={decorate,decoration={snake, segment length=1.5mm, amplitude=0.5mm,post length=0mm}}]
+        %\def\ldist{1.41}
+        \def\ldist{2}
+        \def\intw{1}
+        \filldraw [black]
+            (0,0) circle (2pt);
+        %\draw (-0.7,-\intw) -- (0,-\intw) -- (0.7,-\intw);
+        \draw[dashed] (0,0) -- (0,-\intw);
+        \draw (0,\ldist/2) circle (\ldist/2);
     \end{tikzpicture}
 }}
 \end{gathered}

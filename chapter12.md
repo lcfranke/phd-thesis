@@ -361,11 +361,8 @@ $$
 is not possible for $q = 0$, since the second term diverges in this limit.
 On the other, hand the gradient term vanishes for $q=0$, leaving a "bosonic hole"
 $$
-%\begin{aligned}
-    %&\int \mathcal{D}u \exp\left(-\int d^dx \frac{\rho c_l^2}{2} \left(\nabla\u + \frac{\lambda}{\rho c_l^2} \phi^2\right)^2 \right) \\
         \int \mathcal{D}u \exp\left(-\int_q \frac{\rho c_l^2}{2} \left(i\q\cdot \u + \frac{\lambda}{\rho c_l^2} \tilde{(\phi^2)}_q\right)^2 \right)
         = \mathcal{Z}_u \exp\left(-\frac{\lambda^2}{2\rho c_l^2} (\psi^2)^2\right)
-%\end{aligned}
 $$
 with a constant $\mathcal{Z}_u$.
 In summary, the longitudinal phonon generates both an effective local and non-local self-interaction of the critical modes,
@@ -643,8 +640,7 @@ contributing to the vertex function of $u$
 $$
 \begin{aligned}
     \diagramVDressed{}{}{}{} ~&=~
-        %\diagramVBare{}{}{}{} ~+~
-        \diagramVCorrectionVV{}{}{}{} %\\
+        \diagramVCorrectionVV{}{}{}{}
         ~+~ \diagramVCorrectionVLL{}{}{}{}
         ~+~ \diagramVCorrectionLLLL{}{}{}{} \\
     u - u_0 &= - 4 (N+8) u_0^2 I_2
@@ -667,7 +663,7 @@ The elastic coupling $\lambda$ also gets a vertex correction,
 which is given by
 $$
 \begin{aligned}
-    \diagramLDressed{}{}{}{} ~&=~ %\diagramLBare{}{}{}{} ~+~
+    \diagramLDressed{}{}{}{} ~&=~
         \diagramLCorrectionVL{}{}{}{}
         ~+~ \diagramLCorrectionLLL{}{}{}{} \\
     \lambda -  \lambda_0 &= - 4 (N+2) \lambda_0 \frac{u_0}{4!} I_2
@@ -739,17 +735,6 @@ $$
 All of the above RG flow equations depend on the elastic coupling $\lambda$.
 Thus, to determine the fate of the system we need to find the flow in $\lambda$.
 From the vertex corrections, we obtain the RG flow equations for the couplings,
-<!--
-   -$$\begin{aligned}
-   -    \frac{du}{d\ell} &= \epsilon u
-   -        - \frac{N+8}{2\pi^2c^3} u^2
-   -        + \frac{3}{\pi^2 \rho\clav c^3} u \lambda^2
-   -        - \frac{1}{2\pi^2 \rho^2\langle c_l^4 \rangle c^3} \lambda^4 \\
-   -    \frac{d\lambda^2}{d\ell} &= \epsilon \lambda^2
-   -        - \frac{N+2}{\pi^2c^3} u \lambda^2
-   -        + \frac{1}{\pi^2\rho\clav c^3} \lambda^4 \;.
-   -\end{aligned}$$
-   -->
 which are then more concisely expressed in the dimensionless variables
 $$
     \tilde{u} = \frac{u}{2\pi^2c^3} 
@@ -801,7 +786,7 @@ The corresponding fixed point values are given in [@tbl:bergman-halperin-fixed-p
   Fr-G         0                       $\frac{\epsilon}{N}$            -                                 -
   Fr-WF        $\frac{\epsilon}{N+8}$  $\frac{4-N}{N(N+8)}\epsilon$    -                                 -
 
-  Table: Fixed points of the classical $O(N)$ model coupled to an isotropic elastic medium in $4-\epsilon$ dimensions,
+  Table: TODO: this table got f'ed up somehow, fix. Fixed points of the classical $O(N)$ model coupled to an isotropic elastic medium in $4-\epsilon$ dimensions,
   with values of the dimensionless couplings and the corresponding critical exponents $\nu$ and $\alpha$ {#tbl:bergman-halperin-fixed-points}
 
 The naming of the fixed points is suggestive
@@ -864,14 +849,11 @@ The instability is resolved by a phase transition which is generically first-ord
 and associated with a jump in the lattice constant, except in special fine-tuned cases.
 However, @BergmanHalperin1976 point out that such a transition can be avoided
 by applying appropriate boundary conditions.
-It turns out that it is now enough to fix the volume to avoid the instability,
+It turns out that it is not enough to fix the volume to avoid the instability,
 since the system becomes unstable with respect to surface modes.
 They propose that fixing the position of every surface atom, so-called "pinned" boundary conditions,
 will stabilize the crystal even with a negative bulk modulus.
-Whether it is truly necessary to fix *every* surface atom is a subtle question and beyond the scope of this text.
-Suffice it to say that one can think of conditions,
-in which the macroscopic instability can be avoided.
-<!--TODO: merge with section [@sec:crystal-stability]?-->
+Whether it is truly necessary to fix *every* surface atom is a subtle question and that will be addressed in more detail in [@sec:crystal-stability].
 
 There remains the question of microscopic stability, i.e. the stability of phonon modes.
 In an isotropic system, it holds $c_l = \sqrt{C_{11}/\rho}$ and both vanish asymptotically.
@@ -879,7 +861,7 @@ However, in an anisotropic system, $c_l$ is modified by a direction-dependent,
 RG invariant contribution, see [@eq:anisotropic-cl].
 If $A > 1$ the anisotropy will lower the sound velocity, an effect that is largest in $[111]$ and equivalent directions.
 It follows that the sound velocity will vanish on lines in phase space.
-We expect a transition the likes of which have been discussed by @Cowley1976.
+We expect a transition the likes of which have been discussed by @Cowley_1976.
 This is a remarkable fact: Even though the anisotropy index $A$ is invariant,
 we still found that there is an instability with respect to anisotropy
 because the isotropic contribution to the sound velocity vanishes asymptotically,
