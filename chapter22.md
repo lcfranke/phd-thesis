@@ -68,7 +68,7 @@ $$
     \frac{J}{2} \delta_\alpha\delta_\beta \S(\r)\cdot \partial_\alpha\partial_\beta \S(\r)
 $$
 This is just the previously discussed rigid exchange energy.
-To go further we have to assume some lattice symmetry/nearest neighbours.
+To go further we have to assume some lattice symmetry/nearest-neighbors.
 For cubic crystal lattices (checked for sc, bcc or fcc) lattice for example we have
 <!--
    -$$
@@ -206,7 +206,7 @@ All up to second order in spin orbit coupling
 
 Magnetostriction
 $$
-	E_\mathrm{me} = \strain_{ij} \lambda_{ijkl} m_k m_l
+	\ed_\mathrm{me} = \strain_{ij} \lambda_{ijkl} m_k m_l
 $$
 For a cubic chiral magnet with point group 23 the tensor $\lambda$ has four independent components.
 However, if we assume $m^2 = 1$,
@@ -228,7 +228,7 @@ because it is the lowest in a gradient expansion.
 
 Magnetoelastic DMI
 $$
-	E_{edmi} = \strain_{ij} \mu_{ijkl} w^s_{kl} + \mu_a (\strain_{12} w^a_{12} + \strain_{23} w^a_{23} + \strain_{31} w^a_{31})
+	\ed_{edmi} = \strain_{ij} \mu_{ijkl} w^s_{kl} + \mu_a (\strain_{12} w^a_{12} + \strain_{23} w^a_{23} + \strain_{31} w^a_{31})
 $$
 where we introduced the symmetrized and antisymmetrized Lifshitz invariants,
 $w^s_{ij} = (w_{ij} + w_{ji})/2$ and $w^a_{ij} = (w_{ij} - w_{ji})/2$.
@@ -236,7 +236,7 @@ Cite [@Kitchaev_2018] for DMI type symmetry analysis
 
 Magnetoelastic exchange
 $$
-	E_{eex} = \strain_{ij} \nu_{ijkl} \partial_k \m \cdot \partial_l \m
+	\ed_{eex} = \strain_{ij} \nu_{ijkl} \partial_k \m \cdot \partial_l \m
 $$
 with four independent parameters in space group 23.
 
@@ -246,7 +246,7 @@ called magnetorotation.
 Magnetorotation couples to the antisymmetrized displacement gradient [@eq:elastic-rotations],
 describing local rotations.
 $$
-	E_{mrot} = \lambda_r (\omega_{12} m_1 m_2 + \omega_{23} m_2 m_3 + \omega_{31} m_3 m_1)
+	\ed_{mrot} = \lambda_r (\omega_{12} m_1 m_2 + \omega_{23} m_2 m_3 + \omega_{31} m_3 m_1)
 $$
 cite [@Maekawa_1976].
 In general there will be also a rotational version of the coupling to Lifshitz invariants
@@ -256,7 +256,7 @@ However, since there is no interest in these (TODO: why not?) we will not mentio
 ## Chiral magnetostriction
 The above theory suggests that in a chiral magnet
 even in the absence of microscopic variations of the magnetization
-there can be nontrivial effect of magnetoelastic coupling
+there can be non-trivial effect of magnetoelastic coupling
 on the static configuration of the system.
 
 For strong enough external magnetic fields (above a critical field $H_{c2}$)
@@ -316,7 +316,7 @@ But only in the special case of a chiral magnet, will the effect persist even in
    -* Results
    -->
 In the case of a magnetic helix the elastic anisotropy term $m_i m_j$ depends on space coordinates,
-which means that the induced displacement field is nontrivial.
+which means that the induced displacement field is non-trivial.
 For elastic DMI and elastic exchange it turns out that $w_{ij}$
 and $\partial_i\m \cdot\partial_j\m$ are all constant in space for a helical magnetization.
 As a result they only contribute on the level of macroscopic strain.

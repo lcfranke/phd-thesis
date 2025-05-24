@@ -2,7 +2,9 @@
 
 # Chiral magnets in the micromagnetic framework
 
+
 ## The continuum limit of magnetism
+
 When describing ferromagnetism,
 one often discusses a Heisenberg-type model,
 with a symmetric exchange interaction.
@@ -20,11 +22,11 @@ The vector $\vec{D}_{mn}$ describes the DMI for the specific bond between the si
 
 The Heisenberg exchange term favors aligned spins,
 while the DMI term favors orthogonal spins, where the exact orientation depends on the vector $\vec{D}_{mn}$.
-The competition between these to couplings, often together with other energy terms such as Zeeman or anisotropy,
+The competition between these to couplings, often together with other energy terms such anisotropy and a Zeeman field,
 can stabilize a variety of modulated spin textures,
-such as TODO.
-TODO: citations
-If DMI is weak, which is to be expected in many systems (TODO: when is SOC weak?),
+such as magnetic helices, cycloids or skyrmions. TODO: citations
+
+If DMI is weak, which is to be expected for weak spin orbit coupling,
 the length scale of the modulation becomes large.
 One class of important systems, the so called B20 chiral magnets,
 such as \ch{MnSi}, \ch{FeGe} and \ch{Cu_2OSeO_3},
@@ -33,107 +35,162 @@ TODO: length scales in other materials?
 On these scales it makes little sense to consider every individual spin,
 but instead we will move to a semi-classical, continuum description.
 
-First, we interpolate spins to continuous functions of space $\S_n \to \S(\R_n)$,
-with lattice site position $\R_n$.
-We then suppose the distance between neighbouring spins is small
+First, we interpolate spins to continuous functions of space $\S_n \to \M(\R_n)$, <!--TODO: this is not the same-->
+representing the total magnetization of the volume element around the lattice site at position $\R_n$.
+We then suppose the distance between neighbouring sites is small
 and use a series expansion in the lattice constants.
 Rewriting the sum over pairs first as a sum over site and bond vectors $\nnvec$, then as an integral,
 the exchange interaction becomes
 $$\begin{aligned}
 	\sum_{\langle mn\rangle} \S_m\cdot\S_n
-		&= \frac12 \sum_{n}\sum_{\nnvec} \S(\R_n) \cdot \S(\R_n+\nnvec) \\
-		%&= \frac12 \sum_{i}\sum_{\nnvec} \S(\R_i) \cdot \left(\S(\R_i)
-		%	+ (\nnvec \cdot \nabla) \S(\R_i) + \frac12 (\nnvec \cdot \nabla)^2 \S(\R_i)\right) + \O(\delta^3)\\
-		&= \frac{1}{2V_\mathrm{PUC}} \int d^3r \sum_{\nnvec} \left(\S(\r)^2
-			 + \frac12 \S(\r) \cdot (\nnvec \cdot \nabla)^2 \S(\r)\right) + \O(\delta^3)
+		&= \frac12 \sum_{n}\sum_{\nnvec} \M(\R_n) \cdot \M(\R_n+\nnvec) \\
+		&= \frac{1}{2V} \int d^3r \sum_{\nnvec} \left(\M(\r)^2
+			 + \frac12 \M(\r) \cdot (\nnvec \cdot \nabla)^2 \M(\r)\right) + \O(\delta^3)
 \end{aligned}$$
-where $V_\mathrm{PUC}$ is the volume of the primitive unit cell.
+where $V$ is the volume of integration.
 The factor $1/2$ compensates the double counting of bonds
 from summing over all bonds at every site.
-Here, we already used the fact that the first order term vanishes, which can be seen by integrating by parts.
-The quantity $\S^2$ is a partial constant that can be ignored. TODO: justification?
+Here, we already used the fact that the first-order term vanishes, which can be seen by integrating by parts.
+
+If we assume that the total magnetic moment at specific site is fixed,
+the quantity $\M(\r)^2$ is a spatial constant that can be ignored. <!--TODO: justification?-->
+We describe the $\M = M_s \m$ where $\m$ is the unit vector in magnetization direction and $M_s$ is the saturation magnetization.
 What is left is evaluating the sum over bonds for the specific crystal structure.
 For a cubic system we find the exchange energy
-TODO: $\S \to \M$, $M_s$
 $$
-	E_\mathrm{ex} = \int d^3r A \left(\partial_i \M(\r) \cdot \partial_i \M(\r)\right)
+	E_\mathrm{ex} = \int d^3r A \left(\partial_i \m(\r) \cdot \partial_i \m(\r)\right)
 $$
-with $A = J/(2a)$ for a simple cubic lattice with only nearest neighbour interaction
+with $A = JM_s^2/(2a)$ for a simple cubic lattice with only nearest-neighbor interaction
 and lattice constant $a$.
+The sum over repeated indices is implied.
 
 For DMI we apply the analogous reasoning,
-with the important distinction that the DMI vector is a function of the bond vector $\vec{D}(\nnvec)$.
-We use this to define the DMI tensor $D_{ij} = D_i(\hat{e}_j)$ and write
+with the important distinction that the DMI vector
+is a function of the bond vector $\vec{D}_{mn} \to \vec{D}(\nnvec)$.
+We use this to define the DMI tensor $\tilde{D}_{ij} = D_i(\hat{e}_j)$ and write
 $$\begin{aligned}
 	\sum_{\langle mn\rangle} \vec{D}_{mn}\cdot(\S_m\times\S_n)
 		&= \frac12 \sum_{n} \sum_{\nnvec}
-			\epsilon_{ijk} D_i(\nnvec) S_j(\R_n) S_k(\R_n + \nnvec) \\
-	&= \frac{1}{2V_\mathrm{PUC}} \int d^3r \sum_{\nnvec}
-		\epsilon_{ijk} D_{il} S_j(\r) \partial_l S_k(\r) + \O(\delta^2)
+			\epsilon_{ijk} D_i(\nnvec) M_j(\R_n) M_k(\R_n + \nnvec) \\
+	&= \frac{1}{2V} \int d^3r \sum_{\nnvec}
+		\epsilon_{ijk} \tilde{D}_{il}(\nnvec) M_j(\r) \partial_l M_k(\r) + \O(\delta^2)
+		% TODO: something went wrong here with the nnvec dependence of the gradient
 \end{aligned}$$
 where now the first order is leading.
 The $0$th order term vanishes with $\S\times\S$.
 We define the Lifshitz invariants
 $$
-	w_{ij} = \epsilon_{ikl} M_i \partial_j M_l(\r) \;.
+	w_{ij} = \epsilon_{ikl} m_i \partial_j m_l \;.
 $$
 The DMI Energy can then be compactly written as
 $$
 	E_\mathrm{DMI} = \int d^3r D_{ij} w_{ij}
 $$
-<!--
- -For a simple cubic lattice we have six nearest neighbours
- -$\nnvec \in \{a\x, a\y, a\z, -a\x, -a\y, -a\z\}$.
- -->
-There are different types of DMI, depending on the form of the tensor.
-Assuming $D_{ij} = D\delta_{ij}$ (DMI vector parallel to bond) gives a Bloch-type coupling
+where $D_{ij} = M_s^2\tilde{D}_{ij}$.
+Depending on the form of the tensor, we obtain different types of DMI.
+If the DMI vector is parallel to the bond vector,
+the $D_{ij} = D\delta_{ij}$ gives a Bloch-type coupling
 $$
     E_\mathrm{Bloch}
         = \int d^3r D \tr\{w\}
-        = \int d^3r D \M \cdot (\nabla \times \M)
+        = \int d^3r D \m \cdot (\nabla \times \m)
+		% TODO: get constants absorbed into D right
 $$
 where $D$ is now just a constant number.
 This is the most symmetric type of DMI, since it only breaks inversion symmetry,
 but not rotational symmetry.
 The sign of $D$ determines the chirality.
 
-If on the other hand have $D_{ij} = D\epsilon_{ijk} d_k$
-with some anisotropy axis $\hat{d}$, this gives a Neél-type DMI
+If we allow the DMI vector to point in a different direction than the bond vector,
+we need another vector to disambiguate the direction.
+Assuming this additional symmetry breaking direction is independent of the bond vector,
+we may write $D_{ij} = D\epsilon_{ijk} d_k$,
+with some anisotropy axis $\hat{d}$.
+The result is called Neél-type DMI
 $$
     E_\text{Neél}
-        = \int d^3r D \epsilon_{ijk} w_{ij} d_k
-        = \int d^3r D \left( (\M\cdot\nabla)(\hat{d}\times\M) - (\M\cdot\hat{d})(\nabla\cdot\M) \right)
+        = \int d^3r \, D \epsilon_{ijk} w_{ij} d_k
+        = \int d^3r \, D \left( (\m\cdot\nabla)(\hat{d}\cdot\m) - (\m\cdot\hat{d})(\nabla\cdot\m) \right)
 $$
+TOOD: wrap up
 
-TODO: clarify sum convention (only used in some cases)
 
+## The minimal micromagnetic model for bulk chiral magnets
 
-## The minimal micromagnetic model
-TODO: chose symbol for classical energy density vs. energy $E$
+Much of the physics of bulk chiral magnets, such as the B20 compounds,
+turns out to be surprisingly well captured in a rather simple model.
+Uniaxial anisotropy will act as a mechanism to stabilize a skyrmion phase as a magnetic ground state.
+In real bulk chiral magnets the skyrmion phase is often stabilized by thermal fluctuations instead\cn.
+In general many stabilization mechanism have been discovered, such a cubic anisotropy, \dots\cn.
+However, in practice it turns out that many statement are independent of the stabilization mechanism.
+
+We have established so far the micromagnetic form of exchange interaction and DMI.
+Here we add another term for the Zeeman energy in an external magnetic field $H$,
+and a uniaxial anisotropy $K$ with an anisotropy axis $\e_a$.
 $$
     \ed = A(\partial_i\m)^2 + D\m\cdot(\nabla\times\m) - K (\e_a\cdot\m)^2 - \mu_0 M_s \vec{H}\cdot\m
 $$ {#eq:minimal-micromagnetic-model}
-TODO: go to natural units $\r \to \frac{2A}{D}\r$
+As we have hinted at before the competition between exchange interaction $A$ and DMI $D$
+defines a characteristic length scale.
+When inserting a periodic ansatz, such as the helical state
 $$
-    \tilde{\ed} = \frac{\ed}{\frac{D^2}{2A}} = \frac12(\partial_i\m)^2 + \m\cdot(\nabla\times\m)
+	\m \propto e^{iQr}
+$$
+with a wavelength $\lambda = 2\pi/Q$,
+one finds that the energy is minimized by $Q = 2A/D$.
+The energy density is the on the order of $D^2/(2A)$.
+We can use these natural scales to define a convenient unit system,
+that effectively reduce the number of free parameters of the model.
+We make the substitution $\r = \frac{2A}{D}\tilde{\r}$, $\nabla = \frac{D}{2A}\tilde{\nabla}$
+and find
+$$
+    \tilde{\ed} = \frac{\ed}{\frac{D^2}{2A}} = \frac12(\tilde{\partial}_i\m)^2 + \m\cdot(\tilde{\nabla}\times\m)
 		- \kappa (\e_a\cdot\m)^2 - \h\cdot\m
 $$
 where $\kappa = K/\frac{D^2}{2A}$ and $\h = \mu_0 M_s \vec{H}/\frac{D^2}{2A}$,
 are now the only free parameters left.
-When we want to compare to experiment, we also need the length scale $\frac{2A}{D}$ as another parameter,
-but it will not qualitatively change the predictions of this model.
+Additionally, there is the "hidden" parameter $2A/D$.
+In the following we drop the $\tilde{}$.
 
 The phase diagram as a function of $\kappa$ and $\h$ has been explored in depth [@Wilson_2014].
+TODO: more citations including square lattice phase
 Easy-plane anisotropy ($\kappa < 0$) favors a conical state,
 while easy-axis anisotropy ($\kappa > 0$) can stabilize a helical, conical or skyrmion lattice phase,
-depending on the parameters.
+depending on the parameters. TODO: is this wrong way around?
 For every value of $\kappa$ there is a critical field above which
 the ground state is uniformly polarized in the field direction.
 
-TODO: discuss cone and skyrmion solutions
+TODO: phase diagram figure
+
+TODO: Point out robin boundary conditions
 $$
-	\m = (\sin\chi(z), \sin\chi(z)\cos(Q x), \sin(Qx))^T
+	\left[A (\s\cdot\nabla)\m - D(s\times\m)\right]_{\partial \mathcal{V}} = 0
 $$
 
-TODO: discuss cone angle as function of $h$
+### Conical phase
 
+TODO
+
+Lets say $\kappa = 0$, and $\h = h \e_z$.
+Then we make the ansatz
+$$
+	\m = \begin{pmatrix} \sin\theta \cos x \\ \sin\theta \sin x \\ \cos\theta \end{pmatrix}
+$$
+minimizing the energy it turns out that in the conical phase
+$$
+	\cos\theta = h
+$$
+while $\theta = 0$ for $h > 1$.
+This determines the critical field for the conical-polarized transition,
+$$
+	H_c = \frac{D^2}{2A\mu_0M_s}
+$$
+
+TODO: figure?
+
+### Skyrmion phase
+TODO
+
+* $Q$ now depends on $h$ and $\kappa$ but is of order 1 in natural units
+
+TODO: figure
