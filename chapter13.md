@@ -55,7 +55,9 @@ An RG analysis of this theory is presented in [@sec:quantum-criticality-compress
 and is an original part of this thesis, but was also published [@Sarkar2023].
 We also discuss in detail the consequences for the lattice in [@sec:crystal-stability].
 
+
 ## Breakdown of the Larkin-Pikin mechanism at quantum criticality {#sec:larkin-pikin-quantum-breakdown}
+
 To extend the Larkin-Pikin model to quantum criticality, we use imaginary time formalism,
 adding imaginary time derivatives for both critical modes $\vphi = (\phi_1, \dots, \phi_N)$ and displacement field.
 The strain is decomposed into the macroscopic modes $E$ and derivatives of the displacement field.
@@ -145,8 +147,8 @@ including phonons, which is what is done in the following.
    -->
 
 
-
 ## RG analysis of quantum criticality in an isotropic elastic medium {#sec:quantum-criticality-compressible-lattice}
+
 <!--
    -From the argument in the previous section, we can already see that the quantum phase transition
    -responds very differently to lattice coupling than the classical transition.
@@ -265,7 +267,7 @@ $$
     \Theta = - \beta(x)^2 q^2 + (1-x)(x\Omega^2 + c^2q^2+r)
 $$
 we again complete the square in the denominator
-and shift $\k \to \k + \beta\q$. 
+and shift $\k \to \k + \beta\q$.
 This creates a $\k\cdot\q$ term in the enumerator which is an odd function in $\k$,
 thus giving no contribution to the integral
 $$\begin{aligned}
@@ -360,7 +362,7 @@ $$\begin{aligned}
         &= \bigg(2z
         + \frac{1}{2\pi^2\rho} \frac{3c + c_l}{c^3(c+c_l)^3} \lambda^2
         - \frac{N+2}{2\pi^2} \frac{u}{c^3}\bigg) r, \\
-    \frac{d c^2}{d \ell} 
+    \frac{d c^2}{d \ell}
         &= \left(2z - 2 - \frac{4}{3\pi^2\rho} \frac{\lambda^2}{cc_l(c+c_l)^3} \right) c^2, \\
     \frac{d c_l^2}{d \ell}
         &= \left(2z - 2 - \frac{N}{4\pi^2\rho} \frac{\lambda^2}{c_l^2c^3}\right)c_l^2, \\
@@ -373,7 +375,7 @@ $$\begin{aligned}
         &= \left(\frac{5z - d - 2}{2}
         + \frac{1}{2\pi^2\rho} \frac{3 c + c_l}{c^3 (c+c_l)^3} \lambda^2
         - \frac{N+2}{2\pi^2} \frac{u}{c^3} \right) \lambda \;.
-\end{aligned}$$
+\end{aligned}$$ {#eq:qccl-rg-flow-dimful}
 In contrast to the classical theory, we find a non-trivial RG flow not just for $c_l$ but also for $c$.
 The flow of $c$ is caused by the explicit breaking of Lorentz invariance in the elastic coupling term.
 Alternatively, we can reformulate the above RG flow as a running dynamical exponent $z$.
@@ -384,11 +386,11 @@ This would be equivalent to changing the RG condition to preserving the $c^2q^2$
 We will, however, stick to our original RG condition.
 
 Analogous to [@sec:rg-anisotropic], the above equations can be simplified by introducing dimensionless parameters
-$$\begin{aligned}
-    \vr &= \frac{c_l}{c}, \qquad 
-    \tilde{u} = \frac{1}{2\pi^2} \frac{u}{c^3}, \qquad 
+$$
+    \vr = \frac{c_l}{c}, \qquad
+    \tilde{u} = \frac{1}{2\pi^2} \frac{u}{c^3}, \qquad
     \tilde{\lambda}^2 = \frac{\lambda^2}{4\pi^2\rho c_l^2 c^3},
-\end{aligned}$$
+$$
 where the new parameter $\vr$ represents the ratio of the velocities of phonons to critical modes.
 In this representation, the RG flow is governed by only three equations
 $$\begin{aligned}
@@ -397,7 +399,7 @@ $$\begin{aligned}
     \frac{d\tilde{u}}{d\ell}
           &= \epsilon \tilde{u}
         - (N+8) \tilde{u}^2
-        + \frac{12 \vr(2 + \vr)}{(1+\vr)^2} \tilde{u} \tilde{\lambda}^2 
+        + \frac{12 \vr(2 + \vr)}{(1+\vr)^2} \tilde{u} \tilde{\lambda}^2
         - \frac{4\vr(1 + 3\vr + \vr^2)}{(1+\vr)^3} \tilde{\lambda}^4, \\
     \frac{d\tilde{\lambda}^2}{d\ell}
           &= \epsilon \tilde{\lambda}^2
@@ -573,17 +575,17 @@ and (b) $\lambda_0 = 0.015$ above the separatrix leading to runaway flow and a v
 (c) $\lambda_0 = 0.009$ below the separatrix, and the flow is towards the WF fixed point with $c_l$ saturating at a finite value.](figures/qccl_figures/rg_numerics_instability.pdf){#fig:numerical_example width=65%}
 
 An interesting case happens at the boundary between the region of runaway flow and the basin of attraction of the WF fixed point.
-If initial values are on or sufficiently close to the separatrix shown in [@fig:separatrix-finite-vr],
-the flow is towards the WF${}^*$ fixed point.
-While approaching WF${}^*$ the phonon velocity $c_l$ vanishes asymptotically with a power law of $b$
+If initial values are on or sufficiently close to the separatrix shown in [@fig:separatrix-finite-vr], the flow is towards the WF${}^*$ fixed point.
+The elastic coupling $\tilde{\lambda}^2$ then tends to a constant value $\tilde{\lambda}_{\mathrm{WF}^*}^2$.
+Consequently, according to [@eq:qccl-rg-flow-dimful] while the RG flow is approaching WF${}^*$ the phonon velocity $c_l$ vanishes asymptotically with a power law of $b$
 $$
-     c_l(\ell) \sim e^{-\frac{4-N}{2(N+8)}\epsilon \ell} \equiv b^{-\delta z} \;.
+     c_l(\ell) \sim e^{- \frac{N \tilde{\lambda}_{\mathrm{WF}^*}^2}{2} \ell} = b^{-\frac{4-N}{2(N+8)}\epsilon} \;.
 $$
-This can be seen as a modification of the phonon dispersion relation $\omega = c_l q$.
-The relation between correlation time and correlation length, which defines the dynamical exponent, is then $\tau \propto c_l^{-1}(\xi) \xi = \xi^z$.
-The dynamical exponent of the phonon $z_u = 1 + \delta z$ is thus modified by the correction
+This can be seen as a modification of the phonon dynamical exponent, which is usually fixed by the dispersion relation $\omega = c_l q$.
+The relation between correlation time and correlation length is then $\tau \propto c_l^{-1}(\xi) \xi = \xi^{z_u}$.
+The dynamical exponent of the phonon $z_u = 1 + \delta z$ is thus modified by the correction from the scaling of the sound velocity
 $$
-     \delta z = \frac{4-N}{2(N+8)}\epsilon = \alpha_\mathrm{WF}
+     \delta z = \frac{4-N}{2(N+8)}\epsilon = \alpha_\mathrm{WF} \;.
 $$
 An example of the power law behavior in $c_l$ can be seen in [@fig:regimes] in the region of influence of WF${}^*$.
 
@@ -685,7 +687,7 @@ $\tau \sim \xi^{z}(\log \xi/\xi_0)^{-\hat{z}}$, where $\hat{z} = \frac{N-4}{2(N+
   Above the separatrix the flow is towards strong coupling.](figures/qccl_figures/rg_flow_at_crit_dim.pdf){#fig:rg_flow_N_above_4_at_critical_dimension width=60%}
 
 ![RG flow at the upper critical dimension $\epsilon = 0$ for $N=5$.
-  with the starting values $c_0=1$, $c_{l,0}=0.1$, $u_0 = 0.1$, and varying elastic couplings 
+  with the starting values $c_0=1$, $c_{l,0}=0.1$, $u_0 = 0.1$, and varying elastic couplings
   (c) $\lambda_0 = 0.006$, (d) $\lambda_0 \approx 0.0045$, and (e) $\lambda_0 = 0.003$
   located above, on, and below the separatrix, respectively.
   Shown are the flow in $c_l$,  $\lambda$, and $\tilde{\lambda}^2$ in each case.
@@ -694,7 +696,9 @@ $\tau \sim \xi^{z}(\log \xi/\xi_0)^{-\hat{z}}$, where $\hat{z} = \frac{N-4}{2(N+
   logarithmically with exponent $\hat{z} = \frac{N-4}{2(N+8)} = 0.03846..$, as illustrated in panel (b).
   Below the separatrix (e) $c_l$ tends to a finite value.](figures/qccl_figures/rg_numerics_at_crit_dim.pdf){#fig:rg_numerics_at_crit_dim width=65%}
 
+
 ## Microscopic and macroscopic instability of the crystal lattice {#sec:crystal-stability}
+
 So far, we have discussed the RG flow of the parameters that govern the microscopic fluctuations
 of both order parameter field $\vphi$ and the displacement field $\u$.
 However, we still need to connect this to the macroscopic, observable, critical behaviour of the system.
@@ -819,7 +823,7 @@ where $c_l$ is renormalized below the threshold value.
    -     \diagramStressLBallon = - \lambda I_1 = \frac{1}{8\pi^2} \lambda r \log\Lambda
    -$$
    -$$
-   -     \frac{d\sigma}{d\ell} = \left(2-\frac\epsilon2\right) \sigma - \frac{1}{8\pi^2} \lambda r 
+   -     \frac{d\sigma}{d\ell} = \left(2-\frac\epsilon2\right) \sigma - \frac{1}{8\pi^2} \lambda r
    -$$
    -
    -The $\vphi$ degrees of freedom also generate an internal hydrostatic pressure on the bulk strain.

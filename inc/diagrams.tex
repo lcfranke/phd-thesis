@@ -40,6 +40,22 @@
 \end{gathered}
 }
 
+% -\Pi-
+\newcommand{\diagramUSelfEnergyGeneral}{
+\begin{gathered}
+\vcenter{\hbox{
+    \begin{tikzpicture}[scale=\DiagramScale]
+        \def\legw{0.7}
+        \def\ldist{1.41}
+		\draw[dashed] (-\legw,0) -- (0,0);
+		\draw[dashed] (\ldist,0) -- (\ldist+\legw,0);
+		\draw (\ldist/2,0) circle (\ldist/2);
+		\fill[pattern=north west lines] (\ldist/2,0) circle (\ldist/2);
+    \end{tikzpicture}
+}}
+\end{gathered}
+}
+
 % _o_
 \newcommand{\diagramPhiSelfEnergyV}{
 \begin{gathered}
@@ -199,10 +215,10 @@
         \def\sqr{0.4/1.41}
         \draw [pattern=north west lines]
             (0,0) circle (0.4);
-        \draw (-1,-1) node[left] {${#2}$} -- (-\sqr,-\sqr);
-        \draw (-1,1) node[left] {${#1}$} -- (-\sqr,\sqr);
-        \draw (1,-1) node[right] {${#4}$} -- (\sqr,-\sqr);
-        \draw (1,1) node[right] {${#3}$} -- (\sqr,\sqr);
+        \draw (-1,-1) node[left] {${\scriptstyle #2}$} -- (-\sqr,-\sqr);
+        \draw (-1,1) node[left] {${\scriptstyle #1}$} -- (-\sqr,\sqr);
+        \draw (1,-1) node[right] {${\scriptstyle #4}$} -- (\sqr,-\sqr);
+        \draw (1,1) node[right] {${\scriptstyle #3}$} -- (\sqr,\sqr);
     \end{tikzpicture}
 }}
 \end{gathered}
@@ -231,9 +247,9 @@
         \filldraw [black]
             (0,0) circle (2pt)
             (\ldist,0) circle (2pt);
-        \draw (-1,-1) node[left] {${#2}$} -- (0,0) -- (-1,1) node[left] {${#1}$};
+        \draw (-1,-1) node[left] {${\scriptstyle #2}$} -- (0,0) -- (-1,1) node[left] {${\scriptstyle #1}$};
         \draw (\ldist/2,0) circle (\ldist/2);
-        \draw (\ldist+1,-1) node[right] {${#4}$} -- (\ldist,0) -- (\ldist+1,1) node[right] {${#3}$};
+        \draw (\ldist+1,-1) node[right] {${\scriptstyle #4}$} -- (\ldist,0) -- (\ldist+1,1) node[right] {${\scriptstyle #3}$};
     \end{tikzpicture}
 }}
 \end{gathered}
@@ -269,18 +285,18 @@
         \filldraw [black]
             (0,0) circle (0pt)
             (\intw,0) circle (0pt)
-                node[label={[label distance=0.05cm]90:${#5}$}] {}
-                node[label={[label distance=0.05cm]270:${#7}$}] {}
+                node[label={[label distance=0.05cm]90:${\scriptstyle #5}$}] {}
+                node[label={[label distance=0.05cm]270:${\scriptstyle #7}$}] {}
             (\intw+\ldist,0) circle (0pt)
-                node[label={[label distance=0.05cm]90:${#6}$}] {}
-                node[label={[label distance=0.05cm]270:${#8}$}] {}
+                node[label={[label distance=0.05cm]90:${\scriptstyle #6}$}] {}
+                node[label={[label distance=0.05cm]270:${\scriptstyle #8}$}] {}
             (2*\intw+\ldist,0) circle (0pt);
-        \draw (-1,-1) node[left] {${#2}$} -- (0,0) -- (-1,1) node[left] {${#1}$};
+        \draw (-1,-1) node[left] {${\scriptstyle #2}$} -- (0,0) -- (-1,1) node[left] {${\scriptstyle #1}$};
         \draw[wavy] (0,0) -- (\intw,0);
         \draw (\intw+\ldist/2,0) circle (\ldist/2);
         \draw[wavy] (\intw+\ldist,0) -- (2*\intw+\ldist,0);
-        \draw (2*\intw+\ldist+1,-1) node[right] {${#4}$} -- (2*\intw+\ldist,0)
-            -- (2*\intw+\ldist+1,1) node[right] {${#3}$};
+        \draw (2*\intw+\ldist+1,-1) node[right] {${\scriptstyle #4}$} -- (2*\intw+\ldist,0)
+            -- (2*\intw+\ldist+1,1) node[right] {${\scriptstyle #3}$};
     \end{tikzpicture}
 }}
 \end{gathered}
@@ -297,16 +313,16 @@
         \filldraw [black]
             (0,0) circle (0pt)
             (\intw,0) circle (0pt)
-                node[label={[label distance=-0.1cm]90:${#5}$}] {}
-                node[label={[label distance=-0.1cm]270:${#7}$}] {}
+                node[label={[label distance=-0.1cm]90:${\scriptstyle #5}$}] {}
+                node[label={[label distance=-0.1cm]270:${\scriptstyle #7}$}] {}
             (\intw+\ldist,-1) circle (0pt)
-                node[label={[label distance=-0.3cm]225:${#8}$}] {}
+                node[label={[label distance=-0.3cm]225:${\scriptstyle #8}$}] {}
             (\intw+\ldist,1) circle (0pt)
-                node[label={[label distance=-0.3cm]135:${#6}$}] {};
-        \draw (-1,-1) node[left] {${#2}$} -- (0,0) -- (-1,1) node[left] {${#1}$};
+                node[label={[label distance=-0.3cm]135:${\scriptstyle #6}$}] {};
+        \draw (-1,-1) node[left] {${\scriptstyle #2}$} -- (0,0) -- (-1,1) node[left] {${\scriptstyle #1}$};
         \draw[wavy] (0,0) -- (\intw,0);
-        \draw (\intw+\ldist+1,-1) node[right] {${#4}$} -- (\intw+\ldist,-1) -- (\intw,0)
-            -- (\intw+\ldist,1) -- (\intw+\ldist+1,1) node[right] {${#3}$};
+        \draw (\intw+\ldist+1,-1) node[right] {${\scriptstyle #4}$} -- (\intw+\ldist,-1) -- (\intw,0)
+            -- (\intw+\ldist,1) -- (\intw+\ldist+1,1) node[right] {${\scriptstyle #3}$};
         \draw[wavy] (\intw+\ldist,-1) -- (\intw+\ldist,1);
     \end{tikzpicture}
 }}
@@ -322,15 +338,15 @@
         \def\ldist{2}
         \filldraw [black]
             (0,-1) circle (0pt)
-                node[label={[label distance=-0.3cm]315:${#7}$}] {}
+                node[label={[label distance=-0.3cm]315:${\scriptstyle #7}$}] {}
             (0,1) circle (0pt)
-                node[label={[label distance=-0.3cm]45:${#5}$}] {}
+                node[label={[label distance=-0.3cm]45:${\scriptstyle #5}$}] {}
             (\ldist,-1) circle (0pt)
-                node[label={[label distance=-0.3cm]225:${#8}$}] {}
+                node[label={[label distance=-0.3cm]225:${\scriptstyle #8}$}] {}
             (\ldist,1) circle (0pt)
-                node[label={[label distance=-0.3cm]135:${#6}$}] {};
-        \draw (-1,1) node[left] {${#1}$} -- (0,1) -- (\ldist,1) -- (\ldist+1,1) node[right] {${#3}$};
-        \draw (-1,-1) node[left] {${#2}$} -- (0,-1) -- (\ldist,-1) -- (\ldist+1,-1) node[right] {${#4}$};
+                node[label={[label distance=-0.3cm]135:${\scriptstyle #6}$}] {};
+        \draw (-1,1) node[left] {${\scriptstyle #1}$} -- (0,1) -- (\ldist,1) -- (\ldist+1,1) node[right] {${\scriptstyle #3}$};
+        \draw (-1,-1) node[left] {${\scriptstyle #2}$} -- (0,-1) -- (\ldist,-1) -- (\ldist+1,-1) node[right] {${\scriptstyle #4}$};
         \draw[wavy] (0,-1) -- (0,1);
         \draw[wavy] (\ldist,-1) -- (\ldist,1);
     \end{tikzpicture}
@@ -350,9 +366,9 @@
             (0,0) circle (2pt)
             (\ldist,-1) circle (2pt)
             (\ldist,1) circle (2pt);
-        \draw (-1,-1) node[left] {${#2}$} -- (0,0) -- (-1,1) node[left] {${#1}$};
-        \draw (\ldist+1,-1) node[right] {${#4}$} -- (\ldist,-1) -- (0,0)
-            -- (\ldist,1) -- (\ldist+1,1) node[right] {${#3}$};
+        \draw (-1,-1) node[left] {${\scriptstyle #2}$} -- (0,0) -- (-1,1) node[left] {${\scriptstyle #1}$};
+        \draw (\ldist+1,-1) node[right] {${\scriptstyle #4}$} -- (\ldist,-1) -- (0,0)
+            -- (\ldist,1) -- (\ldist+1,1) node[right] {${\scriptstyle #3}$};
         \draw[dashed] (\ldist,-1) -- (\ldist,1);
     \end{tikzpicture}
 }}
@@ -369,16 +385,16 @@
         \def\intw{1}
         \filldraw [black]
             (\intw,0) circle (0pt)
-                node[label={[label distance=-0.1cm]90:${#5}$}] {}
-                node[label={[label distance=-0.1cm]270:${#7}$}] {}
+                node[label={[label distance=-0.1cm]90:${\scriptstyle #5}$}] {}
+                node[label={[label distance=-0.1cm]270:${\scriptstyle #7}$}] {}
             (\intw+\ldist,-1) circle (2pt)
-                node[label={[label distance=-0.3cm]225:${#8}$}] {}
+                node[label={[label distance=-0.3cm]225:${\scriptstyle #8}$}] {}
             (\intw+\ldist,1) circle (2pt)
-                node[label={[label distance=-0.3cm]135:${#6}$}] {};
-        \draw (-1,-1) node[left] {${#2}$} -- (0,0) -- (-1,1) node[left] {${#1}$};
+                node[label={[label distance=-0.3cm]135:${\scriptstyle #6}$}] {};
+        \draw (-1,-1) node[left] {${\scriptstyle #2}$} -- (0,0) -- (-1,1) node[left] {${#1}$};
         \draw[wavy] (0,0) -- (\intw,0);
-        \draw (\intw+\ldist+1,-1) node[right] {${#4}$} -- (\intw+\ldist,-1) -- (\intw,0)
-            -- (\intw+\ldist,1) -- (\intw+\ldist+1,1) node[right] {${#3}$};
+        \draw (\intw+\ldist+1,-1) node[right] {${\scriptstyle #4}$} -- (\intw+\ldist,-1) -- (\intw,0)
+            -- (\intw+\ldist,1) -- (\intw+\ldist+1,1) node[right] {${\scriptstyle #3}$};
         \draw[dashed] (\intw+\ldist,-1) -- (\intw+\ldist,1);
     \end{tikzpicture}
 }}

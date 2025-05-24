@@ -66,7 +66,7 @@ Here, we only discuss $\alpha_0 \neq 0$, but the results are straightforwardly g
 
 Taking into account elastic coupling the system is described by the full free energy $\mathcal{F}(r, \sigma)$,
 which is now a function of applied stress $\sigma$.
-This raises the question: How is $\mathcal{F}$ connected to $\mathcal{F}_0$ and 
+This raises the question: How is $\mathcal{F}$ connected to $\mathcal{F}_0$ and
 does $\mathcal{F}$ come with modified critical exponents $\alpha$, $\beta$, $\gamma$, $\dots$?
 In other words, does elastic coupling change the universality class of the transition?
 
@@ -207,7 +207,7 @@ $$
    -->
 <!--Actually, $\sigma$ is now a function of $r$ and $\E_0$-->
 <!--
-   -[Actually, 
+   -[Actually,
    -$$
    -    \frac{\partial}{\partial \sigma} \mathcal{F}(f(r_c(\sigma) + \tilde{r}, \sigma))
    -        = \mathcal{F}_0'(f) \left(\frac{\partial f}{\partial r} \frac{\partial r_c}{\partial \sigma}
@@ -272,7 +272,9 @@ This suggests that fluctuations in strain can be thought of as a kind of disorde
 
 ![Constant pressure vs. constant volume. Image from [@Fisher1968]](figures/Fisher_renormalization.svg)
 
+
 ## Larkin-Pikin mechanism
+
 Fisher's theory predicts the critical behavior of the coupled system depending on the thermodynamic ensemble.
 However, this result is based on the assumption
 that the free energy depends in a well-behaved way on the free energy of the uncoupled system.
@@ -284,7 +286,7 @@ As explained in [@sec:continuum-mechanics] the action may then only depend on th
 All these constraints result in the action
 $$
 \begin{aligned}
-    \mathcal{S} = \int d^dx \bigg(\frac12 &\vphi^T(- c^2\nabla^2 + r)\vphi + \frac{u}{4!} (\phi^2)^2 \\
+    \mathcal{S} = \int d^dx \bigg(\frac12 &\vphi^T(- c^2\nabla^2 + r)\vphi + u (\phi^2)^2 \\
      &+ \frac12 \left(K - \frac2d\, \mu\right) \tr\{\strain\}^2 + \mu \tr\{\strain\strain\}
      + \lambda \tr\{\strain\} \phi^2
     \bigg) \;,
@@ -354,7 +356,7 @@ $$
 $$
 One might naively think that the path integral over $\u$ can again be handled by a shift of the integration variable,
 but this can not account for the spatially constant contribution of $\phi^2$.
-This is easier seen in momentum space, where the shift 
+This is easier seen in momentum space, where the shift
 $$
     \u_q \to \u_q - \frac{1}{iq} \frac{\lambda}{\rho c_l^2} \tilde{(\phi^2)}_q
 $$
@@ -375,7 +377,7 @@ $$
 $$ {#eq:larkin-pikin-effective-action}
 where the local interaction has been renormalized by the longitudinal phonon
 $$
-    \bar{u} = \frac{u}{4!} - \frac{\lambda^2}{2\rho c_l^2}
+    \bar{u} = u - \frac{\lambda^2}{2\rho c_l^2}
 $$ {#eq:renormalized-self-interaction}
 and a new non-local interaction has appeared with a coupling parameter
 $$
@@ -394,7 +396,7 @@ The question is then: How is the universal behavior changed by the non-local int
 
 @LarkinPikin1969 answer this question by performing a
 Hubbard-Stratonovich transformation,
-introducing an auxiliary field, 
+introducing an auxiliary field,
 which is essentially just reversing the integration of $\E$
 $$
     \exp\left(v V^{-1} (\psi^2)^2\right) = \int d\E \exp\left(-\frac{\lambda^2\E^2V}{4v} - \lambda\E\psi^2\right) \;.
@@ -465,7 +467,9 @@ We do not go into their calculation in detail and instead focus on the more gene
 However, readers trying to follow @Sak1974 should be advised of the typo in eq. (7),
 which becomes the second case in [@eq:non-local-interaction-constant] of this work after exchanging $-$ with $\times$.
 
+
 ## Renormalization group approach on an anisotropic cubic lattice {#sec:rg-anisotropic}
+
 So far both the thermodynamic approach and the microscopic theory for the isotropic solid
 suggests Fisher-renormalized exponents at constant volume.
 However, it is worthwhile to see how these modified exponents emerge in the RG picture.
@@ -543,7 +547,7 @@ $$
     \diagramUBare\quad = \langle \tr\strain_q \tr\strain_{-q} \rangle_0
         = q_i D^{-1}_{ij}(q) q_j = \frac{1}{\rho c_l^2(\hat{q})} \;.
 $$
-Specifically, for a cubic lattice 
+Specifically, for a cubic lattice
 $$
     \rho c_l^2(\hat{q}) = C_{11} - 2(C_{11} - C_{12}) (1-A) Q(\hat{q})\;,
 $$ {#eq:anisotropic-cl}
@@ -563,7 +567,7 @@ First, we must realize that it is independent of the external momentum $q$.
 We can then expand in $q$ and write
 $$
     \frac{1}{\rho c_l^2\left(\frac{q-q'}{|q-q'|}\right)} + q_i \partial_{q'_i}\frac{1}{\rho c_l^2(\hat{q}')}
-        + \frac12 q_iq_j \partial_{q'_i}\partial_{q'_j}\frac{1}{\rho c_l^2(\hat{q}')} 
+        + \frac12 q_iq_j \partial_{q'_i}\partial_{q'_j}\frac{1}{\rho c_l^2(\hat{q}')}
         + \mathcal{O}(q^3) \,.
 $$
 The linear term must vanish just from symmetry.
@@ -603,7 +607,7 @@ $$
 \begin{aligned}
     \diagramPhiSelfEnergyGeneral \quad&=\quad
         \diagramPhiSelfEnergyV \quad+\quad \diagramPhiSelfEnergyLL \\
-    \Sigma_{ij} &= 4(N + 2)\,\frac{u}{4!} I_1 \delta_{ij}
+    \Sigma^\mathrm{(1L)}_{ij} &= 4(N + 2)u_0 I_1 \delta_{ij}
         - \frac{4\lambda^2}{2\rho \clav} I_1 \delta_{ij} \,.
 \end{aligned}
 $$
@@ -617,7 +621,7 @@ $$
 $$
 where $\Pi$ has only the contribution from the one-loop diagram
 $$
-    \Pi = \diagramUSelfEnergyLL \;.
+    \Pi^\mathrm{(1L)} = \diagramUSelfEnergyLL \;.
 $$
 The phonon self-energy correction is in the end a correction to the dynamical matrix
 $$\begin{aligned}
@@ -666,7 +670,7 @@ $$
     \diagramLDressed{}{}{}{} ~&=~
         \diagramLCorrectionVL{}{}{}{}
         ~+~ \diagramLCorrectionLLL{}{}{}{} \\
-    \lambda -  \lambda_0 &= - 4 (N+2) \lambda_0 \frac{u_0}{4!} I_2
+    \lambda -  \lambda_0 &= - 4 (N+2) \lambda_0 u_0 I_2
         + \frac{4}{\rho\clav} \lambda_0^3 I_2\;.
     % TODO: maybe introduce equivalent of $\Gamma$ for elastic coupling?
 \end{aligned}
@@ -679,7 +683,7 @@ $$\begin{aligned}
     \u(\q) &= \sqrt{Z_u} b^{\frac{d-2}{2}} \u'(\q'),
 	% TODO: maybe remove Z factor everywhere
 \end{aligned}$$
-If follows then from the RG conditions 
+If follows then from the RG conditions
 $$\begin{aligned}
     G^{-1}(q)|_{r = 0} = c^2 q^2, \quad
     F^{-1}(\q)|_{r = 0} = \rho c_l^2 q^2,
@@ -695,7 +699,7 @@ $$\begin{aligned}
 RG flow equations are then calculated by differentiating with respect to $\ell = \log b$.
 For the tuning parameter $r$ we obtain
 $$
-    \frac{dr}{d\ell} = 2r - \frac{N + 2}{2\pi^2 c^3} \frac{u}{4!} r
+    \frac{dr}{d\ell} = 2r - \frac{N + 2}{2\pi^2 c^3} u r
         + \frac{1}{4\pi^2\rho \clav c^3} \lambda^2 r
 $$ {#eq:bergman-halperin-r-rgeq}
 From the renormalization of the dynamical matrix, we obtain the RG flow equations of the elastic constants
@@ -737,7 +741,7 @@ Thus, to determine the fate of the system we need to find the flow in $\lambda$.
 From the vertex corrections, we obtain the RG flow equations for the couplings,
 which are then more concisely expressed in the dimensionless variables
 $$
-    \tilde{u} = \frac{u}{2\pi^2c^3} 
+    \tilde{u} = \frac{u}{2\pi^2c^3}
     \qquad \tilde{\lambda}^2 = \frac{\lambda^2}{4\pi^2\rho \clav c^3} \;.
 $$
 For these the equations hold
@@ -765,7 +769,7 @@ $$\begin{aligned}
             \\
     \frac{d\tilde{\lambda}^2}{d\ell} &= \epsilon \tilde{\lambda}^2
         - 2(N+2) \bar{u} \tilde{\lambda}^2
-        - N \tilde{\lambda}^4 \;. %\label{eq:bh-rg-lambda-flow} 
+        - N \tilde{\lambda}^4 \;. %\label{eq:bh-rg-lambda-flow}
 \end{aligned}$$ {#eq:bh-rg-u-lambda-flow}
 Note that for isotropic elasticity $\clav^2 = \langle c_l^4 \rangle$
 and the last term in the first equation vanishes.
@@ -886,6 +890,7 @@ It may be the case that, if $\lambda_0$ is sufficiently large,
 at the scale at which the $\lambda$ becomes negligible
 the elastic constants are already renormalized beyond any of the above-mentioned instabilities.
 However, this is non-universal, as it depends on the bare values of the parameters.
+
 
 ## Discussion
 

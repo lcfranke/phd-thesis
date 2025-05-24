@@ -79,7 +79,7 @@ The constant in $0^\text{th}$ order only leads to a constant factor
 in both the numerator and denominator of [@eq:observable-path-integral] that cancels
 and therefore doesn't change observable outcomes.
 The $1^\text{st}$ order describes an external field $h$,
-which changes the equilibrium value of $\phi$ and 
+which changes the equilibrium value of $\phi$ and
 can be used as an experimental knob to probe the system.
 An important quantity describing this response of the system to an applied field is the susceptibility.
 It is given by
@@ -362,7 +362,7 @@ while $h$ can be connected to the correlation length in analogy with the definit
 We find
 $$
 	\left(\frac{d\log h}{d\log b}\right)^{-1} = d - s_\phi = \frac{d + 2 + \eta}{2}
-$$
+$$ {#eq:h-scaling-dimension}
 and as a result, the general expression for $\delta$ and its Gaussian value are
 $$
 	\delta = \frac{d-s_\phi}{s_\phi} = \frac{d + 2 - \eta}{d - 2 + \eta} \qquad \delta_G = \frac{d+2}{d-2}
@@ -715,7 +715,7 @@ $$ {#eq:integral-2}
 Having calculated the corrections to the self-energy and the vertex function,
 we can execute step 2 of the RG procedure to write the scaling relations for the parameters of the action
 $$\begin{aligned}
-    \tilde{r}' &= b^{2z} \left(r - (N+2) \frac{u}{2\pi^2 c^3} \tilde{r} \log b\right) \\
+    \tilde{r}' &= b^{2z} \left(\tilde{r} - (N+2) \frac{u}{2\pi^2 c^3} \tilde{r} \log b\right) \\
     u' &= b^{3z-d} \left(u - (N+8) \frac{u^2}{2\pi^2 c^3} \log b\right) \\
     c'^2 &= b^{2z-2} c^2
 \end{aligned}$$
@@ -734,7 +734,7 @@ $$\begin{aligned}
 \end{aligned}$$ {#eq:phi4-rg-equations}
 where we set $\epsilon = 3-d$ and $z = 1$.
 
-In analyzing RG equations the first step is to identify fixed points, 
+In analyzing RG equations the first step is to identify fixed points,
 where the $\ell$ derivatives of all parameters vanish.
 Only the first equation depends on the tuning parameter $\tilde{r}$
 and always has a fixed point at $\tilde{r}^* = 0$.
