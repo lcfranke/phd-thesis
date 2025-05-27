@@ -1,15 +1,37 @@
 # Theory of magnetoelastic coupling in chiral magnets
 
+After developing an understanding of the theory of the magnetic sector,
+we now explore the consequences of coupling to elasticity.
+Since both sectors are effectively described by a continuum theory,
+we treat the coupling on the same footing.
+To justify this approach and developing a better understanding of the physical meaning behind this coupling
+we first show how magnetoelastic coupling naturally appears in the derivation of the magnetic energy terms
+if one allows for lattice fluctuations [@sec:microscopic-origins-of-magnetoelastic-coupling].
+It turns out that just the finding and parametrising the correct form of magnetoelastic coupling,
+already comes with some insight on how special chiral magnets are in this regard,
+as we will see in [@sec:classification-of-magnetoelastic-couplings].
+When describing physical phenomena with magnetoelasticity,
+it turns out to be already a challenge to decide which couplings to include, and which to neglected.
+The gain some intuition about the effect of these couplings,
+we show some simple examples for the case of magnetostrictive coupling ([@sec:chiral-magnetostriction])
+and coupling to Lifshitz invariants ([@sec:dm-coupling]).
+
+
 ## Microscopic origins of magnetoelastic coupling
-In general the Heisenberg coupling depends on the bond,
-or at least the distance and relative orientation of the spins
+
+We revisit the spin Hamiltonian form [@eq:spin-hamilonian],
+with the idea that spins are allowed to deviate from their equilibtrium position.
+Compared to the rigid model this requires for example for the Heisenberg exchange interaction
+the generalization of site dependent coupling $J \to J_{mn}$ since displacements may vary from site to site.
+We make the assumption that the coupling is only a function of relative position.
+Thus we obtain the Hamiltonian
 $$
-    H_\text{ex} = \sum_{\langle ij \rangle} J_{ij} \S_i\cdot\S_j
-        = \sum_{\langle ij \rangle} J(\r_i-\r_j) \S(\r_i)\cdot\S(\r_j)
+    H_\text{ex} = \sum_{\langle mn \rangle} J_{mn} \S_m\cdot\S_n
+        = \sum_{\langle mn \rangle} J(\r_m-\r_n) \S(\r_m)\cdot\S(\r_n) \;.
 $$
-using $\r_i = \R_i + \u_i$ and rewriting $\R_j = \R_i + \nnvec$,
-where $\nnvec$ goes over all nearest neighbours of the $i$th site,
-we can transform the sum to an integral over $\r = \R_i$
+Using $\r_n = \R_n + \u_n$, where $\R_n$ is the equilibrium position and $\u_n$ is the displacement, and rewriting $\R_j = \R_i + \nnvec$,
+where $\nnvec$ goes over the nearest neighbours of the $n$th site, we write
+<!--we can transform the sum to an integral over $\r = \R_i$-->
 $$
 \begin{aligned}
     &\sum_{\langle ij \rangle} J(\r_i-\r_j) \S(\r_i)\cdot\S(\r_j) \\
@@ -264,7 +286,7 @@ the magnetic state will be a constant polarized field.
 In this scenario the only non-vanishing term of the above model is the elastic anisotropy
 and it then only contains the spatially constant part of the strain
 $$
-    \mathcal{H}_\mathrm{int} = E_{ij} \lambda_{ijkl} m_k m_l \;.
+    \ed_\mathrm{int} = E_{ij} \lambda_{ijkl} m_k m_l \;.
 $$
 Assuming for example a constant magnetization $\m = (0, 0, 1)$
 as a result of a magnetic field applied in $[001]$ direction,

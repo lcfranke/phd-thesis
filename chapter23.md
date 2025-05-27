@@ -1,6 +1,8 @@
 # Magnetoelastic effects on chiral surface twists
 
+
 ## Surface twist in the field polarized and helical state
+
 [@Meynell_2014]
 
 We start from the minimal model, but neglect uniaxial anisotropy ($\kappa = 0$).
@@ -68,14 +70,14 @@ $$
 where
 $$
 	z_0(h) = - L(h) \acosh\left\{\begin{aligned}
-		&\frac{2}{L(h)} & \text{if}~h<1 \\
+		&\frac{2}{L(h)} & \text{if}~h \ll 1 \\
 		&\frac{2}{L^3(h)} & \text{if}~h\geq1
 	\end{aligned}\right\}
 $$
 and
 $$
 	L(h) = \begin{dcases}
-		\frac{1}{\sqrt{h}} & \text{if}~h<1 \\
+		\frac{1}{\sqrt{h}} & \text{if}~h \ll 1 \\
 		\sqrt{\frac{1+h^2}{2}} & \text{if}~h\geq1
 	\end{dcases}
 $$
@@ -93,7 +95,7 @@ $$
     * no this should be cited in the magnetic phase diagram section
 
 ### Magnetoelastic effect on the surface twist in the field polarized phase
-In the conical phase the nontrivial boundary conditions for the displacement field do not allow us to easily integrate out strain.
+In the conical phase the non-trivial boundary conditions for the displacement field do not allow us to easily integrate out strain.
 However, in the polarized phase the problem becomes effectively one-dimensional,
 since there is no modulation to the surface and all $x$ and $y$ derivatives have to vanish by symmetry.
 In this one-dimensional problem the boundary conditions are trivially fulfilled,
@@ -120,6 +122,7 @@ The rotation matrix $R(\psi, \chi) \equiv R_x(\psi)R_z(\chi)$ connects $\s$ with
 In order to transform the elastic tensors into the coordinate system, where $\s'$ points in $\z'$ direction we apply the inverse rotation,
 $$
 	C'_{i_1j_1k_1l_1} = R^T_{i_1i_2} R^T_{j_1j_2} R^T_{k_1k_2} R^T_{l_1l_2} C_{i_2j_2k_2l_2}
+	% TODO: only two of those should be transposed?
 $$
 To account for orientation of the Zeeman field to the crystal lattice, we let $\h$ be a vector in the $x$-$y$-plane,
 parametrized by an angle $\phi$: $\h = h (-\sin\phi, \cos\phi, 0)^T$.
@@ -155,7 +158,7 @@ hence we get the original sine-Gordon equation.
 The path for solving the equation of state is the same no matter the crystal orientation.
 After multiplying the equation with $\psi'$ and integrating over $z$
 and eliminating the integration constant by enforcing the constraint $\psi'(z\to\infty) = \psi(z\to\infty) = 0$
-we obtain the first order equation
+we obtain the first-order equation
 $$
     \psi' = \sqrt{2V(\psi)} = \sqrt{2h (\cos\phi - \cos(\phi+\psi)) + 2V_\mathrm{me}(\psi)}
 $$
@@ -163,12 +166,15 @@ where the effective potential $V_\mathrm{me}$ now depends on the crystallographi
 The boundary conditions are unmodified $\psi'(0) = -1$.
 
 TODO: discuss effective potential
+	- plot showing potential above at and below critical coupling
+	- find critical coupling by expanding in angle, quadradic order vanishes at critical value
 
 TODO: numerical solutions
+	- show linear and log plot of 
 
-TODO: for different crystal orientations, not just [001] surface
 
 ## Skyrmion surface twist
+
 The skyrmion surface twist is different from the chiral surface twist in the field polarized or helical phase in several aspects.
 In twist is not in the background magnetization, but in the skyrmion helicity.
 Helicity is an degree of freedom that only lives in-plane (TODO: phrasing),
@@ -188,8 +194,9 @@ The lattice of skyrmion tubes oriented along the $z$-direction is periodic in th
 and may be represented as a Fourier series
 $$
 	% TODO: check if definition of $\chi$ fits convention
-    \m(\r) = \sum_{\q} A_{\q}\left( (\hat{\q} \sin\chi(z) + \z\times\hat{\q} \cos\chi(z)) \sin(\q\cdot\r)
-        + \z \cos(\q\cdot\r) \right)
+    \m(\r) = \sum_{\q} A_{\q}\big( (\hat{\q} \sin\chi(z)
+		+ \z\times\hat{\q} \cos\chi(z)) \sin(\q\cdot\r)
+        + \z \cos(\q\cdot\r) \big)
 $$ {#eq:triple-q-state}
 
 where $\q$ is a vector of the reciprocal lattice of two-dimensional, hexagonal skyrmion crystal
@@ -225,7 +232,7 @@ $$
 $$
 
 * Here the twist is independent of the magnetic field. This is because
-  the twist is pruely in plane for Bloch-type DMI and, contrary to the FP and
+  the twist is purely in plane for Bloch-type DMI and, contrary to the FP and
   helix setup the magnetic field is perpendicular to the surface.
 
 If we are only interested in the length scale of changes in the helicity,
@@ -241,17 +248,18 @@ and ask how does this perturbation decays along the string?
 
 We can use the ansatz [@eq:triple-q-state] to reduce the energy funtional [@eq:minimal-micromagnetic-model] to an effective one-dimensional theory
 $$
-    \int d^3r \mathcal{H} = \int dz \left((\partial_z\chi)^2 - Q\partial_z\chi + 4Q^2\cos\chi\right) + \text{const.}
+    \int d^3r \mathcal{H} = A \int dz \left(\frac12(\partial_z\chi)^2 - Q\partial_z\chi
+		+ 2Q^2\cos\chi\right) + \text{const.}
     % TODO: check factors
 $$
-For a samll perturbation of the helicity from its bulk value (Bloch),
+For a small perturbation of the helicity from its bulk value (Bloch),
 we can expand the energy in $\chi$ and focus on the quadradic part of it.
 $$
-    \int dz \left((\partial_z\chi)^2 - 2Q^2\chi^2\right)
+    \frac12 \int dz \left((\partial_z\chi)^2 - 2Q^2\chi^2\right)
 $$
 at this point---since we are in the bulk---we can simply fourier transform and obtain
 $$
-    \int dq \left(q^2 + 2Q^2\right) \chi_q \chi_{-q}
+    \frac12 \int dq \left(q^2 + 2Q^2\right) \chi_q \chi_{-q}
 $$
 So the correlation function
 $$
@@ -263,19 +271,40 @@ since now the influce on the length scale can found by inserting the ansatz,
 exanding in $\chi$ and Fourier-transforming said terms.
 
 Comparison with experiment
-* Zhang et al 2018
-* van der Laan 2021
-* more literature research
+* [@Zhang_2018] [@Schneider_2018]
+* [@van_der_Laan_2021]
+* [@Tan_2024]
 
-### Interfacial DMI
+### Effect of magnetostriction
+
+* [@Tan_2024] sees large length scale only at high temperature
+$$
+	\frac{\lambda^2}{C}/\frac{D^2}{2AJ} \sim M_s^2 \sim T_c - T
+$$
+* nonetheless we analyze the effect of the magnetoelastic coupling on the surface twist
+* TODO: show simpulation results and analysis
+
+### Effect of interfacial DMI
 $$
     \mathcal{H} = s_i \epsilon_{ijk} w_{jk} = m_3 \partial_\alpha m_\alpha - m_\alpha \partial_\alpha m_3
     % TODO: check
 $$
-* Results of ubermag notebook
 
-## Effect of magnetostatics on surface twists
-???
+* Results of ubermag notebook
+* [@Tan_2024] speculates that the is an interfacial DMI that is present at some distance to the surface
+  with $D_I \propto e^{-z/L}$. This reproduces the helicity profile for $L \approx L_\text{twist}$.
+  TODO: Diplomatic criticism
+
+### Effect of magnetic dipolar interaction
+Demagnetization field results from long range dipolar interactions.
+$$
+	\ed_{\mathrm{demag}} = \frac{\mu_0}{8\pi} \M(\r) \cdot \nabla \int d^3r' \frac{\r - \r'}{|\r - \r'|} \cdot \M(\r')
+$$
+
+TODO: expressions for $H_D$
+
 * Result of oommf/mumax3 calculation
 * TODO: adapt reciprocal space calculation frm
 * TODO: calculate analytically contribution to bulk $\chi$ correlation function? maybe its integrodiff
+
+### Discussion

@@ -2,6 +2,14 @@
 
 # Chiral magnets in the micromagnetic framework
 
+The following chapter introduces the theory of chiral magnets in the framework of micromagnetism,
+the semi-classical, continuum description or magnetism
+that is valid on length scale much longer than the atomic scale.
+In [@sec:the-continuum-limit-of-magnetism] we derive some important features of this theory,
+which are important ingredients for the standard model of bulk chiral magnets.
+This model is the discussed in detail in [@sec:minimal-micromagnetic-model],
+where we treat is as a Landau theory and explore selected regions of the phase diagram.
+
 
 ## The continuum limit of magnetism
 
@@ -15,7 +23,7 @@ The Hamiltonian is then of the form
 $$
 	H = - J \sum_{\langle mn\rangle} \S_m\cdot\S_n
 		+ \sum_{\langle mn\rangle} \vec{D}_{mn}\cdot(\S_m\times\S_n) \;.
-$$
+$$ {#eq:spin-hamilonian}
 A positive $J$ describes a ferromagnet, while a negative $J$ describes an antiferromagnet.
 We will only consider ferromagnetic systems here.
 The vector $\vec{D}_{mn}$ describes the DMI for the specific bond between the sites $m$ and $n$.
@@ -115,7 +123,7 @@ $$
 TOOD: wrap up
 
 
-## The minimal micromagnetic model for bulk chiral magnets
+## The minimal micromagnetic model for bulk chiral magnets {#sec:minimal-micromagnetic-model}
 
 Much of the physics of bulk chiral magnets, such as the B20 compounds,
 turns out to be surprisingly well captured in a rather simple model.
