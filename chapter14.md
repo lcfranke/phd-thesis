@@ -254,11 +254,11 @@ We therefore conclude that in $3+1$ dimensions ($\epsilon \to 0$)
 the cubic anisotropy diverges logarithmically in the presence of dipolar interactions.
 
 
-## RG analysis of an isotropic compressible ferroelectric {#sec:rg-isotropic-ferroelectric}
+## RG flow equations of an isotropic compressible ferroelectric {#sec:rg-isotropic-ferroelectric}
 
 We now seek to describe a ferroelectric transition coupled to an elastic medium.
 As usual we use the minimal, most symmetric model that captures most of the physics.
-In this case the minimal model is an isotropic elastic medium coupled to a Lorentz invariant $\phi^4$ theory
+In this case the minimal model is an isotropic elastic medium coupled to a Lorentz invariant $\phi^4$ theory.
 It couples to the strain tensor $\strain$, representing the acoustic branch, with a generic quadratic term.
 $$\begin{aligned}
     \mathcal{S} = \int d^3r d\tau \Bigg[&
@@ -268,7 +268,7 @@ $$\begin{aligned}
 \end{aligned}$$
 where $c_l$ and $c_t$ are the longitudinal and transversal sound velocity (see [@eq:isotropic-sound-velocities]).
 
-As described in the previous section consider the limit of strong dipolar interaction,
+As described in the previous we section consider the limit of strong dipolar interaction,
 leading to a transversal projector in the bare propagator of the critical modes
 $$
     G^0_{ij}(q, \omega) = \frac{\delta_{ij} - \hat{q}_i \hat{q}_j}{\omega^2 + c^2q^2 + r} \;.
@@ -612,20 +612,20 @@ $$\begin{aligned}
 \end{aligned}$$
 where $\lambda_l$ is the longitudinal coupling $\lambda_l = \lambda_1 + \frac23\lambda_2$.
 
-### Critical behaviour in absence of shear coupling $\lambda_2 = 0$
+### RG flow equations in absence of shear coupling $\lambda_2 = 0$
 In the absence of shear coupling the interaction is only with the longitudinal phonon mode.
 As a result the transversal phonon velocity remains constant.
 We then have to deal only with three non-trivial RG equations in dimensionless variables,
 which are
 $$\begin{aligned}
 	\frac{d\vr}{d\ell} &= - \frac{15\vr + 19\vr^2 + 47\vr^3 + 15\vr^4}{15(1+\vr)^3} \tilde{\lambda}_l^2 \\
-	\frac{d\tilde{u}}{d\ell} &= \epsilon\tilde{u}
-		- \frac{68}{5} \tilde{u}^2
-		+ \frac{246\vr + 306\vr^2 + 102\vr^3}{15(1+\vr)^3} \tilde{u}\tilde{\lambda}_l^2
-		- \frac{16\vr + 48\vr^2 + 16\vr^3}{15(1+\vr)^3} \tilde{\lambda}_l^4 \\
 	\frac{d\tilde{\lambda}_l^2}{d\ell} &= \epsilon\tilde{\lambda}_l^2
 		- \frac{20}{3} \tilde{u}\tilde{\lambda}_l^2
-		+ \frac{15 + 84\vr + 102\vr^2 + 35\vr^3}{15(1+\vr)^3} \tilde{\lambda}_l^4 \;.
+		+ \frac{30 + 168\vr + 204\vr^2 + 70\vr^3}{15(1+\vr)^3} \tilde{\lambda}_l^4 \\
+	\frac{d\tilde{u}}{d\ell} &= \epsilon\tilde{u}
+		- \frac{34}{5} \tilde{u}^2
+		+ \frac{246\vr + 306\vr^2 + 102\vr^3}{15(1+\vr)^3} \tilde{u}\tilde{\lambda}_l^2
+		- \frac{32\vr + 96\vr^2 + 32\vr^3}{15(1+\vr)^3} \tilde{\lambda}_l^4 \;.
 \end{aligned}$$
 Except for the numeric factors these equations are quite similar to the system we encountered in the generic model [@sec:quantum-criticality-compressible-lattice], for $N<4$.
 The same logic that applied then also applies here:
@@ -635,13 +635,119 @@ The only stable trajectories start with $\tilde{\lambda}_l = 0$ where we recover
 If we take the limit $\vr \to \infty$, neglecting effectively the quantum nature of the elastic degree of freedom,
 we obtain an RG flow analogous to the @BergmanHalperin1976 with a stable Fisher-renormalized Khmelnitskii-Shneerson fixed point.
 This is exactly what we would expect for the classical transition since $\alpha_{KS} > 0$.
+We will elaborate further on this in the next section.
 
-### Classical limit of the shear coupled model
+Overall we can say that in the absence of shear coupling $\lambda_2$,
+the overall critical behaviour is quite similar to the generic model,
+where a destabilization of the lattice and a subsequent first order structural transition
+preempts the second order phase transition of the rigid system.
 
-* interesting question: what happens if we take the $\vr \to \infty$ limit on the whole model?
+
+## Critical behaviour at the classical isotropic compressible ferroelectric transition
+
+We can take the classical limit of the RG flow equations in the previous section by $\vr \to \infty$.
+As a result we obtain the classical equations
+$$\begin{aligned}
+	\frac{d\zeta}{d\ell} &= \zeta \tilde{\lambda}_l^2 - \frac{7}{15} \zeta (1 - \frac43\zeta^2) \tilde{\lambda}_t^2 \\
+	\frac{d\tilde{\lambda}_l}{d\ell} &= \frac\epsilon2 \tilde{\lambda}_l
+		- \frac{10}{3} \tilde{u}\tilde{\lambda}_l
+		+ \frac{4}{5} \zeta \tilde{u}\tilde{\lambda}_t
+		+ \frac{7}{3} \tilde{\lambda}_l^3
+		- \frac{8}{45} \zeta \tilde{\lambda}_l^2 \tilde{\lambda}_t
+		+ \frac{72 + 452\zeta^2}{135} \tilde{\lambda}_l \tilde{\lambda}_t^2
+		- \frac{4}{5} \zeta \tilde{\lambda}_t^3 \\
+	\frac{d\tilde{\lambda}_t}{d\ell} &= \frac\epsilon2 \tilde{\lambda}_l^2
+		- \frac{14}{15} \tilde{u}\tilde{\lambda}_t
+		+ \frac{14}{15} \zeta \tilde{\lambda}_l^2 \tilde{\lambda}_t
+		+ \frac{16}{45} \zeta \tilde{\lambda}_l \tilde{\lambda}_t^2
+		- \frac{81 - 344\zeta^2}{135} \tilde{\lambda}_t^3 \\
+	\frac{d\tilde{u}}{d\ell} &= \epsilon\tilde{u}
+		- \frac{34}{5} \tilde{u}^2
+		+ \frac{104}{15} \tilde{u} \tilde{\lambda}_l^2
+		- \frac{272}{45} \zeta \tilde{u} \tilde{\lambda}_l \tilde{\lambda}_t
+		+ \frac{8(117 + 124\zeta^2)}{135} \tilde{u} \tilde{\lambda}_t^2 \\ &\qquad
+		- \frac{32}{15} \tilde{\lambda}_l^4
+		+ \frac{256}{45} \zeta \tilde{\lambda}_l^3 \tilde{\lambda}_t
+		- \frac{16(3+16\zeta^2)}{45} \tilde{\lambda}_l^2 \tilde{\lambda}_t^2 \\ &\qquad
+		+ \frac{64\zeta(9 + 16\zeta^2)}{405} \tilde{\lambda}_l \tilde{\lambda}_t^3
+		- \frac{8(243 + 72\zeta^2 + 64\zeta^4)}{1215} \tilde{\lambda}_t^4 \;.
+\end{aligned}$$
 
 
-### Fixed points of the quantum model and RG flow
+
+
+  Fixed point   $\zeta$             $\tilde{u}$                     $\tilde{\lambda}_l^2$                    $\tilde{\lambda}_t^2$              $\nu$                              $\alpha$
+  ------------ ------------------- ------------------------------- ---------------------------------------- ---------------------------------- ---------------------------------- -------------------------
+  G             $\mathbb{R}_{>0}$   $0$                             $0$                                      $0$                                $\frac12$                          $0$
+  KS            $\mathbb{R}_{>0}$   $\frac{5\epsilon}{34}$          $0$                                      $0$                                $\frac12+\frac{25\epsilon}{204}$   $\frac{\epsilon}{102}$
+  Fr-G          $\mathbb{R}_{>0}$   $\frac\epsilon2$                $\frac\epsilon2$                         $0$                                $\frac12 + \frac\epsilon4$         $-\frac\epsilon2$
+  Fr-KS         $\mathbb{R}_{>0}$   $\frac{8\epsilon}{51}$          $\frac{\epsilon}{102}$                   $0$                                $\frac12+\frac{13\epsilon}{102}$   $-\frac{\epsilon}{102}$
+  M             0                   $\approx 0.37\epsilon$          $0$                                      $\approx 0.37\epsilon$             $\approx \frac12 + 0.29\epsilon$   $\approx -0.66\epsilon$ 
+  M${}^*$       0                   $\approx 0.14\epsilon$          $0$                                      $\approx 0.61\epsilon$             $\approx \frac12 + 0.08\epsilon$   $\approx 0.20\epsilon$ 
+  EE            $\approx 0.84$      $\approx 4.00\epsilon$          $\approx 0.08\epsilon$                   $\approx 2.56\epsilon$             $\approx \frac12 + 1.56\epsilon$   $\approx -5.75\epsilon$
+
+  Table: Fixed points of the classical ferroelectric transition coupled to an isotropic elastic medium, with values of the dimensionless couplings,
+  as well as critical exponents $\nu$ and $\alpha$. {#tbl:classical-ferroelectric-fixed-points}
+
+
+In the case $\tilde{\lambda}_t = 0$ the equations for the couplings become independent of $\zeta$,
+we can define
+$$
+	\bar{u} = \tilde{u} - \tilde{\lambda}_l^2
+$$
+and obtain equations
+$$\begin{aligned}
+	%\frac{d\zeta}{d\ell} &= \zeta \tilde{\lambda}_l^2 \\
+	\frac{d\bar{u}}{d\ell}\big|_{\lambda_t = 0} &= \epsilon\bar{u}
+		- \frac{34}{5} \bar{u}^2 \\
+	\frac{d\tilde{\lambda}_l^2}{d\ell}\big|_{\lambda_t = 0} &= \epsilon \tilde{\lambda}_l^2
+		- \frac{20}{3} \bar{u}\tilde{\lambda}_l^2
+		- 2 \tilde{\lambda}_l^4 \;.
+\end{aligned}$$
+which have the Fisher-renormalized Gaussian (Fr-G) and Fisher-renormalized Khmelnitskii-Shneerson (Fr-KS) fixed points.
+
+Note that the converse case of finite $\tilde{\lambda}_t$ with vanishing longitudinal coupling $\tilde{\lambda}_l = 0$ is in general not stable,
+since $d\tilde{\lambda}_l/d\ell$ remains in general non-zero, with its sign depending on the sign of $\tilde{u} - \tilde{\lambda}_t^2$.
+$$
+	\frac{d\tilde{\lambda}_l}{d\ell}\big|_{\lambda_l = 0} = \frac45 \zeta \tilde{\lambda}_t (\tilde{u} - \tilde{\lambda}_t^2) \;.
+$$
+However, the flow in $\lambda_l$ is small for small values of $\zeta$.
+
+In the limit $\zeta \ll 1$ we can reframe the equations in the variable
+$$
+	\bar{\bar{u}} = \tilde{u} - \tilde{\lambda}_l^2 - \frac{61 - \sqrt{1945}}{74} \tilde{\lambda}_l^2
+$$
+resulting in
+$$\begin{aligned}
+	\frac{d\tilde{\lambda}_l^2}{d\ell}\big|_{\zeta \to 0} &= \epsilon \tilde{\lambda}_l^2 - \frac{20}{3} \bar{\bar{u}}\tilde{\lambda}_l^2
+		- 2 \tilde{\lambda}_l^4 - \frac{1229 - 25\sqrt{1945}}{555} \tilde{\lambda}_l^2 \tilde{\lambda}_t^2 \\
+	\frac{d\tilde{\lambda}_t^2}{d\ell}\big|_{\zeta \to 0} &= \epsilon \tilde{\lambda}_t^2
+		- \frac{28}{15} \bar{\bar{u}}\tilde{\lambda}_t^2 - \frac{760 - 7\sqrt{1945}}{555} \tilde{\lambda}_t^4 \\
+	\frac{d\bar{\bar{u}}}{d\ell}\big|_{\zeta \to 0} &= \epsilon\bar{\bar{u}} - \frac{34}{5} \bar{\bar{u}}^2
+		- \frac{8(190 - 11\sqrt{1945})}{555} \bar{\bar{u}} \tilde{\lambda}_t^2 + \frac{24}{5} \tilde{\lambda}_l^2\tilde{\lambda}_t^2 \;.
+\end{aligned}$$
+These equations have additional fixed points at vanishing $\tilde{\lambda}_l = 0$ but finite $\tilde{\lambda}_t$,
+which have been added to [@tbl:classical-ferroelectric-fixed-points].
+Since these fixed points exist only at $\zeta = 0$ which corresponds to $\mu = 0$,
+we call them the melting fixed point M and M${}^*$.
+
+Additionally, by solving the full set of equations numerically, we find a finite $\zeta$ fixed point,
+which we call the electro-elastic (EE) fixed point.
+
+By expanding the RG equations around the individual fixed points we can learn about their stability.
+This way we can show that the Fr-KS fixed point is unstable with respect to shear coupling.
+We can therefore conclude that the shear coupling is relevant.
+
+The M fixed point however is stable in all directions within the classical theory.
+TODO: find domain of attraction of M
+M${}^*$ is repulsive in the $\tilde{u}$ and $\tilde{\lambda}_l$ directions.
+EE is repulsive in one direction.
+
+TODO: separatrix? phase diagram
+
+
+## Critical behaviour at the isotropic compressible ferroelectric quantum phase transition
+
 Apart from the G and KS fixed points, which still exist at $\lambda_1 = \lambda_2 = 0$ independent of the values of $\eta$ and $\zeta$,
 an thus represent sheets in the 5 dimensional parameter space,
 numerically, one can find the fixed point
@@ -652,7 +758,7 @@ $$
 	\tilde{\lambda}_2^* \approx \mp 1.47\sqrt{\epsilon}, \quad
 	\tilde{u}^* \approx \mp 1.02\epsilon
 $$
-or rather two fixed point, since the sign of the elastic coupling is ambigous.
+or rather two fixed point, since the sign of the elastic coupling is ambiguous.
 Notably, $\zeta^* < 2/\sqrt{3}$ is below the threshold of macroscopic stability,
 meaning that the fixed point is accessible for both open and pinned boundary conditions.
 
