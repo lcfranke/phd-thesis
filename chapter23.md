@@ -1,15 +1,42 @@
 # Magnetoelastic effects on chiral surface twists
 
+One of the many interesting features of the chiral magnets is the fact
+that as a result of uncompensated DMI at the surface,
+the magnetization follows nontrivial boundary conditions ([@eq:chiral-magnet-boundary-conditions]).
+To accommodate these boundary conditions,
+various magnetic textures show an effect called surface twist.
+Even in the field polarized phase this surface twist appears
+as the magnetization is tilted away from the magnetic field axis close to the surface [@Rybakov_2013].
+The chiral surface twist can also affect the stability of other magnetic textures [@Meynell_2014;@Leonov_2016]
+and can be used as a mechanism for the creation of [@Mueller_2016].
+In [@sec:surface-twist-in-the-field-polarized-and-helical-state]
+we show how the magnetization profile at the surface is affected by magnetoelastic coupling.
+
+Skyrmions also show a surface twist in the helicity [@Zhang_2018],
+if the magnetic field, and consequently the skyrmion axis, is parallel to the surface normal.
+We present a simple analytical model of this effect in [@sec:skyrmion-surface-twist]
+which is close agreement with micromagnetic simulations.
+Interestingly, this clear prediction of the well established and usually accurate minimal micromagnetic model,
+is in harsh disagreement with experimental result [@Zhang_2018;@Schneider_2018].
+We look at the effect of magnetoelastic coupling on the surface twist in [@sec:skyrmion-surface-twist]
+as a possible explanation.
+However, it turns out that the effect is far too small too explain experimental observations.
+Even worse, more recent experiments on a field-cooled meta-stable skyrmion lattice,
+show that at low temperatures the length scale of the surface twist
+converges towards the theoretically predicted value [@Tan_2024].
+We explore several other explanations, but overall this remains an open question.
+
 
 ## Surface twist in the field polarized and helical state
 
-[@Meynell_2014]
-
-We start from the minimal model, but neglect uniaxial anisotropy ($\kappa = 0$).
+As discussed in [@sec:minimal-micromagnetic-model] the phase diagram of bulk chiral magnets,
+contains a helical phase at low magnetic fields and a field polarized phase at strong magnetic fields.
+Since uniaxial anisotropy is not necessary to discuss these phases we neglect it ($\kappa = 0$)
+and consider the energy
 $$
-    \tilde{\ed}_m = \frac12(\partial_i\m)^2 + \m\cdot(\nabla\times\m) - \h\cdot\m
+    \tilde{\ed}_m = \frac12(\partial_i\m)^2 + \m\cdot(\nabla\times\m) - \h\cdot\m \;.
 $$
-The ground state depends on $h = |\h|$.
+The bulk ground state depends on $h = |\h|$.
 For $h = 0$ we have a helical state.
 At finite $h$ this induces a conical state with a cone angle depending on $h$.
 For $h > 1$ we have a fully polarized state.
@@ -17,7 +44,7 @@ For $h > 1$ we have a fully polarized state.
 Analytical solution only possible for helix ($h=0$) and polarized state ($h\geq1$).
 
 Let the surface normal be in $z$-direction with the normal vector $\s \parallel \z$.
-An external magnetic field is applied parallel to the surface in the $x$-direction $\h \x$. 
+An external magnetic field is applied parallel to the surface in the $x$-direction $h \x$. 
 We make an ansatz that is a modification of the bulk conical state,
 with an additional twist by an angle $\psi$ around the surface normal,
 that will depend on the distance to the surface
@@ -31,63 +58,65 @@ $$
 $$
 In general the cone angle may also change close to the surface,
 as indicated by the argument $z$.
-
-Effective 1d action
+Inserting this ansatz into the energy
+and integrating over the $x$ direction we can derive the effective one-dimensional theory,
+given by the energy functional
 $$
 	E_m = \int_0^\infty dz \left( \frac12 (\theta')^2
 		+ \frac18(3+\cos2\theta) \psi' (\psi' - 2)
-		+ V(\theta, \psi) \right)
+		+ \mathcal{V}(\theta, \psi) \right) \;,
 $$
-Where the effective potential $V$ is
+where we defined the effective potential $\mathcal{V}$ for the cone and twist angles
 $$
-	V(\theta, \psi) = \frac12 \left( \sin^2\theta - \cos\psi(1 + 2h\cos\theta - \cos2\theta)\right)
+	\mathcal{V}(\theta, \psi) = \frac12 \left( \sin^2\theta - \cos\psi(1 + 2h\cos\theta - \cos2\theta)\right)
 $$
 The resulting equations of motion are in general not analytically solvable.
 We can obtain solvable equations,
 if we assume that the cone angle $\theta$ is not influenced by the surface twist
 and just set $\theta$ to its bulk value.
+TODO: validity of approximation
 $$
 	\theta = \begin{dcases}
-		\arccos h & \text{if}~h<1 \\
-		0 & \text{if}~h\geq1
+		\arccos h & \text{if}~h < 1 \\
+		0 & \text{if}~h \geq 1
 	\end{dcases}
 $$
-
-In the field polarized phase $h>1$ we obtain the sine-Gordon equation
+Using this assumption, we obtain as the equation of state the well-known *sine-Gordon equation*
+TODO: this looks ugly
 $$
-    \psi'' = h \sin\psi \qquad \psi'(0) = -1
+    \psi'' = \left\{\begin{aligned}
+		&\frac{2}{1 + h^2} & \text{if}~h \ll 1 \\
+		&h & \text{if}~h\geq1
+	\end{aligned}\right\} \sin\psi
+	\qquad \psi'(0) = \begin{dcases}
+		-\frac12 (1+h^2) & \text{if}~h < 1 \\
+		-1 & \text{if}~h \geq 1
+	\end{dcases}
 $$
-In the conical phase $h<1$ we obtain a different sine-Gordon equation and boundary condition
-$$
-    \psi'' = \frac{2}{1 + h^2} \sin\psi \qquad \psi'(0) = - \frac12 (1+h^2)
-$$
-
-In both cases we apply the additional condition $\psi(z\to\infty) = 0$.
+In both cases we apply the additional condition $\psi(z\to\infty) = 0$,
+requiring that the magnetization approaches its bulk state far away from the surface.
 The solution of the sine-Gordon equation under these conditions is unique
+and given by
 $$
     \psi(z) = 4\arctan\left( e^{-\frac{z-z_0(h)}{L(h)}} \right)
 $$
-where
+which is parametrized by only two numbers,
+both of which depend on the external magnetic field:
+The shift in $z$ direction
 $$
 	z_0(h) = - L(h) \acosh\left\{\begin{aligned}
-		&\frac{2}{L(h)} & \text{if}~h \ll 1 \\
-		&\frac{2}{L^3(h)} & \text{if}~h\geq1
+		&\frac{2}{L^3(h)} & \text{if}~h \ll 1 \\
+		&\frac{2}{L(h)} & \text{if}~h\geq1
 	\end{aligned}\right\}
 $$
-and
+and the length scale of the surface twist
 $$
 	L(h) = \begin{dcases}
-		\frac{1}{\sqrt{h}} & \text{if}~h \ll 1 \\
-		\sqrt{\frac{1+h^2}{2}} & \text{if}~h\geq1
+		\sqrt{\frac{1+h^2}{2}} & \text{if}~h \ll 1 \\
+		\frac{1}{\sqrt{h}} & \text{if}~h\geq1
 	\end{dcases}
 $$
-
-* if $\kappa \neq 0$ then double sine-Gordon-equation
-  $$
-    \psi'' = h \sin\psi + \kappa \sin^2\psi
-  $$
-  see [@Mueller_2016?]
-* Something about bound magnon states?
+Thus the length scale of the surface twist depends strongly on the applied magnetic field.
 
 * TODO: maybe cite marias thesis?
 
@@ -99,7 +128,8 @@ In the conical phase the non-trivial boundary conditions for the displacement fi
 However, in the polarized phase the problem becomes effectively one-dimensional,
 since there is no modulation to the surface and all $x$ and $y$ derivatives have to vanish by symmetry.
 In this one-dimensional problem the boundary conditions are trivially fulfilled,
-and this makes reasoning about this problem much more feasible.
+and this makes reasoning about this problem much easier.
+We therefore concentrate on the field polarized phase from now on.
 
 We investigate the effect of magnetostriction on the chiral surface twist.
 The energy density including the elastic degrees of freedom is then
@@ -112,65 +142,76 @@ We will assume here that both $C$ and $\lambda$ tensor have the form correspondi
 and that $m^2 = 1$ such that $\lambda$ can be written as in [@eq:chiral-me-coupling-tensor-unit-magnetization],
 in the principle coordinates of the crystal lattice.
 However, here we have to consider the relative orientation of the crystal structure to the surface and magnetic field.
-To stay in the previously used convention of the surface normal vector $\s$ pointing in $z$-direction,
+To stay in the previously used convention of the surface normal vector $\s$ pointing in $z$-direction
+and the external magnetic field $\h$ pointing in the $x$-direction,
 we rotate the elastic tensors.
 
-Let $C$ and $\lambda$ be the elastic tensors in the principle coordinates.
-Let $\psi$ and $\chi$ be the angles that describe the unit vector $\s$ in the principle coordinates of the lattice with $\s = (TODO) = R_x(\psi)R_z(\chi)\z$.
-TODO: rename angle
-The rotation matrix $R(\psi, \chi) \equiv R_x(\psi)R_z(\chi)$ connects $\s$ with $\z$.
-In order to transform the elastic tensors into the coordinate system, where $\s'$ points in $\z'$ direction we apply the inverse rotation,
+Let $C$ and $\lambda$ be the elastic tensors in the principle coordinates of the lattice,
+which in the cubic crystal system is orthogonal.
+The rotation matrix $R(\alpha, \beta, \gamma) \equiv R_z(\alpha)R_x(\beta)R_z(\gamma)$
+connects the vectors $\s$ and $\h$ with the lattice directions $[001]$ and $[100]$ using the Euler angles $\alpha$, $\beta$ and $\gamma$.
+In order to transform the elastic tensors into the coordinate system,
+where $\s$ and $\h$ point into the desired direction we apply the inverse rotation,
 $$
-	C'_{i_1j_1k_1l_1} = R^T_{i_1i_2} R^T_{j_1j_2} R^T_{k_1k_2} R^T_{l_1l_2} C_{i_2j_2k_2l_2}
-	% TODO: only two of those should be transposed?
+	C'_{i_1j_1k_1l_1} = R^T_{i_1i_2} R^T_{j_1j_2} R^T_{k_1k_2} R^T_{l_1l_2} C_{i_2j_2k_2l_2} \;.
 $$
-To account for orientation of the Zeeman field to the crystal lattice, we let $\h$ be a vector in the $x$-$y$-plane,
-parametrized by an angle $\phi$: $\h = h (-\sin\phi, \cos\phi, 0)^T$.
-
 Since the general expressions get unwieldy quickly, we concentrate on the high symmetry axes.
-For a $[001]$ surface $R$ is a unit matrix and evaluating the proper tensor contractions
+For a $[001]$ surface with an external magnetic field in $[100]$ direction,
+$R$ is a unit matrix and evaluating the proper tensor contractions
 we find that the only non-vanishing strain component is
 $$
 	\strain^{[001]}_{zz} = \frac{\lambda_{12}}{C_{11}} \cos2\psi \;.
 $$
-\def\meL{\mathfrak{L}}
+\def\meL{\Lambda}
 
-Note that this is only non-vanishing because of the chiral coupling $\lambda_{12}$.
+Note that for this orientation the surface strain is purely determined by the chiral coupling $\lambda_{12}$.
 If we reinsert this into the energy functional and derive
 the equation of state for the twisting angle $\psi$
-we get with the effective coupling $\meL = \lambda_{12}^2/C_{11}$
+using the ansatz $\m = (\cos\psi, \sin\psi, 0)$.
+Defining the effective coupling $\meL = \lambda_{12}^2/C_{11}$
+we can write
 $$
-    \psi'' = h \sin(\phi+\psi) + \meL \sin 4\psi
+    \psi'' = h \sin\psi + \meL \sin 4\psi
 $$
-If the surface is in $[101]$ direction, then we have the strain
+To show a slightly more complicated example,
+let us consider a $[011]$ surface with the field still in the $[100]$ direction.
+Then we have the strain
 $$\begin{aligned}
 	\strain^{[101]}_{yz} = -\frac14 \frac{\lambda_{12}}{C_{11}-C_{12}}(1 - 3\cos2\psi) \\
 	\strain^{[101]}_{zz} = -\frac{\lambda_{11} - 2\lambda_{44}}{C_{11} + C_{12} + 2C_{44}} \cos^2\psi \;.
 \end{aligned}$$
-and the equation of state
+TODO: mention $E$, which is not included here.
+Here the chiral coupling $\lambda_{12}$ causes a shear strain near the surface,
+while there is an additional normal strain, due to an introduced cubic anisotropy,
+which is proportional to $\lambda_{11} - 2\lambda_{44}$.
+The equation of state is
 $$
-    \psi'' = h \sin(\phi+\psi) - \frac38 \meL_c \left(3\sin 4\psi - 2\sin 2\psi\right) - \meL_a \sin \psi \cos^3 \psi
+    \psi'' = h \sin\psi - \frac38 \meL_c \left(3\sin 4\psi - 2\sin 2\psi\right) - \meL_a \sin \psi \cos^3 \psi
 $$
 with $\meL_c = \lambda_{12}^2/(C_{11}-C_{12})$ and $\meL_a = (\lambda_{11} - 2\lambda_{44})^2/(C_{11}+C_{12}+2C_{44})$.
-In the $[111]$ direction the elastic contribution to the equation of state vanishes,
-hence we get the original sine-Gordon equation.
+
+For a surface in the $[111]$ direction the elastic contribution to the equation of state vanishes,
+hence we obtain the original sine-Gordon equation.
 
 The path for solving the equation of state is the same no matter the crystal orientation.
 After multiplying the equation with $\psi'$ and integrating over $z$
 and eliminating the integration constant by enforcing the constraint $\psi'(z\to\infty) = \psi(z\to\infty) = 0$
 we obtain the first-order equation
 $$
-    \psi' = \sqrt{2V(\psi)} = \sqrt{2h (\cos\phi - \cos(\phi+\psi)) + 2V_\mathrm{me}(\psi)}
+    \psi' = \sqrt{2\mathcal{V}(\psi)} = \sqrt{2h (1 - \cos\psi) + 2\mathcal{V}_\mathrm{me}(\psi)}
 $$
-where the effective potential $V_\mathrm{me}$ now depends on the crystallographic direction and the elastic constants.
+where the effective potential $\mathcal{V}_\mathrm{me}$ now depends on the crystallographic direction and the elastic constants.
 The boundary conditions are unmodified $\psi'(0) = -1$.
 
 TODO: discuss effective potential
 	- plot showing potential above at and below critical coupling
 	- find critical coupling by expanding in angle, quadradic order vanishes at critical value
 
-TODO: numerical solutions
-	- show linear and log plot of 
+TODO: the figure is wrong, put there comparison with simulation instead
+
+![Numerically determined profile of the chiral surface twist in the field polarized phase for different values of the magnetoelastic coupling.
+  Both panels show the same data, but with different scales. In the logarithmic scale on the right one can clearly see
+  that at the critical coupling $\Lambda = h/4$ the profile deviates from the exponential dependence.](figures/fp_surface_twist_profile_s001_h010.pdf)
 
 
 ## Skyrmion surface twist
@@ -282,7 +323,7 @@ $$
 	\frac{\lambda^2}{C}/\frac{D^2}{2AJ} \sim M_s^2 \sim T_c - T
 $$
 * nonetheless we analyze the effect of the magnetoelastic coupling on the surface twist
-* TODO: show simpulation results and analysis
+* TODO: show simulation results and analysis
 
 ### Effect of interfacial DMI
 $$
