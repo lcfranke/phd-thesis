@@ -19,200 +19,111 @@ and coupling to Lifshitz invariants ([@sec:dm-coupling]).
 
 ## Microscopic origins of magnetoelastic coupling
 
-We revisit the spin Hamiltonian form [@eq:spin-hamilonian],
+TODO: cite Weißenhofer 2023
+
+We revisit the spin Hamiltonian form [@eq:spin-hamiltonian],
 with the idea that spins are allowed to deviate from their equilibtrium position.
 Compared to the rigid model this requires for example for the Heisenberg exchange interaction
 the generalization of site dependent coupling $J \to J_{mn}$ since displacements may vary from site to site.
 We make the assumption that the coupling is only a function of relative position.
-Thus we obtain the Hamiltonian
+Thus the contribution of the symmetric exchange interaction to the Hamiltonian is
 $$
     H_\text{ex} = \sum_{\langle mn \rangle} J_{mn} \S_m\cdot\S_n
         = \sum_{\langle mn \rangle} J(\r_m-\r_n) \S(\r_m)\cdot\S(\r_n) \;.
 $$
-Using $\r_n = \R_n + \u_n$, where $\R_n$ is the equilibrium position and $\u_n$ is the displacement, and rewriting $\R_j = \R_i + \nnvec$,
-where $\nnvec$ goes over the nearest neighbours of the $n$th site, we write
-<!--we can transform the sum to an integral over $\r = \R_i$-->
-$$
-\begin{aligned}
-    &\sum_{\langle ij \rangle} J(\r_i-\r_j) \S(\r_i)\cdot\S(\r_j) \\
-        &= \frac12 \sum_{\R}\sum_{\nnvec} J\big(\nnvec + \u(\R)-\u(\R+\nnvec)\big) \S\big(\R+\u(\R)\big)\cdot\S\big(\R + \nnvec + \u(\R+\nnvec)\big)
-        %&= \frac12 \int d^3r \sum_{\nnvec} J\big(\nnvec + \u(\r)-\u(\r+\nnvec)\big) \S\big(\r+\u(\r)\big)\cdot\S\big(\r + \nnvec + \u(\r+\nnvec)\big)
-\end{aligned}
-$$
-<!--TODO: technically the integral is only valid after the limit of small $\nnvec$.-->
-<!--
-   -$$
-   -\begin{aligned}
-   -    J(\r_i-\r_j) &\S(\r_i)\cdot\S(\r_j)
-   -        = J(\R_i-\R_j) \S(\R_i)\cdot\S(\R_j) \\
-   -        &+ \{[(\u_i-\u_j) \cdot\nabla] J(\R_i-\R_j)\} \S(\R_i)\cdot\S(\R_j) \\
-   -        &+ J(\R_i-\R_j)\left(
-   -            [(\u_i\cdot\nabla) \S(\R_i)]\cdot\S(\R_j)
-   -            + \S(\R_i) [(\u_j\cdot\nabla) \S(\R_j)]
-   -        \right) \\
-   -        &+ \O(u^2)
-   -\end{aligned}
-   -$$
-   -->
-TODO: maybe make picture of cube with displacement vectors.
-TODO: comment on possible non-analyticity of $J$ around $0$, only $S$s are expanded in $\nnvec$
-
-We now have two small parameters: The displacement $\u$ and the lattice constants $\nnvec$.
-In analogy to the rigid lattice we can look at the different orders in $\nnvec$ to get the leading contributions to the continuum theory.
-We can then expand in $\u$ to get the result of the rigid theory in $0$th order (in $\u$)
-and the leading me coupling in first order.
-In $0$th (in $\nnvec$) order we have
-$$
-    J \, S(\r+\u(\r))^2
-        = J \, S(\r)^2
-        + J \, (\u(\r) \cdot \nabla) S(\r)^2
-        + \O(u^2)
-$$
-Integrating by parts and ignoring the boundary term we can rewrite
-$$
-    (\u(\r) \cdot \nabla) S(\r)^2 \to - (\nabla\cdot\u(\r)) S(\r)^2 = - \tr\strain(\r) S(\r)^2
-$$
-This is the generic strain-density coupling also discussed in the critical phenomena part.
-
-In 1st order in $\nnvec$ we get in the rigid term
-$$
-        J \, \S \cdot (\nnvec \cdot \nabla) \S
-$$
-which vanishes under the integral as can be seen by using integration by parts.
-In the linear $\u$ term we get
-$$
-        J \, \S \cdot (\nnvec \cdot \nabla) \S
-$$
-
-In the $2$nd order (in $\nnvec$) we get in the rigid limit ($0$th order in $\u$)
-TODO: this assumes already that $J(\nnvec) = J$ for all $\nnvec$
-$$
-    \frac{J}{2} \delta_\alpha\delta_\beta \S(\r)\cdot \partial_\alpha\partial_\beta \S(\r)
-$$
-This is just the previously discussed rigid exchange energy.
-To go further we have to assume some lattice symmetry/nearest-neighbors.
-For cubic crystal lattices (checked for sc, bcc or fcc) lattice for example we have
-<!--
-   -$$
-   -    \sum_{\nnvec} \delta_\alpha\delta_\beta \partial_\alpha\partial_\beta = 2a^2\Delta
-   -$$
-   -because
-   -->
-$$
-    \sum_{\nnvec} \delta_\alpha\delta_\beta = 2a^2\delta_{\alpha\beta}
-$$
-Then in first order in $\u$ we get two terms that go with the derivative of $J$
-$$
-    \frac12 \left(
-        -\delta_\rho \partial_\rho u_\lambda \partial_\lambda J \delta_\sigma \partial_\sigma S^2
-        -\delta_\rho \delta_\sigma \partial_\rho \partial_\sigma u_\lambda \partial_\lambda J S^2
-    \right)
-$$
-which cancel up to a boundary term.
-The remaining terms are
-$$
-\begin{aligned}
-    &\frac{J}{2} \delta_\rho \delta_\sigma \big(
-        u_\lambda \partial_\lambda \S \cdot \partial_\rho \partial_\sigma \S
-        + 2 \partial_\rho u_\lambda \S \cdot \partial_\sigma \partial_\lambda \S
-        + \partial_\sigma \partial_\rho u_\lambda \S \cdot \partial_\lambda \S
-        + u_\lambda \S \cdot \partial_\sigma \partial_\rho \partial_\lambda \S
-    \big) \\
-    &\quad\to ~ J \big(
-        - \partial_\lambda u_\lambda \S \cdot \Delta \S
-        + \partial_\rho u_\lambda (\S \cdot \partial_\rho \partial_\lambda \S
-        - \partial_\rho \S \cdot \partial_\lambda \S)
-    \big)
-\end{aligned}
-$$
-
-
-In the end we get
-$$
-\begin{aligned}
-    H_\text{ex} = \int d^3r \Big(&
-        J(1 - \tr\strain) S^2
-        + \iota_{ij} \strain_{ij} S^2 \\
-        &+ \frac{Ja^2}{2} \big[
-            (1 - \tr\strain) \S\cdot\Delta\S
-            + \strain_{ij} (\S\cdot\partial_i\partial_j\S - \partial_i\S\cdot\partial_j\S)\big]
-    \Big)
-\end{aligned}
-$$
-with $\iota_{ij} = \sum_{\nnvec} (\delta_i \partial_j J + \delta_j \partial_i J)/2$.
-Later, when we impose $m^2 = 1$ we can safely ignore the first line in this equation.
-
-### Coupling from DMI term
+Of course the same reasoning holds for the DMI contribution
 $$
     H_\text{DMI}
-        = \sum_{\langle ij \rangle} \vec{D}_{ij} \cdot (\S_i \times \S_j) \\
-        = \sum_{\langle ij \rangle} \vec{D}(\r_i - \r_j) \cdot \big(\S(\r_i) \times \S(\r_j)\big) %\\
-        %= \int d^3r \mathcal{H}_\text{DMI}
+        = \sum_{\langle mn \rangle} \vec{D}_{mn} \cdot (\S_m \times \S_n) \\
+        = \sum_{\langle mn \rangle} \vec{D}(\r_m - \r_n) \cdot \big(\S(\r_m) \times \S(\r_n)\big) \;.
 $$
-$\r_i = \R_i + \u_i$, $\R_j = \R_i + \nnvec$ and $\u_j = \u(\R_i + \nnvec)$,
+To keep the discussion breef,
+we combine both contributions into using tensor notation
 $$
-\begin{aligned}
-    H_\text{DMI} = \frac12 \sum_{\R} \sum_{\nnvec}
-            \epsilon_{\alpha\beta\gamma} &D_\alpha\big(\nnvec + \u(\R)-\u(\R+\nnvec)\big) \\
-                &S_\beta\big(\R+\u(\R)\big) S_\gamma\big(\R + \nnvec + \u(\R + \nnvec)\big))
-\end{aligned}
+	H = H_\text{ex} + H_\text{DMI} = \sum_{\langle mn \rangle} \J^{\alpha\beta}(\r_m - \r_n) S_\alpha(\r_m) S_\beta(\r_n)\big) \;,
 $$
-Expansion in $\nnvec$ and $\u$
+where we defined the exchange tensor
+$$
+	\J^{\alpha\beta}(\r) = \delta_{\alpha\beta} J(\r) + \epsilon_{\alpha\beta\gamma} D_\gamma(\r)
+$$
+Using $\r_n = \R_n + \u_n$, where $\R_n$ is the equilibrium position and $\u_n$ is the displacement, and rewriting $\R_m = \R_n + \nnvec$,
+where $\nnvec$ goes over the nearest neighbours of the $n$th site, we write
+$$\begin{aligned}
+    &\sum_{\langle mn \rangle} \J^{\alpha\beta}(\r_m-\r_n) S_\alpha(\r_m) S_\beta(\r_n) \\
+        &\quad= \frac12 \sum_{\R, \nnvec} \J^{\alpha\beta}\big(\nnvec + \u(\R)-\u(\R+\nnvec)\big) S_\alpha\big(\R+\u(\R)\big) S_\beta\big(\R + \nnvec + \u(\R+\nnvec)\big)
+\end{aligned}$$
 
-* $0$th order in $\nnvec$: $\propto \S(\r+\u)\times\S(\r+\u) = 0$
-* $1$st order in $\nnvec$
-    - $\u = 0$ term:
-      $$
-        \epsilon_{\alpha\beta\gamma} D_\alpha(\nnvec) S_\beta(\r) (\nnvec\cdot\nabla) S_\gamma(\r)
-      $$
-      for $\vec{D}(\nnvec) \parallel \nnvec$, let's say $D_\alpha(\nnvec) = D\delta_\alpha/a$ (already done last section)
-      $$
-        \sum_{\nnvec} \frac{D}{a} \epsilon_{\alpha\beta\gamma} \delta_\alpha
-                S_\beta(\r) \delta_\lambda \partial_\lambda S_\gamma(\r)
-            = Da \epsilon_{\alpha\beta\gamma}
-                S_\beta(\r) \partial_\alpha S_\gamma(\r)
-      $$
-    - linear $\u$ term: $\propto \tr\strain \S\cdot(\nabla\times\S)$ for $\vec{D}(\nnvec) \parallel \nnvec$?
-      one term with $D$ derivative
-      $$
-        \epsilon_{\alpha\beta\gamma} u_\lambda\partial_\lambda D_\alpha(\nnvec) S_\alpha S_\gamma = 0
-      $$
-      vanishes because its $\S\times\S$. The remaining terms are
-      $$
-        \u\cdot\nabla S_\beta \nnvec\cdot\nabla S_\gamma
-        + S_\beta (\nnvec\cdot\nabla)\u\cdot\nabla S_\gamma
-        + S_\beta \nnvec\cdot\nabla(\u\cdot\nabla S_\gamma)
-      $$
-      we can use Integration by parts in the hamilonian density (and ignore the surface term) to do the following
-      $$
-        u_\lambda\partial_\lambda S_\beta \delta_\rho\partial_\rho S_\gamma
-        \to  - S_\beta \partial_\lambda (u_\lambda\delta_\rho\partial_\rho S_\gamma)
-      $$
-      we obtain
-      $$
-        \sum_{\nnvec} D_\alpha(\nnvec) \delta_\rho \epsilon_{\alpha\beta\gamma} (
-            - \partial_\lambda u_\lambda S_\beta \partial_\rho S_\gamma
-            + \partial_\rho u_\lambda S_\beta \partial_\lambda  S_\gamma
-        )
-      $$
-      Assuming again $D_\alpha(\nnvec) = D\delta_\alpha/a$ we get
-      $$
-        \sum_{\nnvec} D_\alpha(\nnvec) \delta_\beta = Da \delta_{\alpha\beta}
-      $$
-* $2$nd order in $\nnvec$
-    - $\u = 0$ term: $\delta_\lambda\delta_\rho [\partial_\lambda\partial_\rho (D_\alpha(\nnvec) S_\beta(\r) S_\gamma(\r + \nnvec))]_{\nnvec\to0}$
+TODO: maybe make picture of cube with displacement vectors.
 
-Result to first order in lattice constant
-$$
-    H_\text{DMI} = \int d^3r Da \Big(
-        (1 - \tr\strain) \S\cdot (\nabla\times\S) + \strain_{ij} w_{ij}
-    \Big)
-$$
-where we defined
-$$
-    w_{ij} = \epsilon_{ikl} S_k \partial_j S_l
-$$
+We now have two small parameters: The displacement $\u$ and the lattice constants $\nnvec$.
+First, we expand in $\u$. 
+The 0^th^ order describes the rigid interaction,
+which has been discussed in [@sec:the-continuum-limit-of-magnetism].
+To extract the contribution to linear elasticity we only consider the 1^st^ order,
+decomposing the Hamiltonian $H = H|_{\u=0} + H_\text{me} + \O(u^2)$.
+We obtain
+$$\begin{aligned}
+    &H_\text{me} = \frac12 \int dr \sum_{\delta} \big[(\u(\r)-\u(\r+\nnvec))\cdot \nabla \J^{\alpha\beta}(\nnvec) S_\alpha(\r) S_\beta(\r + \nnvec) \\
+	&\quad+ \J^{\alpha\beta}(\nnvec) \big(S_\beta(\r + \nnvec)(\u(\r)\cdot\nabla)S_\alpha(\r)
+    + S_\alpha(\r) (\u(\r+\nnvec)\cdot\nabla) S_\beta(\r + \nnvec)\big) \big]
+\end{aligned}$$
+Eventually we need to write the interaction in terms of strain,
+since the energy can not depend on $\u$ directly, only its derivatives.
+For this we find it convenient to rewrite the last term using
+integration by parts and ignoring the boundary terms,
+resulting in
+$$\begin{aligned}
+    H_\text{me}& = \frac12 \int dr \sum_{\delta} \Big[
+		-\J^{\alpha\beta}(\nnvec)\left(\nabla\cdot\u(\r+\nnvec)\right) S_\alpha(\r) S_\beta(\r+\nnvec) \\
+		&+ (u_j(\r)-u_j(\r+\nnvec)) \big(\partial_j \J^{\alpha\beta}(\nnvec) S_\alpha(\r) S_\beta(\r + \nnvec)
+			+ \J^{\alpha\beta}(\nnvec) S_\beta(\r + \nnvec)\partial_jS_\alpha(\r)\big)\Big] \;.
+\end{aligned}$$
+Finally, we may expand in $\nnvec$.
+We replace $\u(\r)-\u(\r+\nnvec)$ with the derivative of $\u$ along $\nnvec$.
+Shifting around the derivatives using integration by parts, we may bring the remaining terms into the form
+$$\begin{aligned}
+	&\left(\nabla\cdot\u(\r+\nnvec)\right) S_\alpha(\r) S_\beta(\r+\nnvec)
+		%= (\nabla\cdot\u) S_\alpha S_\beta
+		\\
+		%&+ a (S_\alpha S_\beta \nabla\cdot(\nnvec\cdot\nabla)\u
+		%	+ (\nabla\cdot\u) S_\alpha(\nnvec\cdot\nabla)S_\beta) \\
+		%&+ \frac{a^2}{2} (S_\alpha S_\beta \nabla\cdot(\nnvec\cdot\nabla)^2\u
+		%	+ 2[\nabla\cdot(\nnvec\cdot\nabla)\u] S_\alpha(\nnvec\cdot\nabla)S_\beta
+		%	+ (\nabla\cdot\u) S_\alpha(\nnvec\cdot\nabla)^2 S_\beta) \\
+		&\to (\nabla\cdot\u) \big( S_\alpha S_\beta - a S_\beta (\nnvec\cdot\nabla) S_\alpha + \frac{a^2}{2} S_\beta (\nnvec\cdot\nabla)^2 S_\alpha \big)
+\end{aligned}$$
+and TODO: generalize
+$$\begin{aligned}
+	(&u_j(\r)-u_j(\r+\nnvec)) \big(\partial_j J(\nnvec) \S(\r)\cdot\S(\r + \nnvec)
+			+ J(\nnvec) \partial_j\S(\r)\cdot\S(\r + \nnvec)\big) \\
+		%&= -a (\nnvec\cdot\nabla)u_j(\r) [\partial_j J S^2 + J \partial_j\S(\r)\cdot\S(\r)] \\
+		%	&- \frac{a^2}{2} \Big(
+		%		2(\nnvec\cdot\nabla)u_j(\r)[\partial_j J \S(\r)\cdot(\nnvec\cdot\nabla)\S(\r) + J \partial_j\S(\r)\cdot(\nnvec\cdot\nabla)\S(\r)] \\
+		%		&\qquad+ (\nnvec\cdot\nabla)^2u_j(\r) [\partial_j J S^2 + J \partial_j\S(\r)\cdot\S(\r)]
+		%	\Big) \\
+		&\to (\nnvec\cdot\nabla)u_j(\r) \big(
+			-a [\partial_j J S^2 + J \partial_j\S(\r)\cdot\S(\r)] + \frac{a^2}{2} J \S(\r)\cdot(\nnvec\cdot\nabla)\partial_j\S(\r)
+			\big)
+\end{aligned}$$
+The resulting energy terms are
+$$\begin{aligned}
+    \ed_{me} = \strain_{ij} \lambda_{ij}^{\alpha\beta} M_\alpha M_\beta
+		+ \strain_{ij} \lambda_{ijk}^{\alpha\beta} M_\alpha \partial_k M_\beta
+		+ \strain_{ij} \lambda_{ijkl}^{\alpha\beta} M_\alpha  \partial_k\partial_l M_\beta
+\end{aligned}$$
+where TODO: update
+$$\begin{aligned}
+    \lambda_{ij} &= - \sum_{\nnvec} (\delta_{ij} J(\nnvec) + \delta_i \partial_j J(\nnvec) + \delta_j \partial_i J(\nnvec)) \\
+    \lambda_{ijk} &= \sum_{\nnvec} \left(\delta_{ij}J(\nnvec) + (\delta_i \partial_j + \delta_j \partial_i) J(\nnvec) \delta_k 
+		+ (\delta_i \delta_{jk} + \delta_j \delta_{ik}) J(\nnvec)\right) \\
+    \lambda_{ijkl} &= \sum_{\nnvec} (\delta_i \delta_{jk} + \delta_j \delta_{ik}) \delta_l J(\nnvec)
+\end{aligned}$$
+TODO: find better symbols for tensors
 
+$\lambda_{ij}$ is first order in $\nnvec$ while $\lambda_{ijk}$ and $\lambda_{ijkl}$ are second order.
+
+If we impose $m^2 = 1$ we can ignore the first term.
+TODO: note that here we have assumed the original Hamiltonian to be rotationally symmetric in spin space, but not in real space ($J$ derivatives)
 
 other TODOs:
 
@@ -223,16 +134,33 @@ other TODOs:
 
 TODO: form of $\lambda$, $\mu$ and $\nu$ tensors
 
-## Classification of magnetoelastic couplings
-All up to second order in spin orbit coupling
 
-Magnetostriction
+## Classification of magnetoelastic couplings
+
+Since usually little is known about the microscopic details of the magnetic interaction,
+it is simpler to take the intuition gained from the previous section and write down a phenomenological model.
+In this context we view the model as a gradient expansion in the fields $\m$, $\u$ and their derivatives,
+keeping all symmetry-allowed terms up to a certain order.
+As in any expansion we hope that higher order contribute less and less to the overall behaviour of the system
+and cut off the expansion at some point.
+Determining where this point is, may not always be easy.
+A basis assumption of our original model was that spin orbit coupling (SOC) is weak,
+leading to magnetic textures on length scales where the continuum limit is justified.
+We may therefore take the strength of SOC as a small parameter $\lambda_\mathrm{SOC}$.
+Since we include DMI as an essential ingredient for non-trivial magnetic textures,
+and DMI is $\O(\lambda_\mathrm{SOC}^2)$ it is natural to include all terms up until this order.
+
+The type of magnetoelastic coupling in lowest order in the gradient expansion,
+which is commonly mentioned in textbooks [@LandauLifshitz8]
+is often referred to as *magnetostriction* and has the energy contribution
 $$
-	\ed_\mathrm{me} = \strain_{ij} \lambda_{ijkl} m_k m_l
+	\ed_\mathrm{ms} = \strain_{ij} \lambda_{ijkl} m_k m_l \;.
 $$
-For a cubic chiral magnet with point group 23 the tensor $\lambda$ has four independent components.
-However, if we assume $m^2 = 1$,
-we can reduce the number of components that actually contribute to three TODO
+This term contain contributions up to $\O(\lambda_\mathrm{SOC}^2)$.
+For a cubic chiral magnet with point group 23 the tensor $\lambda$ has four independent components
+with a tensor as discussed in [@sec:coupling-of-strain-to-vector-fields].
+However, if we assume $m^2 = 1$, we can reduce the number of independent components to three
+TODO: show how
 $$
     \lambda^{V} = \begin{pmatrix}
         \lambda_{11} & \lambda_{12} & -\lambda_{12} & 0 & 0 & 0 \\
@@ -243,22 +171,24 @@ $$
         0 & 0 & 0 & 0 & 0 & \lambda_{44}
     \end{pmatrix} \;.
 $$ {#eq:chiral-me-coupling-tensor-unit-magnetization}
-Cite [@Callen_1965]
+For a derivation of the coupling tensor see [@Callen_1965].
 
-This type of ME coupling is the most commonly used one because it is usually the strongest,
-because it is the lowest in a gradient expansion.
-
-Magnetoelastic DMI
+One order higher in the gradient expansion the coupling is most naturally expressed in the Lifshitz invariants
+$w_{ij} = \epsilon_{ikl} m_k \partial_j m_l$,
+which allows us to write all five independent couplings [@Kitchaev_2018].
+We call this coupling *magnetoelastic DMI* (meDMI) and write it in terms of coupling tensors as
 $$
-	\ed_{edmi} = \strain_{ij} \mu_{ijkl} w^s_{kl} + \mu_a (\strain_{12} w^a_{12} + \strain_{23} w^a_{23} + \strain_{31} w^a_{31})
+	\ed_\mathrm{meDMI} = \strain_{ij} \mu_{ijkl} w^s_{kl}
+		+ \mu_a (\strain_{12} w^a_{12} + \strain_{23} w^a_{23} + \strain_{31} w^a_{31}) \;.
 $$
 where we introduced the symmetrized and antisymmetrized Lifshitz invariants,
 $w^s_{ij} = (w_{ij} + w_{ji})/2$ and $w^a_{ij} = (w_{ij} - w_{ji})/2$.
-Cite [@Kitchaev_2018] for DMI type symmetry analysis
 
-Magnetoelastic exchange
+Finally, we write down the trivial effect of elasticity on the gradient on a distorted background
+$\nabla \to (1 + \strain) \nabla$, which modifies the exchange interaction.
+We call this *magnetoelastic exchange* (meEx) interaction and write
 $$
-	\ed_{eex} = \strain_{ij} \nu_{ijkl} \partial_k \m \cdot \partial_l \m
+	\ed_\mathrm{meEx} = \strain_{ij} \nu_{ijkl} \partial_k \m \cdot \partial_l \m
 $$
 with four independent parameters in space group 23.
 
@@ -268,14 +198,30 @@ called magnetorotation.
 Magnetorotation couples to the antisymmetrized displacement gradient [@eq:elastic-rotations],
 describing local rotations.
 $$
-	\ed_{mrot} = \lambda_r (\omega_{12} m_1 m_2 + \omega_{23} m_2 m_3 + \omega_{31} m_3 m_1)
+	\ed_\mathrm{msrot} = \lambda_r (\omega_{12} m_1 m_2 + \omega_{23} m_2 m_3 + \omega_{31} m_3 m_1)
 $$
 cite [@Maekawa_1976].
 In general there will be also a rotational version of the coupling to Lifshitz invariants
 as well as the exchange-type terms.
-However, since there is no interest in these (TODO: why not?) we will not mention them further.
+$$\begin{aligned}
+	\ed_\mathrm{meDMIrot} &= \mu_r (\omega_{12} w_{12} + \omega_{23} w_{23} + \omega_{31} w_{31}) \\
+	\ed_\mathrm{meExrot} &= -\nu_r \m\cdot(\omega_{12} \partial_1 \partial_2 + \omega_{23} \partial_2 \partial_3 + \omega_{31} \partial_3 \partial_1) \m
+\end{aligned}$$
+However, we will not make use of these in this work and only list them here for completeness.
+
+The inclusion of elastic couplings introduces a considerable amount of new parameters to the micromagnetic model.
+Even if we assume $m^2 = 1$ magnetostriction adds three independent parameters.
+Magnetoelastic DMI adds five, magnetoelastic exchange another four.
+In total that makes 12 independent parameters, plus magnetorotation if applicable.
+Additionally, the stiffness tensor must be known,
+however this can usually be achieved by independent measurements, such as resonant ultrasound experiments\cn.
+Of course this is not a feasible model for making definite predictive statements about physical phenomena,
+since with such a large number of parameters we can probably fit anything.
+Instead we will make reasonable assumptions about which kind of coupling contributes the most in the specific case under consideration.
+
 
 ## Chiral magnetostriction
+
 The above theory suggests that in a chiral magnet
 even in the absence of microscopic variations of the magnetization
 there can be non-trivial effect of magnetoelastic coupling
@@ -436,5 +382,9 @@ Effect of eDMI and eEx ($w^s_{ij} = \mathrm{const.}$, $w^a_{ij} = 0$)
    -$$
    -->
 
+
 ## DM coupling
+
+TODO
+
 * talk about magnon phonon hybridization in field polarize phase of CSO [@Nomura_2019]

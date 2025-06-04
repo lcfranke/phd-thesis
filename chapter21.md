@@ -23,7 +23,7 @@ The Hamiltonian is then of the form
 $$
 	H = - J \sum_{\langle mn\rangle} \S_m\cdot\S_n
 		+ \sum_{\langle mn\rangle} \vec{D}_{mn}\cdot(\S_m\times\S_n) \;.
-$$ {#eq:spin-hamilonian}
+$$ {#eq:spin-hamiltonian}
 A positive $J$ describes a ferromagnet, while a negative $J$ describes an antiferromagnet.
 We will only consider ferromagnetic systems here.
 The vector $\vec{D}_{mn}$ describes the DMI for the specific bond between the sites $m$ and $n$.
@@ -173,7 +173,7 @@ TODO: phase diagram figure
 TODO: Point out robin boundary conditions
 $$
 	\left[A (\s\cdot\nabla)\m - D(s\times\m)\right]_{\partial \mathcal{V}} = 0
-$$
+$$ {#eq:chiral-magnet-boundary-conditions}
 
 ### Conical phase
 
