@@ -39,7 +39,7 @@ and our expectation for the non-perturbative nature of elastic coupling from the
 
   Model                         $d_\mathrm{eff}$   $\alpha_q$    Non-perturbative coupling
   ---------------------------- ------------------ ------------- --------------------------
-  Ising                         2                  $0$                             unknown
+  Ising                         2                  $0$                         logarithmic
   Tricritical Ising             2                  $\frac89$                           yes
   Three-state Potts             2                  $\frac13$                           yes
   Ising                         3                  $\sim 0.11$                         yes
