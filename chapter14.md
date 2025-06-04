@@ -237,7 +237,7 @@ with $\tilde{v}$ diverging to $-\infty$.
 The G fixed point is unstable in both $\tilde{u}$ and $\tilde{v}$ direction, each with eigenvalue $\epsilon$.
 The RG flow in the $\tilde{u}$-$\tilde{v}$-plane is shown in [@fig:rg_flow_cubic_dipolar].
 
-![(TODO: change label to KS) RG flow in the presence of cubic anisotropy and dipolar interaction](figures/cubic_anisotropy_figures/cubic_anisotopy_with_dipolar_rg_flow_3d_mod_sw.pdf){#fig:rg_flow_cubic_dipolar width=60%}
+![(TODO: change label to KS) RG flow in the presence of cubic anisotropy and dipolar interaction in $d = 3$ spatial dimensions.](figures/cubic_anisotropy_figures/cubic_anisotopy_with_dipolar_rg_flow_3d_mod_sw.pdf){#fig:rg_flow_cubic_dipolar width=60%}
 
 Without dipolar interaction, we saw that above a certain flavor number ($N_c = 4$ at one-loop order),
 the cubic fixed point becomes stable.
@@ -254,7 +254,7 @@ We therefore conclude that in $3+1$ dimensions ($\epsilon \to 0$)
 the cubic anisotropy diverges logarithmically in the presence of dipolar interactions.
 
 
-## RG flow equations of an isotropic compressible ferroelectric {#sec:rg-isotropic-ferroelectric}
+## RG flow equations of an isotropic elastic ferroelectric {#sec:rg-isotropic-ferroelectric}
 
 We now seek to describe a ferroelectric transition coupled to an elastic medium.
 As usual we use the minimal, most symmetric model that captures most of the physics.
@@ -569,7 +569,7 @@ we should choose to describe the system.
 We choose here a parametrization that is close to the one we had in the generic model, given by
 $$\begin{aligned}
 	\vr &= \frac{c_l}{c}, & 
-	\tilde{\lambda}_l^2 &= \frac{(\lambda_1 + \frac23 \lambda_1)^2}{4\pi^2\rho c_l^2 c^3}, &
+	\tilde{\lambda}_l^2 &= \frac{(\lambda_1 + \frac23 \lambda_2)^2}{4\pi^2\rho c_l^2 c^3}, &
 	\tilde{u} &= \frac{1}{2\pi^2} \frac{u}{c^3}, \\
 	\zeta &= \frac{c_t}{c_l}, &
 	\tilde{\lambda}_t^2 &= \frac{\lambda_2^2}{4\pi^2\rho c_t^2 c^3} \;. & &
@@ -596,14 +596,14 @@ If the bulk modulus $K$ vanishes the system becomes unstable with respect to vol
 At constant pressure this results in an isostructural solid-solid transition.
 For the dimensionless parameter $\zeta$ the global stability condition reads
 $$
-    K > 0 \iff c_l^2 > \frac43 c_t^2 \iff \zeta < \frac{2}{\sqrt{3}} \;.
+    K > 0 \iff c_l^2 > \frac43 c_t^2 \iff \zeta < \frac{\sqrt{3}}{2} \;.
 $$
 If however the shear modulus $\mu$ vanishes the system is unstable with respect to changes in shape,
 causing a solid-liquid transition, i.e. melting.
 If $\mu$ vanishes, so does $c_t$ and so does $\zeta$.
 
 * at constant volume $\zeta$ lives on the positive real axis
-* at constant pressure/open boundary $\zeta$ only lives on the interval $(0,2/\sqrt{3})$
+* at constant pressure/open boundary $\zeta$ only lives on the interval $(0,\sqrt{3}/2)$
 
 Flow of bulk modulus $K = \rho (c_l^2 - \frac43 c_t^2)$ and shear modulus $\mu = \rho c_t^2$
 $$\begin{aligned}
@@ -643,7 +643,7 @@ where a destabilization of the lattice and a subsequent first order structural t
 preempts the second order phase transition of the rigid system.
 
 
-## Critical behaviour at the classical isotropic compressible ferroelectric transition
+## Classical isotropic elastic ferroelectric criticality
 
 We can take the classical limit of the RG flow equations in the previous section by $\vr \to \infty$.
 As a result we obtain the classical equations
@@ -715,7 +715,7 @@ However, the flow in $\lambda_l$ is small for small values of $\zeta$.
 
 In the limit $\zeta \ll 1$ we can reframe the equations in the variable
 $$
-	\bar{\bar{u}} = \tilde{u} - \tilde{\lambda}_l^2 - \frac{61 - \sqrt{1945}}{74} \tilde{\lambda}_l^2
+	\bar{\bar{u}} = \tilde{u} - \tilde{\lambda}_l^2 - \frac{61 - \sqrt{1945}}{74} \tilde{\lambda}_t^2
 $$
 resulting in
 $$\begin{aligned}
@@ -731,6 +731,8 @@ which have been added to [@tbl:classical-ferroelectric-fixed-points].
 Since these fixed points exist only at $\zeta = 0$ which corresponds to $\mu = 0$,
 we call them the melting fixed point M and M${}^*$.
 
+![RG flow of the classical elastic ferroelectric for small shear modulus, $\zeta << 1$.](figures/classical_fe_rg_flow_3d_mod.png)
+
 Additionally, by solving the full set of equations numerically, we find a finite $\zeta$ fixed point,
 which we call the electro-elastic (EE) fixed point.
 
@@ -745,8 +747,10 @@ EE is repulsive in one direction.
 
 TODO: separatrix? phase diagram
 
+Instability at large coupling
 
-## Critical behaviour at the isotropic compressible ferroelectric quantum phase transition
+
+## Isotropic elastic ferroelectric quantum phase transition
 
 Apart from the G and KS fixed points, which still exist at $\lambda_1 = \lambda_2 = 0$ independent of the values of $\eta$ and $\zeta$,
 an thus represent sheets in the 5 dimensional parameter space,
@@ -759,7 +763,7 @@ $$
 	\tilde{u}^* \approx \mp 1.02\epsilon
 $$
 or rather two fixed point, since the sign of the elastic coupling is ambiguous.
-Notably, $\zeta^* < 2/\sqrt{3}$ is below the threshold of macroscopic stability,
+Notably, $\zeta^* < \sqrt{3}/2$ is below the threshold of macroscopic stability,
 meaning that the fixed point is accessible for both open and pinned boundary conditions.
 
 From an expansion of the RG equation around the fixed points we can determine the matrix
