@@ -193,19 +193,18 @@ $$
 with four independent parameters in space group 23.
 
 
-There is another type of ME coupling that is only relevant at surfaces,
-called magnetorotation.
-Magnetorotation couples to the antisymmetrized displacement gradient [@eq:elastic-rotations],
+There is another type of ME coupling that is only relevant at surfaces, (TODO check this claim)
+called *magnetorotation* [@Maekawa_1976].
+Magnetorotation couples the magnetization to the antisymmetrized displacement gradient [@eq:elastic-rotations],
 describing local rotations.
 $$
-	\ed_\mathrm{msrot} = \lambda_r (\omega_{12} m_1 m_2 + \omega_{23} m_2 m_3 + \omega_{31} m_3 m_1)
+	\ed_\mathrm{m-rot} = \lambda_r (\omega_{12} m_1 m_2 + \omega_{23} m_2 m_3 + \omega_{31} m_3 m_1) \;.
 $$
-cite [@Maekawa_1976].
 In general there will be also a rotational version of the coupling to Lifshitz invariants
 as well as the exchange-type terms.
 $$\begin{aligned}
-	\ed_\mathrm{meDMIrot} &= \mu_r (\omega_{12} w_{12} + \omega_{23} w_{23} + \omega_{31} w_{31}) \\
-	\ed_\mathrm{meExrot} &= -\nu_r \m\cdot(\omega_{12} \partial_1 \partial_2 + \omega_{23} \partial_2 \partial_3 + \omega_{31} \partial_3 \partial_1) \m
+	\ed_\mathrm{ch-rot} &= \mu_r (\omega_{12} w_{12} + \omega_{23} w_{23} + \omega_{31} w_{31}) \\
+	\ed_\mathrm{ex-rot} &= -\nu_r \m\cdot(\omega_{12} \partial_1 \partial_2 + \omega_{23} \partial_2 \partial_3 + \omega_{31} \partial_3 \partial_1) \m
 \end{aligned}$$
 However, we will not make use of these in this work and only list them here for completeness.
 

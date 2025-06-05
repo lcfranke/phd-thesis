@@ -138,13 +138,19 @@ and a uniaxial anisotropy $K$ with an anisotropy axis $\e_a$.
 $$
     \ed = A(\partial_i\m)^2 + D\m\cdot(\nabla\times\m) - K (\e_a\cdot\m)^2 - \mu_0 M_s \vec{H}\cdot\m
 $$ {#eq:minimal-micromagnetic-model}
+In the presence of a surface, minimizing the above energy functional,
+implies the non-trivial boundary condition
+$$
+	\left[A (\s\cdot\nabla)\m - D(s\times\m)\right]_{\partial \mathcal{V}} = 0 \;,
+$$ {#eq:chiral-magnet-boundary-conditions}
+where $\s$ is the unit vector normal to the surface.
+It contains contributions from both the magnetization itself and its derivative (Robin boundary condition).
+This leads to interesting surface effects which we explore in detail in [@sec:surface-twists].
+
 As we have hinted at before the competition between exchange interaction $A$ and DMI $D$
 defines a characteristic length scale.
 When inserting a periodic ansatz, such as the helical state
-$$
-	\m \propto e^{iQr}
-$$
-with a wavelength $\lambda = 2\pi/Q$,
+$\m \propto \cos(Q z) \x + \sin(Qz) \y$ with a wavelength $\lambda = 2\pi/Q$,
 one finds that the energy is minimized by $Q = 2A/D$.
 The energy density is the on the order of $D^2/(2A)$.
 We can use these natural scales to define a convenient unit system,
@@ -158,47 +164,54 @@ $$
 where $\kappa = K/\frac{D^2}{2A}$ and $\h = \mu_0 M_s \vec{H}/\frac{D^2}{2A}$,
 are now the only free parameters left.
 Additionally, there is the "hidden" parameter $2A/D$.
-In the following we drop the $\tilde{}$.
+In the following we drop the $\tilde{}$ for convenience,
+since we will only work within the dimensionless unit system.
 
-The phase diagram as a function of $\kappa$ and $\h$ has been explored in depth [@Wilson_2014].
-TODO: more citations including square lattice phase
+The phase diagram as a function of $\kappa$ and $\h$ has been explored in depth
+[@Butenko_2010;@Wilson_2014;@G_ng_rd__2016;@Rowland_2016].
 Easy-plane anisotropy ($\kappa < 0$) favors a conical state,
 while easy-axis anisotropy ($\kappa > 0$) can stabilize a helical, conical or skyrmion lattice phase,
-depending on the parameters. TODO: is this wrong way around?
-For every value of $\kappa$ there is a critical field above which
+depending on the parameters.
+For every value of $\kappa$ there is a critical field $h_c$ above which
 the ground state is uniformly polarized in the field direction.
+We will take closer look at these phases in the following.
 
 TODO: phase diagram figure
 
-TODO: Point out robin boundary conditions
-$$
-	\left[A (\s\cdot\nabla)\m - D(s\times\m)\right]_{\partial \mathcal{V}} = 0
-$$ {#eq:chiral-magnet-boundary-conditions}
-
 ### Conical phase
-
-TODO
-
-Lets say $\kappa = 0$, and $\h = h \e_z$.
-Then we make the ansatz
+In the case $\kappa = 0$, the model has only the applied magnetic field as a free parameter.
+Since the remaing terms are invariant under combined rotations or reals space and spin space,
+the magnetic field direction is arbitrary.
+Lets say $\h = h \e_z$.
+It turns out that the ground state of this model can be captured with the ansatz
 $$
-	\m = \begin{pmatrix} \sin\theta \cos x \\ \sin\theta \sin x \\ \cos\theta \end{pmatrix}
+	\m = \begin{pmatrix} \sin\theta \cos(Qz) \\ \sin\theta \sin(Qz) \\ \cos\theta \end{pmatrix}
 $$
-minimizing the energy it turns out that in the conical phase
+Inserting this ansatz into the model, we obtain the energy density
 $$
-	\cos\theta = h
+	\ed = \left(\frac12 Q^2 - Q\right) \sin^2\theta - h \cos\theta \;.
 $$
-while $\theta = 0$ for $h > 1$.
-This determines the critical field for the conical-polarized transition,
+Clearly this is minimal for $Q = 1$ since this is how we defined the unit system.
+Minimizing the energy with respect to $\theta$, it turns out that there is a phase transition
+at $h_c = 1$ where the second order of $\ed$ in $\theta$ vanishes.
+The $h > 1$ phase we call the *field polarized* phase and $h < 1$ the conical phase since there we have a finite cone angle
+$$
+	\theta = \begin{dcases}
+		\arccos h & \text{if}~h < 1 \\
+		0 & \text{if}~h \geq 1 \;.
+	\end{dcases}
+$$
+In dimensionful quantities the critical field for the conical-polarized transition is,
 $$
 	H_c = \frac{D^2}{2A\mu_0M_s}
 $$
 
-TODO: figure?
+TODO: figure, maybe reuse from master thesis
 
 ### Skyrmion phase
 TODO
 
+* winding number? reuse some stuff from master thesis
 * $Q$ now depends on $h$ and $\kappa$ but is of order 1 in natural units
 
-TODO: figure
+TODO: figures

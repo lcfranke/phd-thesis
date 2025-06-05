@@ -1,4 +1,4 @@
-# Magnetoelastic effects on chiral surface twists
+# Magnetoelastic effects on chiral surface twists {#sec:surface-twists}
 
 One of the many interesting features of the chiral magnets is the fact
 that as a result of uncompensated DMI at the surface,

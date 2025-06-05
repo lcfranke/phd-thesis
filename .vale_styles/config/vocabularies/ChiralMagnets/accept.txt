@@ -25,7 +25,7 @@ eigenfunction
 eigenfunctions
 Laudau
 Ising
-Zeemann
+Zeeman
 Moriya
 Neumann
 Lifshitz
