@@ -5,7 +5,7 @@
 This chapter is concerned with the different stages of development
 of the theory of classical criticality on a compressible lattice,
 meaning transitions at finite temperature where thermal fluctuations dominate.
-As has been discussed in [@sec:coupling-of-strain-to-vector-fields]
+As has been discussed in [@sec:coupling-of-strain-to-vector-fields],
 there are many ways in which coupling to strain can be realized.
 
 At lowest order---if symmetry allows it---there can be a bilinear coupling,
@@ -221,9 +221,9 @@ $$
             = \left(B -(2-\alpha_0) A f^{1-\alpha_0}\right) \frac{\partial f}{\partial \sigma}
             = \E_c - \frac{\partial g}{\partial \sigma}
 $$
-Expanding both $\partial f/\partial \sigma$ and the right-hand side in $\tilde{r}$
+Expanding both $\partial f/\partial \sigma$ and the right-hand side in $\tilde{r}$,
 $$
-    \frac{\partial f}{\partial \sigma} = b_0(\sigma) + b_1(\sigma) \tilde{r} + \O(\tilde{r}^2) \qquad
+    \frac{\partial f}{\partial \sigma} = b_0(\sigma) + b_1(\sigma) \tilde{r} + \O(\tilde{r}^2)\,, \qquad
     \frac{\partial g}{\partial \sigma} = c_0(\sigma) + c_1(\sigma) \tilde{r} + \O(\tilde{r}^2)
 $$
 and discarding the zeroth order, because $\tilde{r} = 0$ implies $f = 0$,
@@ -253,10 +253,10 @@ $$
    -    needs to got to higher order $f \propto \tilde{r}^\frac{1}{1-\alpha_0}(1 + \tilde{r}^\frac{\alpha_0}{1-\alpha_0} + \dots)$,
    -    substitute into entropy, reason may be that derivative is wrt $r$
    -->
-The other critical exponents are similarly renormalized
+The other critical exponents are similarly renormalized,
 $$
-    \beta = \frac{\beta_0}{1-\alpha_0} \qquad
-    \gamma = \frac{\gamma_0}{1-\alpha_0} \qquad
+    \beta = \frac{\beta_0}{1-\alpha_0}\, \qquad
+    \gamma = \frac{\gamma_0}{1-\alpha_0}\, \qquad
     \dots \;.
 $$
 In summary, if at constant stress/pressure the system has a diverging specific heat ($\alpha_0 > 0$),
@@ -448,7 +448,7 @@ Therefore we have a first-order transition if $\alpha_0 > 0$, characterized by a
 ![Relation between the auxiliary parameter $x$ and the tuning parameter $r$ at constant pressure.
   In a region close to the critical point the value of $x$ is not unique. Graph is for $\alpha_0 = \frac13$.](figures/larkin_pikin_parameter.pdf){#fig:larkin_pikin_graph width=50%}
 
-The exact point where the transition changes to first-order can be found by the condition (see [@Chandra2020] for details)
+The exact point where the transition changes to first-order can be found by the condition (see @Chandra2020 for details)
 $$
 	\frac{\partial r}{\partial x} = 1 - a x^{-\alpha_0} = 0 \;,
 $$
@@ -465,7 +465,7 @@ a new stable fixed point with Fisher-renormalized exponents can be identified,
 but seems inaccessible because it is at a value of $v$ with the opposite sign.
 We do not go into their calculation in detail and instead focus on the more general analysis in the next section.
 However, readers trying to follow @Sak1974 should be advised of the typo in eq. (7),
-which becomes the second case in [@eq:non-local-interaction-constant] of this work after exchanging $-$ with $\times$.
+which corresponds the second case in [@eq:non-local-interaction-constant] of this work after exchanging $-$ with $\times$.
 
 
 ## Renormalization group approach on an anisotropic cubic lattice {#sec:rg-anisotropic}
@@ -683,7 +683,7 @@ $$\begin{aligned}
     \u(\q) &= \sqrt{Z_u} b^{\frac{d-2}{2}} \u'(\q'),
 	% TODO: maybe remove Z factor everywhere
 \end{aligned}$$
-If follows then from the RG conditions
+It follows then from the RG conditions
 $$\begin{aligned}
     G^{-1}(q)|_{r = 0} = c^2 q^2, \quad
     F^{-1}(\q)|_{r = 0} = \rho c_l^2 q^2,
@@ -712,7 +712,7 @@ Note that the shear modulus $C_{44}$ is not renormalized, as would be expected,
 since the interaction is only with the trace of the strain tensor,
 effectively projecting out the transversal mode.
 Since $C_{11}$ flows like $C_{12}$, the difference between them is invariant under RG transformations
-and consequently, so is the Zener index $A$ [@eq:zener-ratio].
+and consequently, so is the Zener index $A$ ([@eq:zener-ratio]).
 In a sense the only macroscopic elastic modulus that flows it the bulk modulus ([@eq:bulk-modulus-definition])
 $$
     \frac{dK}{d\ell} = - \frac{N}{4\pi^2} \frac{\lambda^2}{c^3}
@@ -727,12 +727,12 @@ In fact, it is only $C_{11}$ that changes with an RG transformation,
 which suggests that the details of the anisotropy do not matter much for the critical behavior,
 as long as it can be expressed in terms of RG invariants such as $A$.
 It also follows from the fact that physically $\lambda$ has to be real-valued and $c$ has to be positive,
-the isotropic contribution to $c_l^2$ will decrease with RG (or remain constant if $\lambda = 0$), while the anisotropic one remains the same.
+the isotropic contribution to $c_l^2$ will decrease under the RG transformation (or remain constant if $\lambda = 0$), while the anisotropic one remains the same.
 Therefore, the relative anisotropy
 $$
     R = \frac{C_{11} - C_{12} - 2 C_{44}}{C_{11}} = (1-A) \frac{C_{11} - C_{12}}{C_{11}}
 $$
-will increase (or again remain constant if $\lambda = 0$) in magnitude under RG
+will increase in magnitude under RG (or again remain constant if $\lambda = 0$)
 $$
     \frac{dR}{d\ell} = \frac{N}{4\pi^2} \frac{\lambda^2}{C_{11} c^3} R \;.
 $$
@@ -762,6 +762,7 @@ $$
 $$
 Note that this transformation coincides exactly with the renormalization of the self-interaction
 found in [@eq:renormalized-self-interaction].
+The RG flow equations for the shifted coupling then read
 $$\begin{aligned}
     \frac{d\bar{u}}{d\ell} &= \epsilon\bar{u}
         - (N+8) \bar{u}^2
@@ -772,7 +773,7 @@ $$\begin{aligned}
         - N \tilde{\lambda}^4 \;. %\label{eq:bh-rg-lambda-flow}
 \end{aligned}$$ {#eq:bh-rg-u-lambda-flow}
 Note that for isotropic elasticity $\clav^2 = \langle c_l^4 \rangle$
-and the last term in the first equation vanishes.
+in the last term in the first equation vanishes.
 
 <!--TODO: discussion of why fixed point can only be at isotropic limit, flow if $c_l^4$-->
 
@@ -780,17 +781,17 @@ Solving the equations for zero flow,
 we find that in $4-\epsilon$ dimensions for small flavor number $N < 4$
 the RG flow is characterized by four fixed points:
 Additionally to the usual Gaussian and Wilson-Fisher fixed points
-we find the Fisher-renormalized Gaussian (Fr-G) and Fisher-renormalized Wilson-Fisher (Fr-G) fixed points at finite elastic coupling.
+we find the Fisher-renormalized Gaussian (Fr-G) and Fisher-renormalized Wilson-Fisher (Fr-WF) fixed points at finite elastic coupling.
 The corresponding fixed point values are given in [@tbl:bergman-halperin-fixed-points].
 
   Fixed point        $\bar{u}$              $\tilde{\lambda}^2$                    $\nu$                           $\alpha$
-  ------------ ----------------------- ------------------------------- --------------------------------- -----------------------------
-  G            0                       0                               $\frac12$                         $0$
-  WF           $\frac{\epsilon}{N+8}$  0                               $1$                               $\frac{4-N}{2(N+8)}\epsilon$
-  Fr-G         0                       $\frac{\epsilon}{N}$            -                                 -
-  Fr-WF        $\frac{\epsilon}{N+8}$  $\frac{4-N}{N(N+8)}\epsilon$    -                                 -
+  ------------ ----------------------- ------------------------------- ----------------------------------- ------------------------------
+  G            0                       0                               $\frac12$                           $\frac\epsilon2$
+  WF           $\frac{\epsilon}{N+8}$  0                               $1$                                 $\frac{4-N}{2(N+8)}\epsilon$
+  Fr-G         0                       $\frac{\epsilon}{N}$            $\frac12+\frac{\epsilon}{4}$		   $-\frac\epsilon2$
+  Fr-WF        $\frac{\epsilon}{N+8}$  $\frac{4-N}{N(N+8)}\epsilon$    $\frac12+\frac{3\epsilon}{2(N+8)}$  $-\frac{4-N}{2(N+8)}\epsilon$
 
-  Table: TODO: this table got f'ed up somehow, fix. Fixed points of the classical $O(N)$ model coupled to an isotropic elastic medium in $4-\epsilon$ dimensions,
+  Table: Fixed points of the classical $O(N)$ model coupled to an isotropic elastic medium in $4-\epsilon$ dimensions,
   with values of the dimensionless couplings and the corresponding critical exponents $\nu$ and $\alpha$ {#tbl:bergman-halperin-fixed-points}
 
 The naming of the fixed points is suggestive
@@ -835,11 +836,11 @@ The solution of [@eq:bergman-halperin-C-flow] is then a simple exponential funct
 $$
 	C_{11} \sim b^{-\frac{4-N}{(N+8)}\epsilon} \;.
 $$
-In other words $C_{11}$ tends to zero as a power low.
+In other words $C_{11}$ tends to zero as a power law.
 The consequences for the stability of the crystal lattice will become apparent
 in the subsequent flow of the bulk modulus $K$ and the sound velocity $c_l$.
 
-The bulk modulus is for the cubic lattice in three dimensions given in terms of the stiffness tensor as
+For the cubic lattice in three dimensions the bulk modulus in terms of the stiffness tensor components is
 $$
 	K = C_{11} - \frac23 (C_{11} - C_{12}) \;.
 $$
@@ -897,8 +898,8 @@ However, this is non-universal, as it depends on the bare values of the paramete
 Over the course of this chapter, we have seen three approaches,
 that illuminate the question of how a classical, finite temperature transition is changed by elastic coupling in varying degrees of detail.
 Here we discuss the relation between these approaches and the different aspects of the problem that they were able to solve.
-A much more detailed write-up of the history of classical transitions coupled to elastic degrees of freedom
-containing also more tangential literature can be in @Duenweg2000.
+A much more detailed review of the history of classical transitions coupled to elastic degrees of freedom,
+containing also more tangential literature, can be in @Duenweg2000.
 However, since such a comprehensive overview seems to exist only in German,
 we reiterate some of the points here.
 

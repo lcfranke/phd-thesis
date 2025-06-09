@@ -1,40 +1,38 @@
 # Ferroelectric quantum criticality in an elastic medium {#sec:ferroelectric-qc}
 
-Ferroelectrics have long been a testbed for the study of critical phenomena, <!--TODO: rephase beginning-->
-especially with regards to coupling to elasticity.
-For example 
-* piezoelectricity as linear coupling leads to critical elasticity/quantum critical elasticity
-
-<!--
-   -In previous chapters we have seen how a $O(N)$ model behaves under perturbations with different kinds of couplings,
-   -such as a cubic anisotropy of the self-interaction and of course the coupling to an elastic medium.
-   -However, the $O(N)$ model is limited in its applicability, not just by its high symmetry,
-   -by the fact that is only includes short range interactions.
-   -It is relevant for example in the case of an antiferromagnetic transition,
-   -where there is no net dipole moment after sufficient coarse-graining,
-   -but in the case of ferromagnets or ferroelectrics long range dipolar interaction has a significant
-   -effect on the critical behaviour, as we will see over the course of this chapter,
-   -->
+Ferroelectric transition are of fundamental interest,
+when it comes to questions of lattice effects on phase transitions,
+because it is itself a kind of structural transition in the class of ferrodistortive transitions.
+The ferroelectric order is essentially a frozen optical phonon, which induces a net polarization.
+Of course the condensing optical phonon branches couple to the acoustic phonons in ways dictated by the lattice symmetry.
 
 TODO: $\phi$ describes an optical phonon here, mentions that this can be derived
 	by continuing the expansion in [@eq:potential-expansion-quadratic] to the quartic level, keeping only terms
 	that are relevant in the RG sense.
 	The anharmonic coupling then represents the acoustic-optical phonon interaction at the cubic level
 	as well as the optical phonon self-interaction at the quartic level.
+	move to introduction? "Beyond the harmonic approximation
 
-TODO: cite for linear coupling (maybe move to classical section)
-	Villain 1970
-	@Levanyuk_1970
+In ferroelectrics that are also piezoelectric, the leading coupling is linear
+and as a result transition is dominated by critical elasticity [@Levanyuk_1970].
+(TODO: cite Villain_1970? elaborate on history)
 
-TODO: maybe mentions flexoelectricity, also the absence of piezoelecticity at the linear coupling level;
-      flexoelectricity does not cause critical elasticity b.c. $\langle \partial \phi \partial \phi \rangle \propto \xi^{-\eta}$,
-	  which goes to $0$ as $\xi$ diverges, provided that $\eta > 0$, which is usually the case
-	  Citations?
-	  Actually it seems striped phase preempts quantum critical point
+If on the other hand piezoelectricity is forbidden by symmetry the leading coupling is quadratic.
+An interesting subgroup are the quantum paraelectrics,
+where ferroelectric order is suppressed by quantum fluctuations at low temperatures,
+but may driven accross as ferroelectric quantum critical point using pressure [@Rowley_2014;@Coak_2020].
+TODO: phrasing
 
+<!--
+   -TODO: maybe mentions flexoelectricity, also the absence of piezoelecticity at the linear coupling level;
+   -      flexoelectricity does not cause critical elasticity b.c. $\langle \partial \phi \partial \phi \rangle \propto \xi^{-\eta}$,
+   -      which goes to $0$ as $\xi$ diverges, provided that $\eta > 0$, which is usually the case
+   -      Citations?
+   -      Actually it seems striped phase preempts quantum critical point
+   -->
 
-
-An important ingredient for describing ferroelectric quantum criticality is the inclusion of long range dipolar interaction.
+An important ingredient for describing ferroelectric criticality
+is the inclusion of long range dipolar interaction.
 It turns out that this significantly changes the critical behaviour of the quantum $O(N)$ model.
 [@sec:phi4-dipolar] covers the work by @KhmelnitskiiShneerson1973
 who first did this calculation for an $O(3)$ model in $3+1$ dimensions.
@@ -43,19 +41,23 @@ from Wilson-Fisher (WF) to what we will refer to as Khmel'nitskii-Shneerson (KS)
 They also show that with the inclusion of dipolar interaction, cubic anisotropy becomes relevant,
 indicating an instability, where the effective quartic self-interaction vanishes, leading to a fist order transition.
 
-The RG flow of the isotropic ferroelectric with lattice coupling, is discussed in [@sec:rg-isotropic-ferroelectric],
+The RG flow of the isotropic ferroelectric with lattice coupling, is derived in [@sec:rg-isotropic-ferroelectric],
 which combines KS physics with the insights we gained in [@sec:quantum-criticality-on-a-compressible-lattice].
 Again, we restrict the analysis to quadratic coupling, meaning that we are considering materials that are not piezoelectric.
+
 Besides dipolar interaction, there is the important difference to the generic model that the order parameter,
 representing an optical phonon, is now a real space vector
 and is therefore bound to transform the same as the displacement field $u$ under rotations.
-This reduces the symmetry and allows for an isotropic coupling to shear strain,
+This allows for an isotropic coupling to shear strain,
 which leads to a renormalization of the transversal acoustic phonon velocity, not just the longitudinal one.
-This has important consequences for the critical behaviour.
-TODO: describe main results once they are clear
+This has important consequences for the critical behaviour,
+since not only the bulk modulus is renormalized, but the shear modulus as well.
+In both the classical ([@eq:classical-ferroelectric]) and quantum ([@eq:quantum-ferroelectric]) phase transition,
+we encounter a new type of instability,
+where the RG flow is towards vanishing shear modulus.
 
-The contents of [@sec:rg-isotropic-ferroelectric] are original to this thesis and have not been published yet.
-
+The contents of [@sec:rg-isotropic-ferroelectric], [@eq:classical-ferroelectric] and [@eq:quantum-ferroelectric]
+are original to this thesis and have not been published yet.
 
 
 ## Quantum criticality in the presence of dipolar interaction {#sec:phi4-dipolar}
@@ -89,7 +91,6 @@ The longitudinal mode is the only one that sees the dipolar interaction
 in the form of a shifted gap $r_l = r + s$, while the transversal modes remain unchanged $r_t = r$.
 Assuming $s$ is positive this means the longitudinal mode will be stabilized by dipolar interaction,
 so only the transversal modes become critical as $r$ vanishes.
-<!--TODO: mention that $s$ is relevant in RG sense, same as $r$-->
 In general the bare propagator is given by [@Roussev_2003]
 $$
     G_{ij}^{(0)}(q, \omega)
@@ -237,7 +238,7 @@ with $\tilde{v}$ diverging to $-\infty$.
 The G fixed point is unstable in both $\tilde{u}$ and $\tilde{v}$ direction, each with eigenvalue $\epsilon$.
 The RG flow in the $\tilde{u}$-$\tilde{v}$-plane is shown in [@fig:rg_flow_cubic_dipolar].
 
-![(TODO: change label to KS) RG flow in the presence of cubic anisotropy and dipolar interaction in $d = 3$ spatial dimensions.](figures/cubic_anisotropy_figures/cubic_anisotopy_with_dipolar_rg_flow_3d_mod_sw.pdf){#fig:rg_flow_cubic_dipolar width=60%}
+![RG flow in the presence of cubic anisotropy and dipolar interaction in $d = 3$ spatial dimensions.](figures/cubic_anisotropy_figures/cubic_anisotopy_with_dipolar_rg_flow_3d_mod_sw.pdf){#fig:rg_flow_cubic_dipolar width=60%}
 
 Without dipolar interaction, we saw that above a certain flavor number ($N_c = 4$ at one-loop order),
 the cubic fixed point becomes stable.
@@ -643,7 +644,7 @@ where a destabilization of the lattice and a subsequent first order structural t
 preempts the second order phase transition of the rigid system.
 
 
-## Classical isotropic elastic ferroelectric criticality
+## Classical isotropic elastic ferroelectric criticality {#eq:classical-ferroelectric}
 
 We can take the classical limit of the RG flow equations in the previous section by $\vr \to \infty$.
 As a result we obtain the classical equations
@@ -678,7 +679,7 @@ $$\begin{aligned}
 
   Fixed point   $\zeta$             $\tilde{u}$                     $\tilde{\lambda}_l^2$                    $\tilde{\lambda}_t^2$              $\nu$                              $\alpha$
   ------------ ------------------- ------------------------------- ---------------------------------------- ---------------------------------- ---------------------------------- -------------------------
-  G             $\mathbb{R}_{>0}$   $0$                             $0$                                      $0$                                $\frac12$                          $0$
+  G             $\mathbb{R}_{>0}$   $0$                             $0$                                      $0$                                $\frac12$                          $\frac\epsilon2$
   KS            $\mathbb{R}_{>0}$   $\frac{5\epsilon}{34}$          $0$                                      $0$                                $\frac12+\frac{25\epsilon}{204}$   $\frac{\epsilon}{102}$
   Fr-G          $\mathbb{R}_{>0}$   $\frac\epsilon2$                $\frac\epsilon2$                         $0$                                $\frac12 + \frac\epsilon4$         $-\frac\epsilon2$
   Fr-KS         $\mathbb{R}_{>0}$   $\frac{8\epsilon}{51}$          $\frac{\epsilon}{102}$                   $0$                                $\frac12+\frac{13\epsilon}{102}$   $-\frac{\epsilon}{102}$
@@ -717,7 +718,8 @@ In the limit $\zeta \ll 1$ we can reframe the equations in the variable
 $$
 	\bar{\bar{u}} = \tilde{u} - \tilde{\lambda}_l^2 - \frac{61 - \sqrt{1945}}{74} \tilde{\lambda}_t^2
 $$
-resulting in
+where the coefficient of the second term is chosen such that the $\tilde{\lambda}_t^4$ in $d\bar{\bar{u}}/d\ell$ vanishes.
+The resulting are RG flow equations are
 $$\begin{aligned}
 	\frac{d\tilde{\lambda}_l^2}{d\ell}\big|_{\zeta \to 0} &= \epsilon \tilde{\lambda}_l^2 - \frac{20}{3} \bar{\bar{u}}\tilde{\lambda}_l^2
 		- 2 \tilde{\lambda}_l^4 - \frac{1229 - 25\sqrt{1945}}{555} \tilde{\lambda}_l^2 \tilde{\lambda}_t^2 \\
@@ -729,28 +731,39 @@ $$\begin{aligned}
 These equations have additional fixed points at vanishing $\tilde{\lambda}_l = 0$ but finite $\tilde{\lambda}_t$,
 which have been added to [@tbl:classical-ferroelectric-fixed-points].
 Since these fixed points exist only at $\zeta = 0$ which corresponds to $\mu = 0$,
-we call them the melting fixed point M and M${}^*$.
+we call them the melting fixed points M and M${}^*$.
 
-![RG flow of the classical elastic ferroelectric for small shear modulus, $\zeta << 1$.](figures/classical_fe_rg_flow_3d_mod.png)
+![RG flow of the classical elastic ferroelectric for small shear modulus, $\zeta << 1$.
+  Shown are the $\tilde{\lambda}_l = 0$ plane and the $\tilde{\lambda}_t = 0$ plane, both of which have no out of plane flow.
+  The G and WF fixed points are marked on the axis of vanishing coupling.
+  The Fisher-renormalized fixed points exist in the plane of vanishing shear coupling,
+  but are both instable with respect to infinitesimal $\tilde{\lambda}_t$.
+  The M and M${}^*$ fixed points are shown in the plane of vanishing $\lambda_l$,
+  M${}^*$ is stable in all directions. EE is not shown since it is at finite $\zeta$](figures/classical_fe_rg_flow_3d_mod.png)
 
-Additionally, by solving the full set of equations numerically, we find a finite $\zeta$ fixed point,
+Additionally, we find a finite $\zeta$ fixed point,
 which we call the electro-elastic (EE) fixed point.
 
 By expanding the RG equations around the individual fixed points we can learn about their stability.
-This way we can show that the Fr-KS fixed point is unstable with respect to shear coupling.
-We can therefore conclude that the shear coupling is relevant.
+This way we can show that the Fr-KS fixed point, which would be stable in the case $\tilde{\lambda}_t = 0$,
+is unstable with respect to shear coupling.
+This can be seen in the form of a negative eigenvalue in the linearized equations,
+but we can also solve the non-linear problem numerically.
+In [TODO: ref figue] the RG trajectory for initial values at the KS fixed point plus a small shear coupling is shown.
+TODO
 
-The M fixed point however is stable in all directions within the classical theory.
-TODO: find domain of attraction of M
-M${}^*$ is repulsive in the $\tilde{u}$ and $\tilde{\lambda}_l$ directions.
-EE is repulsive in one direction.
-
-TODO: separatrix? phase diagram
-
-Instability at large coupling
+The M fixed point however is stable in all directions within the classical theory,
+indicating that within the basin its of attraction
+M${}^*$ and EE are both repulsive in one direction.
 
 
-## Isotropic elastic ferroelectric quantum phase transition
+TODO: show examples
+	KS + small lambda_t (with two different values of $\zeta$?)
+	EE with smaller zeta
+	EE with larger zeta
+
+
+## Isotropic elastic ferroelectric quantum phase transition {#eq:quantum-ferroelectric}
 
 Apart from the G and KS fixed points, which still exist at $\lambda_1 = \lambda_2 = 0$ independent of the values of $\eta$ and $\zeta$,
 an thus represent sheets in the 5 dimensional parameter space,
