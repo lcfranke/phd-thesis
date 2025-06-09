@@ -164,7 +164,7 @@ $$
 where $\kappa = K/\frac{D^2}{2A}$ and $\h = \mu_0 M_s \vec{H}/\frac{D^2}{2A}$,
 are now the only free parameters left.
 Additionally, there is the "hidden" parameter $2A/D$.
-In the following we drop the $\tilde{}$ for convenience,
+In the following we drop the $\tilde{}$ on the gradients for convenience,
 since we will only work within the dimensionless unit system.
 
 The phase diagram as a function of $\kappa$ and $\h$ has been explored in depth
@@ -201,17 +201,60 @@ $$
 		0 & \text{if}~h \geq 1 \;.
 	\end{dcases}
 $$
-In dimensionful quantities the critical field for the conical-polarized transition is,
+In dimensionful quantities the critical field for the conical-polarized transition is
 $$
-	H_c = \frac{D^2}{2A\mu_0M_s}
+	H_c = \frac{D^2}{2A\mu_0M_s} \;.
 $$
 
-TODO: figure, maybe reuse from master thesis
+<div id="fig:helix_cone">
+![](figures/helix_3d.png){width=50% #fig:helix_cone_a_hel}
+![](figures/cone_3d.png){width=50% #fig:helix_cone_b_con}
+
+3D representation of the magnetization in the conical state conical state
+with (a) $\theta = \frac{\pi}{2}$ (Helix) and (b) $\theta = \frac{\pi}{4}$.
+</div>
 
 ### Skyrmion phase
-TODO
 
-* winding number? reuse some stuff from master thesis
-* $Q$ now depends on $h$ and $\kappa$ but is of order 1 in natural units
+* skyrmion is topologically non-trivial excitation of the non-linear sigma model [@Skyrme_1962]
+* magnetic skyrmions stabilized by DMI, baby-skyrmions @ Bogdanov [@Muhlbauer_2009]
+
+$$
+    \oint \m \cdot (\partial_x\m\times\partial_y\m) \;dx\,dy = 4\pi N \;.
+$$
+for topological classification to be well defined the magnetic texture needs to be localized, therefore there is a typical skyrmion radius $R_s$
+$$
+    \tilde{E_m} = \int \left(\frac{1}{2}(\partial_i \m)^2
+        + \m \cdot (\nabla \times \m)
+        - \kappa (\e_a \cdot \m)
+        - \h \cdot \m \right) \;dx\,dy
+$$
+after rescaling $\r \to \r/R_s$ the energy has the form
+$$
+    \tilde{E}_m = \tilde{E}_\mathrm{ex} + \tilde{E}_\mathrm{DMI} R_s + (\tilde{E}_\mathrm{a} + \tilde{E}_\mathrm{Z}) R_s^2 \;,
+$$
+
+If skyrmions are stable they form lattice, typically hexagonal, but square lattices have also been observed\cn
+$$
+    \m(\r) = \sum_{\q} A_{\q}\big(\e_{\q} \sin(\q\cdot\r)
+        + \z \cos(\q\cdot\r) \big)
+$$
+where $\q$ is a vector of the reciprocal lattice of two-dimensional skyrmion crystal
+and $\e_{\q}$ a polarization vector.
+As long as we do not introduce in plane anisotropy,
+symmetry demands that $A_{\q}$ must be the same for the three $\q$.
+$$
+	\e_{\q} = \hat{\q} \sin\chi + \z\times\hat{\q} \cos\chi
+$$
+and $\hat{\q} = \q/|\q|$ is the unit vector in $\q$ direction.
+
+$$
+	\tilde{E}_\mathrm{DMI}^\mathrm{Bloch} \propto \sin\chi\,, \quad
+	\tilde{E}_\mathrm{DMI}^\mathrm{Néel} \propto \cos\chi
+$$
+
+* $Q_\mathrm{SkL}$ now depends on $h$ and $\kappa$, but is of order 1 in natural units
 
 TODO: figures
+	skyrmion lattice (make 3D picture, with tubes visible)
+	helicity, Bloch/Néel
