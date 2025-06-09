@@ -47,7 +47,7 @@ $$
 	\J^{\alpha\beta}(\r) = \delta_{\alpha\beta} J(\r) + \epsilon_{\alpha\beta\gamma} D_\gamma(\r)
 $$
 Using $\r_n = \R_n + \u_n$, where $\R_n$ is the equilibrium position and $\u_n$ is the displacement, and rewriting $\R_m = \R_n + \nnvec$,
-where $\nnvec$ goes over the nearest neighbours of the $n$th site, we write
+where $\nnvec$ goes over the nearest neighbours of the $n$^th^ site, we write
 $$\begin{aligned}
     &\sum_{\langle mn \rangle} \J^{\alpha\beta}(\r_m-\r_n) S_\alpha(\r_m) S_\beta(\r_n) \\
         &\quad= \frac12 \sum_{\R, \nnvec} \J^{\alpha\beta}\big(\nnvec + \u(\R)-\u(\R+\nnvec)\big) S_\alpha\big(\R+\u(\R)\big) S_\beta\big(\R + \nnvec + \u(\R+\nnvec)\big)
@@ -188,7 +188,7 @@ Finally, we write down the trivial effect of elasticity on the gradient on a dis
 $\nabla \to (1 + \strain) \nabla$, which modifies the exchange interaction.
 We call this *magnetoelastic exchange* (meEx) interaction and write
 $$
-	\ed_\mathrm{meEx} = \strain_{ij} \nu_{ijkl} \partial_k \m \cdot \partial_l \m
+	\ed_\mathrm{meEx} = \strain_{ij} \nu_{ijkl} \m \cdot  \partial_k\partial_l \m
 $$
 with four independent parameters in space group 23.
 
@@ -233,6 +233,13 @@ and it then only contains the spatially constant part of the strain
 $$
     \ed_\mathrm{int} = E_{ij} \lambda_{ijkl} m_k m_l \;.
 $$
+
+We may solve the equation of state using Mandel notation introduced in [@sec:continuum-mechanics]
+$$
+    E^M = - (C^M)^{-1} \lambda^M \langle(mm^T)^M\rangle_\mathcal{V} \;.
+$$
+TODO
+
 Assuming for example a constant magnetization $\m = (0, 0, 1)$
 as a result of a magnetic field applied in $[001]$ direction,
 we obtain in the following strain
@@ -241,8 +248,7 @@ $$
     E_{11} &= \frac{C_{12} \lambda_{11} + (C_{11} + 2C_{12}) \lambda_{12}}{C_{11}^2 + C_{11} C_{12} - 2 C_{12}^2} \\
     E_{22} &= \frac{C_{12} \lambda_{11} - (C_{11} + 2C_{12}) \lambda_{12}}{C_{11}^2 + C_{11} C_{12} - 2 C_{12}^2} \\
     E_{33} &= - \frac{(C_{11} + C_{12}) \lambda_{11}}{C_{11}^2 + C_{11} C_{12} - 2 C_{12}^2}
-\end{aligned}
-$$
+\end{aligned}$$ {#eq:global-chiral-magnetostriction-001}
 while the three shear strain components vanish.
 Notice that the strains in $x$ and $y$ direction differ by the sign of the $\lambda_{12}$ term.
 The effect of magnetostriction is not only a tetragonal distortion,
