@@ -76,23 +76,27 @@ TODO: validity of approximation: if $h$ is small, then $\theta \approx \pi/2$ an
 The resulting equations of motion are in general not analytically solvable.
 We can obtain solvable equations,
 if we assume that the cone angle $\theta$ is not influenced by the surface twist
-and just set $\theta$ to its bulk value.
+and just set $\theta$ to its bulk value
 $$
 	\theta = \begin{dcases}
 		\arccos h & \text{if}~h < 1 \\
-		0 & \text{if}~h \geq 1
+		0 & \text{if}~h \geq 1 \;.
 	\end{dcases}
 $$
-Using this assumption, we obtain as the equation of state the well-known *sine-Gordon equation*
-TODO: this looks ugly
+Using this assumption, we obtain as the equation of state for the twist angle $\psi$ the well-known *sine-Gordon equation*
+and Neumann boundary condition
 $$
-    \psi'' = \left\{\begin{aligned}
-		&\frac{2}{1 + h^2} & \text{if}~h \ll 1 \\
-		&h & \text{if}~h\geq1
-	\end{aligned}\right\} \sin\psi
+    \psi'' = \frac{1}{L^2(h)} \sin\psi \,
 	\qquad \psi'(0) = \begin{dcases}
 		-\frac12 (1+h^2) & \text{if}~h < 1 \\
 		-1 & \text{if}~h \geq 1
+	\end{dcases}
+$$
+where we defined
+$$
+	L(h) = \begin{dcases}
+		\sqrt{\frac{1+h^2}{2}} & \text{if}~h \ll 1 \\
+		\frac{1}{\sqrt{h}} & \text{if}~h\geq1 \;.
 	\end{dcases}
 $$
 In both cases we apply the additional condition $\psi(z\to\infty) = 0$,
@@ -111,14 +115,11 @@ $$
 		&\frac{2}{L(h)} & \text{if}~h\geq1
 	\end{aligned}\right\}
 $$
-and the length scale of the surface twist
-$$
-	L(h) = \begin{dcases}
-		\sqrt{\frac{1+h^2}{2}} & \text{if}~h \ll 1 \\
-		\frac{1}{\sqrt{h}} & \text{if}~h\geq1
-	\end{dcases}
-$$
+and $L(h)$ which turns out to be the length scale of the surface twist.
 Thus the length scale of the surface twist depends strongly on the applied magnetic field.
+
+![TODO: add coordinate axes. Magnetization profile of the surface twist in the field polarized phase. The surface is are $z = 0$,
+  the magnetic field is applied in $x$ direction, at the surface the magnetization twists out of the magnetic field axis and has a finits $y$-component.](figures/fp_surface_twist_3d.png)
 
 * TODO: maybe cite marias thesis?
 
@@ -301,7 +302,7 @@ $$
 	\hat{\q} \in \left\{ \begin{pmatrix} 1 \\ 0 \\ 0 \end{pmatrix}, \begin{pmatrix} -\frac12 \\ \frac{\sqrt{3}}{2} \\ 0 \end{pmatrix}, \begin{pmatrix} -\frac12 \\ -\frac{\sqrt{3}}{2} \\ 0 \end{pmatrix}\right\}
 $$
 and the $\Gamma$-point, representing a uniform magnetization contribution.
-TODO: give $\q$ a length that is identified as $Q/(D/J)$.
+TODO: give $\q$ a length that is identified as $Q/(D/2A)$.
 Remember that we work in dimensionless units, so $\q$ is a dimensionless unit vector.
 As long as we do not introduce in plane anisotropy, symmetry demands that $A_{\q}$ must be the same for the three $\q$.
 Inserting the triple-$\q$-ansatz into the minimal model and executing the integral over $x$ and $y$,
@@ -370,7 +371,7 @@ Comparison with experiment
 
 * [@Tan_2024] sees large length scale only at high temperature
 $$
-	\frac{\lambda^2}{C}/\frac{D^2}{2AJ} \sim M_s^2 \sim T_c - T
+	\frac{\lambda^2}{C}/\frac{D^2}{2A} \sim M_s^2 \sim T_c - T
 $$
 * nonetheless we analyze the effect of the magnetoelastic coupling on the surface twist
 * TODO: show simulation results and analysis
