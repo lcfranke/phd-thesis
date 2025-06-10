@@ -270,7 +270,7 @@ if $\nu d < 2$,
 assuming the hyperscaling relation $2 - \alpha = \nu d$ is obeyed.
 This suggests that fluctuations in strain can be thought of as a kind of disorder.
 
-![Constant pressure vs. constant volume. Image from [@Fisher1968]](figures/Fisher_renormalization.svg)
+![TODO: redo figure or request rights. Constant pressure vs. constant volume. Image from [@Fisher1968]](figures/Fisher_renormalization.svg)
 
 
 ## Larkin-Pikin mechanism
@@ -373,7 +373,7 @@ As a result, the effective action of the critical modes is
 $$
     \mathcal{S} = \int d^dx \bigg(\frac12 \vphi^T(- c^2\nabla^2 + r)\vphi
         + \bar{u} (\phi^2)^2\bigg)
-     + v V^{-1}\left(\int d^dx \phi^2\right)^2 \;,
+     + w V^{-1}\left(\int d^dx \phi^2\right)^2 \;,
 $$ {#eq:larkin-pikin-effective-action}
 where the local interaction has been renormalized by the longitudinal phonon
 $$
@@ -381,7 +381,7 @@ $$
 $$ {#eq:renormalized-self-interaction}
 and a new non-local interaction has appeared with a coupling parameter
 $$
-    v = \begin{dcases}
+    w = \begin{dcases}
         -\frac{\lambda^2}{2\rho c_l^2} < 0 & \E = \text{const.} \\
         \left(\frac{\lambda^2}{2K} - \frac{\lambda^2}{2\rho c_l^2}\right) > 0 & \sigma = \text{const.}
     \end{dcases}
@@ -399,14 +399,14 @@ Hubbard-Stratonovich transformation,
 introducing an auxiliary field,
 which is essentially just reversing the integration of $\E$
 $$
-    \exp\left(v V^{-1} (\psi^2)^2\right) = \int d\E \exp\left(-\frac{\lambda^2\E^2V}{4v} - \lambda\E\psi^2\right) \;.
+    \exp\left(v V^{-1} (\psi^2)^2\right) = \int d\E \exp\left(-\frac{\lambda^2\E^2V}{4w} - \lambda\E\psi^2\right) \;.
 $$
 The last term represents simply a renormalization of the tuning parameter of the original action.
 This allows writing the action in terms of the already solved problem of the $\phi^4$ theory,
 representing the uncoupled $\F_0$ from the previous section
 $$
-    \mathcal{Z} = \int d\E \int \mathcal{D}\vphi\; e^{-\mathcal{S}_0(r+\lambda\E) -\frac{\lambda^2\E^2V}{4v}}
-        = \int d\E\; e^{-\mathcal{F}_0(r+2\lambda\E) - \frac{\lambda^2\E^2V}{4v}} \;.
+    \mathcal{Z} = \int d\E \int \mathcal{D}\vphi\; e^{-\mathcal{S}_0(r+\lambda\E) -\frac{\lambda^2\E^2V}{4w}}
+        = \int d\E\; e^{-\mathcal{F}_0(r+2\lambda\E) - \frac{\lambda^2\E^2V}{4w}} \;.
 $$
 At this point, we can apply a saddle point approximation to the $\E$ integral
 and treat the remaining problem within the framework of Landau theory.
@@ -420,13 +420,13 @@ At constant pressure, we expect a first-order transition from thermodynamic argu
 To see how this plays out in this specific model, first at constant pressure,
 we minimize the free energy with respect to the parameter $\E$.
 $$
-	\frac{\partial \F}{\partial \E} = 2\lambda\F_0'(r + 2\lambda \E) + \frac{\lambda^2\E V}{2v} = 0
+	\frac{\partial \F}{\partial \E} = 2\lambda\F_0'(r + 2\lambda \E) + \frac{\lambda^2\E V}{2w} = 0
 $$
 Pressure would enter via a linear term $-\sigma \E$ at this point,
 but we ignore it here because the effect is a trivial shift.
 Solving for $\E$ we find the strain
 $$
-	 \E = -\frac{4v}{\lambda V} \F_0'(r + 2\lambda \E) \;.
+	 \E = -\frac{4w}{\lambda V} \F_0'(r + 2\lambda \E) \;.
 $$
 The significance of this equation is more easily seen by using the shifted variable $x = f(r, \E) = r + 2\lambda \E$.
 Together with the relation $\F_0'(x) \propto x^{1-\alpha_0}$ from assumption [@eq:non-analytic-landau-theory]
@@ -438,7 +438,7 @@ The important result is that the right-hand side is a non-monotonic function of 
 <!--
    -Inserting into $\F$ and expressing it as a function of $x$ we obtain
    -$$
-   -    \F(x) = \F_0(x) + \frac{4v}{V} \F_0'(x)^2
+   -    \F(x) = \F_0(x) + \frac{4w}{V} \F_0'(x)^2
    -$$
    -->
 Thus the auxiliary variable $x$---and thus also $\E$---is not uniquely defined by the physical parameter $r$.
@@ -792,7 +792,8 @@ The corresponding fixed point values are given in [@tbl:bergman-halperin-fixed-p
   Fr-WF        $\frac{\epsilon}{N+8}$  $\frac{4-N}{N(N+8)}\epsilon$    $\frac12+\frac{3\epsilon}{2(N+8)}$  $-\frac{4-N}{2(N+8)}\epsilon$
 
   Table: Fixed points of the classical $O(N)$ model coupled to an isotropic elastic medium in $4-\epsilon$ dimensions,
-  with values of the dimensionless couplings and the corresponding critical exponents $\nu$ and $\alpha$ {#tbl:bergman-halperin-fixed-points}
+  with values of the dimensionless couplings and the corresponding critical exponents
+  $\nu$ and $\alpha$ to first order in $\epsilon$. {#tbl:bergman-halperin-fixed-points}
 
 The naming of the fixed points is suggestive
 and we will show in the following how the Fisher-renormalized fixed points
