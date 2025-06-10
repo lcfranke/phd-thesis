@@ -3,11 +3,11 @@
 # Chiral magnets in the micromagnetic framework
 
 The following chapter introduces the theory of chiral magnets in the framework of micromagnetism,
-the semi-classical, continuum description or magnetism
+the semi-classical, continuum description of magnetism
 that is valid on length scale much longer than the atomic scale.
 In [@sec:the-continuum-limit-of-magnetism] we derive some important features of this theory,
 which are important ingredients for the standard model of bulk chiral magnets.
-This model is the discussed in detail in [@sec:minimal-micromagnetic-model],
+This model is then discussed in detail in [@sec:minimal-micromagnetic-model],
 where we treat is as a Landau theory and explore selected regions of the phase diagram.
 
 
@@ -30,28 +30,29 @@ The vector $\vec{D}_{mn}$ describes the DMI for the specific bond between the si
 
 The Heisenberg exchange term favors aligned spins,
 while the DMI term favors orthogonal spins, where the exact orientation depends on the vector $\vec{D}_{mn}$.
-The competition between these to couplings, often together with other energy terms such anisotropy and a Zeeman field,
+The competition between these two couplings,
+often together with other energy terms such anisotropy and a Zeeman field,
 can stabilize a variety of modulated spin textures,
-such as magnetic helices, cycloids or skyrmions. TODO: citations
+such as magnetic helices, cycloids or skyrmions\cn.
 
 If DMI is weak, which is to be expected for weak spin orbit coupling,
 the length scale of the modulation becomes large.
-One class of important systems, the so called B20 chiral magnets,
-such as \ch{MnSi}, \ch{FeGe} and \ch{Cu_2OSeO_3},
-has helices with a period of to order of $60\inu{nm}$.
-TODO: length scales in other materials?
+Common examples of bulk chiral magnets include \ch{MnSi}, \ch{FeGe} and \ch{Cu_2OSeO_3},
+which are of the so called B20 structure,
+have helices with a period of to order of $20\inu{nm}$, $70\inu{nm}$ and $60\inu{nm}$ respectively.
 On these scales it makes little sense to consider every individual spin,
 but instead we will move to a semi-classical, continuum description.
 
-First, we interpolate spins to continuous functions of space $\S_n \to \M(\R_n)$, <!--TODO: this is not the same-->
-representing the total magnetization of the volume element around the lattice site at position $\R_n$.
+First, we move from individual magnetic moments to a
+continuous function $\S_n \to \M(\R_n)$,
+describing the coarse grained magnetization of the volume element around the lattice site at position $\R_n$.
 We then suppose the distance between neighbouring sites is small
 and use a series expansion in the lattice constants.
 Rewriting the sum over pairs first as a sum over site and bond vectors $\nnvec$, then as an integral,
 the exchange interaction becomes
 $$\begin{aligned}
 	\sum_{\langle mn\rangle} \S_m\cdot\S_n
-		&= \frac12 \sum_{n}\sum_{\nnvec} \M(\R_n) \cdot \M(\R_n+\nnvec) \\
+		&\propto \frac12 \sum_{n}\sum_{\nnvec} \M(\R_n) \cdot \M(\R_n+\nnvec) \\
 		&= \frac{1}{2V} \int d^3r \sum_{\nnvec} \left(\M(\r)^2
 			 + \frac12 \M(\r) \cdot (\nnvec \cdot \nabla)^2 \M(\r)\right) + \O(\delta^3)
 \end{aligned}$$
@@ -69,7 +70,7 @@ $$
 	E_\mathrm{ex} = \int d^3r A \left(\partial_i \m(\r) \cdot \partial_i \m(\r)\right)
 $$
 with $A = JM_s^2/(2a)$ for a simple cubic lattice with only nearest-neighbor interaction
-and lattice constant $a$.
+and lattice constant $a$. <!--TODO: A is missing a factor-->
 The sum over repeated indices is implied.
 
 For DMI we apply the analogous reasoning,
@@ -78,14 +79,14 @@ is a function of the bond vector $\vec{D}_{mn} \to \vec{D}(\nnvec)$.
 We use this to define the DMI tensor $\tilde{D}_{ij} = D_i(\hat{e}_j)$ and write
 $$\begin{aligned}
 	\sum_{\langle mn\rangle} \vec{D}_{mn}\cdot(\S_m\times\S_n)
-		&= \frac12 \sum_{n} \sum_{\nnvec}
+		&\propto \frac12 \sum_{n} \sum_{\nnvec}
 			\epsilon_{ijk} D_i(\nnvec) M_j(\R_n) M_k(\R_n + \nnvec) \\
 	&= \frac{1}{2V} \int d^3r \sum_{\nnvec}
 		\epsilon_{ijk} \tilde{D}_{il}(\nnvec) M_j(\r) \partial_l M_k(\r) + \O(\delta^2)
 		% TODO: something went wrong here with the nnvec dependence of the gradient
 \end{aligned}$$
 where now the first order is leading.
-The $0$th order term vanishes with $\S\times\S$.
+The $0$^th^ order term vanishes with $\S\times\S$.
 We define the Lifshitz invariants
 $$
 	w_{ij} = \epsilon_{ikl} m_i \partial_j m_l \;.
@@ -94,7 +95,7 @@ The DMI Energy can then be compactly written as
 $$
 	E_\mathrm{DMI} = \int d^3r D_{ij} w_{ij}
 $$
-where $D_{ij} = M_s^2\tilde{D}_{ij}$.
+where $D_{ij} = M_s^2\tilde{D}_{ij}$. <!--TODO: D is missing a factor-->
 Depending on the form of the tensor, we obtain different types of DMI.
 If the DMI vector is parallel to the bond vector,
 the $D_{ij} = D\delta_{ij}$ gives a Bloch-type coupling
@@ -102,7 +103,6 @@ $$
     E_\mathrm{Bloch}
         = \int d^3r D \tr\{w\}
         = \int d^3r D \m \cdot (\nabla \times \m)
-		% TODO: get constants absorbed into D right
 $$
 where $D$ is now just a constant number.
 This is the most symmetric type of DMI, since it only breaks inversion symmetry,
@@ -136,7 +136,7 @@ We have established so far the micromagnetic form of exchange interaction and DM
 Here we add another term for the Zeeman energy in an external magnetic field $H$,
 and a uniaxial anisotropy $K$ with an anisotropy axis $\e_a$.
 $$
-    \ed = A(\partial_i\m)^2 + D\m\cdot(\nabla\times\m) - K (\e_a\cdot\m)^2 - \mu_0 M_s \vec{H}\cdot\m
+    \ed = A(\partial_i\m)^2 + D\m\cdot(\nabla\times\m) - \mathcal{K} (\e_a\cdot\m)^2 - \mu_0 M_s \vec{H}\cdot\m
 $$ {#eq:minimal-micromagnetic-model}
 In the presence of a surface, minimizing the above energy functional,
 implies the non-trivial boundary condition
@@ -161,11 +161,12 @@ $$
     \tilde{\ed} = \frac{\ed}{\frac{D^2}{2A}} = \frac12(\tilde{\partial}_i\m)^2 + \m\cdot(\tilde{\nabla}\times\m)
 		- \kappa (\e_a\cdot\m)^2 - \h\cdot\m
 $$
-where $\kappa = K/\frac{D^2}{2A}$ and $\h = \mu_0 M_s \vec{H}/\frac{D^2}{2A}$,
+where $\kappa = \mathcal{K}/\frac{D^2}{2A}$ and $\h = \mu_0 M_s \vec{H}/\frac{D^2}{2A}$,
 are now the only free parameters left.
 Additionally, there is the "hidden" parameter $2A/D$.
-In the following we drop the $\tilde{}$ on the gradients for convenience,
-since we will only work within the dimensionless unit system.
+In the following we drop the $\tilde{}$ on the gradients for convenience
+and have it understood that whenever we work in the dimensionless model,
+length scales are measured in $2A/D$.
 
 The phase diagram as a function of $\kappa$ and $\h$ has been explored in depth
 [@Butenko_2010;@Wilson_2014;@G_ng_rd__2016;@Rowland_2016].
@@ -207,46 +208,72 @@ $$
 $$
 
 <div id="fig:helix_cone">
-![](figures/helix_3d.png){width=50% #fig:helix_cone_a_hel}
-![](figures/cone_3d.png){width=50% #fig:helix_cone_b_con}
+![](figures/helix_3d.png){width=40% #fig:helix_cone_a_hel}
+![](figures/cone_3d.png){width=40% #fig:helix_cone_b_con}
 
 3D representation of the magnetization in the conical state conical state
 with (a) $\theta = \frac{\pi}{2}$ (Helix) and (b) $\theta = \frac{\pi}{4}$.
 </div>
 
 ### Skyrmion phase
+Skyrmions are topologically non-trivial excitation of the non-linear sigma model [@Skyrme_1962].
+Magnetic skyrmions have been predicted a long time ago [@ Bogdanov],
+but have more recently been discovered in chiral magnets [@Muhlbauer_2009].
+To be more precise, magnetic skyrmions are two-dimensional skyrmions in a plane,
+in bulk chiral magnets the one perpendicular to the applied magnetic field.
 
-* skyrmion is topologically non-trivial excitation of the non-linear sigma model [@Skyrme_1962]
-* magnetic skyrmions stabilized by DMI, baby-skyrmions @ Bogdanov [@Muhlbauer_2009]
+The topological nature of an isolated magnetic textures manifests in the fact
+that assuming the magnetization is continuous everywhere and becomes continuous far away from the texture
+the integral
+$$
+    \frac{1}{4\pi}\int \m \cdot (\partial_x\m\times\partial_y\m) \;dx\,dy = N
+$$
+must necessarily be an integer.
+$N$ is called the winding number and if $N = -1$ the texture is classified as a skyrmion.
 
+For topological classification to be well defined the magnetic texture needs to be localized,
+therefore the magnetization approaches a homogeneous background magnetization within a typical length scale $R_s$,
+which we may identify as the skyrmion radius.
+To understand what determines this radius in a stable state look at the energy functional in two-dimensions
 $$
-    \oint \m \cdot (\partial_x\m\times\partial_y\m) \;dx\,dy = 4\pi N \;.
-$$
-for topological classification to be well defined the magnetic texture needs to be localized, therefore there is a typical skyrmion radius $R_s$
-$$
-    \tilde{E_m} = \int \left(\frac{1}{2}(\partial_i \m)^2
+    \tilde{E}_m = \int \left(\frac{1}{2}(\partial_i \m)^2
         + \m \cdot (\nabla \times \m)
         - \kappa (\e_a \cdot \m)
         - \h \cdot \m \right) \;dx\,dy
 $$
-after rescaling $\r \to \r/R_s$ the energy has the form
+and rescale the coordinate $\r \to \r/R_s$ after which the energy takes the form
 $$
     \tilde{E}_m = \tilde{E}_\mathrm{ex} + \tilde{E}_\mathrm{DMI} R_s + (\tilde{E}_\mathrm{a} + \tilde{E}_\mathrm{Z}) R_s^2 \;,
 $$
+with some coefficients $\tilde{E}_i$ which depend on the exact skyrmion profile.
+The effect of DMI is to introduce a linear term, shifting the energy minimum from $0$ to a finite value.
+Thus DMI stabilizes finite size skyrmions,
+in the sense that in the absence of any other mechanism for skyrmion annihilation such as surfaces or defects
+there is no continuous path in configuration space that connects the skyrmion to the homogeneously polarized state.
 
-If skyrmions are stable they form lattice, typically hexagonal, but square lattices have also been observed\cn
+It is an entirely different question, if skyrmions are the actual ground state,
+meaning the configuration with the lowest energy. (TODO: phrasing)
+If the creation of a single skyrmion is energetically favorable,
+then many skyrmions are even more favorable and they form a lattice,
+typically hexagonal, but square lattices have also been observed\cn.
+Like every periodic function the magnetization describing the skyrmion lattice
+can be written as a Fourier series
 $$
-    \m(\r) = \sum_{\q} A_{\q}\big(\e_{\q} \sin(\q\cdot\r)
-        + \z \cos(\q\cdot\r) \big)
+    \m(\r) = \sum_{\q} A_{\q} \big(\e_{\q} \sin(\q\cdot\r) + \z \cos(\q\cdot\r) \big) \;,
 $$
-where $\q$ is a vector of the reciprocal lattice of two-dimensional skyrmion crystal
-and $\e_{\q}$ a polarization vector.
+where $\q$ is a vector of the reciprocal lattice of two-dimensional skyrmion lattice
+(TODO: modulo sign of $\q$)
+$A_{\q}$ is the amplitude of the respective Fourier component and $\e_{\q}$ a polarization vector.
+
 As long as we do not introduce in plane anisotropy,
-symmetry demands that $A_{\q}$ must be the same for the three $\q$.
+symmetry demands that $A_{\q}$ must be the same for all $\q$ with the same magnitude $|\q|$.
+The polarization vector we assume to be in-plane and is characterized by the angle $\chi$ to the $\q$ vector
 $$
-	\e_{\q} = \hat{\q} \sin\chi + \z\times\hat{\q} \cos\chi
+	\e_{\q} = \hat{\q} \sin\chi + \z\times\hat{\q} \cos\chi \;,
 $$
-and $\hat{\q} = \q/|\q|$ is the unit vector in $\q$ direction.
+where $\hat{\q} = \q/|\q|$ is the unit vector in $\q$ direction.
+
+* In general $\chi_{\q}$, but lets not
 
 $$
 	\tilde{E}_\mathrm{DMI}^\mathrm{Bloch} \propto \sin\chi\,, \quad
