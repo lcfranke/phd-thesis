@@ -52,11 +52,11 @@ This allows for an isotropic coupling to shear strain,
 which leads to a renormalization of the transversal acoustic phonon velocity, not just the longitudinal one.
 This has important consequences for the critical behaviour,
 since not only the bulk modulus is renormalized, but the shear modulus as well.
-In both the classical ([@eq:classical-ferroelectric]) and quantum ([@eq:quantum-ferroelectric]) phase transition,
+In both the classical ([@sec:classical-ferroelectric]) and quantum ([@sec:quantum-ferroelectric]) phase transition,
 we encounter a new type of instability,
 where the RG flow is towards vanishing shear modulus.
 
-The contents of [@sec:rg-isotropic-ferroelectric], [@eq:classical-ferroelectric] and [@eq:quantum-ferroelectric]
+The contents of [@sec:rg-isotropic-ferroelectric], [@sec:classical-ferroelectric] and [@sec:quantum-ferroelectric]
 are original to this thesis and have not been published yet.
 
 
@@ -644,7 +644,7 @@ where a destabilization of the lattice and a subsequent first order structural t
 preempts the second order phase transition of the rigid system.
 
 
-## Classical isotropic elastic ferroelectric criticality {#eq:classical-ferroelectric}
+## Classical isotropic elastic ferroelectric criticality {#sec:classical-ferroelectric}
 
 We can take the classical limit of the RG flow equations in the previous section by $\vr \to \infty$.
 As a result we obtain the classical equations
@@ -707,6 +707,14 @@ $$\begin{aligned}
 \end{aligned}$$
 which have the Fisher-renormalized Gaussian (Fr-G) and Fisher-renormalized Khmelnitskii-Shneerson (Fr-KS) fixed points.
 
+![RG flow of the classical elastic ferroelectric for small shear modulus, $\zeta << 1$.
+  Shown are the $\tilde{\lambda}_l = 0$ plane and the $\tilde{\lambda}_t = 0$ plane, both of which have no out of plane flow.
+  The G and WF fixed points are marked on the axis of vanishing coupling.
+  The Fisher-renormalized fixed points exist in the plane of vanishing shear coupling,
+  but are both instable with respect to infinitesimal $\tilde{\lambda}_t$.
+  The M and M${}^*$ fixed points are shown in the plane of vanishing $\lambda_l$,
+  M${}^*$ is stable in all directions. EE is not shown since it is at finite $\zeta$](figures/classical_fe_rg_flow_3d_mod.png){#fig:rg_flow_classical_fe_3d width=90%}
+
 Note that the converse case of finite $\tilde{\lambda}_t$ with vanishing longitudinal coupling $\tilde{\lambda}_l = 0$ is in general not stable,
 since $d\tilde{\lambda}_l/d\ell$ remains in general non-zero, with its sign depending on the sign of $\tilde{u} - \tilde{\lambda}_t^2$.
 $$
@@ -733,14 +741,6 @@ which have been added to [@tbl:classical-ferroelectric-fixed-points].
 Since these fixed points exist only at $\zeta = 0$ which corresponds to $\mu = 0$,
 we call them the melting fixed points M and M${}^*$.
 
-![RG flow of the classical elastic ferroelectric for small shear modulus, $\zeta << 1$.
-  Shown are the $\tilde{\lambda}_l = 0$ plane and the $\tilde{\lambda}_t = 0$ plane, both of which have no out of plane flow.
-  The G and WF fixed points are marked on the axis of vanishing coupling.
-  The Fisher-renormalized fixed points exist in the plane of vanishing shear coupling,
-  but are both instable with respect to infinitesimal $\tilde{\lambda}_t$.
-  The M and M${}^*$ fixed points are shown in the plane of vanishing $\lambda_l$,
-  M${}^*$ is stable in all directions. EE is not shown since it is at finite $\zeta$](figures/classical_fe_rg_flow_3d_mod.png)
-
 Additionally, we find a finite $\zeta$ fixed point,
 which we call the electro-elastic (EE) fixed point.
 
@@ -749,21 +749,24 @@ This way we can show that the Fr-KS fixed point, which would be stable in the ca
 is unstable with respect to shear coupling.
 This can be seen in the form of a negative eigenvalue in the linearized equations,
 but we can also solve the non-linear problem numerically.
-In [TODO: ref figue] the RG trajectory for initial values at the KS fixed point plus a small shear coupling is shown.
+In [TODO: ref figure] the RG trajectory for initial values at the KS fixed point plus a small shear coupling is shown.
 TODO
 
 The M fixed point however is stable in all directions within the classical theory,
 indicating that within the basin its of attraction
 M${}^*$ and EE are both repulsive in one direction.
 
+![Numerical solutions of the classical RG equations for small perturbations around the Fr-KS fixed point with a shear coupling $\tilde{\lambda}_{t,0} = 0.01$.
+  The upper panel has $\zeta_0 = 0.4$ in which case the system quickly approaches M${}^*$, the lower panel has $\zeta_0 = 0.7$
+  for which the system becomes unstable at a finite RG scale because $\tilde{u}$ diverges.](figures/fe_rg_example_FrKS_shear.pdf){#fig:classical-fe-frks-shear width=70%}
 
-TODO: show examples
-	KS + small lambda_t (with two different values of $\zeta$?)
-	EE with smaller zeta
-	EE with larger zeta
+![Numerical solutions of the classical RG equations for small perturbations around the EE fixed point in $\zeta$ direction.
+  Initial values are $\zeta_0 = \zeta^* - 0.01$ in the upper panel and $\zeta_0 = \zeta^* - 0.01$ in the lower one.](figures/fe_rg_example_EE_zeta.pdf){#fig:classical-fe-ee-zeta width=70%}
+
+TODO: Describe examples
 
 
-## Isotropic elastic ferroelectric quantum phase transition {#eq:quantum-ferroelectric}
+## Isotropic elastic ferroelectric quantum phase transition {#sec:quantum-ferroelectric}
 
 Apart from the G and KS fixed points, which still exist at $\lambda_1 = \lambda_2 = 0$ independent of the values of $\eta$ and $\zeta$,
 an thus represent sheets in the 5 dimensional parameter space,
