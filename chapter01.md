@@ -333,7 +333,7 @@ $$
         \sqrt{2}C_{1311} & \sqrt{2}C_{1322} & \sqrt{2}C_{1333} & 2C_{1323} & 2C_{1313} & 2C_{1312} \\
         \sqrt{2}C_{1211} & \sqrt{2}C_{1222} & \sqrt{2}C_{1233} & 2C_{1223} & 2C_{1213} & 2C_{1212} \\
     \end{pmatrix} \;.
-$$
+$$ {#eq:mandel-notation-tensor}
 Mandel notation also leaves quadratic forms invariant
 $$
     (\strain^M)^T C^M \strain^M = (\strain^V)^T C^V \strain^V = \strain : C : \strain
