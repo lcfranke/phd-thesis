@@ -98,7 +98,7 @@ $$
 where $D_{ij} = M_s^2\tilde{D}_{ij}$. <!--TODO: D is missing a factor-->
 Depending on the form of the tensor, we obtain different types of DMI.
 If the DMI vector is parallel to the bond vector,
-the $D_{ij} = D\delta_{ij}$ gives a Bloch-type coupling
+the $D_{ij} = D\delta_{ij}$ gives a *Bloch-type DMI*
 $$
     E_\mathrm{Bloch}
         = \int d^3r D \tr\{w\}
@@ -114,13 +114,17 @@ we need another vector to disambiguate the direction.
 Assuming this additional symmetry breaking direction is independent of the bond vector,
 we may write $D_{ij} = D\epsilon_{ijk} d_k$,
 with some anisotropy axis $\hat{d}$.
-The result is called Neél-type DMI
+The result is called *Néel-type DMI*
 $$
-    E_\text{Neél}
+    E_\text{Néel}
         = \int d^3r \, D \epsilon_{ijk} w_{ij} d_k
         = \int d^3r \, D \left( (\m\cdot\nabla)(\hat{d}\cdot\m) - (\m\cdot\hat{d})(\nabla\cdot\m) \right)
 $$
-TOOD: wrap up
+Bulk chiral magnets generally have Bloch-type DMI,
+because it has a higher symmetry.
+In the presence of additional symmetry breaking, such as at surfaces,
+an additional Néel-type coupling is present, often also called interfacial DMI.
+We will, for the most part, only consider the effects of Bloch-type DMI.
 
 
 ## The minimal micromagnetic model for bulk chiral magnets {#sec:minimal-micromagnetic-model}
@@ -211,6 +215,7 @@ $$
 ![](figures/helix_3d.png){width=40% #fig:helix_cone_a_hel}
 ![](figures/cone_3d.png){width=40% #fig:helix_cone_b_con}
 
+TODO: redo figures with mumax color scheme.
 3D representation of the magnetization in the conical state conical state
 with (a) $\theta = \frac{\pi}{2}$ (Helix) and (b) $\theta = \frac{\pi}{4}$.
 </div>
@@ -251,37 +256,52 @@ Thus DMI stabilizes finite size skyrmions,
 in the sense that in the absence of any other mechanism for skyrmion annihilation such as surfaces or defects
 there is no continuous path in configuration space that connects the skyrmion to the homogeneously polarized state.
 
-It is an entirely different question, if skyrmions are the actual ground state,
-meaning the configuration with the lowest energy. (TODO: phrasing)
+Of course this is different from the question of the ground state,
+i.e. which field configuration has the lowest energy.
 If the creation of a single skyrmion is energetically favorable,
 then many skyrmions are even more favorable and they form a lattice,
 typically hexagonal, but square lattices have also been observed\cn.
 Like every periodic function the magnetization describing the skyrmion lattice
 can be written as a Fourier series
 $$
-    \m(\r) = \sum_{\q} A_{\q} \big(\e_{\q} \sin(\q\cdot\r) + \z \cos(\q\cdot\r) \big) \;,
-$$
-where $\q$ is a vector of the reciprocal lattice of two-dimensional skyrmion lattice
-(TODO: modulo sign of $\q$)
+    \m(\r) = \sum_{\G} A_{\G} \big(\e_{\G} \sin(\G\cdot\r) + \z \cos(\G\cdot\r) \big) \;,
+$$ {#eq:skyrmion-lattice-ansatz}
+where $\G$ is a vector of the reciprocal lattice of two-dimensional skyrmion lattice
+and we have used the symmetries $m_{1/2}(-\r) = -m_{1/2}(\r)$ and $m_3(-\r) = m_3(\r)$ to combine the $\G$ and $-\G$ contributions.
+<!--TODO: justify symmetries-->
 $A_{\q}$ is the amplitude of the respective Fourier component and $\e_{\q}$ a polarization vector.
 
 As long as we do not introduce in plane anisotropy,
 symmetry demands that $A_{\q}$ must be the same for all $\q$ with the same magnitude $|\q|$.
 The polarization vector we assume to be in-plane and is characterized by the angle $\chi$ to the $\q$ vector
 $$
-	\e_{\q} = \hat{\q} \sin\chi + \z\times\hat{\q} \cos\chi \;,
+	\e_{\G} = \hat{\G} \sin\chi + \z\times\hat{\G} \cos\chi \;,
 $$
-where $\hat{\q} = \q/|\q|$ is the unit vector in $\q$ direction.
-
-* In general $\chi_{\q}$, but lets not
-
+where $\hat{\G} = \G/|\G|$ is the unit vector in $\G$ direction.
+The parameter $\chi$ is called the *skyrmion helicity*.
+In general, the helicity could be different for depending on the reciprocal lattice vector $\chi_{\G}$,
+but in this work we will only be interested in the helicity of smallest non-trivial $\G$-vectors,
+the first "ring" of the hexagonal reciprocal lattice around the $\Gamma$-point.
+This ring is characterized by $|\G| = Q_\mathrm{SkL} = 2\pi/a_\mathrm{SkL}$,
+where $Q_\mathrm{SkL}$ and $a_\mathrm{SkL}$ are the lattice constants of the reciprocal and real space lattices respectively.
+If we restrict the summation in [@eq:skyrmion-lattice-ansatz] only to this first ring,
+a configuration known as *triple-$\q$-state*,
+and insert this ansatz into the DMI energy we obtain the helicity dependence
 $$
 	\tilde{E}_\mathrm{DMI}^\mathrm{Bloch} \propto \sin\chi\,, \quad
-	\tilde{E}_\mathrm{DMI}^\mathrm{Néel} \propto \cos\chi
+	\tilde{E}_\mathrm{DMI}^\mathrm{Néel} \propto \cos\chi \;.
 $$
+For Bloch-type DMI the energy minimum is localized at a helicity of $\pm\pi/2$, depending on the sign of $D$,
+and the corresponding configuration is known as *Bloch skyrmions*.
+For Néel-type DMI on the other hand, the minimum is at $0$ or$\pi$, in which case we have *Néel skyrmions*.
+Lattices of Bloch and Néel skyrmions are shown in [@fig:bloch_skyrmion_lattice;@fig:neel_skyrmion_lattice]
 
-* $Q_\mathrm{SkL}$ now depends on $h$ and $\kappa$, but is of order 1 in natural units
+![Bloch-type skyrmion lattice](./figures/bloch_skyrmion_lattice.png){#fig:bloch_skyrmion_lattice width=90%}
 
-TODO: figures
-	skyrmion lattice (make 3D picture, with tubes visible)
-	helicity, Bloch/Néel
+![Néel-type skyrmion lattice](figures/neel_skyrmion_lattice.png){#fig:neel_skyrmion_lattice width=90%}
+
+Concerning the skyrmion lattice constant,
+although for the triple-$\q$ state the energy is minimal for $Q_\mathrm{SkL} = 1$ in natural units, meaning it is equal to the pitch in the helical state,
+with the inclusion of higher harmonics this changes.
+$Q_\mathrm{SkL}$ is in general a function of $h$ and $\kappa$.
+<!--TODO: maybe plot showing $\kappa$ dependence-->
