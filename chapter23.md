@@ -340,7 +340,7 @@ and ask how does this perturbation decays along the string?
 
 We can use the ansatz [@eq:triple-q-state] to reduce the energy funtional [@eq:minimal-micromagnetic-model] to an effective one-dimensional theory
 $$
-    \int d^3r \mathcal{H} = A \int dz \left(\frac12(\partial_z\chi)^2 - Q\partial_z\chi
+    \tilde{E}_m \propto \int dz \left(\frac12(\partial_z\chi)^2 - Q\partial_z\chi
 		+ 2Q^2\cos\chi\right) + \text{const.}
     % TODO: check factors
 $$
@@ -368,17 +368,70 @@ Comparison with experiment
 * [@Tan_2024]
 
 ### Effect of magnetostriction
+Already in one of the original publications describing the enhancement of the skyrmion surface twist [@Zhang_2018]
+the magnetoelastic coupling is mentioned as a possible explanation.
+The intuition behind it is that the skyrmion lattice state leads to a crystal lattice distortion,
+which will be especially strong at the surface because of the skyrmion surface twist.
+If the crystal lattice distortion favors a Néel-type skyrmion,
+a self-consistent solution may show an enhancement of the surface twist.
 
-* [@Tan_2024] sees large length scale only at high temperature
+To test this hypothesis we consider the effect of adding magnetostriction to the setup described above.
+The full energy density is given by
 $$
-	\frac{\lambda^2}{C}/\frac{D^2}{2A} \sim M_s^2 \sim T_c - T
+    \tilde{\ed} = \frac12(\partial_i\m)^2 + \m\cdot(\nabla\times\m) - \kappa m_z^2 - h m_z
+		+ \strain_{ij} \lambda_{ijkl} m_k m_l + \frac12 \strain_{ij} C_{ijkl} \strain_{kl} \;.
 $$
-* nonetheless we analyze the effect of the magnetoelastic coupling on the surface twist
-* TODO: show simulation results and analysis
+To solve this model in the skyrmion lattice state analytically is challenging
+and promises only limited insight.
+We therefore resolve to numerical methods for this particular problem.
+The model was implemented as a finite element simulation of combined magnetic and elastic dynamics
+with high damping.
+The magnetic dynamics is given by the Landau-Lifshitz-Gilbert equation
+$$
+	\partial_t \m = \m \times \frac{\delta \ed}{\delta \m} + \alpha \m \times \partial_t\m
+$$
+where we have absorbed the gyromagnetic factor into the time coordinate. TODO
+The parameter $\alpha$ represents the strength of the Gilbert damping.
+The elastic dynamics are given by the equation
+$$
+	\partial_t^2 \u = \frac{\delta \ed}{\delta \u} + \eta \partial_t\u
+$$
+where $\eta$ is the elastic damping.
+The simulation was done with the FEniCS framework\cn.
+
+![Length scale of the skyrmion surface twist and skyrmion lattice constant as a function of magnetoelastic coupling parameters,
+  determined using finite element simulations.](figures/skyrmion_surface_twist_sim_results.pdf)
+
+TODO: describe results, mention transition to field polarized phase at large coupling
+
+TODO: point out limitation that lattice is fixed to hexagonal symmetry, while coupling has cubic anisotropy
+
+
+@Tan_2024 large length scale only at high temperature,
+while the effect of elastic coupling is expected to be strongest for low temperature.
+We can argue that this has to be the case if we assume that the temperature dependence
+of the model parameters is dominated by the temperature dependence of the saturation magnetization $M_s(T)$.
+In micromagnetic model we have absorbed the factors of $M_s$ TODO
+$A \sim M_s^2$, $D \sim M_s^2$, $\lambda \sim M_s^(?)$, $C$ does not depend on $M_s$.
+Overall, the effect of magnetoelastic coupling is given by the energy scale
+$$
+	\frac{\lambda^2}{C}/\frac{D^2}{2A} \sim M_s^2
+$$
+In the vicinity of the transition to the paramagnetic state,
+the saturation magnetization shows a square root behaviour with temperature,
+such that $M_s^ \sim T_c - T$ is linear.
+
+A similar reasoning applies to DMI-type elastic coupling,
+and a linear temperature scaling was indeed seen in experiments [@Nomura_2019]
+(also see [@sec:dmi-type-elastic-coupling]).
+
+We conclude that static elasticity does not provide an explanation
+for the strong enhancement of the skyrmion surface twist.
+
 
 ### Effect of interfacial DMI
 $$
-    \mathcal{H} = s_i \epsilon_{ijk} w_{jk} = m_3 \partial_\alpha m_\alpha - m_\alpha \partial_\alpha m_3
+    \ed = s_i \epsilon_{ijk} w_{jk} = m_3 \partial_\alpha m_\alpha - m_\alpha \partial_\alpha m_3
     % TODO: check
 $$
 

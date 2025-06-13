@@ -14,7 +14,7 @@ When describing physical phenomena with magnetoelasticity,
 it turns out to be already a challenge to decide which couplings to include, and which to neglected.
 The gain some intuition about the effect of these couplings,
 we show some simple examples for the case of magnetostrictive coupling ([@sec:chiral-magnetostriction])
-and coupling to Lifshitz invariants ([@sec:dmi-type-coupling]).
+and coupling to Lifshitz invariants ([@sec:dmi-type-elastic-coupling]).
 
 
 ## Microscopic origins of magnetoelastic coupling
@@ -208,7 +208,7 @@ $w^s_{ij} = (w_{ij} + w_{ji})/2$ and $w^a_{ij} = (w_{ij} - w_{ji})/2$.
 For completeness we also write down the energy term representing
 the effect of elasticity on the gradient on a distorted background
 $\nabla \to (1 + \strain) \nabla$, which modifies the exchange interaction.
-We call this *magnetoelastic exchange* (meEx) interaction and write
+This exchange-type coupling may be written as
 $$
 	\ed_\mathrm{meEx} = \strain_{ij} \nu_{ijkl} \partial_k\m \cdot \partial_l \m
 $$
@@ -402,13 +402,17 @@ Effect of eDMI and eEx ($w^s_{ij} = \mathrm{const.}$, $w^a_{ij} = 0$)
    -->
 
 
-## DMI-type coupling
+## DMI-type elastic coupling
 
 TODO: introductory words
 
-To show an example of where the DMI-type coupling becomes relevant we discuss the non-reciprocity in the sound velocity [@Nomura_2019].
-
 ### Non-reciprocal sound propagation in chiral magnets
+
+To show an example of where the DMI-type coupling becomes relevant we discuss a non-reciprocity in the sound velocity
+that was seen in ultrasound experiments field polarized phase of \ch{Cu_2OSeO_3} [@Nomura_2019].
+The non-reciprocity is as result of magnon-phonon hybridization,
+which lists the degeneracy between the two transversal acoustic phonons.
+This magnetochiral phonon inherits its chirality from DMI.
 
 \def\dm{\boldsymbol{\mu}}
 \def\dmt{\tilde{\boldsymbol{\mu}}}
@@ -417,90 +421,100 @@ To show an example of where the DMI-type coupling becomes relevant we discuss th
 \def\dz{\boldsymbol{\zeta}}
 \def\dzt{\tilde{\boldsymbol{\zeta}}}
 
-magnon-phonon hybridization in field polarized phase of CSO
-
-The magnetic background is fixed with a strong magnetic field
-to be spacially constant in field direction $\m_0 \propto \h$.
-
-The complete energy functional is given by
+To describe this effect theoretically
+we use linear spin wave theory
+based on the Landau-Lifshitz (LL) equation
 $$
-	\mathcal{E} = \int d^3r \left[
+	\partial_t \m = \m \times \frac{\delta \ed}{\delta \m}
+$$
+where we have absorbed the gyromagnetic ratio into the time coordinate.
+The elastic dynamics are given by
+$$
+	\partial_t^2 \u = \frac{\delta \ed}{\delta \u} \;.
+$$
+To calculate the spectrum we linearize the LL equation in fluctuations
+around the ground state in both magnetization and displacement
+using the decomposition
+$$
+	\m(r, t) = \m_0(r) + \dm(r, t)\,, \quad
+	\u(r, t) = \u_0(r) + \du(r, t) \;.
+$$
+The ground state $(\m_0, \u_0)$ is then defined by
+$$
+	\frac{\delta \ed}{\delta \m}\Big|_{\m=\m_0} = 0 \, \quad
+	\frac{\delta \ed}{\delta \u}\Big|_{\u=\u_0} = 0 \;.
+$$
+The ingredients for the model are as follows:
+We include exchange interaction and DMI to obtain a chiral magnon mode,
+a strong magnetic field $h > h_c$,
+such that the ground state magnetization is uniformly polarized,
+and a magnetoelastic coupling to facilitate the hybridization.
+TODO: justify why not $\lambda$ coupling.
+The energy functional $\ed$ is thus given by
+$$
+	\ed = 
 		A(\partial_im_j)^2
 		+ D\m \cdot (\nabla\times\m)
 		- \h \cdot \m
-		+ \strain_{ij} \mu_{ijkl} (w_{kl} + w_{lk})
-		+ \frac12 \strain_{ij} C_{ijkl} \strain_{kl}
-	\right]
+		+ \strain_{ij} \mu_{ijkl} w_{kl}
+		+ \frac12 \strain_{ij} C_{ijkl} \strain_{kl} \;.
 $$
-Since all the spacial derivatives or $\m_0$ vanish $\partial_i m_{0,j} = 0$
+We omit here the coupling antisymmetrized Lifshitz invariants,
+since it is not needed to explain the effect and only makes the expressions unnecessarily long.
+
+Since all the spacial derivatives of $\m_0$ vanish $\partial_i m_{0,j} = 0$
 all the Lifshitz invariants $w_{ij} = 0$ also vanish
 and the elastic ground state is trivial $\strain_0 = 0$.
-The ground state $\m_0$ is then defined by
-$$
-	\frac{\delta \mathcal{E}}{\delta \m}\Big|_{\m=\m_0} = 0
-$$
 
-LLG equation
+Coupling with $\m_0 = \mathrm{const.}$ and $\u_0 = 0$
 $$
-	\partial_t \m = \m \times \frac{\delta \mathcal{E}}{\delta \m}
+	\frac{\delta\ed_\mathrm{meDMI}}{\delta m_n}
+		= - \mu_{ijkl} \epsilon_{knm} m_{0,m} \partial_l\partial_i \eta_j
+	% TODO: rename indices?
 $$
-Coupling
-$$
-	\frac{\delta\mathcal{E}_\mathrm{int,s}}{\delta m_n} = 2 \partial_i u_j \mu_{ijkl} \epsilon_{knm} \partial_l m_m
-		- \partial_l\partial_i u_j \mu_{ijkl} \epsilon_{knm} m_m
-$$
-
-$$
-	\m(r, t) = \m_0(r) + \dm(r, t)
-	\quad \u(r, t) = \u_0(r) + \du(r, t)
-$$
-with $\m_0 = \mathrm{const.}$ and $\u_0 = 0$
-$$
-	\frac{\delta\mathcal{E}_\mathrm{int,s}}{\delta m_n}
-		= - \partial_l\partial_i \eta_j \mu_{ijkl} \epsilon_{knm} m_{0,m}
-$$
-
-$$
-	\partial_t \dm = \m_0 \times \frac{\delta \mathcal{E}}{\delta \m}
-		= \m_0 \times \left[ - A\partial_i^2 \dm + 2D \nabla \times \dm
-			+ \frac{\delta\mathcal{E}_\mathrm{int,s}}{\delta \m}
-			- \dm \mathcal{E}_0\right]
-$$
-with $\mathcal{E}_0 = - h$
-$$
-	i\omega \mu_i = \epsilon_{ijk} m_{0,j} \left[(q^2+h)\mu_k + 2i\epsilon_{kln} q_l \mu_n - \epsilon_{kln} m_{0,n} \mu_{mopl} q_oq_p \eta_m \right]
-$$
-
-
-Phonon equation
-$$
-	\rho\partial_t^2 u_i = C_{ijkl} \partial_j \partial_k u_l + \frac{\delta\mathcal{E}_\mathrm{int,s}}{\delta u_i}
-$$
-
+Inserting this into the LL equation
+and Fourier transforming with respect to time and space coordinate we obtain
+TODO: add Fourier transform formulas?
+$$\begin{aligned}
+	i\omega \mu_i(\q,\omega) = \epsilon_{ijk} m_{0,j} \Big[&(q^2+h)\mu_k(\q,\omega) + 2i\epsilon_{kln} q_l \mu_n(\q,\omega) \\
+		&- \epsilon_{kln} m_{0,n} \mu_{mopl} q_oq_p \eta_m(\q,\omega) \Big] + \mathcal{O}(\mu^2) \;.
+\end{aligned}$$
+The same procedure may be applied to the phonon equation of motion.
+We use
 $$
 	\frac{\delta\mathcal{E}_\mathrm{int,s}}{\delta u_i}
 		= \mu_{ijkl} \partial_j w_{kl}
 		= \mu_{ijkl} \epsilon_{kmn} m_{0,m} \partial_j \partial_l \mu_n + \mathcal{O}(\mu^2)
 $$
+to obtain the Fourier transformed equation
 $$
-	\rho\omega^2 \eta_i = C_{ijkl} q_j q_k \eta_l + \mu_{ijkl} \epsilon_{kmn} m_{0,m} q_j q_l \mu_n
+	\rho\omega^2 \eta_i = C_{ijkl} q_j q_k \eta_l + \mu_{ijkl} \epsilon_{kmn} m_{0,m} q_j q_l \mu_n \;.
 $$
-
+There is at this point a slight technical issue,
+since the LL equation is first order in time, the elastic equation of motion on the other hand is second order.
+To combine them into a single linear equation, which would allow us to determine the spectrum by digitalization of the corresponding matrix,
+we define the auxiliary field
 $$
-\begin{aligned}
+	\dz = \rho\partial_t \du \;,
+$$
+which allows us to split the elastic equation of motion into two first order equations.
+The full system of equation is then
+$$\begin{aligned}
 	i\omega \dm &= H \dm + J\du \\
-	i\omega \du &= \dz \\
-	i\omega \dz &= -D \du - L \dm
-\end{aligned}
-$$
-
-$$
-\begin{aligned}
+	i\omega \du &= \frac1\rho \dz \\
+	i\omega \dz &= D \du + L \dm
+\end{aligned}$$
+where the matrices are given by
+$$\begin{aligned}
 	H_{in} &= \epsilon_{ijk} m_{0,j} \left[(q^2+h)\delta_{kn} + 2i\epsilon_{kln} q_l\right] \\
-	J_{im} &= \epsilon_{ijk} m_{0,j} \epsilon_{kln} m_{0,l} \mu_{mopn} q_oq_p \\
+	J_{im} &= -\epsilon_{ijk} m_{0,j} \epsilon_{kln} m_{0,l} \mu_{mopn} q_oq_p \\
 	D_{il} &= C_{ijkl} q_j q_k \\
 	L_{in} &= \mu_{ijkl} \epsilon_{kmn} m_{0,m} q_j q_l
-\end{aligned}
-$$
+\end{aligned}$$
+We now simply have to diagonalize the linear system of equations,
+obtaining the eigenfrequencies, see [@fig:magnetochiral_spectrum].
 
 TODO compare with newer notes on overleaf
+
+![Spectrum of magnon-phonon hybrid for momentum along the magnetic field. TODO](figures/magnetochiral_phonon_spectrum.pdf)
+
