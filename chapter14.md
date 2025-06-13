@@ -1,26 +1,25 @@
 # Ferroelectric quantum criticality in an elastic medium {#sec:ferroelectric-qc}
 
-Ferroelectric transition are of fundamental interest,
-when it comes to questions of lattice effects on phase transitions,
+Ferroelectric transitions are of fundamental interest
+when it comes to questions of lattice effects on phase transitions
 because it is itself a kind of structural transition in the class of ferrodistortive transitions.
 The ferroelectric order is essentially a frozen optical phonon, which induces a net polarization.
 Of course the condensing optical phonon branches couple to the acoustic phonons in ways dictated by the lattice symmetry.
 
-TODO: $\phi$ describes an optical phonon here, mentions that this can be derived
+TODO: $\phi$ describes an optical phonon here, mention that this can be derived
 	by continuing the expansion in [@eq:potential-expansion-quadratic] to the quartic level, keeping only terms
 	that are relevant in the RG sense.
 	The anharmonic coupling then represents the acoustic-optical phonon interaction at the cubic level
 	as well as the optical phonon self-interaction at the quartic level.
 	move to introduction? "Beyond the harmonic approximation
 
-In ferroelectrics that are also piezoelectric, the leading coupling is linear
-and as a result transition is dominated by critical elasticity [@Levanyuk_1970].
+In ferroelectrics that are also piezoelectric, the leading coupling is linear, and as a result, the transition is dominated by critical elasticity [@Levanyuk_1970].
 (TODO: cite Villain_1970? elaborate on history)
 
-If on the other hand piezoelectricity is forbidden by symmetry the leading coupling is quadratic.
-An interesting subgroup are the quantum paraelectrics,
+If on the other hand, piezoelectricity is forbidden by symmetry the leading coupling is quadratic.
+An interesting subgroup is the quantum paraelectrics,
 where ferroelectric order is suppressed by quantum fluctuations at low temperatures,
-but may driven accross as ferroelectric quantum critical point using pressure [@Rowley_2014;@Coak_2020].
+but may driven across a ferroelectric quantum critical point using pressure [@Rowley_2014;@Coak_2020].
 TODO: phrasing
 
 <!--
@@ -32,8 +31,8 @@ TODO: phrasing
    -->
 
 An important ingredient for describing ferroelectric criticality
-is the inclusion of long range dipolar interaction.
-It turns out that this significantly changes the critical behaviour of the quantum $O(N)$ model.
+is the inclusion of long-range dipolar interaction.
+It turns out that this significantly changes the critical behavior of the quantum $O(N)$ model.
 [@sec:phi4-dipolar] covers the work by @KhmelnitskiiShneerson1973
 who first did this calculation for an $O(3)$ model in $3+1$ dimensions.
 They show that dipolar interaction changes the universality class of the transition
@@ -41,16 +40,16 @@ from Wilson-Fisher (WF) to what we will refer to as Khmel'nitskii-Shneerson (KS)
 They also show that with the inclusion of dipolar interaction, cubic anisotropy becomes relevant,
 indicating an instability, where the effective quartic self-interaction vanishes, leading to a fist order transition.
 
-The RG flow of the isotropic ferroelectric with lattice coupling, is derived in [@sec:rg-isotropic-ferroelectric],
+The RG flow of the isotropic ferroelectric with lattice coupling is derived in [@sec:rg-isotropic-ferroelectric],
 which combines KS physics with the insights we gained in [@sec:quantum-criticality-on-a-compressible-lattice].
 Again, we restrict the analysis to quadratic coupling, meaning that we are considering materials that are not piezoelectric.
 
-Besides dipolar interaction, there is the important difference to the generic model that the order parameter,
+Besides dipolar interaction, there is an important difference to the generic model in that the order parameter,
 representing an optical phonon, is now a real space vector
 and is therefore bound to transform the same as the displacement field $u$ under rotations.
 This allows for an isotropic coupling to shear strain,
 which leads to a renormalization of the transversal acoustic phonon velocity, not just the longitudinal one.
-This has important consequences for the critical behaviour,
+This has important consequences for the critical behavior,
 since not only the bulk modulus is renormalized, but the shear modulus as well.
 In both the classical ([@sec:classical-ferroelectric]) and quantum ([@sec:quantum-ferroelectric]) phase transition,
 we encounter a new type of instability,
@@ -64,7 +63,7 @@ are original to this thesis and have not been published yet.
 
 If the order parameter field $\vphi$ represents a degree of freedom that is associated with a dipole moment,
 such is the case in ferroelectrics or ferromagnets,
-there is a long range dipole-dipole interaction between $\vphi$ at different points.
+there is a long-range dipole-dipole interaction between $\vphi$ at different points.
 This gives a contribution to the action that is in the isotropic case of the form
 $$
     \mathcal{S}_\mathrm{dipolar} = s \int_q \frac{(q\cdot\vphi)^2}{q^2} \;.
@@ -72,10 +71,10 @@ $$
 The above expression contains the scalar product between the reciprocal space vector $\q$ and the order parameter $\vphi$,
 which is of course only meaningful if the flavor number is equal to the dimension $N = d$.
 
-As a first step we want to know what is the effect of this term in isolation on the critical behaviour,
+As a first step, we want to know what is the effect of this term in isolation on the critical behavior,
 postponing the discussion of elastic coupling to [@sec:rg-isotropic-ferroelectric].
 We will also discuss how it changes the effect of cubic anisotropy.
-In order to not repeat ourselves too much we will include cubic anisotropy from the start,
+To not repeat ourselves too much we will include cubic anisotropy from the start,
 see [@sec:cubic-fixed-point], obtaining the action
 $$\begin{aligned}
     \mathcal{S} = \int_{\q,\omega} &\frac12 \vphi_{\q}^T(\omega^2 + c^2q^2 + r + s \hat{q}\hat{q}^T)\vphi_{-\q} \\
@@ -85,27 +84,27 @@ where $\hat{q}_i = q_i/q$ and
 $$
     V_{ijkl} = u \delta_{ij}\delta_{kl} + v g_{ijkl} \;.
 $$
-At the Gaussian level the dipolar term splits the $d$ modes of $\vphi$
+At the Gaussian level, the dipolar term splits the $d$ modes of $\vphi$
 into $d-1$ transversal modes ($q\cdot\vphi = 0$) and one longitudinal mode ($q\cdot\vphi \neq 0$).
 The longitudinal mode is the only one that sees the dipolar interaction
 in the form of a shifted gap $r_l = r + s$, while the transversal modes remain unchanged $r_t = r$.
 Assuming $s$ is positive this means the longitudinal mode will be stabilized by dipolar interaction,
 so only the transversal modes become critical as $r$ vanishes.
-In general the bare propagator is given by [@Roussev_2003]
+In general, the bare propagator is given by [@Roussev_2003]
 $$
     G_{ij}^{(0)}(q, \omega)
         = \frac{1}{\omega^2 + c^2q^2 + r} \left(
             \delta_{ij} - \hat{q}_i \hat{q}_j \frac{s}{\omega^2 + c^2q^2 + r + s}
         \right)
 $$
-However, as the system approaches criticality the contribution of $\omega$, $q$ and $r$
+However, as the system approaches criticality the contribution of $\omega$, $q$, and $r$
 will become negligible compared to the strength of dipolar interaction $s$.
 Therefore we consider the Green's function only for the transversal modes
 $$
     G^{(0)}_{ij}(q, \omega) \approx \frac{\delta_{ij} - \hat{q}_i \hat{q}_j}{\omega^2 + c^2q^2 + r} \;.
 $$ {#eq:transversal-propagator}
 We can now essentially repeat the RG analysis we made in [@sec:cubic-fixed-point] with this modified propagator.
-We will need the following identities to solve the new angle dependent integrals
+We will need the following identities to solve the new angle-dependent integrals
 $$\begin{aligned}
     \int_{\hat{q}} \hat{q}_i \hat{q}_j &= \frac{S_d}{d} \delta_{ij} \\
     \int_{\hat{q}} \hat{q}_i \hat{q}_j \hat{q}_k \hat{q}_l
@@ -148,10 +147,10 @@ $$\begin{aligned}
             &\qquad+ \frac{16}{d(d+2)} u^2 \delta_{il}\delta_{jk} \\
         &\qquad+ \Bigg[36\left(1 - \frac{2}{d} + \frac{2}{d(d+2)}\right) v^2 + 48\left(1 - \frac{2}{d} + \frac{2}{d(d+2)}\right) uv\Bigg] g_{ijkl} \;.
 \end{aligned}$$
-We have left the dimension $d$ arbitrary as a way of book keeping,
+We have left the dimension $d$ arbitrary as a way of bookkeeping,
 but since the expressions get unwieldy at a certain point we continue with $d = 3$.
 
-The since the corrections only differ from the ones in [@sec:cubic-fixed-point] by constant factors,
+Since the corrections only differ from the ones in [@sec:cubic-fixed-point] by constant factors,
 the derivation of the RG equations is also analogous.
 In terms of the dimensionless couplings
 $$
@@ -194,7 +193,7 @@ and consequently the specific heat exponent
 $$
 	\alpha_\mathrm{KS} = 2 - (d+z)\nu_\mathrm{KS} = \frac{1}{102} \epsilon + \O(\epsilon^2)
 $$
-Note that these exponent are different from the Wilson-Fisher universality class,
+Note that these exponents are different from the Wilson-Fisher universality class,
 where we would expect for the corresponding case of $N = 3$ a correlation length exponent of
 $\nu_\mathrm{WF} = 2 + \frac{5}{11}\epsilon$
 and a specific heat exponent $\alpha_\mathrm{WF} = \frac{1}{22}\epsilon$.
@@ -213,13 +212,13 @@ $$
 	\xi \propto r^{-\frac12} (\log r)^{\frac{25}{51}} \;,
 $$
 such that $\hat{\nu} = 25/51$.
-This matches the result obtained by @KhmelnitskiiShneerson1973 for the logarithmic scaling in $3+1$ dimension.
-We can contrast this with the prediction of the $O(3)$ model in absence of dipolar interaction,
+This matches the result obtained by @KhmelnitskiiShneerson1973 for the logarithmic scaling in $3+1$ dimensions.
+We can contrast this with the prediction of the $O(3)$ model in the absence of dipolar interaction,
 which, as was shown in [@sec:example-phi4], has $\hat{\nu} = 5/22$.
 
 ### Relevance of cubic anisotropy in the presence of dipolar interaction {#sec:cubic-anisotropy-dipolar}
 Including the cubic anisotropy, does not generate any additional fixed points.
-This is strong contrast to the case described in [@sec:cubic-fixed-point],
+This is in strong contrast to the case described in [@sec:cubic-fixed-point],
 where an Ising and a Cubic fixed point appeared in the absence of dipolar interaction.
 The situation is quite different here.
 We check the stability of the two existing fixed points G and KS.
@@ -246,10 +245,10 @@ It turns out that, if we add dipolar interaction, there is also a critical flavo
 above which the RG flow is qualitatively different.
 However, the flavor number is now tied to the spatial dimension.
 At one-loop order, in $d = 8$ dimensions and above an equivalent of the Cubic fixed point appears.
-Of course this puts $d+z$ far above the upper critical dimension and the Gaussian fixed point is stable.
+Of course, this puts $d+z$ far above the upper critical dimension, and the Gaussian fixed point is stable.
 
 It stands to reason that the critical flavor number will be modified,
-if one includes higher order corrections into the RG procedure.
+if one includes higher-order corrections into the RG procedure.
 However, in the limit of small $\epsilon$ the above results should be recovered.
 We therefore conclude that in $3+1$ dimensions ($\epsilon \to 0$)
 the cubic anisotropy diverges logarithmically in the presence of dipolar interactions.
@@ -258,8 +257,8 @@ the cubic anisotropy diverges logarithmically in the presence of dipolar interac
 ## RG flow equations of an isotropic elastic ferroelectric {#sec:rg-isotropic-ferroelectric}
 
 We now seek to describe a ferroelectric transition coupled to an elastic medium.
-As usual we use the minimal, most symmetric model that captures most of the physics.
-In this case the minimal model is an isotropic elastic medium coupled to a Lorentz invariant $\phi^4$ theory.
+As usual, we use the minimal, most symmetric model that captures most of the physics.
+In this case, the minimal model is an isotropic elastic medium coupled to a Lorentz invariant $\phi^4$ theory.
 It couples to the strain tensor $\strain$, representing the acoustic branch, with a generic quadratic term.
 $$\begin{aligned}
     \mathcal{S} = \int d^3r d\tau \Bigg[&
@@ -269,7 +268,7 @@ $$\begin{aligned}
 \end{aligned}$$
 where $c_l$ and $c_t$ are the longitudinal and transversal sound velocity (see [@eq:isotropic-sound-velocities]).
 
-As described in the previous we section consider the limit of strong dipolar interaction,
+As described in the previous section we consider the limit of strong dipolar interaction,
 leading to a transversal projector in the bare propagator of the critical modes
 $$
     G^0_{ij}(q, \omega) = \frac{\delta_{ij} - \hat{q}_i \hat{q}_j}{\omega^2 + c^2q^2 + r} \;.
@@ -282,7 +281,7 @@ $$
 In the previous chapter, we had ignored the second term,
 but now because of the additional coupling term $\lambda_2$ that couples shear strain to the order parameter
 we must include it and we expect a non-trivial RG flow for $c_t$.
-For convenience we define a rank 4 tensor for the coupling
+For convenience, we define a rank 4 tensor for the coupling
 $$
     \lambda_{ijkl} = \lambda_1 \delta_{ij} \delta_{kl}
         + \lambda_2 (\delta_{ik} \delta_{jl} + \delta_{il} \delta_{jk})
@@ -307,7 +306,7 @@ So $\lambda_l = \lambda_1 + 2\lambda_2/d$ is the "longitudinal coupling"
 and $\lambda_t = \lambda_2$ is the transversal coupling.
 
 ### Calculation of the corrections
-The complete self energy correction to one-loop order for the critical field amounts to
+The complete self-energy correction to one-loop order for the critical field amounts to
 $$\begin{aligned}
     \diagramPhiSelfEnergyGeneral \quad&=\quad \diagramPhiSelfEnergyV \quad+\quad \diagramPhiSelfEnergyLL \\
     \Sigma^\mathrm{(1L)}_{ll'}(\q, \omega) &= 2u_0 \int_{q',\omega'}
@@ -316,7 +315,7 @@ $$\begin{aligned}
 \end{aligned}$$
 Here a factor of 2 was included to compensate for the $1/2$ prefactor in the Gaussian term of the action
 and the last term includes an extra factor of $1/2$ because it is second order in the coupling.
-The first of the two corrections was already calculated in [@sec:phi4-dipolar]
+The first of the two corrections were already calculated in [@sec:phi4-dipolar]
 $$
     2u_0 \int_{q,\omega} \left(2\delta_{ij}G^{(0)}_{kk} + 4G^{(0)}_{ij}\right) =
         - \frac{1}{2\pi^2c_0^3} \left(d + 1 - \frac2d\right) u_0 r_0 \log\Lambda
@@ -376,7 +375,7 @@ $$\begin{aligned}
 			&\qquad\qquad\qquad+ 4\frac{d^2 - 2}{d(d+2)} \lambda_{0,2}^2 (\delta_{ik}\delta_{jl}
 				+ \delta_{il}\delta_{jk}) \Bigg] q_j q_k \log\Lambda \;.
 \end{aligned}$$
-In terms of the phonon velocities used in the initial action this amounts to
+In terms of the phonon velocities used in the initial action, this amounts to
 $$\begin{aligned}
     \rho c_l^2 &= \rho c_{l,0}^2 - \frac{1}{4\pi^2c_0^3} \left((d - 1) \lambda_{0,1}^2
         + 4\,\frac{d-1}{d} \lambda_{0,1}\lambda_{0,2}
@@ -430,7 +429,6 @@ $$
             \prod_i^n \left(\frac{q^2}{\omega^2 + c_i^2 q^2}\right)
 $$
 where $c_i$ can be $c_l$ or $c_t$.
-The expression for these integrals are given later.
 Now for the corrections to the $\lambda$-vertex we need
 \def\DiagramScale{0.45}
 $$\begin{aligned}
@@ -440,7 +438,7 @@ $$\begin{aligned}
         &= \frac{2}{2!} u \lambda_{iji'j'}
             \int_{q,\omega} \left(4 \delta_{kl} G^0_{i'k'} G^0_{j'k'} + 8 G^0_{i'k} G^0_{j'l}\right) \;.
 \end{aligned}$$
-The full dressed vertex is then given by
+The dressed vertex is then given by
 \def\DiagramScale{0.6}
 $$\begin{aligned}
     \diagramLDressed{}{}{}{} &~=~ \diagramLBare{}{}{}{}
@@ -481,7 +479,7 @@ $$
         = \frac{1}{8\pi^2} \frac{c^2 + 3 cc_i + c_i^2}{c^3c_i^3(c + c_i)^3} \log\Lambda \;.
 $$
 The integral $I_{22}(c_l, c_t)$ can not be derived in this way.
-However, extracting the logarithmic divergence is still possible by expanding in $r$ (only 0th term contributes)
+However, extracting the logarithmic divergence is still possible by expanding in $r$ (only 0^th^ order contributes)
 $$\begin{aligned}
     I_{22}(c_l, c_t) &= \int_{q,\omega} \frac{q^4}{(\omega^2 + c^2 q^2)^2 (\omega^2 + c_l^2 q^2) (\omega^2 + c_t^2 q^2)} + \mathcal{O}(r) \\
         &= \frac{1}{8\pi^2} \frac{2c^3 + (2c + c_l) (2c + c_t) (c_l + c_t)}{c^3 c_l c_t (c+c_l)^2 (c+c_t)^2 (c_l+c_t)} \log\Lambda
@@ -490,7 +488,7 @@ Note that in the case $c_l = c_t$ this is the same as $I_{22}(c_i, c_i)$.
 
 ### RG flow equations
 In analogy with previous chapters we perform the rescaling transformation $k = k'/b$, $\omega = \omega'/b$,
-which act on the field with
+which acts on the field with
 $$\begin{aligned}
      \vphi(\q, \omega) &= \sqrt{Z_\phi} b^{\frac{d + 3 z}{2}} \vphi'(\q', \omega') \;,\\
      \u(\q, \omega) &= \sqrt{Z_u} b^{\frac{d + 3 z}{2}} \u'(\q', \omega') \;.
@@ -564,7 +562,7 @@ The RG flow is fully described by a system of six coupled equations for the para
 $c$, $c_l$, $c_t$, $\lambda_1$, $\lambda_2$ and $u$.
 We can reduce this to a system of five coupled equations, by switching to dimensionless variables.
 However, there is now no unique "natural" choice of dimensionless variables.
-For example it is unclear which ratios between the three velocity parameters
+For example, it is unclear which ratios between the three velocity parameters
 we should choose to describe the system.
 
 We choose here a parametrization that is close to the one we had in the generic model, given by
@@ -585,9 +583,9 @@ $$
 $$
 If one of the phonon velocities vanishes the system becomes unstable
 with respect to the corresponding phonon.
-For the dimensionless parameters this implies that both $\vr$ and $\zeta$ have to be positive.
+For the dimensionless parameters, this implies that both $\vr$ and $\zeta$ have to be positive.
 
-On the other hand, for macroscopic stability it must hold that the elastic moduli are positive
+On the other hand, for macroscopic stability, it must hold that the elastic moduli are positive
 $$
     K = \rho\left(c_l^2 - \frac43 c_t^2\right) > 0
     \qquad \text{and} \qquad
@@ -613,9 +611,9 @@ $$\begin{aligned}
 \end{aligned}$$
 where $\lambda_l$ is the longitudinal coupling $\lambda_l = \lambda_1 + \frac23\lambda_2$.
 
-### RG flow equations in absence of shear coupling $\lambda_2 = 0$
-In the absence of shear coupling the interaction is only with the longitudinal phonon mode.
-As a result the transversal phonon velocity remains constant.
+### RG flow equations in the absence of shear coupling $\lambda_2 = 0$
+In the absence of shear coupling, the interaction is only with the longitudinal phonon mode.
+As a result, the transversal phonon velocity remains constant.
 We then have to deal only with three non-trivial RG equations in dimensionless variables,
 which are
 $$\begin{aligned}
@@ -639,9 +637,9 @@ This is exactly what we would expect for the classical transition since $\alpha_
 We will elaborate further on this in the next section.
 
 Overall we can say that in the absence of shear coupling $\lambda_2$,
-the overall critical behaviour is quite similar to the generic model,
-where a destabilization of the lattice and a subsequent first order structural transition
-preempts the second order phase transition of the rigid system.
+the overall critical behavior is quite similar to the generic model,
+where a destabilization of the lattice and a subsequent first-order structural transition
+preempts the second-order phase transition of the rigid system.
 
 
 ## Classical isotropic elastic ferroelectric criticality {#sec:classical-ferroelectric}
@@ -708,10 +706,10 @@ $$\begin{aligned}
 which have the Fisher-renormalized Gaussian (Fr-G) and Fisher-renormalized Khmelnitskii-Shneerson (Fr-KS) fixed points.
 
 ![RG flow of the classical elastic ferroelectric for small shear modulus, $\zeta << 1$.
-  Shown are the $\tilde{\lambda}_l = 0$ plane and the $\tilde{\lambda}_t = 0$ plane, both of which have no out of plane flow.
+  Shown are the $\tilde{\lambda}_l = 0$ plane and the $\tilde{\lambda}_t = 0$ plane, both of which have no out-of-plane flow.
   The G and WF fixed points are marked on the axis of vanishing coupling.
-  The Fisher-renormalized fixed points exist in the plane of vanishing shear coupling,
-  but are both instable with respect to infinitesimal $\tilde{\lambda}_t$.
+  The Fisher-renormalized fixed points exist in the plane of vanishing shear coupling
+  but are both unstable with respect to infinitesimal $\tilde{\lambda}_t$.
   The M and M${}^*$ fixed points are shown in the plane of vanishing $\lambda_l$,
   M${}^*$ is stable in all directions. EE is not shown since it is at finite $\zeta$](figures/classical_fe_rg_flow_3d_mod.png){#fig:rg_flow_classical_fe_3d width=90%}
 
@@ -752,23 +750,23 @@ but we can also solve the non-linear problem numerically.
 In [@fig:classical-fe-frks-shear] the RG trajectory for initial values at the KS fixed point plus a small shear coupling is shown.
 The asymptotic flow depends on the initial value of $\zeta$.
 If $\zeta_0$ is small the flow is towards the M${}^*$ fixed point.
-In this scenario the longitudinal coupling $\tilde{\lambda}_l$ quickly goes to zero,
+In this scenario, the longitudinal coupling $\tilde{\lambda}_l$ quickly goes to zero,
 while the transversal coupling $\tilde{\lambda}_t$ approaches a finite value $\tilde{\lambda}_t^*$.
 Thus $\zeta$, and with it the transversal phonon velocity and the shear modulus,
 vanishes with a power law, where the exponent is determined by $\tilde{\lambda}_t^*$.
-If on the other hand $\zeta_0$ is above some critical value,
+If on the other hand, $\zeta_0$ is above some critical value,
 $\tilde{\lambda}_t$ grows exponentially and the couplings diverge at a finite RG scale.
 
 The M${}^*$ fixed point is stable in all directions within the classical theory,
-indicating that within the basin its of attraction the asymptotic flow is similar to the example outlines above for small $\zeta_0$.
-This is supported by the another numerical solution, shown in [@fig:classical-fe-ee-zeta],
+indicating that within its basin of attraction, the asymptotic flow is similar to the example outlined above for small $\zeta_0$.
+This is supported by another numerical solution, shown in [@fig:classical-fe-ee-zeta],
 with initial values around the repulsive fixed point EE,
 which is the only one that exits at both finite shear coupling and finite $\zeta$.
-If $\zeta_0$ is slightly smaller that the fixed point value at EE, the flow is again towards M${}^*$,
+If $\zeta_0$ is slightly smaller than the fixed point value at EE, the flow is again towards M${}^*$,
 while for slightly larger $\zeta_0$ we encounter an instability at a finite RG scale.
 
 ![Numerical solutions of the classical RG equations for small perturbations around the Fr-KS fixed point with a shear coupling $\tilde{\lambda}_{t,0} = 0.01$.
-  The upper panel has $\zeta_0 = 0.4$ in which case the system quickly approaches M${}^*$, the lower panel has $\zeta_0 = 0.7$ for which the system becomes unstable at a finite RG scale because $\tilde{u}$ diverges.](figures/fe_rg_example_FrKS_shear.pdf){#fig:classical-fe-frks-shear width=70%}
+  The upper panel has $\zeta_0 = 0.4$ in which case the system quickly approaches M${}^*$, and the lower panel has $\zeta_0 = 0.7$ for which the system becomes unstable at a finite RG scale because $\tilde{u}$ diverges.](figures/fe_rg_example_FrKS_shear.pdf){#fig:classical-fe-frks-shear width=70%}
 
 ![Numerical solutions of the classical RG equations for small perturbations around the EE fixed point in $\zeta$ direction.
   Initial values are $\zeta_0 = \zeta^* - 0.01$ in the upper panel and $\zeta_0 = \zeta^* - 0.01$ in the lower one.](figures/fe_rg_example_EE_zeta.pdf){#fig:classical-fe-ee-zeta width=70%}
@@ -776,10 +774,10 @@ while for slightly larger $\zeta_0$ we encounter an instability at a finite RG s
 
 ## Isotropic elastic ferroelectric quantum phase transition {#sec:quantum-ferroelectric}
 
-The equations describing the quantum critical ferroelectric seem much more complicated,
-however the phase diagram is actually much simpler which show in the smaller number of fixed points.
+The equations describing the quantum critical ferroelectric seem much more complicated.
+However, the phase diagram is much simpler as indicated by the smaller number of fixed points.
 The G and KS fixed points are still present at $\lambda_1 = \lambda_2 = 0$ independent of the values of $\eta$ and $\zeta$.
-Thus each represents a sheet in the 5 dimensional parameter space,
+Thus each represents a sheet in the 5-dimensional parameter space,
 on which the flow vanishes.
 One can find only one other fixed point
 $$
@@ -789,11 +787,11 @@ $$
 	\tilde{\lambda}_t^* \approx \pm 1.47\sqrt{\epsilon}, \quad
 	\tilde{u}^* \approx 2.03\epsilon
 $$
-or rather two fixed point, since the sign of the elastic coupling is ambiguous.
+or rather two fixed points, since the sign of the elastic coupling is ambiguous.
 Notably, $\zeta^* < \sqrt{3}/2$ is below the threshold of macroscopic stability,
 meaning that the fixed point is accessible for both open and pinned boundary conditions.
 
-From an expansion of the RG equation around the fixed points we can determine the matrix
+From an expansion of the RG equation around the fixed points, we can determine the matrix
 $$
     \frac{d}{d\ell} \begin{pmatrix} \delta \vr \\ \delta \zeta \\ \delta \tilde{\lambda}_1 \\ \delta \tilde{\lambda}_2 \\ \delta \tilde{u} \end{pmatrix}
         \approx \begin{pmatrix}
@@ -804,7 +802,7 @@ $$
 			7.60\epsilon^2 & 12.79\epsilon^2 & 3.36\epsilon^{\frac32} & -13.80\epsilon^{\frac32} & -11.89\epsilon \end{pmatrix}
         \begin{pmatrix} \delta \vr \\ \delta \zeta \\ \delta \tilde{\lambda}_1 \\ \delta \tilde{\lambda}_2 \\ \delta \tilde{u} \end{pmatrix} \;,
 $$
-and since the of the eigenvalues two are positive and three are negative,
+and since of the eigenvalues, two are positive and three are negative,
 we conclude that the fixed points are repulsive.
 From [@eq:ferroelectric-rg-equations-Zrc] we can extract the critical exponent, which are
 $$
@@ -825,7 +823,7 @@ indicating a microscopic instability at which the transversal phonon velocity $c
 As discussed before this is associated with a solid-liquid transition.
 
 If $\zeta_0$ is slightly larger than $\zeta^*$ the result is quite different.
-In this scenario $\zeta$ grows and finally diverges at a finite RG scale, along with all couplings $\tilde{\lambda}_l$, $\tilde{\lambda}_t$, and $\tilde{u}$.
+In this scenario, $\zeta$ grows and finally diverges at a finite RG scale, along with all couplings $\tilde{\lambda}_l$, $\tilde{\lambda}_t$, and $\tilde{u}$.
 Looking at the results of the equivalent numerical experiment for dimensionful parameters,
 we can find that this divergence corresponds to both the longitudinal phonon velocity $c_l$ and the critical velocity $c$ vanishing.
 In the case of open boundary conditions, the vanishing bulk modulus will trigger an isostructural transition already before that point.

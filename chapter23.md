@@ -5,7 +5,7 @@ that as a result of uncompensated DMI at the surface,
 the magnetization follows nontrivial boundary conditions ([@eq:chiral-magnet-boundary-conditions]).
 To accommodate these boundary conditions,
 various magnetic textures show an effect called surface twist.
-Even in the field polarized phase this surface twist appears
+Even in the field-polarized phase, this surface twist appears
 as the magnetization is tilted away from the magnetic field axis close to the surface [@Rybakov_2013;@Aqeel_2021].
 The chiral surface twist can also affect the stability of other magnetic textures [@Meynell_2014;@Leonov_2016]
 and can be used as a mechanism for the creation of [@Mueller_2016].
@@ -15,12 +15,12 @@ we show how the magnetization profile at the surface is affected by magnetoelast
 Skyrmions also show a surface twist in the helicity [@Zhang_2018],
 if the magnetic field, and consequently the skyrmion axis, is parallel to the surface normal.
 We present a simple analytical model of this effect in [@sec:skyrmion-surface-twist]
-which is close agreement with micromagnetic simulations.
-Interestingly, this clear prediction of the well established and usually accurate minimal micromagnetic model,
-is in harsh disagreement with experimental result [@Zhang_2018;@Schneider_2018].
+which is in close agreement with micromagnetic simulations.
+Interestingly, this clear prediction of the well-established and usually accurate minimal micromagnetic model,
+is in harsh disagreement with experimental results [@Zhang_2018;@Schneider_2018].
 We look at the effect of magnetoelastic coupling on the surface twist in [@sec:skyrmion-surface-twist]
 as a possible explanation.
-However, it turns out that the effect is far too small too explain experimental observations.
+However, it turns out that the effect is far too small to explain experimental observations.
 Even worse, more recent experiments on a field-cooled meta-stable skyrmion lattice,
 show that at low temperatures the length scale of the surface twist
 converges towards the theoretically predicted value [@Tan_2024].
@@ -29,19 +29,17 @@ We explore several other explanations, but overall this remains an open question
 
 ## Surface twist in the field polarized and helical state
 
-As discussed in [@sec:minimal-micromagnetic-model] the phase diagram of bulk chiral magnets,
-contains a helical phase at low magnetic fields and a field polarized phase at strong magnetic fields.
+As discussed in [@sec:minimal-micromagnetic-model] the phase diagram of bulk chiral magnets
+contains a helical phase at low magnetic fields and a field-polarized phase at strong magnetic fields.
 Since uniaxial anisotropy is not necessary to discuss these phases we neglect it ($\kappa = 0$)
 and consider the energy
 $$
     \tilde{\ed}_m = \frac12(\partial_i\m)^2 + \m\cdot(\nabla\times\m) - \h\cdot\m \;.
 $$
 The bulk ground state depends on $h = |\h|$.
-For $h = 0$ we have a helical state.
+For $h = 0$, we have a helical state.
 At finite $h$ this induces a conical state with a cone angle depending on $h$.
-For $h > 1$ we have a fully polarized state.
-
-Analytical solution only possible for helix ($h=0$) and polarized state ($h\geq1$).
+For $h > 1$, we have a fully polarized state.
 
 Let the surface normal be in $z$-direction with the normal vector $\s \parallel \z$.
 An external magnetic field is applied parallel to the surface in the $x$-direction $h \x$. 
@@ -56,7 +54,7 @@ $$
 			\sin Qx \sin\theta \\
 		\end{pmatrix}
 $$
-In general the cone angle may also change close to the surface,
+In general, the cone angle may also change close to the surface,
 as indicated by the argument $z$.
 Inserting this ansatz into the energy
 and integrating over the $x$ direction we can derive the effective one-dimensional theory,
@@ -71,7 +69,9 @@ $$
 	\mathcal{V}(\theta, \psi) = \frac12 \left( \sin^2\theta - \cos\psi(1 + 2h\cos\theta - \cos2\theta)\right)
 $$
 TODO: validity of approximation: if $h$ is small, then $\theta \approx \pi/2$ and the $\psi$ dependent term vanishes, same for large $h > h_c$.
-	however, if $h \lesssim h_c$ the twist angle will influence the cone angle and vise versa
+	However, if $h \lesssim h_c$ the twist angle will influence the cone angle and vice versa
+Thus analytical solutions are only possible for the polarized state ($h\geq1$) and the helix ($h=0$).
+
 
 The resulting equations of motion are in general not analytically solvable.
 We can obtain solvable equations,
@@ -119,9 +119,9 @@ and $L(h)$ which turns out to be the length scale of the surface twist.
 Thus the length scale of the surface twist depends strongly on the applied magnetic field.
 
 ![TODO: add coordinate axes. Magnetization profile of the surface twist in the field polarized phase. The surface is are $z = 0$,
-  the magnetic field is applied in $x$ direction, at the surface the magnetization twists out of the magnetic field axis and has a finits $y$-component.](figures/fp_surface_twist_3d.png)
+  the magnetic field is applied in $x$ direction, at the surface the magnetization twists out of the magnetic field axis and has a finite $y$-component.](figures/fp_surface_twist_3d.png)
 
-<!--* TODO: maybe cite marias thesis?-->
+<!--* TODO: maybe cite Marias thesis?-->
 
 <!--
    -* cite: Butenko et al. 2010?
@@ -129,10 +129,10 @@ Thus the length scale of the surface twist depends strongly on the applied magne
    -->
 
 ### Magnetoelastic effect on the surface twist in the field polarized phase
-In the conical phase the non-trivial boundary conditions for the displacement field do not allow us to easily integrate out strain.
-However, in the polarized phase the problem becomes effectively one-dimensional,
-since there is no modulation to the surface and all $x$ and $y$ derivatives have to vanish by symmetry.
-In this one-dimensional problem the boundary conditions are trivially fulfilled,
+In the conical phase, the non-trivial boundary conditions for the displacement field do not allow us to easily integrate out strain.
+However, in the polarized phase, the problem becomes effectively one-dimensional,
+since there is no modulation to the surface, and all $x$ and $y$ derivatives have to vanish by symmetry.
+In this one-dimensional problem, the boundary conditions are trivially fulfilled,
 and this makes reasoning about this problem much easier.
 We therefore concentrate on the field polarized phase from now on
 $$
@@ -150,7 +150,7 @@ $\lambda \to \lambda/\frac{D^2}{2A}$ and $C \to C/\frac{D^2}{2A}$,
 to maintain the dimensionless units. <!--TODO: maybe write with tilde for clarity?-->
 We will assume here that both $C$ and $\lambda$ tensor have the form corresponding to point group 23,
 and that $m^2 = 1$ such that $\lambda$ can be written as in [@eq:chiral-me-coupling-tensor-unit-magnetization],
-in the principle coordinates of the crystal lattice.
+in the principal coordinates of the crystal lattice.
 However, here we have to consider the relative orientation of the crystal structure to the surface and magnetic field.
 To stay in the previously used convention of the surface normal vector $\s$ pointing in $z$-direction
 and the external magnetic field $\h$ pointing in the $x$-direction,
@@ -161,7 +161,7 @@ which in the cubic crystal system is orthogonal.
 The rotation matrix $R(\alpha, \beta, \gamma) \equiv R_z(\alpha)R_x(\beta)R_z(\gamma)$
 connects the vectors $\s$ and $\h$ with the lattice directions $[001]$ and $[100]$
 such that $\s = R \e_{[001]}$ and $\h/h = R \e_{[100]}$ using the Euler angles $\alpha$, $\beta$ and $\gamma$.
-In order to transform the elastic tensors into the coordinate system,
+To transform the elastic tensors into the coordinate system,
 where $\s$ and $\h$ point into the desired direction we apply the inverse rotation,
 $$
 	C'_{i_1j_1k_1l_1} = R^T_{i_1i_2} R^T_{j_1j_2} R^T_{k_1k_2} R^T_{l_1l_2} C_{i_2j_2k_2l_2} \;.
@@ -193,7 +193,7 @@ $$
 where the $\sin2\psi$ term represents an effective uniaxial anisotropy from the homogeneous distortion,
 caused by the polarized ground state, and the $\sin4\psi$ term represents a cubic anisotropy inherited from the lattice.
 
-It is also important to check how the critical field changes under inclusion of magnetostriction,
+It is also important to check how the critical field changes under the inclusion of magnetostriction
 since we need to make sure that the uniform magnetization which we assumed is the true bulk ground state.
 This can be done by inserting the ansatz for the magnetization in the conical state and expanding in the cone angle $\theta$,
 effectively deriving a Landau functional for the conical-polarized transition.
@@ -242,17 +242,17 @@ and the result is also shown in [@fig:fp-twist-profile] as a function of the cou
 and for different values of the applied field $h$.
 
 ![Numerically determined profile of the chiral surface twist in the field polarized phase for different values of the magnetoelastic couplings (left),
-  and length scale of the twist $L_\mathrm{tw}$, determined by exponentrial fit as a fuction of the couplings.](figures/fp_surface_twist_profile_s001_h010.pdf){#fig:fp-twist-profile width=99%}
+  and length scale of the twist $L_\mathrm{tw}$, determined by exponential fit as a function of the couplings.](figures/fp_surface_twist_profile_s001_h010.pdf){#fig:fp-twist-profile width=99%}
 
 TODO: add comparison with simulation
 
 
 ## Skyrmion surface twist
 
-The skyrmion surface twist is phenomenon that happens, when the skyrmion axis is along the surface normal vector.
+The skyrmion surface twist is a phenomenon that appears when the skyrmion axis is along the surface normal vector.
 Here, the boundary conditions force a twist in the skyrmion helicity,
 which is typically Bloch type in the bulk, towards a mixed Bloch-Néel state.
-Since the helicity characterizes an in-plane magnetization angle,
+Since helicity characterizes an in-plane magnetization angle,
 the twist angle of the skyrmion surface twist does not directly depend on the out-of-plane applied magnetic field,
 but instead is determined only by intrinsic material parameters.
 In fact, we will show shortly that in the minimal analytical model,
@@ -264,7 +264,7 @@ TODO: 3D figure
 
 ![Helicity profile from X-ray scattering experiments in \ch{Cu_2OSeO_3}
   and theoretical predictions from micromagnetic simulations [@Zhang_2018].
-  In the theoretical model the skyrmions twist has a length scale of $L_\text{th} = 5.4\in{nm}$.
+  In the theoretical model, the skyrmions twist has a length scale of $L_\text{th} = 5.4\in{nm}$.
   Experimentally, a length scale of $L_\text{exp} = 62.5\in{nm}$ was observed.](figures/zhang_et_al_helicity_plot.pdf){width=80% #fig:helicity-profile-experiment}
 
 
@@ -285,22 +285,22 @@ $$
 		+ \z\times\hat{\q} \cos\chi(z)) \sin(\q\cdot\r)
         + \z \cos(\q\cdot\r) \big)
 $$ {#eq:triple-q-state}
-where $\q$ is a vector of the reciprocal lattice of two-dimensional, hexagonal skyrmion crystal
+where $\q$ is a vector of the reciprocal lattice of the two-dimensional, hexagonal skyrmion crystal
 and $\hat{\q} = \q/|\q|$ is the corresponding unit vector.
 The $z$-dependent angle $\chi$ is the skyrmion helicity.
 In the above ansatz, we have made already a strong assumption: $\chi$ is the same for all $\q$.
-In general this would not be valid, however,
+In general, this would not be valid, however,
 we are mainly interested in a model that reproduces the length scale of the surface twist.
 The longest length scale will be determined by the smallest $\q$ vectors,
-therefore we argue that the long range physics will be captured by modeling the skyrmion lattice
-as the so called triple-$\q$-state, where we only consider
+therefore we argue that the long-range physics will be captured by modeling the skyrmion lattice
+as the so-called triple-$\q$-state, where we only consider
 $$
 	\hat{\q} \in \left\{ \begin{pmatrix} 1 \\ 0 \\ 0 \end{pmatrix}, \begin{pmatrix} -\frac12 \\ \frac{\sqrt{3}}{2} \\ 0 \end{pmatrix}, \begin{pmatrix} -\frac12 \\ -\frac{\sqrt{3}}{2} \\ 0 \end{pmatrix}\right\}
 $$
 and the $\Gamma$-point, representing a uniform magnetization contribution.
 TODO: give $\q$ a length that is identified as $Q/(D/2A)$.
 Remember that we work in dimensionless units, so $\q$ is a dimensionless unit vector.
-As long as we do not introduce in plane anisotropy, symmetry demands that $A_{\q}$ must be the same for the three $\q$.
+As long as we do not introduce in-plane anisotropy, symmetry demands that $A_{\q}$ must be the same for the three $\q$.
 Inserting the triple-$\q$-ansatz into the minimal model and executing the integral over $x$ and $y$,
 we arrive at an effective one-dimensional theory for $\chi$,
 TODO: write down 1D energy
@@ -313,14 +313,14 @@ The solution has not changed since our last encounter with this equation
 $$
     \chi(z) = 4\arctan\left( e^{-\sqrt{2}(z-z_0)} \right)
 $$
-We can read of the length scale of the skyrmion surface twist.
+We can read off the length scale of the skyrmion surface twist.
 Converting back from our natural units, we obtain
 $$
 	L_\text{twist} = \frac{1}{\sqrt{2}} \frac{2A}{D}
 $$
 
 * Here the twist is independent of the magnetic field. This is because
-  the twist is purely in plane for Bloch-type DMI and, contrary to the FP and
+  the twist is purely in-plane for Bloch-type DMI and, contrary to the FP and
   helix setup the magnetic field is perpendicular to the surface.
 
 If we are only interested in the length scale of changes in the helicity,
@@ -330,8 +330,8 @@ which is valid everywhere in the bulk, not just close to the surface.
 The surface merely acts as a perturbation, that decays according to the bulk physics.
 Practically, it is therefore not necessary to solve [@eq:helicity-sine-gordon] exactly,
 to extract the relevant length scale as will be shown below.
-Insead we imagine an infinitesimal perturbation of the helicity somewhere along the skyrmion string in the bulk of the system
-and ask how does this perturbation decays along the string?
+Instead, we imagine an infinitesimal perturbation of the helicity somewhere along the skyrmion string in the bulk of the system
+and ask how this perturbation decays along the string?
 <!--The answer is simply given by the poles of the correlation function.-->
 
 We can use the ansatz [@eq:triple-q-state] to reduce the energy funtional [@eq:minimal-micromagnetic-model] to an effective one-dimensional theory
@@ -345,7 +345,7 @@ we can expand the energy in $\chi$ and focus on the quadradic part of it.
 $$
     \frac12 \int dz \left((\partial_z\chi)^2 - 2Q^2\chi^2\right)
 $$
-at this point---since we are in the bulk---we can simply fourier transform and obtain
+at this point---since we are in the bulk---we can simply Fourier transform and obtain
 $$
     \frac12 \int dq \left(q^2 + 2Q^2\right) \chi_q \chi_{-q}
 $$
@@ -355,8 +355,8 @@ $$
 $$
 has a pole at $q = \pm i L_\text{twist}^{-1} = \pm i\sqrt2 Q$.
 This will come in handy when adding other energy terms to the above theory,
-since now the influce on the length scale can found by inserting the ansatz,
-exanding in $\chi$ and Fourier-transforming said terms.
+since now the influence on the length scale can be found by inserting the ansatz,
+expanding in $\chi$ and Fourier-transforming said terms.
 
 Comparison with experiment
 * [@Zhang_2018] [@Schneider_2018]
@@ -407,14 +407,14 @@ TODO: point out limitation that lattice is fixed to hexagonal symmetry, while co
 while the effect of elastic coupling is expected to be strongest for low temperature.
 We can argue that this has to be the case if we assume that the temperature dependence
 of the model parameters is dominated by the temperature dependence of the saturation magnetization $M_s(T)$.
-In micromagnetic model we have absorbed the factors of $M_s$ TODO
+In the micromagnetic model, we have absorbed the factors of $M_s$ TODO
 $A \sim M_s^2$, $D \sim M_s^2$, $\lambda \sim M_s^(?)$, $C$ does not depend on $M_s$.
 Overall, the effect of magnetoelastic coupling is given by the energy scale
 $$
 	\frac{\lambda^2}{C}/\frac{D^2}{2A} \sim M_s^2
 $$
 In the vicinity of the transition to the paramagnetic state,
-the saturation magnetization shows a square root behaviour with temperature,
+the saturation magnetization shows a square root behavior with temperature,
 such that $M_s^ \sim T_c - T$ is linear.
 
 A similar reasoning applies to DMI-type elastic coupling,
@@ -437,7 +437,7 @@ $$
   TODO: Diplomatic criticism
 
 ### Effect of magnetic dipolar interaction
-Demagnetization field results from long range dipolar interactions.
+The demagnetization field results from long-range dipolar interactions.
 $$
 	\ed_{\mathrm{demag}} = \frac{\mu_0}{8\pi} \M(\r) \cdot \nabla \int d^3r' \frac{\r - \r'}{|\r - \r'|} \cdot \M(\r')
 $$
