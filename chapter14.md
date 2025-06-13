@@ -726,7 +726,7 @@ In the limit $\zeta \ll 1$ we can reframe the equations in the variable
 $$
 	\bar{\bar{u}} = \tilde{u} - \tilde{\lambda}_l^2 - \frac{61 - \sqrt{1945}}{74} \tilde{\lambda}_t^2
 $$
-where the coefficient of the second term is chosen such that the $\tilde{\lambda}_t^4$ in $d\bar{\bar{u}}/d\ell$ vanishes.
+where the coefficient of the last term is chosen such that the $\tilde{\lambda}_t^4$ in $d\bar{\bar{u}}/d\ell$ vanishes.
 The resulting are RG flow equations are
 $$\begin{aligned}
 	\frac{d\tilde{\lambda}_l^2}{d\ell}\big|_{\zeta \to 0} &= \epsilon \tilde{\lambda}_l^2 - \frac{20}{3} \bar{\bar{u}}\tilde{\lambda}_l^2
@@ -749,34 +749,45 @@ This way we can show that the Fr-KS fixed point, which would be stable in the ca
 is unstable with respect to shear coupling.
 This can be seen in the form of a negative eigenvalue in the linearized equations,
 but we can also solve the non-linear problem numerically.
-In [TODO: ref figure] the RG trajectory for initial values at the KS fixed point plus a small shear coupling is shown.
-TODO
+In [@fig:classical-fe-frks-shear] the RG trajectory for initial values at the KS fixed point plus a small shear coupling is shown.
+The asymptotic flow depends on the initial value of $\zeta$.
+If $\zeta_0$ is small the flow is towards the M${}^*$ fixed point.
+In this scenario the longitudinal coupling $\tilde{\lambda}_l$ quickly goes to zero,
+while the transversal coupling $\tilde{\lambda}_t$ approaches a finite value $\tilde{\lambda}_t^*$.
+Thus $\zeta$, and with it the transversal phonon velocity and the shear modulus,
+vanishes with a power law, where the exponent is determined by $\tilde{\lambda}_t^*$.
+If on the other hand $\zeta_0$ is above some critical value,
+$\tilde{\lambda}_t$ grows exponentially and the couplings diverge at a finite RG scale.
 
-The M fixed point however is stable in all directions within the classical theory,
-indicating that within the basin its of attraction
-M${}^*$ and EE are both repulsive in one direction.
+The M${}^*$ fixed point is stable in all directions within the classical theory,
+indicating that within the basin its of attraction the asymptotic flow is similar to the example outlines above for small $\zeta_0$.
+This is supported by the another numerical solution, shown in [@fig:classical-fe-ee-zeta],
+with initial values around the repulsive fixed point EE,
+which is the only one that exits at both finite shear coupling and finite $\zeta$.
+If $\zeta_0$ is slightly smaller that the fixed point value at EE, the flow is again towards M${}^*$,
+while for slightly larger $\zeta_0$ we encounter an instability at a finite RG scale.
 
 ![Numerical solutions of the classical RG equations for small perturbations around the Fr-KS fixed point with a shear coupling $\tilde{\lambda}_{t,0} = 0.01$.
-  The upper panel has $\zeta_0 = 0.4$ in which case the system quickly approaches M${}^*$, the lower panel has $\zeta_0 = 0.7$
-  for which the system becomes unstable at a finite RG scale because $\tilde{u}$ diverges.](figures/fe_rg_example_FrKS_shear.pdf){#fig:classical-fe-frks-shear width=70%}
+  The upper panel has $\zeta_0 = 0.4$ in which case the system quickly approaches M${}^*$, the lower panel has $\zeta_0 = 0.7$ for which the system becomes unstable at a finite RG scale because $\tilde{u}$ diverges.](figures/fe_rg_example_FrKS_shear.pdf){#fig:classical-fe-frks-shear width=70%}
 
 ![Numerical solutions of the classical RG equations for small perturbations around the EE fixed point in $\zeta$ direction.
   Initial values are $\zeta_0 = \zeta^* - 0.01$ in the upper panel and $\zeta_0 = \zeta^* - 0.01$ in the lower one.](figures/fe_rg_example_EE_zeta.pdf){#fig:classical-fe-ee-zeta width=70%}
 
-TODO: Describe examples
-
 
 ## Isotropic elastic ferroelectric quantum phase transition {#sec:quantum-ferroelectric}
 
-Apart from the G and KS fixed points, which still exist at $\lambda_1 = \lambda_2 = 0$ independent of the values of $\eta$ and $\zeta$,
-an thus represent sheets in the 5 dimensional parameter space,
-numerically, one can find the fixed point
+The equations describing the quantum critical ferroelectric seem much more complicated,
+however the phase diagram is actually much simpler which show in the smaller number of fixed points.
+The G and KS fixed points are still present at $\lambda_1 = \lambda_2 = 0$ independent of the values of $\eta$ and $\zeta$.
+Thus each represents a sheet in the 5 dimensional parameter space,
+on which the flow vanishes.
+One can find only one other fixed point
 $$
 	\vr^* \approx 0.73, \quad
 	\zeta^* \approx 0.84, \quad
-	\tilde{\lambda}_1^* \approx \pm 0.56\sqrt{\epsilon}, \quad
-	\tilde{\lambda}_2^* \approx \mp 1.47\sqrt{\epsilon}, \quad
-	\tilde{u}^* \approx \mp 1.02\epsilon
+	\tilde{\lambda}_l^* \approx \pm 0.26\sqrt{\epsilon}, \quad
+	\tilde{\lambda}_t^* \approx \pm 1.47\sqrt{\epsilon}, \quad
+	\tilde{u}^* \approx 2.03\epsilon
 $$
 or rather two fixed point, since the sign of the elastic coupling is ambiguous.
 Notably, $\zeta^* < \sqrt{3}/2$ is below the threshold of macroscopic stability,
@@ -784,33 +795,46 @@ meaning that the fixed point is accessible for both open and pinned boundary con
 
 From an expansion of the RG equation around the fixed points we can determine the matrix
 $$
-    \frac{d}{d\ell} \begin{pmatrix} \delta \eta \\ \delta \zeta \\ \delta \tilde{\lambda}_1 \\ \delta \tilde{\lambda}_2 \\ \delta \tilde{u} \end{pmatrix}
+    \frac{d}{d\ell} \begin{pmatrix} \delta \vr \\ \delta \zeta \\ \delta \tilde{\lambda}_1 \\ \delta \tilde{\lambda}_2 \\ \delta \tilde{u} \end{pmatrix}
         \approx \begin{pmatrix}
 			0.19\epsilon & -0.19\epsilon & \pm0.28\epsilon^{\frac12} & \pm0.11\epsilon^{\frac12} & 0 \\
 			0 & 2.30\epsilon & \mp0.43\epsilon^{\frac12} & \mp0.17\epsilon^{\frac12} & 0 \\
 			\pm0.74\epsilon^{\frac32} & \pm5.97\epsilon^{\frac32} & -3.01\epsilon & -3.19\epsilon & -1.75\epsilon^{\frac12} \\
 			\mp0.70\epsilon^{\frac32} & \mp5.38\epsilon^{\frac32} & -0.10\epsilon & 2.75\epsilon & 2.74\epsilon^{\frac12} \\
 			7.60\epsilon^2 & 12.79\epsilon^2 & 3.36\epsilon^{\frac32} & -13.80\epsilon^{\frac32} & -11.89\epsilon \end{pmatrix}
-        \begin{pmatrix} \delta \eta \\ \delta \zeta \\ \delta \tilde{\lambda}_1 \\ \delta \tilde{\lambda}_2 \\ \delta \tilde{u} \end{pmatrix} \;,
+        \begin{pmatrix} \delta \vr \\ \delta \zeta \\ \delta \tilde{\lambda}_1 \\ \delta \tilde{\lambda}_2 \\ \delta \tilde{u} \end{pmatrix} \;,
 $$
 and since the of the eigenvalues two are positive and three are negative,
-we conclude that the fixed points are thus unstable.
+we conclude that the fixed points are repulsive.
 From [@eq:ferroelectric-rg-equations-Zrc] we can extract the critical exponent, which are
 $$
 	\nu \approx 2 - 3.69\epsilon \qquad
 	\eta \approx -0.96\epsilon
 $$
-which corresponds to an $\alpha \approx -3.19\epsilon < 0$.
-The KS fixed point also becomes unstable with respect to elastic coupling, as we have already seen in the $\lambda_2 = 0$ case.
-We can therefore conclude that there are no stable fixed points are finite values of the dimensionless variables.
+which corresponds to an $\alpha \approx -3.19\epsilon$.
 
-The question remains, if the flow is not towards a stable fixed point, what happens then?
-From the understanding that we have gained in the generic model we expect some kind of instability,
-we just need to find out how to characterize it.
+Much like the classical theory the KS fixed point becomes unstable with respect to elastic coupling,
+as we have already seen in the $\lambda_2 = 0$ case.
+We therefore conclude that there are no stable fixed points.
 
-TODO: examples of instabilities
+We use repulsive fixed point at finite elastic coupling as a starting point
+to determine the fate of the system with numerical solutions, see [@fig:feq-nfp-zeta].
+If $\zeta_0$ is slightly smaller than $\zeta^*$ then the flow is towards $\zeta = 0$.
+This point is reached at a finite RG scale and the shear coupling $\tilde{\lambda}_t$ diverges at this point,
+indicating a microscopic instability at which the transversal phonon velocity $c_t$ vanishes.
+As discussed before this is associated with a solid-liquid transition.
 
-* example of $c_l$ and $c$ vanishing, microscopic phonon instability and Lifshitz point, preempted by macroscopic instability
-* example of $c_t$ vanishing, microscopic transversal phonon instability, melting transition
+If $\zeta_0$ is slightly larger than $\zeta^*$ the result is quite different.
+In this scenario $\zeta$ grows and finally diverges at a finite RG scale, along with all couplings $\tilde{\lambda}_l$, $\tilde{\lambda}_t$, and $\tilde{u}$.
+Looking at the results of the equivalent numerical experiment for dimensionful parameters,
+we can find that this divergence corresponds to both the longitudinal phonon velocity $c_l$ and the critical velocity $c$ vanishing.
+In the case of open boundary conditions, the vanishing bulk modulus will trigger an isostructural transition already before that point.
+If pinned boundary conditions are applied the microscopic instability is reached.
+The vanishing of the critical velocity is generally associated with a Lifshitz point.
+To describe such a point appropriately higher gradients up to $\O(q^4)$ must be considered in the action.
 
-<!-- ## Uniaxial ferroelectrics -->
+![Examples of the RG flow of a quantum critical elastic ferroelectric around the finite coupling fixed point.
+  The upper panel is for $\zeta_0 = \zeta^* - 0.01$, where the flow is eventually to $\zeta = 0$. The lower panel is for $\zeta_0 = \zeta^* + 0.01$, where $\zeta$ diverges along with the couplings.](figures/feq_rg_example_nfp.pdf){#fig:feq-nfp-zeta width=70%}
+
+
+<!--TODO: conclusion, further research is needed-->

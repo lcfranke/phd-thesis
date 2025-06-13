@@ -259,7 +259,7 @@ $$
     \ed = \frac12 E_{ij} C_{ijkl} E_{kl} + E_{ij} \lambda_{ijkl} m_k m_l \;.
 $$
 The ground state is then trivially found by minimizing this quadratic function.
-We express the solution to the equation of state conveniently using Mandel notation (see [@mandel-notation-tensor])
+We express the solution to the equation of state conveniently using Mandel notation (see [@eq:mandel-notation-tensor])
 $$
     E^M = - (C^M)^{-1} \lambda^M \langle(mm^T)^M\rangle_\mathcal{V} \;.
 $$
@@ -482,7 +482,7 @@ $$\begin{aligned}
 The same procedure may be applied to the phonon equation of motion.
 We use
 $$
-	\frac{\delta\mathcal{E}_\mathrm{int,s}}{\delta u_i}
+	\frac{\delta\ed_\mathrm{meDMI}}{\delta u_i}
 		= \mu_{ijkl} \partial_j w_{kl}
 		= \mu_{ijkl} \epsilon_{kmn} m_{0,m} \partial_j \partial_l \mu_n + \mathcal{O}(\mu^2)
 $$
@@ -512,8 +512,8 @@ $$\begin{aligned}
 	L_{in} &= \mu_{ijkl} \epsilon_{kmn} m_{0,m} q_j q_l
 \end{aligned}$$
 We now simply have to diagonalize the linear system of equations,
-obtaining the eigenfrequencies, see [@fig:magnetochiral_spectrum].
+obtaining the eigenfrequencies, see [@fig:magnetochiral-spectrum].
 
 TODO: compare with newer notes on overleaf
 
-![Spectrum of magnon-phonon hybrid for momentum along the magnetic field. TODO](figures/magnetochiral_phonon_spectrum.pdf)
+![Spectrum of magnon-phonon hybrid for momentum along the magnetic field. TODO](figures/magnetochiral_phonon_spectrum.pdf){#fig:magnetochiral-phonon width=90%}

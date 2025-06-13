@@ -262,6 +262,7 @@ then many skyrmions are even more favorable and they form a lattice,
 typically hexagonal, but square lattices have also been observed\cn.
 Like every periodic function, the magnetization describing the skyrmion lattice
 can be written as a Fourier series
+$$
     \m(\r) = \sum_{\G} A_{\G} \big(\e_{\G} \sin(\G\cdot\r) + \z \cos(\G\cdot\r) \big) \;,
 $$ {#eq:skyrmion-lattice-ansatz}
 where $\G$ is a reciprocal lattice vector of the two-dimensional skyrmion lattice
