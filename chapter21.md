@@ -222,7 +222,7 @@ with (a) $\theta = \frac{\pi}{2}$ (Helix) and (b) $\theta = \frac{\pi}{4}$.
 
 ### Skyrmion phase
 Skyrmions are topologically non-trivial excitation of the non-linear sigma model [@Skyrme_1962].
-Magnetic skyrmions have been predicted a long time ago [@ Bogdanov],
+Magnetic skyrmions have been predicted a long time ago [@Bogdanov1989],
 but have more recently been discovered in chiral magnets [@Muhlbauer_2009].
 To be more precise, magnetic skyrmions are two-dimensional skyrmions in a plane,
 in bulk chiral magnets the one perpendicular to the applied magnetic field.

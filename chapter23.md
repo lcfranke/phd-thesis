@@ -6,7 +6,7 @@ the magnetization follows nontrivial boundary conditions ([@eq:chiral-magnet-bou
 To accommodate these boundary conditions,
 various magnetic textures show an effect called surface twist.
 Even in the field polarized phase this surface twist appears
-as the magnetization is tilted away from the magnetic field axis close to the surface [@Rybakov_2013].
+as the magnetization is tilted away from the magnetic field axis close to the surface [@Rybakov_2013;@Aqeel_2021].
 The chiral surface twist can also affect the stability of other magnetic textures [@Meynell_2014;@Leonov_2016]
 and can be used as a mechanism for the creation of [@Mueller_2016].
 In [@sec:surface-twist-in-the-field-polarized-and-helical-state]
@@ -121,10 +121,12 @@ Thus the length scale of the surface twist depends strongly on the applied magne
 ![TODO: add coordinate axes. Magnetization profile of the surface twist in the field polarized phase. The surface is are $z = 0$,
   the magnetic field is applied in $x$ direction, at the surface the magnetization twists out of the magnetic field axis and has a finits $y$-component.](figures/fp_surface_twist_3d.png)
 
-* TODO: maybe cite marias thesis?
+<!--* TODO: maybe cite marias thesis?-->
 
-* cite: Butenko et al. 2010?
-    * no this should be cited in the magnetic phase diagram section
+<!--
+   -* cite: Butenko et al. 2010?
+   -    * no this should be cited in the magnetic phase diagram section
+   -->
 
 ### Magnetoelastic effect on the surface twist in the field polarized phase
 In the conical phase the non-trivial boundary conditions for the displacement field do not allow us to easily integrate out strain.
@@ -175,8 +177,6 @@ can only depend on the $z$-coordinate.
 Using this assumption and the boundary condition that in the bulk $\u$ has to vanish,
 we derive the strain profile at the surface.
 
-TODO: E?
-
 As an example for a $[001]$ surface with an external magnetic field in $[100]$ direction,
 $R$ is a unit matrix and evaluating the proper tensor contractions
 we find that the only non-vanishing, inhomogeneous strain component is given by
@@ -217,10 +217,6 @@ where the magnetoelastic contribution to the effective potential is given by
 $$
 	\mathcal{V}_\mathrm{me}(\psi) = \meL_u (1-\cos2\psi) + \meL_c (1 - \cos4\psi) \;.
 $$
-
-TODO: discuss effective potential
-	- plot showing potential above at and below critical coupling
-
 The boundary conditions are unmodified $\psi'(0) = -1$.
 The coefficients $\meL_u$ and $\meL_c$ depend on the crystallographic orientation.
 For selected lattice orientations the uniaxial anisotropy is given by
