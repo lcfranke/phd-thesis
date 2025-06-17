@@ -1,10 +1,11 @@
 import numpy as np
-import seaborn as sns
 import matplotlib.pyplot as plt
 import matplotlib as mpl
+import seaborn
 
-sns.set()
-
+seaborn.set()
+seaborn.set_style("whitegrid", {'axes.grid' : False})
+# cp = seaborn.color_palette()
 mpl.rc('text', usetex=True)
 mpl.rc('font', size=40)
 
