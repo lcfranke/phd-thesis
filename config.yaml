@@ -1,7 +1,8 @@
 ---
-title: Non-perturbatrive elastic coupling in quantum materials
+#title: Non-perturbative elastic coupling in quantum materials
+#title: Phenomena of Elastic Coupling in Quantum Materials on Large Scales
+title: Elastic Coupling at Quantum Phase Transitions and in Chiral Magnets
 subtitle: \pgfornament[width=7.5em]{88}
-#author: Lars Franke
 author: \myauthorinfo
 date: 2025
 
@@ -17,7 +18,7 @@ toc: true
 toc-depth: 1
 lof: false
 secnumdepth: 1
-colorlinks: true  # TODO: only in digital mode
+colorlinks: true
 hyperrefoptions:
   - linktoc=all
 # crossref custumization
