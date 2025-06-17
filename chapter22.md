@@ -516,4 +516,4 @@ obtaining the eigenfrequencies, see [@fig:magnetochiral-spectrum].
 
 TODO: compare with newer notes on overleaf
 
-![Spectrum of magnon-phonon hybrid for momentum along the magnetic field. TODO](figures/magnetochiral_phonon_spectrum.pdf){#fig:magnetochiral-phonon width=90%}
+![Spectrum of magnon-phonon hybrid for momentum along the magnetic field. TODO](figures/magnetochiral_phonon_spectrum.pdf){#fig:magnetochiral-spectrum width=90%}
