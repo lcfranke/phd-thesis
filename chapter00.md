@@ -1,4 +1,4 @@
-<!--\printunsrtglossary[type=symbols,style=long]-->
+\printunsrtglossary[type=symbols,style=long,title={List of symbols}]
 
 
 # Introduction {-}

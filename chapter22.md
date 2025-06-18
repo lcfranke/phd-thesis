@@ -402,11 +402,13 @@ Effect of eDMI and eEx ($w^s_{ij} = \mathrm{const.}$, $w^a_{ij} = 0$)
    -->
 
 
-## DMI-type elastic coupling
+## Magonon-phonon hybrid through DMI-type elastic coupling {#sec:dmi-type-elastic-coupling}
 
-TODO: introductory words
-
-### Non-reciprocal sound propagation in chiral magnets
+<!--
+   -TODO: introductory words
+   -
+   -### Non-reciprocal sound propagation in chiral magnets
+   -->
 
 To show an example of where the DMI-type coupling becomes relevant we discuss a non-reciprocity in the sound velocity
 that was seen in ultrasound experiments field polarized phase of \ch{Cu_2OSeO_3} [@Nomura_2019].

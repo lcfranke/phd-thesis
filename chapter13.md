@@ -107,9 +107,9 @@ $$\begin{aligned}
 where $v$ is the same as in [@eq:non-local-interaction-constant],
 and there is another non-local interaction with the vertex function in Fourier space given by
 $$
-     \Gamma(q, \omega) = u + \frac{\lambda^2}{\rho} \frac{q^2}{\omega^2 + c_l^2q^2} \;.
+     \Gamma(\q, \omega) = u + \frac{\lambda^2}{\rho} \frac{q^2}{\omega^2 + c_l^2q^2} \;.
 $$
-Note that $\Gamma$ is non-analytic around $(q, \omega) = (0, 0)$.
+Note that $\Gamma$ is non-analytic around $(\q, \omega) = (0, 0)$.
 This can be most easily seen by taking the non-commuting limits $\lim_{q\to 0} \Gamma = u$ and $\lim_{\omega\to 0} \Gamma = u + \lambda^2/\rho c_l^2$.
 The latter corresponds to the renormalization of the self-interaction that we encountered in the classical theory.
 
