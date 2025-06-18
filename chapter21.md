@@ -39,7 +39,7 @@ If DMI is weak, which is to be expected for weak spin-orbit coupling,
 the length scale of the modulation becomes large.
 Common examples of bulk chiral magnets include \ch{MnSi}, \ch{FeGe} and \ch{Cu_2OSeO_3},
 which are of the so-called B20 structure,
-have helices with a period of to order of $20\inu{nm}$, $70\inu{nm}$ and $60\inu{nm}$ respectively.
+have helices with a period of to order of $20\inu{nm}$, $70\inu{nm}$ and $60\inu{nm}$ [@Adams_2012] respectively.
 On these scales, it makes little sense to consider every individual spin,
 but instead, we will move to a semi-classical, continuum description.
 
@@ -263,18 +263,18 @@ typically hexagonal, but square lattices have also been observed\cn.
 Like every periodic function, the magnetization describing the skyrmion lattice
 can be written as a Fourier series
 $$
-    \m(\r) = \sum_{\G} A_{\G} \big(\e_{\G} \sin(\G\cdot\r) + \z \cos(\G\cdot\r) \big) \;,
+    \m(\r) = \sum_{\G} a_{\G} \big(\e_{\G} \sin(\G\cdot\r) + \z \cos(\G\cdot\r) \big) \;,
 $$ {#eq:skyrmion-lattice-ansatz}
 where $\G$ is a reciprocal lattice vector of the two-dimensional skyrmion lattice
 and we have used the symmetries $m_{1/2}(-\r) = -m_{1/2}(\r)$ and $m_3(-\r) = m_3(\r)$ to combine the $\G$ and $-\G$ contributions.
 <!--TODO: justify symmetries-->
-$A_{\q}$ is the amplitude of the respective Fourier component and $\e_{\q}$ a polarization vector.
+$a_{\q}$ is the amplitude of the respective Fourier component and $\e_{\q}$ a polarization vector.
 
 As long as we do not introduce in-plane anisotropy,
-symmetry demands that $A_{\q}$ must be the same for all $\q$ with the same magnitude $|\q|$.
+symmetry demands that $a_{\q}$ must be the same for all $\q$ with the same magnitude $|\q|$.
 The polarization vector we assume to be in-plane and is characterized by the angle $\chi$ to the $\q$ vector
 $$
-	\e_{\G} = \hat{\G} \sin\chi + \z\times\hat{\G} \cos\chi \;,
+	\e_{\G} = \hat{\G} \cos\chi + \z\times\hat{\G} \sin\chi \;,
 $$
 where $\hat{\G} = \G/|\G|$ is the unit vector in $\G$ direction.
 The parameter $\chi$ is called the *skyrmion helicity*.

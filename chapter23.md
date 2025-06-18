@@ -105,7 +105,7 @@ The solution of the sine-Gordon equation under these conditions is unique
 and given by
 $$
     \psi(z) = 4\arctan\left( e^{-\frac{z-z_0(h)}{L(h)}} \right)
-$$
+$$ {#eq:sine-gordon-equation-soliton-solution}
 which is parametrized by only two numbers,
 both of which depend on the external magnetic field:
 The shift in $z$ direction
@@ -244,7 +244,7 @@ and for different values of the applied field $h$.
 ![Numerically determined profile of the chiral surface twist in the field polarized phase for different values of the magnetoelastic couplings (left),
   and length scale of the twist $L_\mathrm{tw}$, determined by exponential fit as a function of the couplings.](figures/fp_surface_twist_profile_s001_h010.pdf){#fig:fp-twist-profile width=99%}
 
-TODO: add comparison with simulation
+<!--TODO: add comparison with simulation-->
 
 
 ## Skyrmion surface twist
@@ -255,10 +255,10 @@ which is typically Bloch type in the bulk, towards a mixed Bloch-Néel state.
 Since helicity characterizes an in-plane magnetization angle,
 the twist angle of the skyrmion surface twist does not directly depend on the out-of-plane applied magnetic field,
 but instead is determined only by intrinsic material parameters.
-In fact, we will show shortly that in the minimal analytical model,
-only one parameter $Q = D/2A$ characterizes the twist.
-
-TODO: move partially to beginning of chapter
+<!--
+   -In fact, we will show shortly that in the minimal analytical model,
+   -only one parameter $Q = D/2A$ characterizes the twist.
+   -->
 
 TODO: 3D figure
 
@@ -269,102 +269,144 @@ TODO: 3D figure
 
 
 ### Minimal analytical model
-
-The uniaxial anisotropy will stabilize a skyrmion lattice in certain parts of the phase diagram,
-together with the applied magnetic field.
-Let $\s \parallel \h \parallel \e_a \parallel \z$.
+At first we need to understand that prediction of the purely magnetic model.
+For this we consider the skyrmions lattice phase of the model
 $$
-    \tilde{\ed}_m = \frac12(\partial_i\m)^2 + \m\cdot(\nabla\times\m) - \kappa m_z^2 - h m_z \;.
+    \tilde{\ed}_m = \frac12(\partial_i\m)^2 + \m\cdot(\nabla\times\m) - \kappa m_z^2 - h m_z \;,
 $$
-
-The lattice of skyrmion tubes oriented along the $z$-direction is periodic in the $x$-$y$-plane
+with a surface in the $x$-$y$-plane.
+The magnetic field, anisotropy axis and surface normal are thus all aligned along the $z$-direction,
+$\s \parallel \h \parallel \e_a \parallel \z$.
+The lattice of skyrmion tubes, which orients along the same axis, is periodic in the $x$-$y$-plane
 and may be represented as a Fourier series
 $$
-	% TODO: check if definition of $\chi$ fits convention
-    \m(\r) = \sum_{\q} A_{\q}\big( (\hat{\q} \sin\chi(z)
-		+ \z\times\hat{\q} \cos\chi(z)) \sin(\q\cdot\r)
-        + \z \cos(\q\cdot\r) \big)
+    \m(\r) = \sum_{\G} a_{\G} \big((\hat{\G} \cos\chi(z)
+		+ \z\times\hat{\G} \sin\chi(z)) \sin(\G\cdot\r) + \z \cos(\G\cdot\r) \big) \;,
 $$ {#eq:triple-q-state}
-where $\q$ is a vector of the reciprocal lattice of the two-dimensional, hexagonal skyrmion crystal
-and $\hat{\q} = \q/|\q|$ is the corresponding unit vector.
+where $\G$ is a vector of the reciprocal lattice of the two-dimensional, hexagonal skyrmion crystal
+and $\hat{\G} = \G/|\G|$ is the corresponding unit vector.
 The $z$-dependent angle $\chi$ is the skyrmion helicity.
+Since $\chi$ describes an angle in the $x$-$y$-plane,
+it does not appear in anisotropy and magnetic field terms,
+which only couple to out-of-plane degrees of freedom.
+Hence, the helicity is unaffected by the parameters $\kappa$ and $h$.
+
 In the above ansatz, we have made already a strong assumption: $\chi$ is the same for all $\q$.
 In general, this would not be valid, however,
 we are mainly interested in a model that reproduces the length scale of the surface twist.
-The longest length scale will be determined by the smallest $\q$ vectors,
+The longest length scale will be determined by the smallest $\G$ vectors,
 therefore we argue that the long-range physics will be captured by modeling the skyrmion lattice
-as the so-called triple-$\q$-state, where we only consider
+as the so-called triple-$\q$-state,
+where we only consider reciprocal lattice vectors with $|\G| = Q_\mathrm{SkL}$ which $Q_\mathrm{SkL}$
+is the reciprocal lattice constant.
+Thus the sum only goes over
 $$
-	\hat{\q} \in \left\{ \begin{pmatrix} 1 \\ 0 \\ 0 \end{pmatrix}, \begin{pmatrix} -\frac12 \\ \frac{\sqrt{3}}{2} \\ 0 \end{pmatrix}, \begin{pmatrix} -\frac12 \\ -\frac{\sqrt{3}}{2} \\ 0 \end{pmatrix}\right\}
+	\hat{\G} \in \left\{ \begin{pmatrix} 1 \\ 0 \\ 0 \end{pmatrix},
+		\begin{pmatrix} -\frac12 \\ \frac{\sqrt{3}}{2} \\ 0 \end{pmatrix},
+		\begin{pmatrix} -\frac12 \\ -\frac{\sqrt{3}}{2} \\ 0 \end{pmatrix}\right\}
 $$
 and the $\Gamma$-point, representing a uniform magnetization contribution.
-TODO: give $\q$ a length that is identified as $Q/(D/2A)$.
-Remember that we work in dimensionless units, so $\q$ is a dimensionless unit vector.
-As long as we do not introduce in-plane anisotropy, symmetry demands that $A_{\q}$ must be the same for the three $\q$.
+By symmetry the amplitude $a_{\G} = a$ is then independent of $\G$.
 Inserting the triple-$\q$-ansatz into the minimal model and executing the integral over $x$ and $y$,
 we arrive at an effective one-dimensional theory for $\chi$,
-TODO: write down 1D energy
-which yields the familiar sine-Gordon equation
 $$
-    \chi'' = 2 \sin\chi
+    \tilde{E}_m = \frac{3a^2}2 \int dz \left(
+		\frac12(\partial_z\chi)^2 + Q_\mathrm{SkL}^2 + \partial_z\chi - 2Q_\mathrm{SkL}\sin\chi\right)
+			+ \mathrm{const.} \;,
+$$ {#eq:effective-1d-helicity-energy}
+In the bulk of the chiral magnetic we have translational invariance in $z$-direction.
+Thus the bulk helicity $\chi_0$ is simply given by the minimum of the $\sin$-potential, $\chi_0 = \pi/2$.
+We assume that the skyrmion lattice periodicity is determined by bulk properites
+and minimizing the above energy for $\chi = \chi_0$ yields $Q_\mathrm{SkL} = 1$,
+in other words the periodicity of the triple-$q$-state is the same at the helix period.
+We have learned in [@sec:minimal-micromagnetic-model] that this is in general not true,
+since $Q_\mathrm{SkL}$ actually depends on the parameters $\kappa$ and $h$.
+The simplification is an artifact of the triple-$q$-state approximation.
+
+The equation of state for $\chi$ is the familiar sine-Gordon equation
+$$
+    \chi'' = 2 \sin(\chi-\chi_0)
 $$ {#eq:helicity-sine-gordon}
-with the boundary condition $\chi'(0) = -1$.
-The solution has not changed since our last encounter with this equation
+where $\chi_0 = \pi/2$ is the bulk helicity, which for our model is Bloch-type.
+The boundary condition [@eq:chiral-magnet-boundary-conditions] evaluates to $\chi'(0) = -1$
+and of course we impost the condition that far away from the surface the helicity approaches the bulk value.
+The solution is thus in analogy which [@eq:sine-gordon-equation-soliton-solution]
 $$
-    \chi(z) = 4\arctan\left( e^{-\sqrt{2}(z-z_0)} \right)
+    \chi(z) - \chi_0 = 4\arctan\left( e^{-\sqrt{2}(z-z_0)} \right) \;.
 $$
 We can read off the length scale of the skyrmion surface twist.
 Converting back from our natural units, we obtain
 $$
-	L_\text{twist} = \frac{1}{\sqrt{2}} \frac{2A}{D}
+	L_\text{twist} = \frac{1}{\sqrt{2}} \frac{2A}{D} \;.
 $$
+In this simplified model the twist length depends only on the ratio of exchange interaction and DMI,
+similar to the magnetic modulation length $\lambda = \frac{4\pi}A/D$.
+The prediction of the minimal model is thus that the skyrmion surface twist
+has a length scale of $L_\text{twist} = \frac{\lambda}{\sqrt{2}2\pi}$.
+This is lower than the estimate that one would get from dimensional analysis, $2A/D$,
+which is commonly found in the literature [@Zhang_2018;@van_der_Laan_2021],
+by a factor of $1/\sqrt{2}$.
+This makes the discrepancy between theory and experiment even more striking,
+since the experimental value is several times larger than the theoretical estimate.
 
-* Here the twist is independent of the magnetic field. This is because
-  the twist is purely in-plane for Bloch-type DMI and, contrary to the FP and
-  helix setup the magnetic field is perpendicular to the surface.
+In the bulk chiral magnet \ch{Cu_2OSeO_3} the magnetic modulation length is approximately $\lambda = 62\inu{nm}$ [@Adams_2012;@Zhang_2018].
+The prediction of the minimal model is thus $L_\mathrm{twist} \approx 7\inu{nm}$,
+which agrees well with micromagnetic modeling [@Zhang_2018].
+However, experimental observation of the twist length in the stable skyrmion lattice phase
+using depth-dependent circular dichroic resonant elastic x-ray scattering
+are in the range of $50 - 60\inu{nm}$ [@Zhang_2018;@Tan_2024].
+The reason for this strong discrepancy is unknown, which motivates us
+to explore the effect of extending the model with magnetoelastic coupling on the surface twist.
 
+<!--TODO: comparison to [@Schneider_2018]?-->
+
+### Estimation of the bulk helicity length scale
 If we are only interested in the length scale of changes in the helicity,
-in the above example $\sqrt{2}Q$,
-it is interesting to note that this scale was already encoded in the equation of state [@eq:helicity-sine-gordon],
+in the above example $\sqrt{2}$, it is interesting to note
+that this scale was already encoded in the equation of state [@eq:helicity-sine-gordon],
 which is valid everywhere in the bulk, not just close to the surface.
-The surface merely acts as a perturbation, that decays according to the bulk physics.
+The surface merely acts as a perturbation,
+that forces the helicity to deviate from the bulk values to fulfill the boundary conditions.
+The range of this perturbation was dictated by bulk physics.
+
 Practically, it is therefore not necessary to solve [@eq:helicity-sine-gordon] exactly,
 to extract the relevant length scale as will be shown below.
-Instead, we imagine an infinitesimal perturbation of the helicity somewhere along the skyrmion string in the bulk of the system
-and ask how this perturbation decays along the string?
-<!--The answer is simply given by the poles of the correlation function.-->
+Instead, we can imagine an infinitesimal perturbation $\delta\chi$ of the helicity
+$\chi(z) = \chi_0 + \delta\chi(z)$ somewhere along the skyrmion string in the bulk of the system
+and ask how this perturbation decays along the string.
 
-We can use the ansatz [@eq:triple-q-state] to reduce the energy funtional [@eq:minimal-micromagnetic-model] to an effective one-dimensional theory
+We can expand the energy [@eq:effective-1d-helicity-energy] in $\delta\chi$
+to obtain
 $$
-    \tilde{E}_m \propto \int dz \left(\frac12(\partial_z\chi)^2 - Q\partial_z\chi
-		+ 2Q^2\cos\chi\right) + \text{const.}
-    % TODO: check factors
+    \tilde{E}_m \approx \frac12 \int dz \left((\partial_z\delta\chi)^2 - 2\delta\chi^2\right) \;.
 $$
-For a small perturbation of the helicity from its bulk value (Bloch),
-we can expand the energy in $\chi$ and focus on the quadradic part of it.
+Since we are describing the helicity in the bulk, where translational invariance in $z$-direction holds,
+we can simply Fourier transform and obtain
 $$
-    \frac12 \int dz \left((\partial_z\chi)^2 - 2Q^2\chi^2\right)
-$$
-at this point---since we are in the bulk---we can simply Fourier transform and obtain
-$$
-    \frac12 \int dq \left(q^2 + 2Q^2\right) \chi_q \chi_{-q}
+    \tilde{E}_m = \frac12 \int dq \left(q^2 + 2\right) \delta\chi_q \delta\chi_{-q}
 $$
 So the correlation function
 $$
-    \langle \chi_q \chi_{-q} \rangle = \frac{1}{q^2 + 2Q^2}
+    \langle \delta\chi_q \delta\chi_{-q} \rangle = \frac{1}{q^2 + 2}
 $$
-has a pole at $q = \pm i L_\text{twist}^{-1} = \pm i\sqrt2 Q$.
-This will come in handy when adding other energy terms to the above theory,
-since now the influence on the length scale can be found by inserting the ansatz,
-expanding in $\chi$ and Fourier-transforming said terms.
+has a pole at $q = \pm i\sqrt2$,
+which is exactly the prediction of the minimal model for the twist length in dimensionless units.
 
-Comparison with experiment
-* [@Zhang_2018] [@Schneider_2018]
-* [@van_der_Laan_2021]
-* [@Tan_2024]
+TODO: magnetoelastic
+
+<!--
+   -This will come in handy when adding other energy terms to the above theory,
+   -since now the influence on the length scale can be found by inserting the ansatz,
+   -expanding in $\chi$ and Fourier-transforming said terms.
+   -->
+
+* integrate out phonons
+* expand in $\delta\chi$
+* find modified poled of the correlation function
 
 ### Effect of magnetostriction
-Already in one of the original publications describing the enhancement of the skyrmion surface twist [@Zhang_2018]
+Already in one of the original publications describing the long range surface reconstruction
+of the skyrmion lattice [@Zhang_2018]
 the magnetoelastic coupling is mentioned as a possible explanation.
 The intuition behind it is that the skyrmion lattice state leads to a crystal lattice distortion,
 which will be especially strong at the surface because of the skyrmion surface twist.
@@ -386,21 +428,69 @@ The magnetic dynamics is given by the Landau-Lifshitz-Gilbert equation
 $$
 	\partial_t \m = \m \times \frac{\delta \ed}{\delta \m} + \alpha \m \times \partial_t\m
 $$
-where we have absorbed the gyromagnetic factor into the time coordinate. TODO
+where we have absorbed the gyromagnetic factor into the time coordinate.
 The parameter $\alpha$ represents the strength of the Gilbert damping.
 The elastic dynamics are given by the equation
 $$
 	\partial_t^2 \u = \frac{\delta \ed}{\delta \u} + \eta \partial_t\u
 $$
-where $\eta$ is the elastic damping.
+where $\eta$ is the elastic damping, and the mass density was absorbed into the time coordinate.
 The simulation was done with the FEniCS framework\cn.
 
-![Length scale of the skyrmion surface twist and skyrmion lattice constant as a function of magnetoelastic coupling parameters,
-  determined using finite element simulations.](figures/skyrmion_surface_twist_sim_results.pdf)
+TODO: explain simulation protocol
 
-TODO: describe results, mention transition to field polarized phase at large coupling
+* first bulk simulation to determine $Q_{SkL}$ and $E_{ij}$
+* then apply boundary conditions
 
-TODO: point out limitation that lattice is fixed to hexagonal symmetry, while coupling has cubic anisotropy
+![Length scale of the skyrmion surface twist and skyrmion lattice constant as a function of magnetoelastic coupling parameters, determined using finite element simulations.
+  The effect of isotropic coupling is to suppress the range of the surface twist, same as chiral coupling. The cubic anisotropic coupling can have a positive or negative effect, depdning on the sign of $\lambda_{11}-2\lambda{44}$.](figures/skyrmion_surface_twist_sim_results.pdf){#fig:magnetostriction-simulation-results}
+
+The effect of magnetostriction on the surface twist depends on the values chosen for the coupling tensor.
+For an isotropic coupling it holds $\lambda_{11}-2\lambda{44} = 0$ and $\lambda_{12} = 0$.
+Therefore  is only a single coupling parameter.
+It can bee seen in [@fig:magnetostriction-simulation-results],
+that the effect of the isotropic magnetostriction is to suppress range of the surface twist.
+At the same time $Q_\mathrm{SkL}$ is getting smaller, meaning that the skyrmion lattice is expanding slightly.
+This effect can be attributed to uniaxial anisotropy, caused by the tetragonal distortion of the lattice,
+which is known to have a small effect on $Q_\mathrm{SkL}$.
+
+The effect of the chirality magnetoelastic coupling is stronger than the isotropic coupling,
+but also lowers the length scale of the surface twist.
+
+The only enhancement of the surface twist from magnetostriction
+is caused by the anisotropic coupling $\lambda_{11}-2\lambda{44}$ being negative,
+meaning that shear coupling $\lambda_{44}$ is stronger than normal coupling $\lambda_{11}$.
+A similar effect can be found when lowering the shear stiffness $C_{44}$.
+However, if $\lambda_{44}$ is increased above a certain threshold value
+such that $\lambda_{44}/C_{44}$ is of order unity,
+the strong cubic anisotropy destabilizes the skyrmion lattice
+and the system transitions to a tilted polarized phase.
+In the tilted polarized phase the magnetization is homogeneous
+and tilted away from the magnetic field axis in $[001]$ direction,
+because the cubic anisotropy favors the $[111]$ direction.
+
+These results should be taken with a grain of salt,
+since in the simulation a hexagonal symmetry is imposed on the skyrmion lattice
+by setting the simulation domain to rectangular unit cell with a fixed aspect ratio,
+while in general the cubic anisotropy is known to break the hexagonal symmetry of the skyrmion lattice\cn.
+
+
+<!--
+   -### Effect of interfacial DMI
+   -$$
+   -    \ed = s_i \epsilon_{ijk} w_{jk} = m_3 \partial_\alpha m_\alpha - m_\alpha \partial_\alpha m_3
+   -    % TODO: check
+   -$$
+   -
+   -* Results of ubermag notebook
+   -* [@Tan_2024] speculates that the is an interfacial DMI that is present at some distance to the surface
+   -  with $D_I \propto e^{-z/L}$. This reproduces the helicity profile for $L \approx L_\text{twist}$.
+   -  TODO: Diplomatic criticism
+   -->
+
+<!-- ### Effect of DMI-type elastic coupling -->
+
+### Discussion
 
 
 @Tan_2024 large length scale only at high temperature,
@@ -423,29 +513,3 @@ and a linear temperature scaling was indeed seen in experiments [@Nomura_2019]
 
 We conclude that static elasticity does not provide an explanation
 for the strong enhancement of the skyrmion surface twist.
-
-
-### Effect of interfacial DMI
-$$
-    \ed = s_i \epsilon_{ijk} w_{jk} = m_3 \partial_\alpha m_\alpha - m_\alpha \partial_\alpha m_3
-    % TODO: check
-$$
-
-* Results of ubermag notebook
-* [@Tan_2024] speculates that the is an interfacial DMI that is present at some distance to the surface
-  with $D_I \propto e^{-z/L}$. This reproduces the helicity profile for $L \approx L_\text{twist}$.
-  TODO: Diplomatic criticism
-
-### Effect of magnetic dipolar interaction
-The demagnetization field results from long-range dipolar interactions.
-$$
-	\ed_{\mathrm{demag}} = \frac{\mu_0}{8\pi} \M(\r) \cdot \nabla \int d^3r' \frac{\r - \r'}{|\r - \r'|} \cdot \M(\r')
-$$
-
-TODO: expressions for $H_D$
-
-* Result of oommf/mumax3 calculation
-* TODO: adapt reciprocal space calculation frm
-* TODO: calculate analytically contribution to bulk $\chi$ correlation function? maybe its integrodiff
-
-### Discussion
