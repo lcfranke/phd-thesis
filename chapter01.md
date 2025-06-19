@@ -468,12 +468,14 @@ is the antisymmetric tensor $\epsilon_{ijk}$.
 However, since the strain tensor is symmetric, such a contribution to $\iota_{ijk}$ would vanish.
 The above term is therefore necessarily anisotropic.
 
-<!--
-   -TODO: coupling to gradients? flexoelectricity?
-   -$$
-   -    \strain_{ij} \kappa_{ijkl} \partial_k\phi_l \;.
-   -$$
-   -->
+Another kind of linear coupling is the coupling to strain gradients,
+or equivalently
+$$
+	\strain_{ij} \kappa_{ijkl} \partial_k\phi_l \;.
+$$
+In the case where $\phi$ refers to polarization this coupling is known as flexoelectricity.
+We will not get into the details of the effects of this coupling in this work,
+and only mention it for completeness.
 
 If the linear coupling is forbidden by symmetry,
 the leading coupling is expected to be the quadratic one

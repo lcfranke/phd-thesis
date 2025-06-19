@@ -14,7 +14,7 @@ mpl.rc('legend', borderpad=0.5, borderaxespad=0.5)
 lw = 3
 
 # fig, ax = plt.subplots(figsize=(5,4))
-fig, (ax, ax_2) = plt.subplots(2, 1, figsize=(5,7), sharex=True)
+fig, (ax, ax_2) = plt.subplots(2, 1, figsize=(0.7*5,0.7*7), sharex=True)
 
 xlim = -1.5, 1.5
 phi = np.linspace(xlim[0], xlim[1], 100)
@@ -34,9 +34,9 @@ ax.set_ylim((-1, 2))
 # ax.set_xticks([0])
 ax.set_yticks([])
 
-ax_2.plot(phi, f(phi, 1, -1), label=r'$r > r_c$')
-ax_2.plot(phi, f(phi, 0.25, -1), label=r'$r > r_c$')
-ax_2.plot(phi, f(phi, 0, -1), label=r'$r > r_c$')
+ax_2.plot(phi, f(phi, 0.5, -1), label=r'$r > r_c$')
+ax_2.plot(phi, f(phi, 0.25, -1), label=r'$r = r_c$')
+ax_2.plot(phi, f(phi, 0, -1), label=r'$r < r_c$')
 ax_2.legend(title=r'$u < 0$')
 
 ax_2.set_xlabel(r'$\phi$')

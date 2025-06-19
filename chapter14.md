@@ -5,30 +5,20 @@ when it comes to questions of lattice effects on phase transitions
 because it is itself a kind of structural transition in the class of ferrodistortive transitions.
 The ferroelectric order is essentially a frozen optical phonon, which induces a net polarization.
 Of course the condensing optical phonon branches couple to the acoustic phonons in ways dictated by the lattice symmetry.
-
-TODO: $\phi$ describes an optical phonon here, mention that this can be derived
-	by continuing the expansion in [@eq:potential-expansion-quadratic] to the quartic level, keeping only terms
-	that are relevant in the RG sense.
-	The anharmonic coupling then represents the acoustic-optical phonon interaction at the cubic level
-	as well as the optical phonon self-interaction at the quartic level.
-	move to introduction? "Beyond the harmonic approximation
+The form of this coupling can be derived by continuing the expansion in [@eq:potential-expansion-quadratic] to the quartic level,
+keeping only terms that are relevant in the RG sense.
+The anharmonic coupling at the cubic level then represents the acoustic-optical phonon interaction
+and at the quartic level a self-interaction of the optical phonon.
 
 In ferroelectrics that are also piezoelectric, the leading coupling is linear, and as a result, the transition is dominated by critical elasticity [@Levanyuk_1970].
-(TODO: cite Villain_1970? elaborate on history)
-
 If on the other hand, piezoelectricity is forbidden by symmetry the leading coupling is quadratic.
-An interesting subgroup is the quantum paraelectrics,
+An interesting set of materials where quadratic coupling dominates is the quantum paraelectrics,
+such as \ch{SrTiO_3} and \ch{KTa0_3} [@Rowley_2014],
 where ferroelectric order is suppressed by quantum fluctuations at low temperatures,
-but may driven across a ferroelectric quantum critical point using pressure [@Rowley_2014;@Coak_2020].
-TODO: phrasing
-
-<!--
-   -TODO: maybe mentions flexoelectricity, also the absence of piezoelecticity at the linear coupling level;
-   -      flexoelectricity does not cause critical elasticity b.c. $\langle \partial \phi \partial \phi \rangle \propto \xi^{-\eta}$,
-   -      which goes to $0$ as $\xi$ diverges, provided that $\eta > 0$, which is usually the case
-   -      Citations?
-   -      Actually it seems striped phase preempts quantum critical point
-   -->
+but may driven across a ferroelectric quantum critical point using pressure [@Coak_2020].
+They show an interesting temperature dependence that shows signatures of coupling to acoustic phonon in the low temperature regime [@Rowley_2014;@Coak_2020;KhmelnitskiiShneerson1971].
+The physics of the ferroelectric quantum critical point is an active field of research with many open questions.
+<!--TODO: flexoelectricity-->
 
 An important ingredient for describing ferroelectric criticality
 is the inclusion of long-range dipolar interaction.
@@ -55,8 +45,10 @@ In both the classical ([@sec:classical-ferroelectric]) and quantum ([@sec:quantu
 we encounter a new type of instability,
 where the RG flow is towards vanishing shear modulus.
 
+<!--TODO: separate introduction to topic from structure of chapter paragraph-->
+
 The contents of [@sec:rg-isotropic-ferroelectric], [@sec:classical-ferroelectric] and [@sec:quantum-ferroelectric]
-are original to this thesis and have not been published yet.
+are original to this thesis, they have not been published yet.
 
 
 ## Quantum criticality in the presence of dipolar interaction {#sec:phi4-dipolar}

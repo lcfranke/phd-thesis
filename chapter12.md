@@ -1,6 +1,6 @@
 \def\E{\mathcal{E}}
 
-# Classical criticality on compressible lattices: A historical review {#sec:classical-criticality-review}
+# Classical criticality on compressible lattices: A review {#sec:classical-criticality-review}
 
 This chapter is concerned with the different stages of development
 of the theory of classical criticality on a compressible lattice,
@@ -53,9 +53,9 @@ associated with critical exponents system $\alpha_0$, $\beta_0$, $\gamma_0$, $\d
 For simplicity, we consider the transition at zero field.
 The free energy as a function of the tuning parameter is then generically of the form
 $$
-    \mathcal{F}_0(r) =- A r^{2-\alpha_0} + B r + \dots \;,
+    \F_0(r) =- A r^{2-\alpha_0} + B r + \dots \;,
 $$ {#eq:non-analytic-landau-theory}
-such that $\C_0 = -\partial_r^2 \mathcal{F}_0 \propto r^{-\alpha_0}$.
+such that $\C_0 = -\partial_r^2 \F_0 \propto r^{-\alpha_0}$.
 There may be many other terms in the free energy,
 but we write down only the important ones for the following arguments.
 We have also omitted logarithmic corrections, which only become important when $\alpha_0 = 0$,
@@ -64,10 +64,10 @@ In such cases we may write $\C \propto (\log r)^{-\tilde{\alpha}}$
 and if $\tilde\alpha > 0$ the specific heat diverges logarithmically.
 Here, we only discuss $\alpha_0 \neq 0$, but the results are straightforwardly generalized [@Fisher1968;@LarkinPikin1969].
 
-Taking into account elastic coupling the system is described by the full free energy $\mathcal{F}(r, \sigma)$,
+Taking into account elastic coupling the system is described by the full free energy $\F(r, \sigma)$,
 which is now a function of applied stress $\sigma$.
-This raises the question: How is $\mathcal{F}$ connected to $\mathcal{F}_0$ and
-does $\mathcal{F}$ come with modified critical exponents $\alpha$, $\beta$, $\gamma$, $\dots$?
+This raises the question: How is $\F$ connected to $\F_0$ and
+does $\F$ come with modified critical exponents $\alpha$, $\beta$, $\gamma$, $\dots$?
 In other words, does elastic coupling change the universality class of the transition?
 
 The free energy depends on the usual thermodynamic variables.
@@ -92,7 +92,7 @@ equivalent to a uniform stress $\sigma_{ij} = \sigma \delta_{ij}$,
 the resulting volume change is given by
 $$
     \E \equiv \langle\tr\{\strain\}\rangle
-        = \frac{\partial\mathcal{F}}{\partial\sigma}
+        = \frac{\partial\F}{\partial\sigma}
         \sim \frac{\Delta V}{V} \;.
 $$
 Here, we use the symbol $\E$ for the thermodynamic strain variable,
@@ -101,7 +101,7 @@ At constant pressure/stress, we can define the compressibility
 which is essentially the strain-strain correlation function
 $$
     \kappa = - \frac{\partial\E}{\partial\sigma}
-        = -\frac{\partial^2 \mathcal{F}}{\partial \sigma^2}
+        = -\frac{\partial^2 \F}{\partial \sigma^2}
         = \langle\tr\{\strain\}^2\rangle - \langle\tr\{\strain\}\rangle^2 \;.
 $$
 When operating at constant volume, however,
@@ -116,7 +116,7 @@ $$
 $$
 Where we defined the thermal bulk modulus $K$
 $$
-    K = -\frac{\partial\sigma}{\partial \E} = -\frac{\partial^2 \mathcal{F}}{\partial \E^2} \;.
+    K = -\frac{\partial\sigma}{\partial \E} = -\frac{\partial^2 \F}{\partial \E^2} \;.
 $$
 It can be identified with the microscopic bulk modulus using hooks law ([@eq:hooks-law]).
 In either case, constant pressure or volume, the condition of thermodynamic stability
@@ -126,9 +126,9 @@ the system must shrink in volume.
 
 We come to the question of how the singular character of $\F_0$ is reflected in $\F$.
 In order to make progress we need to make some reasonable assumption about their relation.
-@Domb1956 and @Fisher1968 assume the free energy $\mathcal{F}$ of the coupled system to be of the form
+@Domb1956 and @Fisher1968 assume the free energy $\F$ of the coupled system to be of the form
 $$
-    \mathcal{F}(r, \sigma) = \mathcal{F}_0(f(r, \sigma)) + g(r, \sigma)
+    \F(r, \sigma) = \F_0(f(r, \sigma)) + g(r, \sigma)
 $$ {#eq:fisher-free-energy}
 where, crucially, $f$ and $g$ are analytic functions that have a series expansion.
 We will question this assumption later on.
@@ -154,23 +154,23 @@ and $\partial r_c/\partial \sigma \neq 0$.
 We can now check if the exponent $\alpha$ of the coupled system is different from $\alpha_0$
 by calculating the specific heat at constant stress
 $$
-    \C_\sigma = -\left(\frac{\partial^2 \mathcal{F}}{\partial r^2}\right)_\sigma
-        = -\mathcal{F}_0''(f) \left(\frac{\partial f}{\partial r}\right)_\sigma^2
-            - 2\mathcal{F}_0'(f) \left(\frac{\partial^2 f}{\partial r^2}\right)_\sigma
+    \C_\sigma = -\left(\frac{\partial^2 \F}{\partial r^2}\right)_\sigma
+        = -\F_0''(f) \left(\frac{\partial f}{\partial r}\right)_\sigma^2
+            - 2\F_0'(f) \left(\frac{\partial^2 f}{\partial r^2}\right)_\sigma
             - \left(\frac{\partial^2 g}{\partial r^2}\right)_\sigma \;,
 $$
 where the index $\sigma$ refers to derivatives with fixed stress.
 By assumption $\partial f/\partial r$ in non-zero
-and using the known form of $\mathcal{F}_0$ in [@eq:non-analytic-landau-theory] we can see
+and using the known form of $\F_0$ in [@eq:non-analytic-landau-theory] we can see
 that the first term is still the only singular one and goes like $\tilde{r}^{-\alpha_0}$ in leading order,
 hence the critical exponent is unchanged.
 However, as was pointed out by @Domb1956,
 if we insert the assumed form of the free energy into the definition of the compressibility,
 we obtain the analogous expression
 $$
-    \kappa = -\left(\frac{\partial^2 \mathcal{F}}{\partial \sigma^2}\right)_r
-        = - \mathcal{F}_0''(f) \left(\frac{\partial f}{\partial \sigma}\right)_r^2
-            - 2\mathcal{F}_0'(f) \frac{\partial^2 f}{\partial \sigma^2}
+    \kappa = -\left(\frac{\partial^2 \F}{\partial \sigma^2}\right)_r
+        = - \F_0''(f) \left(\frac{\partial f}{\partial \sigma}\right)_r^2
+            - 2\F_0'(f) \frac{\partial^2 f}{\partial \sigma^2}
             - \frac{\partial^2 g}{\partial \sigma^2} \;.
 $$ {#eq:singular-compressibility}
 Again, we assumed $\partial f/\partial\sigma$ not to vanish.
@@ -197,8 +197,8 @@ is still valid for the direct dependence of $f$ on $\tilde{r}$,
 there is now also an indirect dependence via $\sigma(r, \E)$.
 We can extract the overall relation between $f$ and $\tilde{r}$ using
 $$
-    \E_c = \frac{\partial \mathcal{F}}{\partial \sigma}
-        = \mathcal{F}_0'(f) \frac{\partial f}{\partial \sigma}
+    \E_c = \frac{\partial \F}{\partial \sigma}
+        = \F_0'(f) \frac{\partial f}{\partial \sigma}
             + \frac{\partial g}{\partial \sigma}
 $$
 <!--
@@ -209,15 +209,15 @@ $$
 <!--
    -[Actually,
    -$$
-   -    \frac{\partial}{\partial \sigma} \mathcal{F}(f(r_c(\sigma) + \tilde{r}, \sigma))
-   -        = \mathcal{F}_0'(f) \left(\frac{\partial f}{\partial r} \frac{\partial r_c}{\partial \sigma}
+   -    \frac{\partial}{\partial \sigma} \F(f(r_c(\sigma) + \tilde{r}, \sigma))
+   -        = \F_0'(f) \left(\frac{\partial f}{\partial r} \frac{\partial r_c}{\partial \sigma}
    -            + \frac{\partial f}{\partial \sigma}\right) + \frac{\partial g}{\partial \sigma}
    -$$
    -]
    -->
 Hence, we write using [@eq:non-analytic-landau-theory]
 $$
-        \mathcal{F}_0'(f) \frac{\partial f}{\partial \sigma}
+        \F_0'(f) \frac{\partial f}{\partial \sigma}
             = \left(B -(2-\alpha_0) A f^{1-\alpha_0}\right) \frac{\partial f}{\partial \sigma}
             = \E_c - \frac{\partial g}{\partial \sigma}
 $$
@@ -270,7 +270,7 @@ if $\nu d < 2$,
 assuming the hyperscaling relation $2 - \alpha = \nu d$ is obeyed.
 This suggests that fluctuations in strain can be thought of as a kind of disorder.
 
-![TODO: redo figure or request rights. Constant pressure vs. constant volume. Image from [@Fisher1968]](figures/Fisher_renormalization.svg)
+<!--![TODO: redo figure or request rights. Constant pressure vs. constant volume. Image from [@Fisher1968]](figures/Fisher_renormalization.svg)-->
 
 
 ## Larkin-Pikin mechanism
@@ -399,26 +399,35 @@ Hubbard-Stratonovich transformation,
 introducing an auxiliary field,
 which is essentially just reversing the integration of $\E$
 $$
-    \exp\left(v V^{-1} (\psi^2)^2\right) = \int d\E \exp\left(-\frac{\lambda^2\E^2V}{4w} - \lambda\E\psi^2\right) \;.
+    \exp\left(w V^{-1} (\psi^2)^2\right) = \int d\E \exp\left(-\frac{\lambda^2\E^2V}{4w} - \lambda\E\psi^2\right) \;.
 $$
 The last term represents simply a renormalization of the tuning parameter of the original action.
 This allows writing the action in terms of the already solved problem of the $\phi^4$ theory,
 representing the uncoupled $\F_0$ from the previous section
 $$
     \mathcal{Z} = \int d\E \int \mathcal{D}\vphi\; e^{-\mathcal{S}_0(r+\lambda\E) -\frac{\lambda^2\E^2V}{4w}}
-        = \int d\E\; e^{-\mathcal{F}_0(r+2\lambda\E) - \frac{\lambda^2\E^2V}{4w}} \;.
+        = \int d\E\; e^{-\F_0(r+2\lambda\E) - \frac{\lambda^2\E^2V}{4w}} \;.
 $$
 At this point, we can apply a saddle point approximation to the $\E$ integral
 and treat the remaining problem within the framework of Landau theory.
+We introduce the effective Landau potential
+$$
+    \mathcal{V}(\E) = \F_0(r+2\lambda\E) + \frac{\lambda^2\E^2V}{4w} \;,
+$$
+which is minimized by $\E_0$ such that $\mathcal{V}'(\E_0) = 0$.
+In general, $\E_0(\sigma)$ is a function of applied stress and we have the free energy
+$$
+    \F(r, \sigma) = \F_0(r+2\lambda\E_0(\sigma)) + \frac{\lambda^2\E_0(\sigma)^2V}{4w} \;.
+$$
 The effective free energy can be identified with [@eq:fisher-free-energy]
-with the functions $f(r, \E) = r + 2\lambda\E$ and $g(r, \E) = \lambda^2\E^2V/4v$.
+with the functions $f(r, \sigma) = r + 2\lambda\E_0(\sigma)$ and $g(r, \sigma) = \lambda^2\E_0(\sigma)^2V/4v$.
 Clearly, the assumption of analyticity is fulfilled for both of them,
+provided that $\E_0$ is analytic,
 hence, we know to expect Fisher-renormalized exponents at constant volume, if $\alpha_0 > 0$,
 which is the case for the $O(N)$ model in three dimensions for $N < 4$ in one-loop order.
-
 At constant pressure, we expect a first-order transition from thermodynamic arguments.
-To see how this plays out in this specific model, first at constant pressure,
-we minimize the free energy with respect to the parameter $\E$.
+To see how this plays out in this specific model,
+we minimize the Landau potential with respect to the parameter $\E$.
 $$
 	\frac{\partial \F}{\partial \E} = 2\lambda\F_0'(r + 2\lambda \E) + \frac{\lambda^2\E V}{2w} = 0
 $$
