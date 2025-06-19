@@ -1,28 +1,27 @@
 # Quantum criticality on a compressible lattice
 
-After developing a thorough understanding of how a classical phase transition changes through lattice coupling,
+After developing a thorough understanding of how a classical phase transition changes through lattice coupling in [@sec:classical-criticality-review],
 we can turn our attention to the quantum phase transition and ask how the story will be different.
-An obvious question is whether the Larkin-Pikin mechanism (@sec:larkin-pikin-mechanism) still applies,
+The questions immediately come to mind whether the Larkin-Pikin mechanism (@sec:larkin-pikin-mechanism) still applies,
 which allows to express the elastically coupled model in terms of the free energy of the rigid model
 using an effective Landau theory, and whether there is a quantum equivalent of Fisher-renormalization (@sec:thermodynamics-compressible-lattice).
-If the quantum theory can be described, as is the case in the rigid $O(N)$ universality class,
-by a classical model in higher dimensions, we expect the Larkin-Pikin mechanism to hold.
+If the quantum theory can be described by a classical model in higher dimensions,
+as is the case in the rigid $O(N)$ universality class,
+we expect the Larkin-Pikin mechanism to hold.
 However, it will turn out that this is not the case, because,
 as will be explained in [@sec:larkin-pikin-quantum-breakdown],
-with the inclusion of the effect of quantum fluctuations
-the elastic coupling may no longer be described by a single, macroscopic strain variable.
+with the inclusion of quantum fluctuations into the theory,
+the elastic coupling may no longer be reduced to a single, macroscopic strain variable.
 
 Analogous to the classical transition, we concentrate here on the case
 where the leading coupling is quadratic in the order parameter.
-In the case of linear coupling, analogous to the classical case, there is a strong hybridization of strain and order parameter,
+In the case of linear coupling there is again a strong hybridization of strain and order parameter,
 and the transition is governed by critical elasticity [@Zacharias_2015] with the respective consequences for the lattice [@Cowley_1976].
 <!--TODO: maybe cite nematic quantum criticality as example? @Reiss2020 @Paul2017-->
 
 A natural extension of the theory investigated by @LarkinPikin1969 and @BergmanHalperin1976
-is to couple the Lorentz invariant model that was already analyzed in [@sec:example-phi4]
-in the same manner as in the classical theory, with a quadratic coupling.
-This means we restrict ourselves to the case $z=1$
-and for other dynamical exponents, the results may differ.
+is to couple the Lorentz invariant model that was already analyzed in [@sec:example-phi4],
+with a dynamical exponent $z=1$, quadratically to compressive strain.
 An important feature of the elastic coupling is that it explicitly breaks Lorentz invariance.
 This must necessarily be the case since the elastic medium makes this effectively an 'aether' theory.
 
@@ -45,12 +44,13 @@ and our expectation for the non-perturbative nature of elastic coupling from the
   ---------------------------- ------------------ ------------- --------------------------
   Ising                         2                  $0$                         logarithmic
   Tricritical Ising             2                  $\frac89$                           yes
+  Tricritical Ising             3                  $\frac12$                           yes
   Three-state Potts             2                  $\frac13$                           yes
   Ising                         3                  $\sim 0.11$                         yes
   $O(N)$ with $N \geq 2$        3                  $<0$                                 no
   $O(N)$                        4                  $0$                         logarithmic
 
-  Table: Selected universality classes and their specific heat exponent. {#tbl:universality-classes-alpha}
+  Table: Selected universality classes and their specific heat exponent (TODO: citations). {#tbl:universality-classes-alpha}
 
 The theory investigated here is directly relevant for the antiferromagnetic quantum phase transition,
 which is well described by the $O(N)$ model.
@@ -127,15 +127,15 @@ the theory can no longer be written in terms of the free energy of the rigid sys
 using the Hubbard-Stratonovich transformation to a macroscopic strain-like variable.
 Instead, the Hubbard-Stratonovich field would have to depend on space and time, effectively reintroducing the strain field.
 Hence, there is no hidden thermodynamic variable, such as was assumed in Fisher's hidden variable approach,
-which lead to the renormalization of the critical exponents (@sec:thermodynamics-compressible-lattice).
+and thus there is no renormalization of the critical exponents (@sec:thermodynamics-compressible-lattice).
 
 The question of how the critical behavior is changed by lattice coupling is now open again.
 Is there a quantum equivalent of Fisher-renormalization?
 To learn about the critical behavior of the quantum system, we must resort to RG.
 As in the classical theory, one could perform an RG procedure on the action with phonons already integrated out [@eq:quantum-action-integrated-phonons] [@Sak1974],
 but this is complicated considerably by the non-analytic vertex function.
-This approach was explored on a similar theory without the infinite range interaction $w$
-by @Samanta2022 by expanding the vertex function in spherical harmonics,
+This approach was explored on a similar theory, but without the infinite range interaction $w$, by @Samanta2022.
+They expand the vertex function in spherical harmonics,
 at the cost of generating an infinite number of interaction terms, which are hard to manage.
 The other option is to perform the RG procedure on the original action,
 including phonons, which is what is done in the following.
@@ -190,7 +190,7 @@ followed by a rescaling of coordinates to derive RG flow around the Gaussian fix
 ### Calculation of the corrections
 
 The fluctuations of the order parameter field $0^\text{th}$ order are characterized
-by the diagonal Green function
+by the Green function
 $$
      G^{(0)}_{\alpha \beta}(\q, \omega) = \frac{\delta_{\alpha \beta}}{\omega^2 + c^2 q^2 + r}\;.
 $$
@@ -209,7 +209,7 @@ $$\begin{aligned}
 \end{aligned}$$
 For notational convenience, we define the integrals
 $$\begin{aligned}
-     I_{mn}(\q, \omega) &= \int_{q', \omega'} (G^{(0)}(\q - \q',\omega - \omega'))^m
+     I_{mn}(\q, \omega) &= \int_{q', \omega'} (\frac1d \tr G^{(0)}(\q - \q',\omega - \omega'))^m
                (\q'^TF^{(0)}(\q', \omega')\q')^n \\
           &= \int_{q', \omega} \left(\frac{1}{(\omega-\omega')^2 + c^2(\q-\q')^2 + r}\right)^m
                \left(\frac1\rho \frac{q'^2}{\omega'^2 + c_l^2q'^2}\right)^n
@@ -217,8 +217,8 @@ $$\begin{aligned}
 such that the integrals from [@sec:example-phi4] are $I_1 = I_{10}$ and $I_2 = I_{20}$.
 We obtain to one-loop order the self-energy corrections
 $$\begin{aligned}
-     \Sigma(\q, \omega) &=\quad \diagramPhiSelfEnergyV \quad+\quad \diagramPhiSelfEnergyLL \\
-          &= - 2 (2N + 4) u I_{10} + 4 \lambda^2 I_{11}(\q, \omega),\\
+     \Sigma_{\alpha\beta}(\q, \omega) &=\quad \diagramPhiSelfEnergyV \quad+\quad \diagramPhiSelfEnergyLL \\
+          &= - 2 (2N + 4) u I_{10} \delta_{\alpha\beta} + 4 \lambda^2 I_{11}(\q, \omega) \delta_{\alpha\beta} \;, \\
     \Pi_{ij}(\q, \omega) &=\quad \diagramUSelfEnergyLL \\
           &= 2N \lambda^2 I_{20} q_i q_j ,
 \end{aligned}$$
@@ -236,12 +236,12 @@ $$\begin{aligned}
 \end{aligned}$$
 The next step is to calculate the loop integrals.
 Two of the integrals ($I_{10}$ and $I_{20}$) are already known from [@sec:example-phi4].
-Similar to the realization that $I_{20}$ can be written as an $r$-derivative of $I_{20}$,
+Similar to the realization that $I_{20}$ can be written as an $r$-derivative of $I_{10}$,
 we can make our lives easier by writing $I_{21}$ as an $r$-derivative of $I_{11}$
 and $I_{22}$ as the $c_l^2$-derivative of $I_{21}$.
 In fact, we only need to calculate one additional integral, which is
 $$\begin{aligned}
-    I_{11}(\q, \omega) &= \frac{1}{\rho} \int \frac{d^3q'd\omega'}{(2\pi)^4} \;
+    I_{11}(\q, \omega) &= \frac{1}{\rho} \int_{\q',\omega'}
             \frac{1}{(\omega - \omega')^2 + c^2(\q - \q')^2 + r}
             \frac{q'^2}{\omega^2 + c_l^2 q^2} \;,
 \end{aligned}$$
@@ -262,7 +262,7 @@ $$\begin{aligned}
 \end{aligned}$$
 where we have defined the shorthand $\Delta$ for the $\omega'$-independent part of the denominator
 $$
-    \Delta = x(1-x)\omega^2 + x c_l^2 q'^2 + (1-x)[c^2(q-q')^2 + r]
+    \Delta = x(1-x)\omega^2 + x c_l^2 q'^2 + (1-x)[c^2(\q-\q')^2 + r] \;.
 $$
 Now we can use the integral
 $$
@@ -332,8 +332,12 @@ $$\begin{aligned}
      I_{21} &= - \frac{\partial I_{11}}{\partial r} \simeq \frac{1}{8\pi^2\rho} \frac{2c + c_l}{c^3 c_l (c + c_l)^2} \log\Lambda, \\
      I_{22} &= - \frac{1}{\rho} \frac{\partial I_{21}}{\partial c_l^2} \simeq \frac{1}{8\pi^2\rho^2} \frac{c^2 + 3 c c_l + c_l}{c^3 c_l^3 (c + c_l)^2} \log\Lambda \;.
 \end{aligned}$$
-Compared to the classical theory, the evaluation of these integrals turned out to be quite involved,
+Compared to the classical theory, where the projected phonon propagator depended only on the direction of external momentum, not its magnitude,
+and was trivial in the isotropic case,
+the evaluation of the integrals in the quantum theory turned out to be quite involved,
 even in the case of isotropic elasticity.
+The fact that there is no separation into an angle and magnitude dependent contributions
+make the inclusion of lattice anisotropy unfeasible.
 The non-trivial dependence on the velocities of both critical and elastic modes is yet another consequence of Lorentz symmetry breaking.
 
 ### RG flow equations
@@ -434,7 +438,7 @@ by taking the limit $\rho \to 0$ of a vanishing mass density,
 which is equivalent to $c_l \to \infty$ or $\vr \to \infty$,
 while keeping the dimensionless couplings constant.
 Since quantum fluctuations are inherently dynamical, it seems fitting that their effect is connected to the relative velocities, which characterize the dynamics of each mode.
-Neglecting phonon dynamics is enough to restore the classical equations.
+Neglecting phonon dynamics restores the classical equations.
 However, we will see that neglecting dynamics is not permissible.
 
 To calculate the critical exponents, we also need to know the RG flow equations for $Z_\phi$ and $r$,
@@ -445,6 +449,7 @@ $$\begin{aligned}
         - (N+2) \tilde{u}
         + \frac{2\vr^2(3 + \vr)}{(1+\vr)^3} \tilde{\lambda}^2 \;. \\
 \end{aligned}$$ {#eq:dimensionless-Z-r-rg-equations}
+<!--TODO: $\tilde{r} = r/c^2$-->
 Note that $r$ is not dimensionless and the appearance of $z$ in its $\beta$-function is a result of the choice of RG condition.
 Had we chosen to keep the gradient term fixed, this would correspond to a reparametrization that effectively scales $r$ with a factor of $c^2$.
 This choice will, however, not affect the results, and we set $z = 1$ in the following.
@@ -452,7 +457,7 @@ This choice will, however, not affect the results, and we set $z = 1$ in the fol
 ### Fixed points
 Compared to the classical case ([@eq:bh-rg-u-lambda-flow]), where at least in the isotropic case the flow of the couplings can be solved independently,
 in the equations derived above, the situation is complicated by the dependence on $\vr$ in all terms
-that stem from the elastic coupling $\tilde{lambda}$.
+that stem from the elastic coupling $\tilde{\lambda}$.
 To get a qualitative picture of the flow,
 it is instructive to first look at the flow close to the $\tilde{\lambda} = 0$ surface,
 where the RG equations reduce to the ones of the $O(N)$ model already known from [@sec:example-phi4]
@@ -482,6 +487,7 @@ we see that for $\epsilon > 0$ at G this condition is always fulfilled,
 thus, the elastic coupling is relevant,
 and at WF it is relevant for $N < 4$ and irrelevant for $N > 4$.
 
+<!--TODO: more structure to the different cases-->
 For finite elastic coupling $\tilde{\lambda} \neq 0$, we first consider the flow of the velocity ratio $\vr$.
 Physically, its bare value $\vr_0$ should always be positive.
 Then for $N \geq 1$ the RG flow of $\vr$ [@eq:rg-flow-dimensionless] is always negative,
@@ -504,7 +510,7 @@ with a finite value for the dimensionless elastic coupling $\tilde{\lambda}^2$,
 corresponding to fixed points G${}^*$ and WF${}^*$, see [@tbl:qccl-fixed-points].
 However, only one of them is positioned at a real value of $\tilde{\lambda}$;
 which one depends on the sign of $\epsilon$.
-TODO: rephrase this part, maybe make bullet point list of cases.
+<!--TODO: rephrase this part, maybe make bullet point list of cases.-->
 Above the critical dimension ($\epsilon < 0$), there is a modified Gaussian fixed point G${}^*$ on the $\tilde{u} = 0$ axis.
 Below the critical dimension ($\epsilon > 0$) there is a modified Wilson-Fisher fixed point WF${}^*$,
 with finite values for $\tilde{u}$ and $\tilde{\lambda}^2$.
@@ -565,7 +571,9 @@ It is shown in [@fig:separatrix-finite-vr].
 
 <!--TODO: figure size should match font sizes-->
 
-![TODO: more detail. Separatrix in $(\vr, \tilde{u}, \tilde{\lambda}^2)$ space for $\epsilon > 0$ and $N > 4$.](figures/qccl_separatrix_finite_vr.pdf){#fig:separatrix-finite-vr width=50%}
+![Separatrix in $(\vr, \tilde{u}, \tilde{\lambda}^2)$ space for $\epsilon > 0$ and $N > 4$. Since G and WF are fixed points for every value of $\vr$ they are represented as lines in the $\tilde{\lambda} = 0$ plane.
+  For initial values with $\tilde{\lambda}$ lower than the separatrix the flow is towards WF, above it is towards strong coupling.
+  For initial values on the separatrix the flow stays on the separatrix and approaches WF${}^*$.](figures/qccl_separatrix_finite_vr.pdf){#fig:separatrix-finite-vr width=60%}
 
 Above the upper critical dimension, $\epsilon < 0$, G is stable and G${}^*$ is present and repulsive.
 Thus, the system is still unstable if elastic coupling is strong enough.
