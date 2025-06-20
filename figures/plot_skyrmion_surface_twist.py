@@ -24,7 +24,7 @@ labs, Q, Ltw = np.loadtxt(
     unpack=True,
 )
 
-ax_tl.plot(labs, Ltw/Q, 'o')
+ax_tl.plot(labs, Ltw*Q, 'o')
 ax_tl.set_title(r'$\lambda_{12} = 0$, $\lambda_{11} = 2\lambda_{44}$')
 ax_tl.set_ylabel(r'$L_\mathrm{tw}$ ($2A/D$)')
 
@@ -41,7 +41,7 @@ l12, Q, Ltw = np.loadtxt(
     unpack=True,
 )
 
-ax_tm.plot(l12, Ltw/Q, 'o')
+ax_tm.plot(l12, Ltw*Q, 'o')
 ax_tm.set_title(r'$\lambda_{11} = \lambda_{44} = 0$')
 
 ax_bm.plot(l12, Q, 'o')
@@ -58,7 +58,7 @@ l11, l44, Q, Ltw = np.loadtxt(
 
 la = l11 - 2*l44
 
-ax_tr.plot(la, Ltw/Q, 'o')
+ax_tr.plot(la, Ltw*Q, 'o')
 ax_tr.set_title(r'$\lambda_{12} = 0$, $\lambda_{11} + 2\lambda_{11} = \mathrm{const.}$')
 
 ax_br.plot(la, Q, 'o')
