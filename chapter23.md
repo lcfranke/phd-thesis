@@ -119,7 +119,7 @@ and $L(h)$ which turns out to be the length scale of the surface twist.
 Thus the length scale of the surface twist depends strongly on the applied magnetic field.
 
 ![Magnetization profile of the surface twist in the field polarized phase. The surface is are $z = 0$,
-  the magnetic field is applied in $x$ direction, at the surface the magnetization twists out of the magnetic field axis and has a finite $y$-component.](figures/fp_surface_twist_3d.png)
+  the magnetic field is applied in $x$ direction, at the surface the magnetization twists out of the magnetic field axis and has a finite $y$-component.](figures/fp_surface_twist_3d.png){#fig:fp-surface-twist-3d width=60%}
 
 ### Magnetoelastic effect on the surface twist in the field polarized phase
 In the conical phase, the non-trivial boundary conditions for the displacement field do not allow us to easily integrate out strain.
@@ -428,7 +428,7 @@ $$
 	\partial_t^2 \u = \frac{\delta \ed}{\delta \u} + \eta \partial_t\u
 $$
 where $\eta$ is the elastic damping, and the mass density was absorbed into the time coordinate.
-The simulation was done with the FEniCS framework\cn.
+The simulation was done with the FEniCS framework [@FEniCS2012;@FEniCS2015].
 
 The skyrmion lattice was modeled with a rectangular unit cell containing two skyrmions,
 with periodic boundary conditions in $x$ and $y$ directions. 
@@ -472,7 +472,7 @@ because the cubic anisotropy favors the $[111]$ direction.
 These results should be taken with a grain of salt,
 since in the simulation, a hexagonal symmetry is imposed on the skyrmion lattice
 by setting the simulation domain to a rectangular unit cell with a fixed aspect ratio,
-while in general the cubic anisotropy is known to break the hexagonal symmetry of the skyrmion lattice\cn.
+while the cubic anisotropy breaks the hexagonal symmetry of the skyrmion lattice.
 
 <!-- ### Effect of DMI-type elastic coupling -->
 

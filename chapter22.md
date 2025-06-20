@@ -234,7 +234,7 @@ Even if we assume $m^2 = 1$ magnetostriction adds three independent parameters.
 The DMI-type coupling adds five, and the exchange-type coupling another four.
 In total, that makes 12 independent parameters, plus magnetorotation if applicable.
 Additionally, the stiffness tensor must be known,
-however, this can usually be achieved by independent measurements, such as resonant ultrasound experiments\cn.
+however, this can usually be achieved by independent measurements, such as resonant ultrasound experiments [@Migliori_1993].
 Of course, this is not a feasible model for making definite predictive statements about physical phenomena,
 since with such a large number of parameters we can probably fit anything.
 Instead, we will make reasonable assumptions about which kind of coupling contributes the most in the specific case under consideration.

@@ -33,7 +33,7 @@ while the DMI term favors orthogonal spins, where the exact orientation depends 
 The competition between these two couplings,
 often together with other energy terms such as anisotropy and a Zeeman field,
 can stabilize a variety of modulated spin textures,
-such as magnetic helices, cycloids, or skyrmions\cn.
+such as magnetic helices, cycloids, or skyrmions.
 
 If DMI is weak, which is to be expected for weak spin-orbit coupling,
 the length scale of the modulation becomes large.
@@ -131,8 +131,7 @@ We will, for the most part, only consider the effects of Bloch-type DMI.
 Much of the physics of bulk chiral magnets, such as the B20 compounds,
 turns out to be surprisingly well captured in a rather simple model.
 Uniaxial anisotropy acts as a mechanism to stabilize a skyrmion phase as a magnetic ground state.
-In real bulk chiral magnets the skyrmion phase is often stabilized by thermal fluctuations instead\cn.
-In general many stabilization mechanisms have been discovered, such as cubic anisotropy, \dots\cn.
+In bulk chiral magnets at finite temperature the skyrmion phase is often stabilized by thermal fluctuations instead.
 However, in practice, it turns out that many statements are independent of the stabilization mechanism.
 
 We have established so far the micromagnetic form of exchange interaction and DMI.
@@ -258,8 +257,8 @@ there is no continuous path in configuration space that connects the skyrmion to
 Of course, this is different from the question of the ground state,
 i.e. which field configuration has the lowest energy.
 If the creation of a single skyrmion is energetically favorable,
-then many skyrmions are even more favorable and they form a lattice,
-typically hexagonal, but square lattices have also been observed\cn.
+then many skyrmions are even more favorable and they form a typically hexagonal lattice.
+<!--typically hexagonal, but square lattices have also been observed\cn.-->
 Like every periodic function, the magnetization describing the skyrmion lattice
 can be written as a Fourier series
 $$
