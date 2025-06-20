@@ -214,7 +214,7 @@ $$
 $$
 with four independent parameters in space group 23.
 
-There is another type of ME coupling that is only relevant at surfaces, (TODO check this claim)
+There is another type of ME coupling that is only relevant at surfaces,
 called *magnetorotation* [@Maekawa_1976].
 Magnetorotation couples the magnetization to the antisymmetrized displacement gradient ([@eq:elastic-rotations]),
 describing local rotations.
@@ -240,7 +240,7 @@ since with such a large number of parameters we can probably fit anything.
 Instead, we will make reasonable assumptions about which kind of coupling contributes the most in the specific case under consideration.
 
 
-## Chiral magnetostriction
+## Selected examples
 
 To elucidate the effect of the unusual form of the magnetoelastic coupling tensors
 we discuss some examples including the magnetostriction term,
@@ -249,7 +249,7 @@ It turns out that even in the absence of microscopic variations of the magnetiza
 there can be non-trivial effect of magnetoelastic coupling
 on the static configuration of the system.
 
-### Homogeneous chiral strain
+### Homogeneous chiral magnetostriction
 
 For strong enough external magnetic fields (above a critical field $H_c$)
 the magnetic state will be homogeneously polarized.
@@ -294,28 +294,9 @@ This is reasonable since in this scenario no crystal axis has a special role.
   On the right the polarization is along the $[111]$ axis, the strain is not chiral since not crystal axis is favored.](figures/chiral_magnetostiction.svg){#fig:chiral-magnetostriction width=90%}
 
 ### Helix orientation in chiral magnetoelastic potential
-TODO
-<!--
-   -* Motivation: In helical state eAniso induces a helical displacement
-   -    * twice the period bc quadratic coupling
-   -* Idea: Helix reorientation is determined by effective potential with non-analytic coupling
-   -* Method: Integrating out displacement field
-   -* Results
-   -->
-In the case of a magnetic helix, the elastic anisotropy term $m_i m_j$ depends on space coordinates,
-which means that the induced displacement field is non-trivial.
-For elastic DMI and elastic exchange, it turns out that $w_{ij}$
-and $\partial_i\m \cdot\partial_j\m$ are all constant in space for a helical magnetization.
-As a result, they only contribute on the level of macroscopic strain.
-<!--
-   -Assuming that the resulting distortion of the unit cell is small enough
-   -that the anisotropy introduced as a renormalization of the exchange and DMI term can be neglected
-   - TODO: check this assumption
-    - correct thing to do might be to calculate E, renormalize D, A, and …
-    - Conjecture: this is equivalent to including mixed terms \lambda\nu \lambda\mu
-   -->
-The elastic anisotropy however induces a helical displacement with wavevector $2\q$
-where $\q$ is the wavevector of the magnetic helix.
+In the helical phase 
+with a helix orientation along a particular axis $\hat{\q}$
+the magnetization is described by the ansatz
 $$
     \m(\r) = \sin(\q\cdot\r) \e_2 + \cos(\q\cdot\r) \e_3
 $$ {#eq:helix-ansatz}
@@ -326,90 +307,36 @@ in an orthonormal basis where $\e_1 \parallel \q$ and $\e_2,\e_3 \perp \q$.
    -    \u(\r) = \dots
    -$$
    -->
-There are two distinct modes of the displacement field that are induced by the magnetic helix:
-A circularly polarized displacement wave that is most prominent in the $[111]$ direction but vanishes in the $[100]$ direction
-<!--The phase is changed by the competition between $\lambda_{12}$ and $\lambda_a$.-->
-with amplitude $A = \sqrt{\lambda_{12}^2 + \lambda_a^2}$ and phase $\phi = \arg(\lambda_{12}i + \lambda_a)$
-and a longitudinal displacement wave that only exists for $\lambda_{12} \neq 0$ and vanishes in the $[111]$ direction.
-
-These directions-dependent lattice distortions lead us to expect interesting effects on the helix orientation.
+In the isotropic magnetic model the direction of the helix is ambiguous.
+However, the magnetostriction coupling will introduce some anisotropy depending on the coupling parameters $\lambda_{11}$, $\lambda_{12}$ and $\lambda_{44}$,
+since the presence of the helix in the magnetization leads to a corresponding periodic lattice distortion.
+These directions-dependent lattice distortions create an effective potential in which the helix will orient to the minimum at equilibrium.
 Therefore we use the ansatz in [@eq:helix-ansatz]
 for an arbitrary wavevector $\q = Q(\sin\psi \cos\chi, \sin\psi \sin\chi, \cos\psi)$
-to get the magnetoelastic energy as a function of helix orientation.
+to get the magnetoelastic energy as a function of helix orientation
 $$
-    \mathcal{V}(\psi, \chi) = \int d^3r \; \mathcal{H}(\psi, \chi)
+    \mathcal{V}(\psi, \chi) = \int d^3r \; \ed\left(\m(\psi, \chi)\right)
 $$
-For simplicity, we assume that the harmonic part of the lattice potential is isotropic,
-i.e. $A = 2C_{44}/(C_{11} - C_{12}) = 1$.
-The result is shown graphically in [@fig:helix-potential] and can be written in terms of spherical harmonics.
-$$
-\begin{aligned}
-    \mathcal{V}(\psi, \chi) &=
-        \lambda_a^2\Big(f^a_{40} Y_{40}(\psi,\chi) + f^a_{44} [Y_{44}(\psi,\chi) + Y_{4-4}(\psi,\chi)] \\
-            &\qquad + f^a_{60} Y_{60}(\psi,\chi) + f^a_{64} [Y_{64}(\psi,\chi) + Y_{6-4}(\psi,\chi)] \\
-            &\qquad + f^a_{80} Y_{80}(\psi,\chi) + f^a_{84} [Y_{84}(\psi,\chi) + Y_{8-4}(\psi,\chi)] \\
-            &\qquad + f^a_{88} [Y_{88}(\psi,\chi) + Y_{8-8}(\psi,\chi)]\Big) \\
-        &+ \lambda_a\lambda_{12} \Big(f^m_{62} [Y_{62}(\psi,\chi) + Y_{6-2}(\psi,\chi)] \\
-            &\quad\qquad + f^m_{66} [Y_{66}(\psi,\chi) + Y_{6-6}(\psi,\chi)]\Big) \\
-        &+ \lambda_{12}^2\Big(f^c_{40} Y_{40}(\psi,\chi) + f^c_{44} [Y_{44}(\psi,\chi) + Y_{4-4}(\psi,\chi)] \\
-            &\qquad + f^c_{60} Y_{60}(\psi,\chi) + f^c_{64} [Y_{64}(\psi,\chi) + Y_{6-4}(\psi,\chi)]\Big) \\
-        &+ \mathrm{const.}
-\end{aligned}
-$$
-<!--TODO: coeffients in appendix?-->
-<!--where $c = \sqrt{\pi}/(C_{11}C_{44})$.-->
-
-The most interesting feature of this potential is that the chiral magnetoelastic coupling
-has a clear preference for a helix in the $[110]$ direction.
-<!--
-   -This is unusual since it can not be produced by a simple cubic anisotropy.
-   -Rather it is an effect of the non-analytic form of the effective coupling [@eq:effective-anisotropy]
-   -in combination with the non-centrosymmetric nature of $\lambda$.
-   -->
-<!--TODO: this is wrong, the function is analytic, what is real reason for [110] minimum?-->
-
-<!--A helix oriented in the $[110]$ direction has been observed in iron doped $\mathrm{MnSi}$\cite{Kindervater_2020}.-->
-<!--There are also other examples of effects that prefer the $[110]$ direction\cite{Pfleiderer_2004}.-->
-<!--TODO: phrasing-->
-
-* Effective potential for helix $Q$
-    * Minimum at $[111]$ direction for $\lambda_{12} < \lambda_{11} - 2\lambda_{44}$
-
-$$
-\begin{aligned}
+The result is shown graphically in [@fig:helix-potential].
+We see two anisotropic contributions one from the introduced cubic anisotropy with goes with $\lambda_a = \lambda_{11} - 2\lambda_{44}$
+and one chiral term from $\lambda_{12}$.
+Since the overall strength of the coupling is not relevant for the helix orientation we can parametrize the two effects such that
+$$\begin{aligned}
     \lambda_{12} &\equiv \lambda_0 \sin\xi \\
-    \lambda_a &\equiv \lambda_0 \cos\xi
-\end{aligned}
-$$
+    \lambda_a &\equiv \lambda_0 \cos\xi \;.
+\end{aligned}$$
+The most interesting feature of this potential is that the chiral magnetoelastic coupling $\lambda_{12}$
+has a clear preference for a helix in the $[110]$ direction.
+This is unusual since the leading cubic anisotropy of the form $m_i^4$ can have a minimum only in the $[001]$ or $[111]$ direction.
+A helix oriented in the $[110]$ direction has been observed in iron doped $\mathrm{MnSi}$ [@Kindervater_2020].
+<!--There are also other examples of effects that prefer the $[110]$ direction [@Pfleiderer_2004].-->
 
 ![Effective helix potential from lattice distortions for different values of the coupling parameters.
   (a) For purely centrosymmetric coupling ($\lambda_{12} = 0$) the minimum is in the $[111]$ direction like in $\mathrm{MnSi}$.
   (b) For mixed coupling the potential has a chiral twist.
   (c) For purely chiral coupling ($\lambda_a = 0$) the minimum is in $[110]$ direction.](figures/helix_potential.svg){#fig:helix-potential width=100%}
 
-Effect of eDMI and eEx ($w^s_{ij} = \mathrm{const.}$, $w^a_{ij} = 0$)
-<!--
-   -$$
-   -\begin{gathered}
-   -    \frac{\Lint^\mathrm{DM} + \Lint^\mathrm{ex}}{V} = \gamma_{11} (q_1^4 + q_2^4 + q_3^4) \\
-   -        + (\gamma_{12} + \gamma_{21} + 4 \gamma_{44}) \left(q_1^2 q_2^2 + q_2^2 q_3^2 + q_2^2 q_1^2\right)
-   -\end{gathered}
-   -$$
-   -where
-   -$$
-   -    \gamma = \frac{1}{Q^2}\; \mu^s : C^{-1} : \mu^s + \nu : C^{-1} : \nu
-   -$$
-   -->
-
-
-## Magonon-phonon hybrid through DMI-type elastic coupling {#sec:dmi-type-elastic-coupling}
-
-<!--
-   -TODO: introductory words
-   -
-   -### Non-reciprocal sound propagation in chiral magnets
-   -->
-
+### Magonon-phonon hybrid through DMI-type elastic coupling {#sec:dmi-type-elastic-coupling}
 To show an example of where the DMI-type coupling becomes relevant we discuss a non-reciprocity in the sound velocity
 that was seen in ultrasound experiments field polarized phase of \ch{Cu_2OSeO_3} [@Nomura_2019].
 The non-reciprocity is a result of magnon-phonon hybridization,
@@ -451,7 +378,7 @@ We include exchange interaction and DMI to obtain a chiral magnon mode,
 a strong magnetic field $h > h_c$,
 such that the ground state magnetization is uniformly polarized,
 and a magnetoelastic coupling to facilitate the hybridization.
-TODO: justify why not $\lambda$ coupling.
+<!--TODO: justify why not $\lambda$ coupling.-->
 The energy functional $\ed$ is thus given by
 $$
 	\ed = 
@@ -476,7 +403,7 @@ $$
 $$
 Inserting this into the LL equation
 and Fourier transforming with respect to time and space coordinates we obtain
-TODO: add Fourier transform formulas?
+<!--TODO: add Fourier transform formulas?-->
 $$\begin{aligned}
 	i\omega \mu_i(\q,\omega) = \epsilon_{ijk} m_{0,j} \Big[&(q^2+h)\mu_k(\q,\omega) + 2i\epsilon_{kln} q_l \mu_n(\q,\omega) \\
 		&- \epsilon_{kln} m_{0,n} \mu_{mopl} q_oq_p \eta_m(\q,\omega) \Big] + \mathcal{O}(\mu^2) \;.
@@ -494,7 +421,7 @@ $$
 $$
 There is at this point a slight technical issue,
 since the LL equation is first order in time, the elastic equation of motion on the other hand is second order.
-To combine them into a single linear equation, which would allow us to determine the spectrum by digitalization of the corresponding matrix,
+To combine them into a single linear equation, which would allow us to determine the spectrum by diagonalization of the corresponding matrix,
 we define the auxiliary field
 $$
 	\dz = \rho\partial_t \du \;,
@@ -516,6 +443,7 @@ $$\begin{aligned}
 We now simply have to diagonalize the linear system of equations,
 obtaining the eigenfrequencies, see [@fig:magnetochiral-spectrum].
 
-TODO: compare with newer notes on overleaf
+<!--TODO: compare with newer notes on overleaf-->
 
-![Spectrum of magnon-phonon hybrid for momentum along the magnetic field. TODO](figures/magnetochiral_phonon_spectrum.pdf){#fig:magnetochiral-spectrum width=90%}
+![Spectrum of magnon-phonon hybrid for momentum along the magnetic field, for TODO: values of Cs and mus.
+  One of the transversal acoustic phonon branches hybridizes with the magnon, the other phonon branches are unaffected.](figures/magnetochiral_phonon_spectrum.pdf){#fig:magnetochiral-spectrum width=90%}
