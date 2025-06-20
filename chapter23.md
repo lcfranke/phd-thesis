@@ -68,10 +68,10 @@ where we defined the effective potential $\mathcal{V}$ for the cone and twist an
 $$
 	\mathcal{V}(\theta, \psi) = \frac12 \left( \sin^2\theta - \cos\psi(1 + 2h\cos\theta - \cos2\theta)\right)
 $$
-TODO: validity of approximation: if $h$ is small, then $\theta \approx \pi/2$ and the $\psi$ dependent term vanishes, same for large $h > h_c$.
-	However, if $h \lesssim h_c$ the twist angle will influence the cone angle and vice versa
+If $h$ is small, then $\theta \approx \pi/2$ and the $\psi$ dependent term vanishes.
+The same holds for large $h > h_c$ with $\theta = 0$.
+However, if $h \lesssim h_c$ the twist angle will influence the cone angle and vice versa.
 Thus analytical solutions are only possible for the polarized state ($h\geq1$) and the helix ($h=0$).
-
 
 The resulting equations of motion are in general not analytically solvable.
 We can obtain solvable equations,
@@ -118,15 +118,8 @@ $$
 and $L(h)$ which turns out to be the length scale of the surface twist.
 Thus the length scale of the surface twist depends strongly on the applied magnetic field.
 
-![TODO: add coordinate axes. Magnetization profile of the surface twist in the field polarized phase. The surface is are $z = 0$,
+![Magnetization profile of the surface twist in the field polarized phase. The surface is are $z = 0$,
   the magnetic field is applied in $x$ direction, at the surface the magnetization twists out of the magnetic field axis and has a finite $y$-component.](figures/fp_surface_twist_3d.png)
-
-<!--* TODO: maybe cite Marias thesis?-->
-
-<!--
-   -* cite: Butenko et al. 2010?
-   -    * no this should be cited in the magnetic phase diagram section
-   -->
 
 ### Magnetoelastic effect on the surface twist in the field polarized phase
 In the conical phase, the non-trivial boundary conditions for the displacement field do not allow us to easily integrate out strain.
@@ -357,8 +350,6 @@ using depth-dependent circular dichroic resonant elastic x-ray scattering
 are in the range of $50 - 60\inu{nm}$ [@Zhang_2018;@Tan_2024].
 The reason for this strong discrepancy is unknown, which motivates us
 to explore the effect of extending the model with magnetoelastic coupling on the surface twist.
-
-<!--TODO: comparison to [@Schneider_2018]?-->
 
 ### Estimation of the bulk helicity length scale
 If we are only interested in the length scale of changes in the helicity,

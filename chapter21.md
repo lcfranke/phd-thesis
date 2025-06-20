@@ -180,7 +180,7 @@ For every value of $\kappa$ there is a critical field $h_c$ above which
 the ground state is uniformly polarized along the direction of the applied magnetic field.
 We will take a closer look at some of these phases in the following.
 
-TODO: phase diagram figure
+<!--TODO: phase diagram figure-->
 
 ### Conical phase
 In the case $\kappa = 0$, the model has only the applied magnetic field as a free parameter.
@@ -214,7 +214,7 @@ $$
 ![](figures/helix_3d.png){width=40% #fig:helix_cone_a_hel}
 ![](figures/cone_3d.png){width=40% #fig:helix_cone_b_con}
 
-TODO: redo figures with mumax color scheme.
+<!--TODO: redo figures with mumax color scheme.-->
 3D representation of the magnetization in the conical state conical state
 with (a) $\theta = \frac{\pi}{2}$ (Helix) and (b) $\theta = \frac{\pi}{4}$.
 </div>
@@ -295,9 +295,9 @@ and the corresponding configuration is known as *Bloch skyrmions*.
 For Néel-type DMI on the other hand, the minimum is at $0$ or $\pi$, which are called *Néel skyrmions*.
 Lattices of Bloch and Néel skyrmions are shown in [@fig:bloch_skyrmion_lattice;@fig:neel_skyrmion_lattice]
 
-![Bloch-type skyrmion lattice](./figures/bloch_skyrmion_lattice.png){#fig:bloch_skyrmion_lattice width=90%}
+![Bloch-type skyrmion lattice](./figures/bloch_skyrmion_lattice.png){#fig:bloch_skyrmion_lattice width=95%}
 
-![Néel-type skyrmion lattice](figures/neel_skyrmion_lattice.png){#fig:neel_skyrmion_lattice width=90%}
+![Néel-type skyrmion lattice](figures/neel_skyrmion_lattice.png){#fig:neel_skyrmion_lattice width=95%}
 
 Concerning the skyrmion lattice constant,
 although for the triple-$\q$ state, the energy is minimal for $Q_\mathrm{SkL} = 1$ in natural units, meaning it is equal to the pitch in the helical state,

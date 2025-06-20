@@ -403,7 +403,6 @@ $$
 $$
 Inserting this into the LL equation
 and Fourier transforming with respect to time and space coordinates we obtain
-<!--TODO: add Fourier transform formulas?-->
 $$\begin{aligned}
 	i\omega \mu_i(\q,\omega) = \epsilon_{ijk} m_{0,j} \Big[&(q^2+h)\mu_k(\q,\omega) + 2i\epsilon_{kln} q_l \mu_n(\q,\omega) \\
 		&- \epsilon_{kln} m_{0,n} \mu_{mopl} q_oq_p \eta_m(\q,\omega) \Big] + \mathcal{O}(\mu^2) \;.
@@ -445,5 +444,5 @@ obtaining the eigenfrequencies, see [@fig:magnetochiral-spectrum].
 
 <!--TODO: compare with newer notes on overleaf-->
 
-![Spectrum of magnon-phonon hybrid for momentum along the magnetic field, for TODO: values of Cs and mus.
+![Spectrum of magnon-phonon hybrid for momentum along the magnetic field.
   One of the transversal acoustic phonon branches hybridizes with the magnon, the other phonon branches are unaffected.](figures/magnetochiral_phonon_spectrum.pdf){#fig:magnetochiral-spectrum width=90%}

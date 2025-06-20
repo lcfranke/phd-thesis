@@ -18,7 +18,8 @@ such as \ch{SrTiO_3} and \ch{KTa0_3} [@Rowley_2014],
 where ferroelectric order is suppressed by quantum fluctuations at low temperatures,
 but may driven across a ferroelectric quantum critical point using pressure [@Coak_2020].
 They show an interesting temperature dependence that shows signatures of coupling to acoustic phonon in the low temperature regime [@Rowley_2014;@Coak_2020;KhmelnitskiiShneerson1971].
-The physics of the ferroelectric quantum critical point is an active field of research with many open questions.
+<!--The physics of the ferroelectric quantum critical point is an active field of research with many open questions.-->
+<!--For example the role of flexoelectricity [@] is still a topic of investigation.-->
 <!--TODO: flexoelectricity-->
 
 An important ingredient for describing ferroelectric criticality
@@ -706,8 +707,6 @@ $$\begin{aligned}
 which have the Fisher-renormalized Gaussian (Fr-G)
 and Fisher-renormalized Khmelnitskii-Shneerson (Fr-KS) fixed points,
 each with the corresponding renormalized critical exponents.
-
-<!--TODO: fix figure-->
 
 ![RG flow of the classical elastic ferroelectric for small shear modulus, $\zeta << 1$.
   Shown are the $\tilde{\lambda}_l = 0$ plane and the $\tilde{\lambda}_t = 0$ plane, both of which have no out-of-plane flow.
