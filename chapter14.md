@@ -235,7 +235,7 @@ with $\tilde{v}$ diverging to $-\infty$.
 The G fixed point is unstable in both $\tilde{u}$ and $\tilde{v}$ direction, each with eigenvalue $\epsilon$.
 The RG flow in the $\tilde{u}$-$\tilde{v}$-plane is shown in [@fig:rg_flow_cubic_dipolar].
 
-![RG flow in the presence of cubic anisotropy and dipolar interaction in $d = 3$ spatial dimensions.](figures/cubic_anisotropy_figures/cubic_anisotopy_with_dipolar_rg_flow_3d_mod_sw.pdf){#fig:rg_flow_cubic_dipolar width=60%}
+![RG flow in the presence of cubic anisotropy and dipolar interaction in $d = 3$ spatial dimensions.](figures/cubic_anisotropy_figures/cubic_anisotopy_with_dipolar_rg_flow_3d_mod_sw.pdf){#fig:rg_flow_cubic_dipolar width=68%}
 
 Without dipolar interaction, we saw that above a certain flavor number ($N_c = 4$ at one-loop order),
 the cubic fixed point becomes stable.
@@ -772,10 +772,10 @@ If $\zeta_0$ is slightly smaller than the fixed point value at S, the flow is ag
 while for slightly larger $\zeta_0$ we encounter an instability at a finite RG scale.
 
 ![Numerical solutions of the classical RG equations for small perturbations around the Fr-KS fixed point with a shear coupling $\tilde{\lambda}_{t,0} = 0.01$.
-  The upper panel has $\zeta_0 = 0.4$ in which case the system quickly approaches L${}^*$, and the lower panel has $\zeta_0 = 0.7$ for which the system becomes unstable at a finite RG scale because $\tilde{u}$ diverges.](figures/fe_rg_example_FrKS_shear.pdf){#fig:classical-fe-frks-shear width=70%}
+  The upper panel has $\zeta_0 = 0.4$ in which case the system quickly approaches L${}^*$, and the lower panel has $\zeta_0 = 0.7$ for which the system becomes unstable at a finite RG scale because $\tilde{u}$ diverges.](figures/fe_rg_example_FrKS_shear.pdf){#fig:classical-fe-frks-shear width=77%}
 
 ![Numerical solutions of the classical RG equations for small perturbations around the S fixed point in $\zeta$ direction.
-  Initial values are $\zeta_0 = \zeta^* - 0.01$ in the upper panel and $\zeta_0 = \zeta^* - 0.01$ in the lower one.](figures/fe_rg_example_EE_zeta.pdf){#fig:classical-fe-ee-zeta width=70%}
+  Initial values are $\zeta_0 = \zeta^* - 0.01$ in the upper panel and $\zeta_0 = \zeta^* - 0.01$ in the lower one.](figures/fe_rg_example_EE_zeta.pdf){#fig:classical-fe-ee-zeta width=77%}
 
 
 ## Isotropic elastic ferroelectric quantum phase transition {#sec:quantum-ferroelectric}
@@ -838,6 +838,6 @@ The vanishing of the critical velocity is generally associated with a Lifshitz p
 To describe such a point appropriately higher gradients up to $\O(q^4)$ must be considered in the action.
 
 ![Examples of the RG flow of a quantum critical elastic ferroelectric around the finite coupling fixed point.
-  The upper panel is for $\zeta_0 = \zeta^* - 0.01$, where the flow is eventually to $\zeta = 0$. The lower panel is for $\zeta_0 = \zeta^* + 0.01$, where $\zeta$ diverges along with the couplings.](figures/feq_rg_example_nfp.pdf){#fig:feq-nfp-zeta width=70%}
+  The upper panel is for $\zeta_0 = \zeta^* - 0.01$, where the flow is eventually to $\zeta = 0$. The lower panel is for $\zeta_0 = \zeta^* + 0.01$, where $\zeta$ diverges along with the couplings.](figures/feq_rg_example_nfp.pdf){#fig:feq-nfp-zeta width=90%}
 
 <!--TODO: conclusion, further research is needed-->

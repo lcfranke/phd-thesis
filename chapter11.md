@@ -756,7 +756,7 @@ The flow in $\tilde{r}$ and $\tilde{u}$ around these points is shown in [@fig:rg
 ![RG flow of the parameters $\tilde{u}$ and $\tilde{r}$ of the $\phi^4$-theory in $d = 3-\epsilon$ dimensions,
 with the Gaussian (G) and Wilson-Fisher (WF) fixed points. On the $\tilde{r} = 0$ axis, the flow is towards WF.
 Off-axis, the flow is towards $\tilde{r} \to \infty$ or $\tilde{r} \to -\infty$ depending on the sign of the initial value $\tilde{r}_0$,
-representing the two different phases on either side of the transition.](figures/cubic_anisotropy_figures/wilson_fisher_flow_ru_mod_sw.pdf){#fig:rg-flow-wf-r-u width=50%}
+representing the two different phases on either side of the transition.](figures/cubic_anisotropy_figures/wilson_fisher_flow_ru_mod_sw.pdf){#fig:rg-flow-wf-r-u width=68%}
 
 There are two distinct domains in the parameter space.
 One where for large $\ell$ the tuning parameter $\tilde{r}$ goes to positive infinity, representing the disordered phase,
@@ -983,7 +983,8 @@ From a Landau theory perspective, this would mean a vanishing quartic term
 necessitating the inclusion of a $\phi^6$ term.
 This generically describes a first-order transition.
 
-![Stability of WF fixed point below critical $N$](figures/cubic_anisotropy_figures/cubic_anisotopy_rg_flow_below_Nc_neg_v_mod_sw.pdf){#fig:rg-flow-cubic-below-nc width=50%}
+![RG flow around the WF and C fixed point below the critical flavor number $N < N_c$.
+The WF fixed point is stable, while C is repulsive.](figures/cubic_anisotropy_figures/cubic_anisotopy_rg_flow_below_Nc_neg_v_mod_sw.pdf){#fig:rg-flow-cubic-below-nc width=68%}
 
 Above $N_c$ (see [@fig:rg-flow-cubic-above-nc])
 the C fixed point is at a positive value of $\tilde{v}$ and becomes stable.
@@ -1001,7 +1002,7 @@ $$
 $$
 There is still no $Z_\phi$ at first order in $\epsilon$, therefore $\eta = 0$.
 
-![Stable cubic fixed point above critical $N$](figures/cubic_anisotropy_figures/cubic_anisotopy_rg_flow_above_Nc_neg_v_mod_sw.pdf){#fig:rg-flow-cubic-above-nc width=50%}
+![Stable cubic fixed point above critical $N$](figures/cubic_anisotropy_figures/cubic_anisotopy_rg_flow_above_Nc_neg_v_mod_sw.pdf){#fig:rg-flow-cubic-above-nc width=68%}
 
 In conclusion, the effect of cubic anisotropy on critical behavior depends strongly on the flavor number $N$.
 Below a critical value, which we find at the one-loop level to be $N_c = 4$,

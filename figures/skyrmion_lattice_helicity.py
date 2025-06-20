@@ -15,11 +15,11 @@ def skl(x, y, chi=np.pi/2):
 
 
 def draw_skl_arrows():
-    x, y = np.mgrid[-2*np.pi:2*np.pi:np.pi/16, -2*np.pi:2*np.pi:np.pi/16]
+    x, y = np.mgrid[-2*np.pi:2*np.pi:np.pi/10, -2*np.pi:2*np.pi:np.pi/10]
     z = np.zeros_like(x)
 
-    u, v, w = skl(x, y, chi=np.pi/2)
-    # u, v, w = skl(x, y, chi=0)
+    # u, v, w = skl(x, y, chi=np.pi/2)
+    u, v, w = skl(x, y, chi=0)
 
     # normalize vector
     norm = np.sqrt(u**2 + v**2 + w**2)
@@ -44,5 +44,5 @@ obj = draw_skl_arrows()
 view(distance=21)
 move(0, 0, -2.4)
 # show()
-savefig('bloch_skyrmion_lattice.png')
-# savefig('neel_skyrmion_lattice.png')
+# savefig('bloch_skyrmion_lattice.png')
+savefig('neel_skyrmion_lattice.png')

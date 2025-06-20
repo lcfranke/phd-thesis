@@ -455,7 +455,7 @@ In a certain range of the tuning parameter $r$ there are two solutions for $x$ (
 Therefore we have a first-order transition if $\alpha_0 > 0$, characterized by a jump in volume, signified by the strain variable $\E$.
 
 ![Relation between the auxiliary parameter $x$ and the tuning parameter $r$ at constant pressure.
-  In a region close to the critical point the value of $x$ is not unique. Graph is for $\alpha_0 = \frac13$.](figures/larkin_pikin_parameter.pdf){#fig:larkin_pikin_graph width=50%}
+  In a region close to the critical point the value of $x$ is not unique. Graph is for $\alpha_0 = \frac13$.](figures/larkin_pikin_parameter.pdf){#fig:larkin_pikin_graph width=55%}
 
 The exact point where the transition changes to first-order can be found by the condition (see @Chandra2020 for details)
 $$
@@ -829,7 +829,7 @@ At one-loop order, $\alpha_\mathrm{WF}$ is positive only for $N < 4$.
 The $\tilde{\lambda}^2$ value of Fr-WF becomes negative at $N > 4$ corresponding to an imaginary coupling,
 which is unphysical.
 
-![RG flow of the classical $\phi^4$-theory coupled to a compressible lattice in $4-\epsilon$ dimensions, with $\epsilon > 0$, for $N < 4$ flavors, as calculated by @BergmanHalperin1976.](figures/qccl_figures/rg_flow_bergman_halperin.pdf){#fig:bergman-halperin-flow width=60%}
+![RG flow of the classical $\phi^4$-theory coupled to a compressible lattice in $4-\epsilon$ dimensions, with $\epsilon > 0$, for $N < 4$ flavors, as calculated by @BergmanHalperin1976.](figures/qccl_figures/rg_flow_bergman_halperin.pdf){#fig:bergman-halperin-flow width=68%}
 
 If $N < 4$ and the initial elastic coupling $\tilde{\lambda}_0$ is non-zero, the flow will eventually be towards the Fr-WF fixed point,
 where $\tilde{\lambda}$ tends towards a finite value.

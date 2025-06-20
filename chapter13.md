@@ -17,7 +17,6 @@ Analogous to the classical transition, we concentrate here on the case
 where the leading coupling is quadratic in the order parameter.
 In the case of linear coupling there is again a strong hybridization of strain and order parameter,
 and the transition is governed by critical elasticity [@Zacharias_2015] with the respective consequences for the lattice [@Cowley_1976].
-<!--TODO: maybe cite nematic quantum criticality as example? @Reiss2020 @Paul2017-->
 
 A natural extension of the theory investigated by @LarkinPikin1969 and @BergmanHalperin1976
 is to couple the Lorentz invariant model that was already analyzed in [@sec:example-phi4],
@@ -203,7 +202,6 @@ As the strain enters the elastic coupling only via its trace,
 analogous to [@sec:rg-anisotropic], this will project on the longitudinal modes.
 The bare and dressed Greens functions are connected by
 $$\begin{aligned}
-     % TODO: maybe add diagrams?
      G^{-1}(\q, \omega) &= {G^{(0)}}^{-1}(\q, \omega) - \Sigma(\q, \omega) \;, \\
      F^{-1}(\q, \omega) &= {F^{(0)}}^{-1}(\q, \omega) - \Pi(\q, \omega) \;.
 \end{aligned}$$
@@ -553,7 +551,7 @@ There is no stable fixed point, and instead we get runaway flow in $\tilde{\lamb
 We will talk about the meaning of runaway flow later on.
 
 ![RG flow for $\epsilon > 0$ and $1\leq N < 4$ in the $\vr \ll 1$ limit. The G and WF fixed points are unstable
-  with respect to the dimensionless elastic coupling $\tilde{\lambda}^2$ resulting in runaway flow.](figures/qccl_figures/rg_flow_below_crit_dim_pos_alpha.pdf){#fig:rg_flow_N_below_4 width=60%}
+  with respect to the dimensionless elastic coupling $\tilde{\lambda}^2$ resulting in runaway flow.](figures/qccl_figures/rg_flow_below_crit_dim_pos_alpha.pdf){#fig:rg_flow_N_below_4 width=68%}
 
 For $N > 4$, where $\alpha_{q,\mathrm{WF}}$ is negative, the WF fixed point is stable.
 The additional fixed point WF$^*$ is present in the $\vr \to 0$ limit, which is repulsive along the $\tilde{\lambda}^2$ axis.
@@ -567,7 +565,7 @@ the separatrix is a sheet the form of which can be found numerically.
 It is shown in [@fig:separatrix-finite-vr].
 
 ![RG flow for $\epsilon > 0$ and $N > 4$ in the $\vr \ll 1$ limit. G is unstable, while WF is stable. The additional fixed point WF$^*$ is repulsive
-  with respect to the dimensionless elastic coupling $\tilde{\lambda}^2$ leading to runaway flow for sufficiently large elastic coupling, and flow towards WF otherwise.](figures/qccl_figures/rg_flow_below_crit_dim_neg_alpha.pdf){#fig:rg_flow_N_above_4 width=60%}
+  with respect to the dimensionless elastic coupling $\tilde{\lambda}^2$ leading to runaway flow for sufficiently large elastic coupling, and flow towards WF otherwise.](figures/qccl_figures/rg_flow_below_crit_dim_neg_alpha.pdf){#fig:rg_flow_N_above_4 width=68%}
 
 <!--TODO: figure size should match font sizes-->
 
@@ -582,7 +580,7 @@ The flow in the small $\vr$ limit is shown in [@fig:rg_flow_N_below_4_3p01].
 ![RG flow above the upper critical dimension ($\epsilon < 0$) for $\vr \ll 1$ representative for all values $N \geq 1$.
 The self-interaction $\tilde{u}$ is irrelevant and G is stable with respect to $\tilde{\lambda}^2$.
 Still, the flow is towards strong coupling if the elastic coupling $\tilde{\lambda}^2$ exceeds a threshold value,
-with a separatrix extending from the repulsive fixed point G$^*$.](figures/qccl_figures/rg_flow_above_crit_dim.pdf){#fig:rg_flow_N_below_4_3p01 width=60%}
+with a separatrix extending from the repulsive fixed point G$^*$.](figures/qccl_figures/rg_flow_above_crit_dim.pdf){#fig:rg_flow_N_below_4_3p01 width=68%}
 
 To investigate the meaning of the instability that was encountered
 for $\epsilon > 0$ and $N < 4$ already at infinitesimal elastic coupling
@@ -624,7 +622,7 @@ The flow is shown of (c) $c_l$, (d) $u$, (e) $\lambda$, and (f) $\tilde{\lambda}
 The shaded regions indicate the range of scale where the RG flow is governed by a specific fixed point with crossovers in between them.
 Initially, the flow is influenced by G. There is a range where the flow is dominated by WF$^*$
 leading to a power-law dependence of the phonon velocity shown in (b) with the exponent $\delta z = \frac12 \frac{N-4}{N+8} \epsilon \approx 3.846 \times10^{-4}$.
-Eventually, the flow is governed by the WF.](figures/qccl_figures/rg_numerics_three_fixed_points.pdf){#fig:regimes width=65%}
+Eventually, the flow is governed by the WF.](figures/qccl_figures/rg_numerics_three_fixed_points.pdf){#fig:regimes width=68%}
 
 An equivalent scenario plays out above the upper critical dimension
 if the system's initial values lie on the separatrix where the flow is towards the G${}^*$ fixed point.

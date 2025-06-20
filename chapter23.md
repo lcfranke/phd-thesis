@@ -264,8 +264,8 @@ but instead is determined only by intrinsic material parameters.
 
 ![Helicity profile from X-ray scattering experiments in \ch{Cu_2OSeO_3}
   and theoretical predictions from micromagnetic simulations [@Zhang_2018].
-  In the theoretical model, the skyrmions twist has a length scale of $L_\text{th} = 5.4\in{nm}$.
-  Experimentally, a length scale of $L_\text{exp} = 62.5\in{nm}$ was observed.](figures/zhang_et_al_helicity_plot.pdf){width=80% #fig:helicity-profile-experiment}
+  In the theoretical model, the skyrmions twist has a length scale of $L_\text{th} = 5.4\inu{nm}$.
+  Experimentally, a length scale of $L_\text{exp} = 62.5\inu{nm}$ was observed.](figures/zhang_et_al_helicity_plot.pdf){width=80% #fig:helicity-profile-experiment}
 
 
 ### Minimal analytical model

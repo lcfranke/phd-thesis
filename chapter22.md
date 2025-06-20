@@ -240,7 +240,7 @@ since with such a large number of parameters we can probably fit anything.
 Instead, we will make reasonable assumptions about which kind of coupling contributes the most in the specific case under consideration.
 
 
-## Selected examples
+## Selected examples {#sec:chiral-magnetostriction}
 
 To elucidate the effect of the unusual form of the magnetoelastic coupling tensors
 we discuss some examples including the magnetostriction term,
