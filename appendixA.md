@@ -2,7 +2,7 @@
 
 # Calculation of self-energy diagram with transversal and longitudinal projectors {#sec:appendix-self-energy-diagram}
 
-TODO: put ps and qs in vector notation
+<!--TODO: put ps and qs in vector notation-->
 
 In the calculation of the self-energy correction for the isotropic ferroelectric with elastic coupling
 in [@sec:rg-isotropic-ferroelectric] the following diagram appears.

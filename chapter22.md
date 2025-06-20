@@ -111,7 +111,7 @@ $$\begin{aligned}
 \end{aligned}$$
 We sort all these terms according to the number of derivatives.
 
-TODO: use symmetry/antisymmetry of coupling tensors to reduce the first-order coupling to Lifshitz invariants
+<!--TODO: use symmetry/antisymmetry of coupling tensors to reduce the first-order coupling to Lifshitz invariants-->
 
 As a result, we obtain the overall magnetoelastic energy up to second order in lattice coupling
 $$\begin{aligned}
