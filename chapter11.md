@@ -7,7 +7,7 @@ In most situations in our everyday lives,
 regular thermodynamics is sufficient to explain what is happening around us.
 The reason is that a fundamental assumption of thermodynamics is satisfied:
 Fluctuations do not matter in the thermodynamic limit.
-However, in the vicinity of continuous phase transitions, this is different.
+However, in the vicinity of continuous phase transitions, things are different.
 Here, fluctuations do change the macroscopic behavior of the system.
 These fluctuations become correlated over longer and longer length scales,
 until at the critical point, the correlation length diverges
@@ -228,7 +228,7 @@ If for the moment we ignore the existence of this cutoff,
 assuming that the above theory is valid at all scales
 a rescaling transformation $x = b x'$ does not change the phase space.
 At the critical point, where intrinsic length scales disappear this transformation should not change anything.
-Away from the critical point, the transformation will map to a renormalized theory,
+Anywhere else than the critical point, the transformation will map to a renormalized theory,
 where the function $\vphi$ and the parameters $r$, $c$, $u$, $\dots$ are changed appropriately.
 
 Let $\vphi(x) = b^{-s_\phi}\vphi'(bx)$, where $s_\phi$ is the *scaling dimension* of $\vphi$.
@@ -738,7 +738,7 @@ and always has a fixed point at $\tilde{r}^* = 0$.
 The second equation on the other hand has two fixed points:
 The *Gaussian (G) fixed point* ($\tilde{u}^* = 0$) and the *Wilson-Fisher (WF) fixed point* ($\tilde{u}^* = \epsilon/(N+8)$).
 
-We can get a qualitative picture of the RG flow by linearizing the above equations around the fixed points and investigate their stability.
+We can get a qualitative picture of the RG flow by linearizing the above equations around the fixed points and investigating their stability.
 After inserting $\tilde{u} = \tilde{u}^* + \delta\tilde{u}$ and only keeping linear order in $\delta\tilde{u}$
 we obtain for the Gaussian fixed point
 $$

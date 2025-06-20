@@ -21,10 +21,10 @@ and coupling to Lifshitz invariants ([@sec:dmi-type-elastic-coupling]).
 
 We revisit the spin Hamiltonian form [@eq:spin-hamiltonian],
 with the idea that spins are allowed to deviate from their equilibrium position.
-Compared to the rigid model this requires for example for the Heisenberg exchange interaction
-the generalization of site-dependent coupling $J \to J_{mn}$ since displacements vary from site to site.
+Compared to the rigid model, this requires for example for the Heisenberg exchange interaction
+a generalization to site-dependent coupling $J \to J_{mn}$ since displacements vary from site to site.
 We assume that the coupling is only a function of relative position.
-Thus the contribution of the symmetric exchange interaction to the Hamiltonian is
+Thus, the contribution of the symmetric exchange interaction to the Hamiltonian is
 $$
     H_\text{ex} = \sum_{\langle mn \rangle} J_{mn} \S_m\cdot\S_n
         = \sum_{\langle mn \rangle} J(\r_m-\r_n) \S(\r_m)\cdot\S(\r_n) \;.
@@ -56,7 +56,7 @@ We now have two small parameters: The displacement $\u$ and the lattice spacing 
 First, we expand in $\u$. 
 The 0^th^ order describes the rigid interaction,
 which has been discussed in [@sec:the-continuum-limit-of-magnetism].
-To extract the contribution to linear elasticity we consider the 1^st^ order.
+To extract the contribution to linear elasticity, we consider the 1^st^ order.
 Decomposing the Hamiltonian into different $u$ orders
 $H = H|_{\u=0} + H_\text{me} + \O(u^2)$ and neglecting higher orders we obtain
 $$\begin{aligned}
@@ -136,14 +136,14 @@ We have derived the expression for the magnetoelastic couplings up to second ord
 to be consistent with the derivation done in the rigid system.
 However, determining the actual coupling tensors requires knowledge about $\J$ and its derivative,
 which is in general hard to obtain from first principles.
-For more general considerations see [@Brown1966].
+For more general considerations, see [@Brown1966].
 
 
 ## Classification of magnetoelastic couplings
 
 Since it is often difficult to find out about the microscopic details of magnetic interactions,
 it is simpler to take the intuition gained from the previous section and write down a phenomenological model.
-In this context we view the model as a gradient expansion in the fields $\m$, $\u$, and their derivatives,
+In this context, we view the model as a gradient expansion in the fields $\m$, $\u$, and their derivatives,
 keeping all symmetry-allowed terms up to a certain order.
 As in any expansion, we hope that higher orders contribute less and less to the overall behavior of the system
 and cut off the expansion at some point.
@@ -175,7 +175,7 @@ $$\begin{aligned}
 	\strain_{11} &(m_2^2 + m_3^2) + \strain_{22} (m_3^2 + m_1^2) + \strain_{33} (m_1^2 + m_2^2) \\
 		&= \tr\{\strain\} + \strain_{11} m_1^2 + \strain_{22} m_2^2 + \strain_{33} m_3^2 \;.
 \end{aligned}$$
-Thus can get rid of the non-chiral term by shifting $\lambda_{11} \to \lambda_{11} + (\lambda_{12} + \lambda_{21})/2$
+Thus, we can get rid of the non-chiral term by shifting $\lambda_{11} \to \lambda_{11} + (\lambda_{12} + \lambda_{21})/2$
 which introduces a term that is linear in the trace of the strain tensor but independent of magnetization
 $$
 	\ed \to \ed + \frac12(\lambda_{12} + \lambda_{21})\tr\{\strain\} \;.
@@ -232,7 +232,7 @@ However, we will not make use of these in this work and only list them here for 
 The inclusion of elastic couplings introduces a considerable amount of new parameters to the micromagnetic model.
 Even if we assume $m^2 = 1$ magnetostriction adds three independent parameters.
 The DMI-type coupling adds five, and the exchange-type coupling another four.
-In total that makes 12 independent parameters, plus magnetorotation if applicable.
+In total, that makes 12 independent parameters, plus magnetorotation if applicable.
 Additionally, the stiffness tensor must be known,
 however, this can usually be achieved by independent measurements, such as resonant ultrasound experiments\cn.
 Of course, this is not a feasible model for making definite predictive statements about physical phenomena,
@@ -253,7 +253,7 @@ on the static configuration of the system.
 
 For strong enough external magnetic fields (above a critical field $H_c$)
 the magnetic state will be homogeneously polarized.
-In this scenario only the homogeneous strain $E_{ij}$ is non-zero.
+In this scenario, only the homogeneous strain $E_{ij}$ is non-zero.
 The elasticity theory for this state is thus given by the energy density
 $$
     \ed = \frac12 E_{ij} C_{ijkl} E_{kl} + E_{ij} \lambda_{ijkl} m_k m_l \;.
@@ -290,8 +290,8 @@ This is reasonable since in this scenario no crystal axis has a special role.
 
 ![Schematic picture of the effect of chiral magnetostriction for homogeneous magnetization.
   Left is the unpolarized and unstrained crystal.
-  In the middle the polarization is along one of the crystal axes, thus the strain breaks chiral symmetry.
-  On the right the polarization is along the $[111]$ axis, the strain is not chiral since not crystal axis is favored.](figures/chiral_magnetostiction.svg){#fig:chiral-magnetostriction width=90%}
+  In the middle, the polarization is along one of the crystal axes, thus the strain breaks chiral symmetry.
+  On the right, the polarization is along the $[111]$ axis, the strain is not chiral since not crystal axis is favored.](figures/chiral_magnetostiction.svg){#fig:chiral-magnetostriction width=90%}
 
 ### Helix orientation in chiral magnetoelastic potential
 In the helical phase 
@@ -307,7 +307,7 @@ in an orthonormal basis where $\e_1 \parallel \q$ and $\e_2,\e_3 \perp \q$.
    -    \u(\r) = \dots
    -$$
    -->
-In the isotropic magnetic model the direction of the helix is ambiguous.
+In the isotropic magnetic model, the direction of the helix is ambiguous.
 However, the magnetostriction coupling will introduce some anisotropy depending on the coupling parameters $\lambda_{11}$, $\lambda_{12}$ and $\lambda_{44}$,
 since the presence of the helix in the magnetization leads to a corresponding periodic lattice distortion.
 These directions-dependent lattice distortions create an effective potential in which the helix will orient to the minimum at equilibrium.
@@ -320,7 +320,7 @@ $$
 The result is shown graphically in [@fig:helix-potential].
 We see two anisotropic contributions one from the introduced cubic anisotropy with goes with $\lambda_a = \lambda_{11} - 2\lambda_{44}$
 and one chiral term from $\lambda_{12}$.
-Since the overall strength of the coupling is not relevant for the helix orientation we can parametrize the two effects such that
+Since the overall strength of the coupling is not relevant to the helix orientation we can parametrize the two effects such that
 $$\begin{aligned}
     \lambda_{12} &\equiv \lambda_0 \sin\xi \\
     \lambda_a &\equiv \lambda_0 \cos\xi \;.
@@ -328,7 +328,7 @@ $$\begin{aligned}
 The most interesting feature of this potential is that the chiral magnetoelastic coupling $\lambda_{12}$
 has a clear preference for a helix in the $[110]$ direction.
 This is unusual since the leading cubic anisotropy of the form $m_i^4$ can have a minimum only in the $[001]$ or $[111]$ direction.
-A helix oriented in the $[110]$ direction has been observed in iron doped $\mathrm{MnSi}$ [@Kindervater_2020].
+A helix oriented in the $[110]$ direction has been observed in iron-doped $\mathrm{MnSi}$ [@Kindervater_2020].
 <!--There are also other examples of effects that prefer the $[110]$ direction [@Pfleiderer_2004].-->
 
 ![Effective helix potential from lattice distortions for different values of the coupling parameters.
@@ -445,4 +445,4 @@ obtaining the eigenfrequencies, see [@fig:magnetochiral-spectrum].
 <!--TODO: compare with newer notes on overleaf-->
 
 ![Spectrum of magnon-phonon hybrid for momentum along the magnetic field.
-  One of the transversal acoustic phonon branches hybridizes with the magnon, the other phonon branches are unaffected.](figures/magnetochiral_phonon_spectrum.pdf){#fig:magnetochiral-spectrum width=90%}
+  One of the transversal acoustic phonon branches hybridizes with the magnon, and the other phonon branches are unaffected.](figures/magnetochiral_phonon_spectrum.pdf){#fig:magnetochiral-spectrum width=90%}

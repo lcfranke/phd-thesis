@@ -16,8 +16,8 @@ If on the other hand, piezoelectricity is forbidden by symmetry the leading coup
 An interesting set of materials where quadratic coupling dominates is the quantum paraelectrics,
 such as \ch{SrTiO_3} and \ch{KTa0_3} [@Rowley_2014],
 where ferroelectric order is suppressed by quantum fluctuations at low temperatures,
-but may driven across a ferroelectric quantum critical point using pressure [@Coak_2020].
-They show an interesting temperature dependence that shows signatures of coupling to acoustic phonon in the low temperature regime [@Rowley_2014;@Coak_2020;KhmelnitskiiShneerson1971].
+but may be driven across a ferroelectric quantum critical point using pressure [@Coak_2020].
+They show an interesting temperature dependence that shows signatures of coupling to acoustic phonon in the low-temperature regime [@Rowley_2014;@Coak_2020;@KhmelnitskiiShneerson1971].
 <!--The physics of the ferroelectric quantum critical point is an active field of research with many open questions.-->
 <!--For example the role of flexoelectricity [@] is still a topic of investigation.-->
 <!--TODO: flexoelectricity-->
@@ -33,7 +33,7 @@ indicating an instability, where the effective quartic self-interaction vanishes
 
 Besides dipolar interaction, there is an important difference to the generic $O(N)$ model analyzed in [@sec:quantum-criticality-compressible-lattice]
 in that the order parameter,
-representing an optical phonon, is now a real space vector
+representing an optical phonon is now a real space vector
 and is therefore bound to transform the same as the displacement field $\u$ under rotations.
 This allows for an isotropic coupling to shear strain,
 which leads to a renormalization of the transversal acoustic phonon velocity, not just the longitudinal one.
@@ -41,15 +41,15 @@ This has important consequences for the critical behavior,
 since not only the bulk modulus is renormalized, but the shear modulus as well.
 In both the classical and quantum phase transition,
 we encounter a new type of instability,
-where the RG flow is towards vanishing shear modulus.
+where the RG flow is towards a vanishing shear modulus.
 
 <!--TODO: separate introduction to topic from structure of chapter paragraph-->
 
 In this chapter, [@sec:phi4-dipolar] covers the work by @KhmelnitskiiShneerson1973 on the criticality with dipolar interaction.
-After that we move on to our own calculations.
+After that, we move on to our own calculations.
 The RG flow of the isotropic ferroelectric with quadratic lattice coupling is derived in [@sec:rg-isotropic-ferroelectric],
 which combines KS physics with the insights we gained in [@sec:quantum-criticality-on-a-compressible-lattice].
-We than take the classical limit and analyze the resulting RG equations in [@sec:classical-ferroelectric].
+We then take the classical limit and analyze the resulting RG equations in [@sec:classical-ferroelectric].
 Finally, the instabilities found in the RG equations of the quantum transition are analyzed in [@sec:quantum-ferroelectric].
 The contents of [@sec:rg-isotropic-ferroelectric], [@sec:classical-ferroelectric] and [@sec:quantum-ferroelectric]
 are original to this thesis, they have not been published yet.
@@ -646,7 +646,7 @@ preempts the second-order phase transition of the rigid system.
 
 <!--TODO: intro-->
 We can take the classical limit of the RG flow equations in the previous section by $\vr \to \infty$.
-As a result we obtain the classical equations
+As a result, we obtain the classical equations
 $$\begin{aligned}
 	\frac{d\zeta}{d\ell} &= \zeta \tilde{\lambda}_l^2 - \frac{7}{15} \zeta (1 - \frac43\zeta^2) \tilde{\lambda}_t^2 \\
 	\frac{d\tilde{\lambda}_l}{d\ell} &= \frac\epsilon2 \tilde{\lambda}_l
@@ -728,7 +728,7 @@ $$
 	\bar{\bar{u}} = \tilde{u} - \tilde{\lambda}_l^2 - \frac{61 - \sqrt{1945}}{74} \tilde{\lambda}_t^2
 $$
 where the coefficient of the last term is chosen such that the $\tilde{\lambda}_t^4$ in $d\bar{\bar{u}}/d\ell$ vanishes.
-The resulting are RG flow equations are
+The resulting RG flow equations are
 $$\begin{aligned}
 	\frac{d\tilde{\lambda}_l^2}{d\ell}\big|_{\zeta \to 0} &= \epsilon \tilde{\lambda}_l^2 - \frac{20}{3} \bar{\bar{u}}\tilde{\lambda}_l^2
 		- 2 \tilde{\lambda}_l^4 - \frac{1229 - 25\sqrt{1945}}{555} \tilde{\lambda}_l^2 \tilde{\lambda}_t^2 \\

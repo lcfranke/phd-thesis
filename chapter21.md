@@ -195,7 +195,7 @@ Inserting this ansatz into the model, we obtain the energy density
 $$
 	\ed = \left(\frac12 Q^2 - Q\right) \sin^2\theta - h \cos\theta \;.
 $$
-Clearly, this is minimal for $Q = 1$ since this is how we defined the unit system.
+Clearly, the energy is minimal for $Q = 1$ since this is how we defined the unit system.
 Minimizing the energy with respect to $\theta$, it turns out that there is a phase transition
 at $h_c = 1$ where the second order of $\ed$ in $\theta$ vanishes.
 The $h > 1$ phase we call the *field polarized* phase and $h < 1$ the conical phase since there we have a finite cone angle

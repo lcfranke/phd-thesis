@@ -125,7 +125,7 @@ In other words, when the pressure is increased at the boundaries,
 the system must shrink in volume.
 
 We come to the question of how the singular character of $\F_0$ is reflected in $\F$.
-In order to make progress we need to make some reasonable assumption about their relation.
+To make progress we need to make some reasonable assumption about their relation.
 @Domb1956 and @Fisher1968 assume the free energy $\F$ of the coupled system to be of the form
 $$
     \F(r, \sigma) = \F_0(f(r, \sigma)) + g(r, \sigma)
@@ -472,7 +472,7 @@ a new stable fixed point with Fisher-renormalized exponents can be identified,
 but seems inaccessible because it is at a value of $v$ with the opposite sign.
 We do not go into their calculation in detail and instead focus on the more general analysis in the next section.
 However, readers trying to follow @Sak1974 should be advised of the typo in eq. (7),
-which corresponds the second case in [@eq:non-local-interaction-constant] of this work after exchanging $-$ with $\times$.
+which corresponds to the second case in [@eq:non-local-interaction-constant] of this work after exchanging $-$ with $\times$.
 
 
 ## Renormalization group approach on an anisotropic cubic lattice {#sec:rg-anisotropic}
@@ -490,7 +490,7 @@ This approach has the benefit of showing transparently the effect of the transit
 as well as the change in critical behavior.
 It also avoids the subtleties involved with the integration of the macroscopic mode,
 since in momentum shell RG the integration domain is always kept far away from the singularity at $q = 0$.
-As an additional benefit, in Bergman and Halperin's approach it becomes feasible to include lattice anisotropy into the model.
+As an additional benefit, in Bergman and Halperin's approach, it becomes feasible to include lattice anisotropy into the model.
 Hence, we write down the action
 $$
     \mathcal{S} = \int d^dr \bigg(\frac12 \vphi^T(- c^2\nabla^2 + r)\vphi + u (\phi^2)^2
@@ -661,7 +661,7 @@ $$
 where the definition of $I_2$ is the same as in [@eq:integral-2].
 In the last term (the 'box' diagram) we have to average over the fourth power in the sound velocity,
 which complicates things somewhat
-because in the presence of anisotropy it is different from $\clav^2$
+because in the presence of anisotropy, it is different from $\clav^2$
 $$
     \frac{1}{\rho^2 \left\langle c_l^4 \right\rangle}
         = \int_{\hat{q}} \left(\frac{1}{\rho c_l^2}\right)^2
@@ -714,7 +714,7 @@ since the interaction is only with the trace of the strain tensor,
 effectively projecting out the transversal mode.
 Since $C_{11}$ flows like $C_{12}$, the difference between them is invariant under RG transformations
 and consequently, so is the Zener index $A$ ([@eq:zener-ratio]).
-In a sense the only macroscopic elastic modulus that flows it the bulk modulus ([@eq:bulk-modulus-definition])
+The only macroscopic elastic modulus that flows is the bulk modulus ([@eq:bulk-modulus-definition])
 $$
     \frac{dK}{d\ell} = - \frac{N}{4\pi^2} \frac{\lambda^2}{c^3}
 $$
@@ -755,7 +755,7 @@ $$\begin{aligned}
         - 2(N+2) \tilde{u} \tilde{\lambda}^2
         + (N+4) \tilde{\lambda}^4
 \end{aligned}$$ {#eq:bergman-halperin-rg-eq-dimless}
-In general a coupled system of nonlinear differential equations like this is hard to solve.
+In general, a coupled system of nonlinear differential equations like this is hard to solve.
 However, as @BergmanHalperin1976 point out the equations can be decoupled
 in the isotropic limit using the linear transformation
 $$
@@ -897,16 +897,16 @@ However, this is non-universal, as it depends on the bare values of the paramete
 
 ## Discussion
 
-Over the course of this chapter, we have seen three approaches,
+Throughout this chapter, we have seen three approaches,
 that illuminate the question of how a classical, finite temperature transition is changed by elastic coupling in varying degrees of detail.
 Here we discuss the relation between these approaches and the different aspects of the problem that they were able to solve.
 A much more detailed review of the history of classical transitions coupled to elastic degrees of freedom,
-containing also more tangential literature, can be in @Duenweg2000.
+containing also more tangential literature can be in @Duenweg2000.
 However, since such a comprehensive overview seems to exist only in German,
 we reiterate some of the points here.
 
 The first approach---in this chapter and historically---is based on thermodynamic relations,
-which suggests a fist order transition at constant pressure [@Rice1954].
+which suggests a first-order transition at constant pressure [@Rice1954].
 It can be shown that with some reasonable assumptions on the form of the free energy the compressibility diverges with the same exponent as the specific heat [@Domb1956].
 <!--Both works argue with Ising type transition, so implicitly assume $\alpha > 0$.-->
 For the case of constant volume one has to do a little more work,
@@ -919,7 +919,7 @@ Another question that this approach leaves open is the nature of the structural 
 To see how this plays in detail @LarkinPikin1969 looked at a concrete, microscopic model,
 of an Ising-type model coupled to an isotropic medium.
 They integrate out the elastic degrees of freedom at constant pressure, taking into account the singularity at $q = 0$,
-which allows them to express the problem in terms of a reparametrized version free energy of original Ising criticality.
+which allows them to express the problem in terms of a reparametrized version of the free energy of original Ising criticality.
 The reparametrization gives a clear picture of how the first-order transition that was predicted at constant pressure arises.
 At the same time, it validates assumptions proposed in @Fisher1968.
 
@@ -927,10 +927,10 @@ At the same time, it validates assumptions proposed in @Fisher1968.
 
 Another famous work that discusses this problem is @Baker_1970,
 which is unique in that it discusses an exactly solvable model, by only allowing nearest-neighbor interaction for the elastic degrees of freedom in a cubic lattice.
-However, as a consequence in has zero shear modulus (Ikea-board instability).
-Plugging this into [@eq:non-local-interaction-constant] we see that the non-local interaction vanishes in the case of constant pressure, if we set $\mu = 0$,
+However, as a consequence, it has zero shear modulus (Ikea-board instability).
+Plugging this into [@eq:non-local-interaction-constant] we see that the non-local interaction vanishes in the case of constant pressure if we set $\mu = 0$,
 thus the Ising criticality is unmodified.
-The Larkin-Pikin mechanism is thus something that is unique to solids and not present in fluids, which have $\mu = 0$.
+Thus, the Larkin-Pikin mechanism is unique to solids and has no equivalent in fluids, which have $\mu = 0$.
 At constant volume, the system still shows Fisher-renormalized exponents.
 A later publication by the same authors [@Baker_1971] includes a finite shear modulus, at the cost of exact solvability.
 

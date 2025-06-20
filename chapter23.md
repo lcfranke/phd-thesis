@@ -262,13 +262,13 @@ but instead is determined only by intrinsic material parameters.
 
 
 ### Minimal analytical model
-At first we need to understand that prediction of the purely magnetic model.
-For this we consider the skyrmions lattice phase of the model
+At first, we need to understand the prediction of the purely magnetic model.
+For this, we consider the skyrmions lattice phase of the model
 $$
     \tilde{\ed}_m = \frac12(\partial_i\m)^2 + \m\cdot(\nabla\times\m) - \kappa m_z^2 - h m_z \;,
 $$
 with a surface in the $x$-$y$-plane.
-The magnetic field, anisotropy axis and surface normal are thus all aligned along the $z$-direction,
+The magnetic field, anisotropy axis, and surface normal are thus all aligned along the $z$-direction,
 $\s \parallel \h \parallel \e_a \parallel \z$.
 The lattice of skyrmion tubes, which orients along the same axis, is periodic in the $x$-$y$-plane
 and may be represented as a Fourier series
@@ -307,13 +307,13 @@ $$
 		\frac12(\partial_z\chi)^2 + Q_\mathrm{SkL}^2 + \partial_z\chi - 2Q_\mathrm{SkL}\sin\chi\right)
 			+ \mathrm{const.} \;,
 $$ {#eq:effective-1d-helicity-energy}
-In the bulk of the chiral magnetic we have translational invariance in $z$-direction.
+In the bulk of the chiral magnet, we have translational invariance in $z$-direction.
 Thus the bulk helicity $\chi_0$ is simply given by the minimum of the $\sin$-potential, $\chi_0 = \pi/2$.
-We assume that the skyrmion lattice periodicity is determined by bulk properites
+We assume that the skyrmion lattice periodicity is determined by bulk properties
 and minimizing the above energy for $\chi = \chi_0$ yields $Q_\mathrm{SkL} = 1$,
-in other words the periodicity of the triple-$q$-state is the same at the helix period.
-We have learned in [@sec:minimal-micromagnetic-model] that this is in general not true,
-since $Q_\mathrm{SkL}$ actually depends on the parameters $\kappa$ and $h$.
+in other words, the periodicity of the triple-$q$-state is the same at the helix period.
+We have learned in [@sec:minimal-micromagnetic-model] that this is in general not true
+since $Q_\mathrm{SkL}$ depends on the parameters $\kappa$ and $h$.
 The simplification is an artifact of the triple-$q$-state approximation.
 
 The equation of state for $\chi$ is the familiar sine-Gordon equation
@@ -323,7 +323,7 @@ $$ {#eq:helicity-sine-gordon}
 where $\chi_0 = \pi/2$ is the bulk helicity, which for our model is Bloch-type.
 The boundary condition [@eq:chiral-magnet-boundary-conditions] evaluates to $\chi'(0) = -1$
 and of course we impost the condition that far away from the surface the helicity approaches the bulk value.
-The solution is thus in analogy which [@eq:sine-gordon-equation-soliton-solution]
+The solution is thus in analogy with [@eq:sine-gordon-equation-soliton-solution]
 $$
     \chi(z) - \chi_0 = 4\arctan\left( e^{-\sqrt{2}(z-z_0)} \right) \;.
 $$
@@ -346,7 +346,7 @@ In the bulk chiral magnet \ch{Cu_2OSeO_3} the magnetic modulation length is appr
 The prediction of the minimal model is thus $L_\mathrm{twist} \approx 7\inu{nm}$,
 which agrees well with micromagnetic modeling [@Zhang_2018].
 However, experimental observation of the twist length in the stable skyrmion lattice phase
-using depth-dependent circular dichroic resonant elastic x-ray scattering
+using depth-dependent circular dichroic resonant elastic X-ray scattering
 are in the range of $50 - 60\inu{nm}$ [@Zhang_2018;@Tan_2024].
 The reason for this strong discrepancy is unknown, which motivates us
 to explore the effect of extending the model with magnetoelastic coupling on the surface twist.
@@ -398,7 +398,7 @@ which is exactly the prediction of the minimal model for the twist length in dim
    -->
 
 ### Effect of magnetostriction
-Already in one of the original publications describing the long range surface reconstruction
+Already in one of the original publications describing the long-range surface reconstruction
 of the skyrmion lattice [@Zhang_2018]
 the magnetoelastic coupling is mentioned as a possible explanation.
 The intuition behind it is that the skyrmion lattice state leads to a crystal lattice distortion,
@@ -434,22 +434,22 @@ The skyrmion lattice was modeled with a rectangular unit cell containing two sky
 with periodic boundary conditions in $x$ and $y$ directions. 
 In $z$-direction the simulation domain extended over a length on the order of the experimentally observed surface twist scale $L_z \sim 2\pi/Q_\mathrm{SkL}$.
 
-The simulations where performed in two steps.
-First the bulk ground state was found by applying Neumann boundary conditions on both sides of the domain,
+The simulations were performed in two steps.
+First, the bulk ground state was found by applying Neumann boundary conditions on both sides of the domain,
 simultaneously minimizing the energy as a function of $Q_{SkL}$ and $E_{ij}$.
-The resulting values of these parameters where subsequently fixed for the second step of the simulation,
-in which Robin boundary conditions [@eq:chiral-magnet-boundary-conditions] where applied to the $z = 0$ surface.
+The resulting values of these parameters were subsequently fixed for the second step of the simulation,
+in which Robin boundary conditions [@eq:chiral-magnet-boundary-conditions] were applied to the $z = 0$ surface.
 The system was then allowed to relax and the helicity was extracted using the projection on the triple-$q$-fourier components.
-The length scale if the twist was determined by an exponential fit.
+The length scale of the twist was determined by an exponential fit.
 
 ![Length scale of the skyrmion surface twist and skyrmion lattice constant as a function of magnetoelastic coupling parameters, determined using finite element simulations.
-  The effect of isotropic coupling is to suppress the range of the surface twist, same as chiral coupling. The cubic anisotropic coupling can have a positive or negative effect, depdning on the sign of $\lambda_{11}-2\lambda{44}$.](figures/skyrmion_surface_twist_sim_results.pdf){#fig:magnetostriction-simulation-results}
+  The effect of isotropic coupling is to suppress the range of the surface twist, the same is the case for chiral coupling. The cubic anisotropic coupling can have a positive or negative effect, depending on the sign of $\lambda_{11}-2\lambda{44}$.](figures/skyrmion_surface_twist_sim_results.pdf){#fig:magnetostriction-simulation-results}
 
 The effect of magnetostriction on the surface twist depends on the values chosen for the coupling tensor.
 For an isotropic coupling it holds $\lambda_{11}-2\lambda{44} = 0$ and $\lambda_{12} = 0$.
-Therefore  is only a single coupling parameter.
-It can bee seen in [@fig:magnetostriction-simulation-results],
-that the effect of the isotropic magnetostriction is to suppress range of the surface twist.
+These conditions leave only a single free coupling parameter.
+It can be seen in [@fig:magnetostriction-simulation-results],
+that the effect of the isotropic magnetostriction is to suppress the range of the surface twist.
 At the same time $Q_\mathrm{SkL}$ is getting smaller, meaning that the skyrmion lattice is expanding slightly.
 This effect can be attributed to uniaxial anisotropy, caused by the tetragonal distortion of the lattice,
 which is known to have a small effect on $Q_\mathrm{SkL}$.
@@ -470,8 +470,8 @@ and tilted away from the magnetic field axis in $[001]$ direction,
 because the cubic anisotropy favors the $[111]$ direction.
 
 These results should be taken with a grain of salt,
-since in the simulation a hexagonal symmetry is imposed on the skyrmion lattice
-by setting the simulation domain to rectangular unit cell with a fixed aspect ratio,
+since in the simulation, a hexagonal symmetry is imposed on the skyrmion lattice
+by setting the simulation domain to a rectangular unit cell with a fixed aspect ratio,
 while in general the cubic anisotropy is known to break the hexagonal symmetry of the skyrmion lattice\cn.
 
 <!-- ### Effect of DMI-type elastic coupling -->
@@ -480,12 +480,12 @@ while in general the cubic anisotropy is known to break the hexagonal symmetry o
 We have seen from the simulation that the effect of magnetoelastic coupling on the skyrmion surface twist is generally small,
 when using realistic values of the coupling constants.
 An enhancement of the length scale of the surface twist could be seen for large $\lambda_{44}$,
-however, at large coupling the skyrmion lattice was destabilized by the induced cubic anisotropy,
-such that a length scale comparable with exponential observations can not be reched this way.
+however, at large coupling, the skyrmion lattice was destabilized by the induced cubic anisotropy,
+such that a length scale comparable with exponential observations can not be reached this way.
 
 Generally, a modification of the length scale of the surface twist $L_\mathrm{twist}$
-is associated with a modification of the skyrmion lattice period $Q_\mathrm{SkL}$ of siliar relative size.
-Thus a much large ratio $L_\mathrm{twist}*Q_\mathrm{SkL}$, such as was seen experimentally,
+is associated with a modification of the skyrmion lattice period $Q_\mathrm{SkL}$ of similar relative size.
+Thus a much larger ratio $L_\mathrm{twist}*Q_\mathrm{SkL}$, such as was seen experimentally,
 seems even further out of reach.
 We therefore conclude that magnetoelastic is not the explanation for this effect.
 
@@ -493,14 +493,14 @@ More recent experiments performed by @Tan_2024 on the metastable skyrmion lattic
 show a strong dependence of the surface twist on temperature.
 The large length scale that was observed earlier [@Zhang_2018] is only reproduced in the stable skyrmion phase at around $56\inu{K}$,
 while for low temperatures the length scale approaches the prediction of the minimal model.
-This is another contraction with the magnetoelastic hypothesis,
-since the effect of magnetoelastic coupling is expected to be strongest for low temperature.
+This is another contradiction with the magnetoelastic hypothesis
+since the effect of magnetoelastic coupling is expected to be strongest for low temperatures.
 If we assume that the temperature dependence of the model parameters
 is dominated by the temperature dependence of the saturation magnetization $M_s(T)$,
-this follow immediately from the $M_s$ dependence of the various coupling parameters.
-From dimensional analysis we can argue that $A \sim M_s^2$ and $D \sim M_s^2$,
+this follows immediately from the $M_s$ dependence of the various coupling parameters.
+From dimensional analysis, we can argue that $A \sim M_s^2$ and $D \sim M_s^2$,
 which should scale like $M_s^2 \sim T_c - T$.
-The magnetostiction however represents an anisotropy and thus on has to be more careful about the temperature dependence [@Callen_1966].
+The magnetostriction however represents an anisotropy and thus one has to be more careful about the temperature dependence [@Callen_1966].
 We assume $\lambda \sim (T_c - T)^{\frac32}$, $C$ does not depend on $M_s$.
 Overall, the effect of magnetoelastic coupling is given by the energy scale
 $$
@@ -508,7 +508,7 @@ $$
 $$
 thus the effect vanishes quickly when approaching the phase boundary to the paramagnetic phase.
 
-A similar reasoning applies to DMI-type elastic coupling $\mu$,
-but with the more strait forward temperature dependence $\mu \sim M_s^2 \sim (T_c - T)$.
-A linear temperature scaling of an effect caused by DMI type magnetoelastic coupling was indeed seen in experiments [@Nomura_2019]
+A similar reasoning applies to DMI-type elastic coupling $\mu$
+but with the more straightforward temperature dependence $\mu \sim M_s^2 \sim (T_c - T)$.
+A linear temperature scaling of an effect caused by DMI-type magnetoelastic coupling was indeed seen in experiments [@Nomura_2019]
 (also see [@sec:dmi-type-elastic-coupling]).

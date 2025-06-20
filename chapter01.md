@@ -241,7 +241,7 @@ $$
 		- \sigma_{ij} \strain_{ij}\right) \;,
 $$ {#eq:continuum-lattice-energy}
 where $\ed$ is the energy density.
-For the strain field that minimizes the energy the functional derivative hase to vanish
+For the strain field that minimizes the energy the functional derivative has to vanish
 $$
     \frac{\delta \ed}{\delta \strain_{ij}} = 0 \;.
 $$
@@ -394,7 +394,7 @@ $$
 $$
 with a linear dispersion given by the respective phonon velocities $\omega = c_\lambda(\hat{q}) q$.
 $c_\lambda$ is the phonon velocity for the respective branch $\lambda$
-and in general depends on the direction of the momentum
+and in general, depends on the direction of the momentum
 in a way that is determined by the stiffness tensor $C$.
 In the isotropic case, the dependence on the direction of $\q$ disappears and we obtain
 the velocity of the single longitudinal phonon and the $d-1$ fold degenerate transversal phonon
@@ -402,10 +402,10 @@ $$\begin{aligned}
 	c_l &= \sqrt{\frac{K + (2 - \frac2d) \mu}{\rho}} \\
 	c_t &= \sqrt{\frac{\mu}{\rho}} \;.
 \end{aligned}$$ {#eq:isotropic-sound-velocities}
-It is important to note that in a finite crystal the phonon picture does not tell the whole story.
-At a scale the system size $L$,
+It is important to note that in a finite crystal, the phonon picture does not tell the whole story.
+At a scale of the system size $L$,
 one has to include the effects of geometry and boundary conditions.
-For a finite isotropic elastic body one has to find solutions of Navier-Lamé equation
+For a finite isotropic elastic body, one has to find solutions of the Navier-Lamé equation
 $$
 	\rho\partial_t^2 \u = \left(K + \left(1-\frac2d\right) \mu\right) \nabla (\nabla\cdot\u)
 		+ \mu \nabla^2 \u \;.
@@ -441,7 +441,7 @@ causing problems when integrating said function over a domain that contains the 
 The Green's function for the microscopic mode---the acoustic phonon---vanishes at $q = 0$.
 The macroscopic modes fill this hole with a different elastic constant.
 In other words, on a microscopic scale, the medium appears to have different elastic properties than on the scale of the crystal.
-<!--This can be understood in term of uncompensated interaction at boundaries, this "softens" the system-->
+<!--This can be understood in terms of uncompensated interaction at boundaries, this "softens" the system-->
 
 ### Coupling of strain to vector fields
 Throughout this work, we will consider the coupling of different degrees of freedom to elasticity.
@@ -474,8 +474,8 @@ or equivalently
 $$
 	\strain_{ij} \kappa_{ijkl} \partial_k\phi_l \;.
 $$
-In the case where $\phi$ refers to polarization this coupling is known as flexoelectricity.
-We will not get into the details of the effects of this coupling in this work,
+In the case where $\phi$ refers to polarization, this coupling is known as flexoelectricity.
+We will not get into the details of the effects of this coupling in this work
 and only mention it for completeness.
 
 If the linear coupling is forbidden by symmetry,
@@ -483,7 +483,7 @@ the leading coupling is expected to be the quadratic one
 $$
     \strain_{ij} \lambda_{ijkl} \phi_k\phi_l \;,
 $$
-In contrast to the linear coupling, the quadratic coupling is generic
+In contrast to linear coupling, quadratic coupling is generic
 in the sense that it is present even for highly symmetric systems.
 
 The coupling is parametrized by a fourth-rank tensor $\lambda$.
@@ -515,7 +515,7 @@ $$
 		+ \lambda_{44} (\delta_{ik}\delta_{jl} + \delta_{il}\delta_{jk})
 $$
 and will become important and [@sec:ferroelectric-qc].
-In all of the above we assumed
+In all of the above, we assumed
 that symmetry transformations act on the vector field $\vphi$
 the same way they act on the strain tensor $\strain$.
 We can also imagine an in a sense even more symmetric case,
