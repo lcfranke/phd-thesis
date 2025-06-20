@@ -11,7 +11,7 @@ The anharmonic coupling at the cubic level then represents the acoustic-optical 
 and at the quartic level a self-interaction of the optical phonon.
 
 <!--TODO: cite Rechester and Larkin-Khmelnitskii paper-->
-In ferroelectrics that are also piezoelectric, the leading coupling is linear, and as a result, the transition is dominated by critical elasticity [@Levanyuk_1970].
+In ferroelectrics that are also piezoelectric, the leading coupling is linear, and as a result, the transition is dominated by critical elasticity [@Levanyuk_1970;@Villain_1970].
 If on the other hand, piezoelectricity is forbidden by symmetry the leading coupling is quadratic.
 An interesting set of materials where quadratic coupling dominates is the quantum paraelectrics,
 such as \ch{SrTiO_3} and \ch{KTa0_3} [@Rowley_2014],

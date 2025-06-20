@@ -463,8 +463,6 @@ $$
 $$
 where the second term can then be identified with the specific heat $\C(x)$.
 
-<!--TODO: constant volume-->
-
 Instead of introducing the Hubbard-Stratonovich field,
 one could take the theory as framed in [@eq:larkin-pikin-effective-action] and perform an RG analysis.
 This was done in @Sak1974 and @BrunoSak1980,
@@ -571,8 +569,7 @@ Note that $Q > 0$ and it is a necessity for lattice stability that $C_{11} > C_{
 hence the sign of the anisotropic contribution to $c_l$ depends strictly on the sign of $1-A$.
 
 Now we can go about calculating the diagram [@eq:phi-self-energy-lambda2].
-First, we must realize that it is independent of the external momentum $q$.
-<!-- TODO: is it? -->
+First, we must realize that it is independent of the external momentum $\q$.
 We can then expand in $q$ and write
 $$
     \frac{1}{\rho c_l^2\left(\frac{q-q'}{|q-q'|}\right)} + q_i \partial_{q'_i}\frac{1}{\rho c_l^2(\hat{q}')}
@@ -635,9 +632,9 @@ $$
 The phonon self-energy correction is in the end a correction to the dynamical matrix
 $$\begin{aligned}
     D_{ij}(\q) &= D_{0,ij}(\q)
-        - 2N \lambda_0^2 q_iq_j \int_{q'} G^0(q-q') G^0(q') \;,
+        - 2\lambda_0^2 q_iq_j \int_{q'} G^{(0)}_{kl}(q-q') G^{(0)}_{kl}(q') \;,
 \end{aligned}$$
-where the integral is the same as [@eq:integral-1].
+where the integral is the same as [@eq:integral-2].
 The renormalization of the dynamical matrix at the $q^2$ level
 translates into a renormalization of the elastic constants $C_{ij}$
 $$
@@ -674,23 +671,18 @@ except of course in the special case $A = 1$,
 in which case the phonon velocity is independent of direction.
 The elastic coupling $\lambda$ also gets a vertex correction,
 which is given by
-$$
-\begin{aligned}
+$$\begin{aligned}
     \diagramLDressed{}{}{}{} ~&=~
         \diagramLCorrectionVL{}{}{}{}
         ~+~ \diagramLCorrectionLLL{}{}{}{} \\
     \lambda -  \lambda_0 &= - 4 (N+2) \lambda_0 u_0 I_2
         + \frac{4}{\rho\clav} \lambda_0^3 I_2\;.
     % TODO: maybe introduce equivalent of $\Gamma$ for elastic coupling?
-\end{aligned}
-$$
+\end{aligned}$$
 The next step is to rescale fields and parameters with the transformation $\q = \q'/b$
-We find that at the Gaussian level $\u$ transforms like $\vphi$ with a scaling dimension $s_u = (d-2)/2$.
-We introduce another $Z$-factor $\u_{\q} = \sqrt{Z_u} b^\frac{d-2}{2} \u'(\q')$.
 $$\begin{aligned}
-    \vphi(\q) &= \sqrt{Z_\phi} b^{\frac{d-2}{2}} \vphi'(\q'),\\
-    \u(\q) &= \sqrt{Z_u} b^{\frac{d-2}{2}} \u'(\q'),
-	% TODO: maybe remove Z factor everywhere
+    \vphi(\q) &= b^{\frac{d-2}{2}} \vphi'(\q'),\\
+    \u(\q) &= b^{\frac{d-2}{2}} \u'(\q'),
 \end{aligned}$$
 It follows then from the RG conditions
 $$\begin{aligned}
@@ -699,11 +691,11 @@ $$\begin{aligned}
 \end{aligned}$$
 that the parameters scale like
 $$\begin{aligned}
-    c^2 & = c'^2/Z_\phi, &
-    c_l^2 &= c'^2_l/Z_u, &
-    r&= r'/(Z_\phi b^{2}), \\
-    u &= u'/(Z_\phi^2 b^{4-d}), &
-    \lambda &= \lambda'/(Z_\phi \sqrt{Z_u} b^{(4-d)/2}).
+    c^2 & = c'^2, &
+    c_l^2 &= c'^2_l, &
+    r&= r'/b^{2}, \\
+    u &= u'/b^{4-d}, &
+    \lambda &= \lambda'/b^{(4-d)/2}.
 \end{aligned}$$
 RG flow equations are then calculated by differentiating with respect to $\ell = \log b$.
 For the tuning parameter $r$ we obtain
@@ -823,7 +815,7 @@ $$
 $$
 The stability of Fr-WF can be analyzed by linearizing the RG equations around the fixed point
 $$
-    \frac{d}{d\ell} \begin{pmatrix} \delta \bar{u} \\ \delta \tilde{\lambda}^2 \end{pmatrix}
+    \frac{d}{d\ell} \begin{pmatrix} \delta \bar{u} \\ \delta \tilde{\lambda}^2 \end{pmatrix}_\mathrm{Fr-WF}
         = \begin{pmatrix}
 			-\epsilon & 0 \\
 			\frac{2(N-4)(N+2)\epsilon}{3N} & \frac{(N-4)\epsilon}{N+8} \end{pmatrix}
@@ -889,7 +881,7 @@ Hence, there is no microscopic instability at any finite scale.
 On the other hand, if $N > 4$ and consequently $\alpha_\mathrm{WF} < 0$, the WF fixed point is stable,
 as can be seen in the linearized RG equations
 $$
-    \frac{d}{d\ell} \begin{pmatrix} \delta \bar{u} \\ \delta \tilde{\lambda}^2 \end{pmatrix} % TODO: anotation of fixed point
+    \frac{d}{d\ell} \begin{pmatrix} \delta \bar{u} \\ \delta \tilde{\lambda}^2 \end{pmatrix}_\mathrm{WF}
         = \begin{pmatrix}
 			-\epsilon & 0 \\
 			0 & \frac{4-N}{N+8}\epsilon \end{pmatrix}

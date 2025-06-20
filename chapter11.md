@@ -231,7 +231,6 @@ At the critical point, where intrinsic length scales disappear this transformati
 Away from the critical point, the transformation will map to a renormalized theory,
 where the function $\vphi$ and the parameters $r$, $c$, $u$, $\dots$ are changed appropriately.
 
-<!--TODO: maybe revert this part to a scalar field theory-->
 Let $\vphi(x) = b^{-s_\phi}\vphi'(bx)$, where $s_\phi$ is the *scaling dimension* of $\vphi$.
 Consequently, all the parameters of the action have scaling dimensions.
 We can then restore the original form of the action by defining
@@ -509,8 +508,6 @@ $$\begin{aligned}
     r' = b^{2} (r - \Sigma|_{k=0}) = r + \frac{dr}{d\ell} d\ell + \O(d\ell^2) \;, \\
     u' = b^{4-d} (u + \Gamma) = u + \frac{du}{d\ell} d\ell + \O(d\ell^2) \;.
 \end{aligned}$$
-<!--TODO: primes/no primes?-->
-
 The change in the model parameters under an infinitesimal RG transformation is thus,
 fully parametrized by their derivatives with respect to $\ell$, often called the $\beta$-functions.
 Interpreting these as first-order differential equations generates the RG flow for finite transformations,
@@ -745,12 +742,12 @@ We can get a qualitative picture of the RG flow by linearizing the above equatio
 After inserting $\tilde{u} = \tilde{u}^* + \delta\tilde{u}$ and only keeping linear order in $\delta\tilde{u}$
 we obtain for the Gaussian fixed point
 $$
-    \frac{d}{d\ell} \delta\tilde{u} = \epsilon \delta\tilde{u} \;,
+    \frac{d}{d\ell} \delta\tilde{u}|_\mathrm{G} = \epsilon \delta\tilde{u} \;,
 $$
 with a positive eigenvalue $\epsilon$ indicating an unstable fixed point in the $\tilde{u}$ direction.
 If we do the same for the WF fixed point, on the other hand, we obtain
 $$
-    \frac{d}{d\ell} \delta\tilde{u} = (\epsilon - (N+8) \tilde{u}^*) \delta\tilde{u} = -\epsilon \delta\tilde{u} \;,
+    \frac{d}{d\ell} \delta\tilde{u}|_\mathrm{WF} = (\epsilon - (N+8) \tilde{u}^*) \delta\tilde{u} = -\epsilon \delta\tilde{u} \;,
 $$
 where the negative eigenvalue $-\epsilon$ indicates a stable fixed point:
 If the system's initial value $\tilde{u}_0$ is close to the WF value, it will get closer after an RG transformation.
@@ -948,7 +945,7 @@ The eigenvalues determine the stability along the principle directions, given by
 Before introducing the anisotropy, the WF fixed point was stable.
 Now we obtain close to WF
 $$
-    \frac{d}{d\ell} \begin{pmatrix} \delta \tilde{u} \\ \delta \tilde{v} \end{pmatrix}
+    \frac{d}{d\ell} \begin{pmatrix} \delta \tilde{u} \\ \delta \tilde{v} \end{pmatrix}_\mathrm{WF}
         = \begin{pmatrix} -\epsilon & -\frac{6\epsilon}{N+8} \\ 0 & -\frac{(4-N)\epsilon}{N+8} \end{pmatrix}
         \begin{pmatrix} \delta \tilde{u} \\ \delta \tilde{v} \end{pmatrix} \;,
 $$
@@ -965,7 +962,7 @@ since the second eigenvalue is positive for $N > 4$.
    -->
 For the C fixed point
 $$
-    \frac{d}{d\ell} \begin{pmatrix} \delta \tilde{u} \\ \delta \tilde{v} \end{pmatrix}
+    \frac{d}{d\ell} \begin{pmatrix} \delta \tilde{u} \\ \delta \tilde{v} \end{pmatrix}_\mathrm{C}
         = \begin{pmatrix} -\frac{(N+8)\epsilon}{3N} & -\frac{2\epsilon}{N} \\
 			-\frac{4(N-4)\epsilon}{3N} & -\frac{(N-4)\epsilon}{N} \end{pmatrix}
         \begin{pmatrix} \delta \tilde{u} \\ \delta \tilde{v} \end{pmatrix}

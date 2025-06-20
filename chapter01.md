@@ -161,7 +161,9 @@ $$
 $$
 <!--TODO: make connection to continuum limit explicit-->
 
+
 ## Continuum mechanics
+
 In the context of a sufficiently long wavelength theory, it is justified to "zoom out" and consider the continuum version of elasticity.
 Here, the system is treated as a continuous medium rather than focusing on individual atomic displacements.
 We analyze the shifts and distortions of small volume elements that contain many unit cells,
@@ -193,7 +195,6 @@ The first term represents dilation, the second term shear, and the third term ro
 The *strain tensor*, which captures the first two terms, includes the symmetric part of the displacement gradient
 $$
     \strain_{ij} = E_{ij} + \frac{1}{2} (\partial_i u_j + \partial_j u_i) \;.
-	% TODO: u -> tilde u?
 $$ {#eq:strain-definition}
 The trace of the strain tensor describes the dilation and the traceless strain tensor
 $$
