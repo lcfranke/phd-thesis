@@ -7,6 +7,7 @@ thesis: config.yaml references.yaml chapter*.md appendix*.md
 	pandoc $(target) $(includes) $(filters) \
 		-o thesis.pdf \
 		--number-sections \
+		--template=template.latex \
 		config.yaml \
 		chapter*.md \
 		appendix*.md
