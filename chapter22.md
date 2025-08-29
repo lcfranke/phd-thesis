@@ -51,7 +51,6 @@ $$\begin{aligned}
     &\sum_{\langle mn \rangle} \J^{\alpha\beta}(\r_m-\r_n) S_\alpha(\r_m) S_\beta(\r_n) \\
         &\quad= \frac12 \sum_{\R, \nnvec} \J^{\alpha\beta}\big(\nnvec + \u(\R)-\u(\R+\nnvec)\big) S_\alpha\big(\R+\u(\R)\big) S_\beta\big(\R + \nnvec + \u(\R+\nnvec)\big)
 \end{aligned}$$
-<!--TODO: maybe make picture of cube with displacement vectors.-->
 We now have two small parameters: The displacement $\u$ and the lattice spacing $\a$.
 First, we expand in $\u$. 
 The 0^th^ order describes the rigid interaction,
@@ -111,8 +110,6 @@ $$\begin{aligned}
 \end{aligned}$$
 We sort all these terms according to the number of derivatives.
 
-<!--TODO: use symmetry/antisymmetry of coupling tensors to reduce the first-order coupling to Lifshitz invariants-->
-
 As a result, we obtain the overall magnetoelastic energy up to second order in lattice coupling
 $$\begin{aligned}
     \ed_{me} = \strain_{ij} \lambda_{ij}^{\alpha\beta} M_\alpha M_\beta
@@ -128,7 +125,7 @@ $$\begin{aligned}
 \end{aligned}$$
 These couplings depend of course on the properties of the exchange tensor $\J$.
 Since we have assumed the original Hamiltonian to be symmetric under combined rotations of spin space and real space,
-this will be reflected in these tensors. <!--TODO: maybe cite Weißenhofer here?-->
+this will be reflected in these tensors.
 However, we could plug a more general exchange tensor into these equations and obtain the elastic coupling tensors for the respective symmetry class.
 
 In conclusion, the origin of magnetoelastic coupling can be traced back to the distance and direction dependence of the microscopic interactions.
@@ -301,12 +298,6 @@ $$
     \m(\r) = \sin(\q\cdot\r) \e_2 + \cos(\q\cdot\r) \e_3
 $$ {#eq:helix-ansatz}
 in an orthonormal basis where $\e_1 \parallel \q$ and $\e_2,\e_3 \perp \q$.
-<!--
-   -TODO: write down displacement field modes?
-   -$$
-   -    \u(\r) = \dots
-   -$$
-   -->
 In the isotropic magnetic model, the direction of the helix is ambiguous.
 However, the magnetostriction coupling will introduce some anisotropy depending on the coupling parameters $\lambda_{11}$, $\lambda_{12}$ and $\lambda_{44}$,
 since the presence of the helix in the magnetization leads to a corresponding periodic lattice distortion.
@@ -379,7 +370,6 @@ We include exchange interaction and DMI to obtain a chiral magnon mode,
 a strong magnetic field $h > h_c$,
 such that the ground state magnetization is uniformly polarized,
 and a magnetoelastic coupling to facilitate the hybridization.
-<!--TODO: justify why not $\lambda$ coupling.-->
 The energy functional $\ed$ is thus given by
 $$
 	\ed = 
@@ -442,8 +432,6 @@ $$\begin{aligned}
 \end{aligned}$$
 We now simply have to diagonalize the linear system of equations,
 obtaining the eigenfrequencies, see [@fig:magnetochiral-spectrum].
-
-<!--TODO: compare with newer notes on overleaf-->
 
 ![Spectrum of magnon-phonon hybrid for momentum along the magnetic field.
   One of the transversal acoustic phonon branches hybridizes with the magnon, and the other phonon branches are unaffected.](figures/magnetochiral_phonon_spectrum.pdf){#fig:magnetochiral-spectrum width=80%}

@@ -141,7 +141,7 @@ $$
 $$
 where the elastic constants and couplings are measured in the magnetic energy scale
 $\lambda \to \lambda/\frac{D^2}{2A}$ and $C \to C/\frac{D^2}{2A}$,
-to maintain the dimensionless units. <!--TODO: maybe write with tilde for clarity?-->
+to maintain the dimensionless units.
 We will assume here that both $C$ and $\lambda$ tensor have the form corresponding to point group 23,
 and that $m^2 = 1$ such that $\lambda$ can be written as in [@eq:chiral-me-coupling-tensor-unit-magnetization],
 in the principal coordinates of the crystal lattice.
@@ -238,8 +238,6 @@ and for different values of the applied field $h$.
 ![Numerically determined profile of the chiral surface twist in the field polarized phase for different values of the magnetoelastic couplings (left),
   and length scale of the twist $L_\mathrm{tw}$, determined by exponential fit as a function of the couplings.](figures/fp_surface_twist_profile_s001_h010.pdf){#fig:fp-twist-profile width=99%}
 
-<!--TODO: add comparison with simulation-->
-
 
 ## Skyrmion surface twist
 
@@ -249,12 +247,6 @@ which is typically Bloch type in the bulk, towards a mixed Bloch-Néel state.
 Since helicity characterizes an in-plane magnetization angle,
 the twist angle of the skyrmion surface twist does not directly depend on the out-of-plane applied magnetic field,
 but instead is determined only by intrinsic material parameters.
-<!--
-   -In fact, we will show shortly that in the minimal analytical model,
-   -only one parameter $Q = D/2A$ characterizes the twist.
-   -->
-
-<!--TODO: 3D figure-->
 
 ![Helicity profile from X-ray scattering experiments in \ch{Cu_2OSeO_3}
   and theoretical predictions from micromagnetic simulations [@Zhang_2018].
@@ -383,20 +375,6 @@ $$
 $$
 has a pole at $q = \pm i\sqrt2$,
 which is exactly the prediction of the minimal model for the twist length in dimensionless units.
-
-<!--TODO: magnetoelastic-->
-
-<!--
-   -This will come in handy when adding other energy terms to the above theory,
-   -since now the influence on the length scale can be found by inserting the ansatz,
-   -expanding in $\chi$ and Fourier-transforming said terms.
-   -->
-
-<!--
-   -* integrate out phonons
-   -* expand in $\delta\chi$
-   -* find modified poled of the correlation function
-   -->
 
 ### Effect of magnetostriction
 Already in one of the original publications describing the long-range surface reconstruction

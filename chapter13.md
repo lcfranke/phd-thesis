@@ -486,7 +486,6 @@ we see that for $\epsilon > 0$ at G this condition is always fulfilled,
 thus, the elastic coupling is relevant,
 and at WF it is relevant for $N < 4$ and irrelevant for $N > 4$.
 
-<!--TODO: more structure to the different cases-->
 For finite elastic coupling $\tilde{\lambda} \neq 0$, we first consider the flow of the velocity ratio $\vr$.
 Physically, its bare value $\vr_0$ should always be positive.
 Then for $N \geq 1$ the RG flow of $\vr$ [@eq:rg-flow-dimensionless] is always negative,
@@ -563,8 +562,6 @@ It is shown in [@fig:separatrix-finite-vr].
 
 ![RG flow for $\epsilon > 0$ and $N > 4$ in the $\vr \ll 1$ limit. G is unstable, while WF is stable. The additional fixed point WF$^*$ is repulsive
   with respect to the dimensionless elastic coupling $\tilde{\lambda}^2$ leading to runaway flow for sufficiently large elastic coupling, and flow towards WF otherwise.](figures/qccl_figures/rg_flow_below_crit_dim_neg_alpha.pdf){#fig:rg_flow_N_above_4 width=68%}
-
-<!--TODO: figure size should match font sizes-->
 
 ![Separatrix in $(\vr, \tilde{u}, \tilde{\lambda}^2)$ space for $\epsilon > 0$ and $N > 4$. Since G and WF are fixed points for every value of $\vr$ they are represented as lines in the $\tilde{\lambda} = 0$ plane.
   For initial values with $\tilde{\lambda}$ lower than the separatrix the flow is towards WF, above it is towards strong coupling.
@@ -801,7 +798,6 @@ since this is experimentally unfeasible and thus is more a thought experiment th
 The answer to this question is mostly unanswered and will depend on geometry.
 For simple geometries like a cube, one can show that fixing two faces is enough to avoid unstable modes,
 even at vanishing bulk modulus.
-<!--TODO: this should be substantiated-->
 
 Since in any scenario, the sound velocity is lowered close to the transition,
 the discussion of the macroscopic instability also applies there.
@@ -844,32 +840,6 @@ If the initial elastic coupling is small, then $\tilde{\lambda}^2$ vanishes fast
 tends towards a finite value.
 The argument of the macroscopic instability still applies in all cases
 where $c_l$ is renormalized below the threshold value.
-
-<!--
-   -Ballon diagram generates an internal hydrostatic pressure
-   -$$
-   -     \diagramStressLBallon = - \lambda I_1 = \frac{1}{8\pi^2} \lambda r \log\Lambda
-   -$$
-   -$$
-   -     \frac{d\sigma}{d\ell} = \left(2-\frac\epsilon2\right) \sigma - \frac{1}{8\pi^2} \lambda r
-   -$$
-   -
-   -The $\vphi$ degrees of freedom also generate an internal hydrostatic pressure on the bulk strain.
-   -This pressure is proportional to the closed loop of the $\vphi$ propagator.
-   -The response of the system also depends on the boundary conditions.
-   -For pinned boundary conditions, this internal pressure is compensated
-   -by the external forces imposing the boundary conditions.
-   -
-   -TODO: understand expansivity and role of ballon term, read/skim Zhu2003, Garst2005
-   -
-   -In the case of free boundary conditions at constant $P$,
-   -the macroscopic bulk strain $E$ will respond to the internal pressure.
-   -In this manner, the critical $\vphi$ degrees of freedom cause a non-analytic dependence
-   -of the expansivity $E(r)$ on the tuning parameter $r$.
-   -This results in a bulk thermal expansion $\partial_r E$ with characteristic quantum critical signatures.
-   -However, if the bulk modulus becomes small and the system is close to the isostructural instability,
-   -Hooke's law will break down and the elastic response will be non-linear.
-   -->
 
 In conclusion, we find the critical behavior near the quantum critical point to be quite different from the classical transition.
 In contrast to the finite temperature transition, the zero temperature transition does not show Fisher-renormalization but instead is microscopically unstable for $\alpha_q > 0$.

@@ -270,8 +270,6 @@ if $\nu d < 2$,
 assuming the hyperscaling relation $2 - \alpha = \nu d$ is obeyed.
 This suggests that fluctuations in strain can be thought of as a kind of disorder.
 
-<!--![TODO: redo figure or request rights. Constant pressure vs. constant volume. Image from [@Fisher1968]](figures/Fisher_renormalization.svg)-->
-
 
 ## Larkin-Pikin mechanism
 
@@ -678,7 +676,6 @@ $$\begin{aligned}
         ~+~ \diagramLCorrectionLLL{}{}{}{} \\
     \lambda -  \lambda_0 &= - 4 (N+2) \lambda_0 u_0 I_2
         + \frac{4}{\rho\clav} \lambda_0^3 I_2\;.
-    % TODO: maybe introduce equivalent of $\Gamma$ for elastic coupling?
 \end{aligned}$$
 The next step is to rescale fields and parameters with the transformation $\q = \q'/b$
 $$\begin{aligned}
@@ -776,8 +773,6 @@ $$\begin{aligned}
 \end{aligned}$$ {#eq:bh-rg-u-lambda-flow}
 Note that for isotropic elasticity $\clav^2 = \langle c_l^4 \rangle$
 and therefore the last term in the first equation vanishes.
-
-<!--TODO: discussion of why fixed point can only be at isotropic limit, flow if $c_l^4$-->
 
 Solving the equations for zero flow,
 we find that in $4-\epsilon$ dimensions for small flavor number $N < 4$

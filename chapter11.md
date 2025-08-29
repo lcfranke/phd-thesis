@@ -171,28 +171,6 @@ and are left with a function $\mathcal{F}(h, r, c, \dots)$ of the parameters,
 which can then be used to calculate thermodynamic quantities,
 such as $\chi$ and $\C$.
 
-<!--TODO: extend to show landau theory has phase transition, define ordered and disordered phase-->
-
-<!--
-   -Assuming homogeneous order parameter
-   -$$
-   -    \frac{\mathcal{F}}{V} = h\phi_0 + \frac{r}{2} \phi_0^2 + \dots
-   -$$
-   -At finite $h$ minimizing $\mathcal{F}/V$ yields $\phi_0 \approx h/r$.
-   -At $h = 0$
-   -only has a stable minimum at $\phi_0 = 0$ for $r > 0$,
-   -if $r < 0$ the system is unstable against changes in $\phi_0$.
-   -We then need to take into account the next order in the expansion
-   -$$
-   -    \frac{\mathcal{F}}{V} = h\phi_0 + \frac{r}{2} \phi_0^2 + u \phi_0^4 + \dots
-   -$$
-   -->
-<!--
-   -$$
-   -    \frac{\partial\mathcal{f}}{\partial_{\phi_0}} = h + r \phi_0 + \frac{u}{6} \phi_0^3 + \dots = 0
-   -$$
-   -->
-
 
 ## The renormalization group idea {#sec:rg-idea}
 
@@ -368,13 +346,6 @@ and as a result, the general expression for $\delta$ and its Gaussian value are
 $$
 	\delta = \frac{d-s_\phi}{s_\phi} = \frac{d + 2 - \eta}{d - 2 + \eta} \qquad \delta_G = \frac{d+2}{d-2}
 $$
-<!--
-   -TODO: maybe point out pattern\
-   -$\partial_h \log\mathcal{Z}|_{h=0} \propto r^\beta$\
-   -$\partial_h \log\mathcal{Z}|_{r=0} \propto h^\delta$\
-   -$\partial_r \log\mathcal{Z}|_{h=0} \propto \partial_h^2 \log\mathcal{Z}|_{h=0} \propto r^\gamma$\
-   -$\partial_r^2 \log\mathcal{Z}|_{h=0} \propto r^\alpha$
-   -->
 Overall, we can conclude that with all the scaling relations
 calculating two exponents from the RG equations is enough to fix the complete critical behavior.
 We will usually solve the system to find $Z_\phi(b)$ and $r(b)$
@@ -551,18 +522,6 @@ At zero temperature the coherence time may be infinite.
 At finite temperatures there will additionally be thermal fluctuations,
 making the initial quantum state unknown.
 
-<!--TODO: phase diagram with quantum-classical crossover lines where $\tau_\phi \approx \beta$-->
-
-<!--
-   -TODO: coherence vs. thermalization time
-   -
-   -In quantum critical regime $\tau_\mathrm{th} \sim \hbar/k_BT$
-   -* Quantum critical vs. quantum disordered regime
-   -* Characteristic energy/time scale $\tau \propto \xi^{z} \propto r^{-z\nu}$ of quantum dynamics
-   -* Characteristic time scale of thermal dynamics: thermalization time $\tau_\mathrm{th}$
-   -    * in quantum critical regime $\tau_\mathrm{th} \sim \hbar(k_BT)^{-1}$
-   -    * in classical regime $\tau_\mathrm{th} \ll \hbar(k_BT)^{-1}$
-   -->
 Therefore, we reframe the partition function instead of a sum over all states as a "sum over histories".
 Mathematically this is facilitated by the fact that the density matrix,
 which can be used to define the partition function

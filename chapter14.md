@@ -43,8 +43,6 @@ In both the classical and quantum phase transition,
 we encounter a new type of instability,
 where the RG flow is towards a vanishing shear modulus.
 
-<!--TODO: separate introduction to topic from structure of chapter paragraph-->
-
 In this chapter, [@sec:phi4-dipolar] covers the work by @KhmelnitskiiShneerson1973 on the criticality with dipolar interaction.
 After that, we move on to our own calculations.
 The RG flow of the isotropic ferroelectric with quadratic lattice coupling is derived in [@sec:rg-isotropic-ferroelectric],
@@ -70,7 +68,6 @@ which is of course only meaningful if the flavor number is equal to the dimensio
 As a first step, we want to know what the effect of this term is in isolation,
 postponing the discussion of elastic coupling to [@sec:rg-isotropic-ferroelectric].
 We will also discuss how it changes the effect of cubic anisotropy.
-<!--TODO: explain why-->
 To not repeat ourselves too much we will include cubic anisotropy from the start,
 see [@sec:cubic-fixed-point], obtaining the action
 $$\begin{aligned}
@@ -255,7 +252,6 @@ the cubic anisotropy diverges logarithmically in the presence of dipolar interac
 
 ## RG flow equations of an isotropic elastic ferroelectric {#sec:rg-isotropic-ferroelectric}
 
-<!--TODO: comment on not including anisotropy-->
 We now seek to describe a ferroelectric transition coupled to an elastic medium.
 As usual, we use the minimal, most symmetric model that captures most of the physics.
 In this case, the minimal model is an isotropic elastic medium coupled to a Lorentz invariant $\phi^4$ theory.
@@ -760,7 +756,6 @@ and we call them the L and L${}^*$.
 Additionally, we find a fixed point at finite $\zeta$ and finite shear coupling,
 which we call the S fixed point.
 
-<!--TODO: imporve clarity-->
 By expanding the RG equations around the individual fixed points we can learn about their stability.
 This way we can show that the Fr-KS fixed point, which would be stable in the case $\tilde{\lambda}_t = 0$,
 is unstable with respect to shear coupling.
@@ -852,5 +847,3 @@ To describe such a point appropriately higher gradients up to $\O(q^4)$ must be 
 
 ![Examples of the RG flow of a quantum critical elastic ferroelectric around the finite coupling fixed point.
   The upper panel is for $\zeta_0 = \zeta^* - 0.01$, where the flow is eventually to $\zeta = 0$. The lower panel is for $\zeta_0 = \zeta^* + 0.01$, where $\zeta$ diverges along with the couplings.](figures/feq_rg_example_nfp.pdf){#fig:feq-nfp-zeta width=90%}
-
-<!--TODO: conclusion, further research is needed-->

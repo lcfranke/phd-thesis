@@ -63,7 +63,7 @@ from summing over all bonds at every site.
 Here, we already used the fact that the first-order term vanishes, which can be seen using integration by parts.
 
 If we assume that the total magnetic moment at a specific site is fixed,
-the quantity $\M(\r)^2$ is a spatial constant that can be ignored. <!--TODO: justification?-->
+the quantity $\M(\r)^2$ is a spatial constant that can be ignored.
 We describe the $\M = M_s \m$ where $\m$ is the unit vector in magnetization direction and $M_s$ is the saturation magnetization.
 What is left is evaluating the sum over bonds for the specific crystal structure.
 For a cubic system, we find the exchange energy
@@ -265,7 +265,6 @@ $$
 $$ {#eq:skyrmion-lattice-ansatz}
 where $\G$ is a reciprocal lattice vector of the two-dimensional skyrmion lattice
 and we have used the symmetries $m_{1/2}(-\r) = -m_{1/2}(\r)$ and $m_3(-\r) = m_3(\r)$ to combine the $\G$ and $-\G$ contributions.
-<!--TODO: justify symmetries-->
 $a_{\q}$ is the amplitude of the respective Fourier component and $\e_{\q}$ a polarization vector.
 
 As long as we do not introduce in-plane anisotropy,
@@ -301,5 +300,3 @@ Concerning the skyrmion lattice constant,
 although for the triple-$\q$ state, the energy is minimal for $Q_\mathrm{SkL} = 1$ in natural units, meaning it is equal to the pitch in the helical state,
 with the inclusion of higher harmonics this changes.
 $Q_\mathrm{SkL}$ is in general a function of $h$ and $\kappa$.
-
-<!--TODO: maybe plot showing $\kappa$ dependence-->

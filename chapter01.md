@@ -307,7 +307,6 @@ The second equality in [@eq:stiffness-tensor-symmetry] tells us that $C^V$ must 
 For specific crystal structures, the corresponding symmetries allow more detailed statements about the form of such tensors.
 For example, in a cubic crystal, there are only three independent parameters $C_{11}$, $C_{12}$, and $C_{44}$.
 The cubic anisotropy can then be quantified using the *Zener ratio*
-<!--TODO: citation-->
 $$
     A = \frac{2C_{44}}{C_{11} - C_{12}}
 $$ {#eq:zener-ratio}
@@ -324,8 +323,7 @@ because products between these are in general not preserved under Voigt notation
 $$
     C_1^V C_2^V\neq (C_1 : C_2)^V\;.
 $$
-To fix this issue, we introduce *Mandel notation*,
-<!--TODO: citation-->
+To fix this issue, we introduce *Mandel notation* [@Mandel_1965],
 effectively shifting a factor of $\sqrt{2}$ from shear vector components
 to the corresponding matrix components, defining
 $$
