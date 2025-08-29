@@ -2,8 +2,10 @@
 *.ipynb*
 *.xopp
 *.xopp~
+*.npy
 
 .vscode
 .*cache
 
 figures/cubic_anisotropy_figures/*.svg
+figures/titlepage

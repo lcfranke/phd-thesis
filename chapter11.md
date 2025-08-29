@@ -50,7 +50,8 @@ For details on the mathematical subtleties of the renormalization group method, 
 
 In statistical mechanics, the thermal expectation value of an observable is given by the sum over all states
 weighted with the probability of the particular state being realized.
-In field theory, where states are described by a function of space and, depending on context, also of time, the field $\phi$.
+In field theory, where states are described by a function $\phi$ of space and,
+depending on context, also of time.
 The "sum over states" is then given by a path integral
 $$
     \langle O \rangle = \frac{1}{\mathcal{Z}} \int \mathcal{D}\phi\; O(\phi)\; e^{-\mathcal{S}[\phi]} \;,
@@ -67,8 +68,9 @@ It can be understood as the limit of infinitely many integrals over independent 
 representing the field values at discrete points in space.
 The expectation values of operators that are products of fields can be written as derivatives
 of $\mathcal{F} = - \log\mathcal{Z}$, where $\mathcal{F}$ is called the *free energy*.
+<!--TODO: factor $k_B T$-->
 
-The action is assumed to be an analytical in the field $\phi$,
+The action is assumed to be analytical in the field $\phi$,
 such that it can be expanded in a power series of the field and its derivatives,
 typically close to some minimum, which corresponds to thermodynamic equilibrium.
 In a conventional naming of the parameters we write
@@ -89,7 +91,7 @@ $$
 $$
 In the disordered phase at $h = 0$ we have $\langle \phi \rangle = 0$
 and the susceptibility is simply the two point correlation function $\langle \phi(x) \phi(y) \rangle$
-of the field values at two point in space(-time) $x$ and $y$,
+of the field values at two points in space(-time) $x$ and $y$,
 often referred to as the *Green's function* $G$.
 In a theory with translation invariance, it $\chi$ is only a function of $x-y$
 $$
@@ -132,7 +134,7 @@ more generally $x^{2-d}$ in $d$ dimensions.
 This makes the tuning parameter $r$ another important experimental knob.
 If a system can be described as a perturbation around the Gaussian theory,
 $r$ is in a sense the "distance" to the critical point.
-Only at positive $r$ is the expansion of $\mathcal{S}$ around a stable minimum.
+Only at positive $r$ is the expansion of $\mathcal{S}$ in [@eq:general-action-expansion] around a stable minimum.
 If $r$ becomes negative an instability may develop, spontaneously breaking a symmetry.
 For classical phase transitions we can assume the tuning parameter to be linear in the reduced temperature $r \propto (T-T_c)/T_c$,
 but it may also depend on other parameters like pressure.
@@ -146,7 +148,7 @@ $$ {#eq:density-density-correlation}
 which corresponds to the density-density correlation function.
 
 If we were to take the point of view that fluctuations do not matter,
-as will be the case to high enough dimension or far away from any phase transition,
+as will be the case in high enough dimension or far away from any phase transition,
 then instead of integrating over all possible states $\phi$,
 the system can be sufficiently described to be in one particular state $\phi_0$,
 at which it is at equilibrium
@@ -160,7 +162,7 @@ where we take $\phi_0$ to be defined by
 $$
     \frac{\delta \mathcal{F}}{\delta \phi_0} = 0 \;.
 $$ {#eq:landau-minimization}
-In other words, $\phi_0$ is a solution of the Euler-Lagrange equation of the *Landau theory* defined by the free energy functional
+In other words, $\phi_0$ is a solution of the Euler-Lagrange equation of the *Ginzburg-Landau theory* defined by the free energy functional
 $$
     \mathcal{F} = \int d^dx \left( -h\phi_0 + \frac{r}{2} \phi_0^2 + \frac{c^2}{2} (\nabla\phi_0)^2 + \dots \right) \;.
 $$
@@ -380,7 +382,7 @@ and calculate the exponents $\eta$ and $\nu$ from there.
 
 ### The momentum shell RG procedure
 As the system approaches criticality,
-the correction length diverges and the system becomes more and more self-similar.
+the correlation length diverges and the system becomes more and more self-similar.
 We want to use this fact by mapping the theory onto a scaled version of itself
 and analyze the properties of this mapping
 to find out how the system parameters are renormalized within correlated domains.
@@ -464,7 +466,7 @@ It turns out that many of these pairings evaluate to the same contribution.
 They can be organized in Feynman diagrams with external lines representing the $\phi^<$ fields.
 And internal lines representing the bare two-point functions $G_0$,
 connected with vertices representing the interaction.
-For example with $\phi^4$ interaction $u$ from [@eq:action-general-dots] will can be represented as
+For example with $\phi^4$ interaction $u$ from [@eq:action-general-dots] can be represented as
 $$
     \diagramVBare{}{}{}{}
 $$
@@ -496,7 +498,7 @@ where terms with additional gradients are irrelevant, we will neglect the moment
 Hence, all the diagrams in the above expansion can be calculated with external momentum set to zero.
 
 To bring the theory back to the original phase space and complete the RG procedure,
-we need to perform a scale transition, such that $\Lambda/b$ is the new cutoff.
+we need to perform a scale transformation, such that $\Lambda/b$ is the new cutoff.
 So we write $q = q'/b$ and $\phi_q = \sqrt{Z_\phi} b^{\frac{d-2}{2}} \phi'_{q'}$.
 If the theory is *renormalizable*, we end up with the same action as before, just with the primed quantities
 $$
@@ -577,7 +579,7 @@ $$
     \mathcal{Z} = \tr\{ U(-i\beta, 0) \} \;.
 $$
 Thermal averages of operators can thus be seen as analytic continuations
-of time evolved operators evaluated at the imaginary axis.
+of time evolved operators evaluated on the imaginary axis.
 In the path integral formulation, this is expressed with the introduction of a time-like parameter $\tau$,
 which despite the name "imaginary time" takes on real values
 $$
@@ -613,7 +615,7 @@ In later chapters, however, we will introduce such Lorentz invariance breaking t
 As a consequence of the symmetries chosen,
 at the critical point ($r = 0$) the low-energy excitations will have a spectrum
 described by $\omega \propto q$.
-Generally, at the critical point, the is some power law $\omega \propto q^z$,
+Generally, at the critical point, there is some power law $\omega \propto q^z$,
 where $z$ is called the dynamical exponent.
 In our case, we have $z = 1$, which applies to e.g. an antiferromagnetic quantum phase transition.
 In contrast, a ferromagnet would have $z = 2$.
@@ -627,6 +629,7 @@ $$
 Since by assumption the correlation length diverges, meaning $\nu > 0$, and for obvious reasons $z > 0$,
 the classical exponent $\alpha$ is always larger than the quantum exponent $\alpha_q$.
 In this sense, quantum fluctuations are generally more singular than thermal ones.
+<!--TODO: this does not make sense at all-->
 
 
 ## Example: Lorentz-invariant $\phi^4$-theory {#sec:example-phi4}
@@ -693,7 +696,7 @@ we simply absorb this shift into $\tilde{r} = r - r_c$
 and ignore the $\Lambda^2$ term from here on.
 
 The vertex correction $\Gamma$
-has the one-loop contribution contribution
+has the one-loop contribution
 $$\diagramVCorrectionVV{}{}{}{}
     = \diagramVCorrectionVVLoop{}{}{}{}{}{}{}{}
     + \diagramVCorrectionVVPenguin{}{}{}{}{}{}{}{}
@@ -844,11 +847,10 @@ but one has to keep in mind that hyperscaling may not hold at the upper critical
 
 One might ask how important the $O(N)$ symmetry of the interaction is for the above results,
 or equivalently, how the RG flow changes, if we include some sort of anisotropy.
-To explore this question we extend the theory with cubic anisotropy.
+To explore this question we extend the theory to include cubic anisotropy.
 This example is discussed in [@Cardy_1996],
 but we point out some details that will become important later
-when we discuss the effect of dipolar interactions.
-<!--The RG analysis of cubic anisotropy is also discussed in [@Cardy_1996].-->
+when we discuss the effect of dipolar interactions in [@sec:ferroelectric-qc].
 The action of this extended model is
 $$
     \mathcal{S} = \int d^dr\,d\tau \left(\frac12 \vphi^T(-\partial_\tau^2 - c^2\nabla^2 + r)\vphi + u (\phi^2)^2 + v \sum_i \phi_i^4\right) \;.
@@ -911,7 +913,7 @@ $$
 $$
 where $I_2$ is the same as in [@eq:integral-2].
 Finally, we end up with the RG equations
-for $\tilde{u} = u/(2\pi^2 c^3)$ and $\tilde{v} = v/(2\pi^2 c^3)$ with the anomalous steps as in the previous section
+for $\tilde{u} = u/(2\pi^2 c^3)$ and $\tilde{v} = v/(2\pi^2 c^3)$ with the analogous steps as in the previous section
 $$\begin{aligned}
     \frac{d\tilde{r}}{dl} &= 2 r - (N + 2)\tilde{u}\tilde{r} - 3 \tilde{v}\tilde{r} \\
     \frac{d\tilde{u}}{dl} &= \epsilon \tilde{u} - (N+8)\tilde{u}^2 - 6\tilde{u}\tilde{v} \\
@@ -979,8 +981,8 @@ The C fixed point on the other hand is repulsive and effectively separates the p
 For positive or not too large negative initial values of $v$ the cubic anisotropy term becomes irrelevant.
 For strong negative anisotropy, on the other hand, the system experiences runaway flow,
 where cubic anisotropy eventually destabilizes the system at the quartic level.
-From a Landau theory perspective, this would mean a vanishing quartic term
-necessitating the inclusion of a $\phi^6$ term.
+From a Ginzburg-Landau theory perspective,
+this would necessitate the inclusion of a $\phi^6$ term.
 This generically describes a first-order transition.
 
 ![RG flow around the WF and C fixed point below the critical flavor number $N < N_c$.

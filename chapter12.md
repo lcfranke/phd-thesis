@@ -118,7 +118,7 @@ Where we defined the thermal bulk modulus $K$
 $$
     K = -\frac{\partial\sigma}{\partial \E} = -\frac{\partial^2 \F}{\partial \E^2} \;.
 $$
-It can be identified with the microscopic bulk modulus using hooks law ([@eq:hooks-law]).
+It can be identified with the microscopic bulk modulus using Hooke's law ([@eq:hookes-law]).
 In either case, constant pressure or volume, the condition of thermodynamic stability
 requires $\F$ to be convex, and therefore $\kappa$ and $K$ need to be positive.
 In other words, when the pressure is increased at the boundaries,
@@ -160,7 +160,7 @@ $$
             - \left(\frac{\partial^2 g}{\partial r^2}\right)_\sigma \;,
 $$
 where the index $\sigma$ refers to derivatives with fixed stress.
-By assumption $\partial f/\partial r$ in non-zero
+By assumption $\partial f/\partial r$ is non-zero
 and using the known form of $\F_0$ in [@eq:non-analytic-landau-theory] we can see
 that the first term is still the only singular one and goes like $\tilde{r}^{-\alpha_0}$ in leading order,
 hence the critical exponent is unchanged.
@@ -237,7 +237,7 @@ $$
     f \propto \tilde{r}^\frac{1}{1-\alpha_0} \;.
 $$
 As a result the coupled system at constant strain
-then shows Fisher-renormalized critical exponents.
+then shows *Fisher-renormalized* critical exponents [@Fisher1968].
 This is because the leading singular contribution to the free energy is now given by
 $$
 	\F \propto f^{2-\alpha_0} \propto r^{\frac{2-\alpha_0}{1-\alpha_0}}\;.
@@ -389,7 +389,7 @@ $$ {#eq:non-local-interaction-constant}
 Note that the sign of $v$ depends on the ensemble,
 since $\rho c_l^2 = K + \frac43 \mu > K$ and therefore in the constant $\E$ case $v>0$.
 
-The first term in [@eq:larkin-pikin-effective-action] is differs from the original $\phi^4$-theory
+The first term in [@eq:larkin-pikin-effective-action] differs from the original $\phi^4$-theory
 only by a modified bare value of the coupling constant and hence contributes to the free energy
 a term with the same singular behavior.
 The question is then: How is the universal behavior changed by the non-local interaction?
@@ -409,6 +409,7 @@ $$
         = \int d\E\; e^{-\F_0(r+2\lambda\E) - \frac{\lambda^2\E^2V}{4w}} \;.
 $$
 At this point, we can apply a saddle point approximation to the $\E$ integral
+<!--TDOO: why?-->
 and treat the remaining problem within the framework of Landau theory.
 We introduce the effective Landau potential
 $$
@@ -774,7 +775,7 @@ $$\begin{aligned}
         - N \tilde{\lambda}^4 \;. %\label{eq:bh-rg-lambda-flow}
 \end{aligned}$$ {#eq:bh-rg-u-lambda-flow}
 Note that for isotropic elasticity $\clav^2 = \langle c_l^4 \rangle$
-in the last term in the first equation vanishes.
+and therefore the last term in the first equation vanishes.
 
 <!--TODO: discussion of why fixed point can only be at isotropic limit, flow if $c_l^4$-->
 
@@ -901,7 +902,7 @@ Throughout this chapter, we have seen three approaches,
 that illuminate the question of how a classical, finite temperature transition is changed by elastic coupling in varying degrees of detail.
 Here we discuss the relation between these approaches and the different aspects of the problem that they were able to solve.
 A much more detailed review of the history of classical transitions coupled to elastic degrees of freedom,
-containing also more tangential literature can be in @Duenweg2000.
+containing also more tangential literature can be found in @Duenweg2000.
 However, since such a comprehensive overview seems to exist only in German,
 we reiterate some of the points here.
 

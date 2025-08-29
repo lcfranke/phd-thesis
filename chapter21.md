@@ -39,7 +39,8 @@ If DMI is weak, which is to be expected for weak spin-orbit coupling,
 the length scale of the modulation becomes large.
 Common examples of bulk chiral magnets include \ch{MnSi}, \ch{FeGe} and \ch{Cu_2OSeO_3},
 which are of the so-called B20 structure,
-have helices with a period of to order of $20\inu{nm}$, $70\inu{nm}$ and $60\inu{nm}$ [@Adams_2012] respectively.
+have helices with a period on the order of $20\inu{nm}$, $70\inu{nm}$ and $60\inu{nm}$ [@Adams_2012] respectively.
+<!--TODO: other citations-->
 On these scales, it makes little sense to consider every individual spin,
 but instead, we will move to a semi-classical, continuum description.
 
@@ -90,7 +91,7 @@ We define the Lifshitz invariants
 $$
 	w_{ij} = \epsilon_{ikl} m_i \partial_j m_l \;.
 $$
-The DMI Energy can then be compactly written as
+The DMI energy can then be compactly written as
 $$
 	E_\mathrm{DMI} = \int d^3r D_{ij} w_{ij}
 $$
@@ -178,8 +179,6 @@ depending on the parameters.
 For every value of $\kappa$ there is a critical field $h_c$ above which
 the ground state is uniformly polarized along the direction of the applied magnetic field.
 We will take a closer look at some of these phases in the following.
-
-<!--TODO: phase diagram figure-->
 
 ### Conical phase
 In the case $\kappa = 0$, the model has only the applied magnetic field as a free parameter.

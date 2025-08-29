@@ -87,7 +87,7 @@ The result is a $(d\cdot\mu)\times(d\cdot\mu)$ matrix
 for every $\q$ vector in the first Brillouin zone.
 It has at most $d\cdot\mu$ distinct eigenmodes or *branches*.
 
-To simplify notation, we combine the coordinate and atomic spices
+To simplify notation, we combine the coordinate and atomic species
 to a single branch index $\lambda = (\alpha,i)$.
 May $\omega_\lambda^2(\q)$ be the eigenvalues of $D(\q)$ and $\phi_\lambda(\q)$ the corresponding eigenvectors.
 Then we can write
@@ -101,7 +101,9 @@ $$
 $$
 Such a theory could now be quantized by declaring $\phi$ and $\pi$ to be field operators
 and assuming canonical commutation relations.
-In this text, however, the classical description will suffice.
+However, we will not go into the details here
+and instead focus on the classical description.
+<!--TODO: note on path integral formalism?-->
 
 To understand the character of the eigenmodes of the dynamical matrix,
 let us think about a plane displacement wave of a particular mode $\lambda$ traveling through the crystal.
@@ -145,7 +147,7 @@ $$
 $$ {#eq:acoustic-phonon-order-two}
 where we usually write $(\nabla_{\q}\omega(0) \cdot \q)^2 = c_\lambda^2(\hat{\q}) q^2$
 with the speed of sound $c_\lambda$.
-[@eq:acoustic-phonon-order-two] shows that *the acoustic branches go linear with $q$ at small $q$*.
+[Eq. @eq:acoustic-phonon-order-two] shows that *the acoustic branches go linear with $q$ at small $q$*.
 The speed of sound is then given by
 $$
     c_\lambda^2(\hat{\q}) = -\sum_{\R\beta} D_{\alpha\beta,ii}(\R) (\R\cdot\hat{\q})^2
@@ -159,7 +161,6 @@ $$
         \sqrt{\omega_{0,\gamma}^2 + s_\gamma^2(\hat{\q}) q^2}\ & \text{for optical branches.}
     \end{cases}
 $$
-<!--TODO: make connection to continuum limit explicit-->
 
 
 ## Continuum mechanics
@@ -168,14 +169,13 @@ In the context of a sufficiently long wavelength theory, it is justified to "zoo
 Here, the system is treated as a continuous medium rather than focusing on individual atomic displacements.
 We analyze the shifts and distortions of small volume elements that contain many unit cells,
 neglecting the relative displacements of atoms within a unit cell (optical modes) and focusing on the low-energy theory for acoustic modes.
-<!--TODO-->
 
 ### Displacement and strain
 The displacement field $\u(\r)$ represents the displacement vector of a volume element, which at equilibrium would be at a point $\r$, but has been moved to a different point $\r'$
 $$
     \r \to \r' = \r + E\r + \u(\r) \;,
 $$
-where split off the part of the displacement field that is linear in $\r$ into a matrix $E$ for reasons that will become clear soon.
+where we split off the part of the displacement field that is linear in $\r$ into a matrix $E$ for reasons that will become clear soon.
 The displacement itself has a degree of freedom that corresponds to global shifts
 since shifting the crystal as a whole should not change the fundamental physics happening inside the crystal.
 Usually, we choose a frame of reference where the volume average of $\u$ vanishes
@@ -216,7 +216,6 @@ since the spatially constant part $\Omega = \left\langle \omega \right\rangle_\m
 represents a global rotation and this is required to be a symmetry,
 thus we can make it vanish by choice of a frame of reference.
 In other words, in a consistent lattice theory, the energy can not depend on $\Omega$.
-<!--TODO: maybe cite papers by Keating?-->
 Therefore we can enforce the constraint
 $$
 	\left\langle\partial_i u_j - \partial_i u_j\right\rangle_\mathcal{V} = 0\;.
@@ -233,7 +232,7 @@ to the strain tensor $\strain$, the continuum description of displacement,
 through a set of generalized spring constants, given by the *stiffness tensor* $C_{ijkl}$
 $$
     \sigma_{ij} = C_{ijkl} \strain_{kl} \;,
-$$ {#eq:hooks-law}
+$$ {#eq:hookes-law}
 where the sum over repeated indices is implied.
 This linear equation can be derived by minimizing a quadratic energy functional
 $$
@@ -241,11 +240,11 @@ $$
 		- \sigma_{ij} \strain_{ij}\right) \;,
 $$ {#eq:continuum-lattice-energy}
 where $\ed$ is the energy density.
-For the strain field that minimizes the energy the functional derivative has to vanish
+For the strain field that minimizes the energy the functional derivative of the energy density has to vanish
 $$
     \frac{\delta \ed}{\delta \strain_{ij}} = 0 \;.
 $$
-For more compact notation and to avoid the introduction of an overwhelming amount of indices
+For more compact notation and to avoid the introduction of an overwhelming amount of indices,
 we can use the $:$-product that contracts two indices of the involved tensors
 $$
     \ed = \frac12\; \strain : C : \strain - \stress : \strain \;,
@@ -308,6 +307,7 @@ The second equality in [@eq:stiffness-tensor-symmetry] tells us that $C^V$ must 
 For specific crystal structures, the corresponding symmetries allow more detailed statements about the form of such tensors.
 For example, in a cubic crystal, there are only three independent parameters $C_{11}$, $C_{12}$, and $C_{44}$.
 The cubic anisotropy can then be quantified using the *Zener ratio*
+<!--TODO: citation-->
 $$
     A = \frac{2C_{44}}{C_{11} - C_{12}}
 $$ {#eq:zener-ratio}
@@ -324,7 +324,8 @@ because products between these are in general not preserved under Voigt notation
 $$
     C_1^V C_2^V\neq (C_1 : C_2)^V\;.
 $$
-To fix this issue, we introduce Mandel notation,
+To fix this issue, we introduce *Mandel notation*,
+<!--TODO: citation-->
 effectively shifting a factor of $\sqrt{2}$ from shear vector components
 to the corresponding matrix components, defining
 $$
@@ -346,7 +347,7 @@ Mandel notation also leaves quadratic forms invariant
 $$
     (\strain^M)^T C^M \strain^M = (\strain^V)^T C^V \strain^V = \strain : C : \strain
 $$
-but now we can use it for matrix products and inversion as well
+but now we can use it for matrix products as well
 $$
     C_1^M C_2^M = (C_1 : C_2)^M \;.
 $$
@@ -430,9 +431,9 @@ $$
 which in general has $6$ eigenmodes.
 As an example, in a cubic solid in three dimensions
 there is a singlet with eigenvalue $C_{11} + 2C_{12}$ (corresponding to the bulk modulus),
-a duplet with $C_{11} - C_{12}$, and a triplet with $2C_{44}$
+a doublet with $C_{11} - C_{12}$, and a triplet with $2C_{44}$
 (the eigenvalues are the ones of $C^M$, not $C^V$).
-In the isotropic case where $A = 1$ the duplet and triplet merge to a 5-fold mode with eigenvalue $2\mu$.
+In the isotropic case where $A = 1$ the doublet and triplet merge to a 5-fold mode with eigenvalue $2\mu$.
 
 This introduces an important subtlety with the handling of acoustic phonon in field theory:
 If one were to write the global and local strain as a single field,
@@ -449,7 +450,7 @@ Let us assume that these degrees of freedom are represented by some generic vect
 For example, in the case of magnetoelastic coupling, it would be the magnetization $\M$
 or, in the case of a ferroelectric, the polarization $\vec{P}$.
 Both of these cases will be considered in later chapters,
-but for now, we remain agnostic about the exact nature $\vphi$.
+but for now, we remain agnostic about the exact nature of $\vphi$.
 
 From a phenomenological standpoint, $\vphi$ and $\strain$ can couple in any way that is allowed by the symmetry of the system.
 One may formally expand the energy functional in these fields and their gradients
@@ -514,7 +515,7 @@ $$
 	\lambda^\mathrm{iso}_{ijkl} = \lambda_{11} \delta_{ij}\delta_{kl}
 		+ \lambda_{44} (\delta_{ik}\delta_{jl} + \delta_{il}\delta_{jk})
 $$
-and will become important and [@sec:ferroelectric-qc].
+and will become important in [@sec:ferroelectric-qc].
 In all of the above, we assumed
 that symmetry transformations act on the vector field $\vphi$
 the same way they act on the strain tensor $\strain$.

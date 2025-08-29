@@ -8,7 +8,7 @@ various magnetic textures show an effect called surface twist.
 Even in the field-polarized phase, this surface twist appears
 as the magnetization is tilted away from the magnetic field axis close to the surface [@Rybakov_2013;@Aqeel_2021].
 The chiral surface twist can also affect the stability of other magnetic textures [@Meynell_2014;@Leonov_2016]
-and can be used as a mechanism for the creation of [@Mueller_2016].
+and can be used as a mechanism for the creation of skyrmions [@Mueller_2016].
 In [@sec:surface-twist-in-the-field-polarized-and-helical-state]
 we show how the magnetization profile at the surface is affected by magnetoelastic coupling.
 
@@ -23,7 +23,8 @@ as a possible explanation.
 However, it turns out that the effect is far too small to explain experimental observations.
 Even worse, more recent experiments on a field-cooled meta-stable skyrmion lattice,
 show that at low temperatures the length scale of the surface twist
-converges towards the theoretically predicted value [@Tan_2024].
+tends towards value predicted by the minimal model [@Tan_2024],
+while magnetoelastic coupling is expected to have larger effects at low temperatures.
 We explore several other explanations, but overall this remains an open question.
 
 
@@ -40,6 +41,9 @@ The bulk ground state depends on $h = |\h|$.
 For $h = 0$, we have a helical state.
 At finite $h$ this induces a conical state with a cone angle depending on $h$.
 For $h > 1$, we have a fully polarized state.
+
+![Magnetization profile of the surface twist in the field polarized phase. The surface is are $z = 0$,
+  the magnetic field is applied in $x$ direction, at the surface the magnetization twists out of the magnetic field axis and has a finite $y$-component.](figures/fp_surface_twist_3d.png){#fig:fp-surface-twist-3d width=60%}
 
 Let the surface normal be in $z$-direction with the normal vector $\s \parallel \z$.
 An external magnetic field is applied parallel to the surface in the $x$-direction $h \x$. 
@@ -117,9 +121,6 @@ $$
 $$
 and $L(h)$ which turns out to be the length scale of the surface twist.
 Thus the length scale of the surface twist depends strongly on the applied magnetic field.
-
-![Magnetization profile of the surface twist in the field polarized phase. The surface is are $z = 0$,
-  the magnetic field is applied in $x$ direction, at the surface the magnetization twists out of the magnetic field axis and has a finite $y$-component.](figures/fp_surface_twist_3d.png){#fig:fp-surface-twist-3d width=60%}
 
 ### Magnetoelastic effect on the surface twist in the field polarized phase
 In the conical phase, the non-trivial boundary conditions for the displacement field do not allow us to easily integrate out strain.
@@ -436,17 +437,17 @@ In $z$-direction the simulation domain extended over a length on the order of th
 
 The simulations were performed in two steps.
 First, the bulk ground state was found by applying Neumann boundary conditions on both sides of the domain,
-simultaneously minimizing the energy as a function of $Q_{SkL}$ and $E_{ij}$.
+simultaneously minimizing the energy as a function of $Q_\mathrm{SkL}$ and $E_{ij}$.
 The resulting values of these parameters were subsequently fixed for the second step of the simulation,
 in which Robin boundary conditions [@eq:chiral-magnet-boundary-conditions] were applied to the $z = 0$ surface.
 The system was then allowed to relax and the helicity was extracted using the projection on the triple-$q$-fourier components.
 The length scale of the twist was determined by an exponential fit.
 
 ![Length scale of the skyrmion surface twist and skyrmion lattice constant as a function of magnetoelastic coupling parameters, determined using finite element simulations.
-  The effect of isotropic coupling is to suppress the range of the surface twist, the same is the case for chiral coupling. The cubic anisotropic coupling can have a positive or negative effect, depending on the sign of $\lambda_{11}-2\lambda{44}$.](figures/skyrmion_surface_twist_sim_results.pdf){#fig:magnetostriction-simulation-results}
+  The effect of isotropic coupling is to suppress the range of the surface twist, the same is the case for chiral coupling. The cubic anisotropic coupling can have a positive or negative effect, depending on the sign of $\lambda_{11}-2\lambda_{44}$.](figures/skyrmion_surface_twist_sim_results.pdf){#fig:magnetostriction-simulation-results}
 
 The effect of magnetostriction on the surface twist depends on the values chosen for the coupling tensor.
-For an isotropic coupling it holds $\lambda_{11}-2\lambda{44} = 0$ and $\lambda_{12} = 0$.
+For an isotropic coupling it holds $\lambda_{11}-2\lambda_{44} = 0$ and $\lambda_{12} = 0$.
 These conditions leave only a single free coupling parameter.
 It can be seen in [@fig:magnetostriction-simulation-results],
 that the effect of the isotropic magnetostriction is to suppress the range of the surface twist.
@@ -458,7 +459,7 @@ The effect of the chirality magnetoelastic coupling is stronger than the isotrop
 but also lowers the length scale of the surface twist.
 
 The only enhancement of the surface twist from magnetostriction
-is caused by the anisotropic coupling $\lambda_{11}-2\lambda{44}$ being negative,
+is caused by the anisotropic coupling $\lambda_{11}-2\lambda_{44}$ being negative,
 meaning that shear coupling $\lambda_{44}$ is stronger than normal coupling $\lambda_{11}$.
 A similar effect can be found when lowering the shear stiffness $C_{44}$.
 However, if $\lambda_{44}$ is increased above a certain threshold value
@@ -477,15 +478,15 @@ while the cubic anisotropy breaks the hexagonal symmetry of the skyrmion lattice
 <!-- ### Effect of DMI-type elastic coupling -->
 
 ### Discussion
-We have seen from the simulation that the effect of magnetoelastic coupling on the skyrmion surface twist is generally small,
-when using realistic values of the coupling constants.
+We have seen from the simulation that the effect of magnetoelastic coupling on the skyrmion surface twist is generally small
+for realistic values of the coupling constants.
 An enhancement of the length scale of the surface twist could be seen for large $\lambda_{44}$,
 however, at large coupling, the skyrmion lattice was destabilized by the induced cubic anisotropy,
 such that a length scale comparable with exponential observations can not be reached this way.
 
 Generally, a modification of the length scale of the surface twist $L_\mathrm{twist}$
-is associated with a modification of the skyrmion lattice period $Q_\mathrm{SkL}$ of similar relative size.
-Thus a much larger ratio $L_\mathrm{twist}*Q_\mathrm{SkL}$, such as was seen experimentally,
+is associated with a modification of the skyrmion lattice period $2\pi/Q_\mathrm{SkL}$ of similar relative size.
+Thus a much larger ratio $L_\mathrm{twist} Q_\mathrm{SkL}$, such as was seen experimentally,
 seems even further out of reach.
 We therefore conclude that magnetoelastic is not the explanation for this effect.
 

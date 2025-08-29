@@ -57,29 +57,17 @@ $endif$
 \date{$date$}
 
 \begin{document}
-$if(has-frontmatter)$
-\frontmatter
-$endif$
-\includepdf[pages=1]{thesis_titlepage.pdf}
-\shipout\null
-\setcounter{page}{-1}
-$if(title)$
-\maketitle
-$if(abstract)$
-\begin{abstract}
-$abstract$
-\end{abstract}
-$endif$
-$endif$
+% This has to be on the same line, otherwise includepdf adds another unwanted blank page
+\includepdf[pages=1]{thesis_titlepage.pdf} {\let\newpage\relax\maketitle}
+\clearpage
+\setcounter{page}{5}
+\pagestyle{plain}
 
 $for(include-before)$
 $include-before$
 
 $endfor$
 $if(toc)$
-$if(toc-title)$
-\renewcommand*\contentsname{$toc-title$}
-$endif$
 {
 $if(colorlinks)$
 \hypersetup{linkcolor=$if(toccolor)$$toccolor$$else$$endif$}

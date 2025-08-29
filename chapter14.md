@@ -29,7 +29,7 @@ It turns out that this significantly changes the critical behavior of the quantu
 They show that dipolar interaction changes the universality class of the transition
 from Wilson-Fisher (WF) to what we will refer to as Khmel'nitskii-Shneerson (KS) universality class.
 They also show that with the inclusion of dipolar interaction, cubic anisotropy becomes relevant,
-indicating an instability, where the effective quartic self-interaction vanishes, leading to a fist order transition.
+indicating an instability, where the effective quartic self-interaction vanishes, leading to a first-order transition.
 
 Besides dipolar interaction, there is an important difference to the generic $O(N)$ model analyzed in [@sec:quantum-criticality-compressible-lattice]
 in that the order parameter,
@@ -300,7 +300,7 @@ $$\begin{aligned}
 	\lambda_1\tr\{\strain\} \phi^2 + 2\lambda_2 \vphi^T\strain\vphi
         &= \left(\lambda_1 + \frac2d\lambda_2\right)\tr\{\strain\} \phi^2
 			+ 2\lambda_2 \vphi^T\tilde{\strain}\vphi \\
-        &\equiv \lambda_l \phi^2 + 2\lambda_t \vphi^T\tilde{\strain}\vphi \;.
+        &\equiv \lambda_l \tr\{\strain\}\phi^2 + 2\lambda_t \vphi^T\tilde{\strain}\vphi \;.
 \end{aligned}$$
 So $\lambda_l = \lambda_1 + 2\lambda_2/d$ is the "longitudinal coupling"
 and $\lambda_t = \lambda_2$ is the transversal coupling.
@@ -524,7 +524,9 @@ $$\begin{aligned}
         %= - \frac{1}{2\pi^2\rho c^3} \left(\lambda_l^2 + \frac{28}{45}\lambda_t^2\right)
 	\\ \frac{dc_t^2}{d\ell} &= - \frac{7}{30\pi^2\rho c^3} \lambda_2^2
 \end{aligned}$$
-where we give the $c_l$ flow also in terms of the longitudinal $\lambda_l$ and transversal $\lambda_t$ coupling.
+where notably the flow of $c_t$ only depends on the shear coupling $\lambda_2$.
+The cross term the first of the two equations is a result of the compressive contribution to $\lambda_2$
+and can be removed by switching to the longitudinal and transversal couplings, $\lambda_l$ and $\lambda_t$.
 The couplings
 $$\begin{aligned}
     \frac{d\lambda_1}{d\ell} &= \frac\epsilon2 \lambda_1
@@ -644,8 +646,20 @@ preempts the second-order phase transition of the rigid system.
 
 ## Classical isotropic elastic ferroelectric criticality {#sec:classical-ferroelectric}
 
-<!--TODO: intro-->
-We can take the classical limit of the RG flow equations in the previous section by $\vr \to \infty$.
+We first concentrate on the classical ferroelectric transition.
+The corresponding RG equations can be derived from the quantum RG equations by taking the limit $\vr \to \infty$
+in analogy to the situation that was discussed for the generic model in
+[@sec:quantum-criticality-compressible-lattice].
+In turns out that the critical behavior of the classical transition already shows rich physics,
+when coupled to the elasticity.
+We find a situation similar to the one described by @BergmanHalperin1976
+in that there is a Fisher-renormalized fixed point at a finite value of the elastic coupling $\lambda_l$.
+However, to our knowledge,
+the theory of Fisher-renormalization has so far not been applied to models relevant to ferroelectric transition.
+Additionally, the inclusion of shear coupling leads to a much more complicated picture,
+which can not be explained by Fisher-renormalization.
+
+We start by taking the classical limit of the RG flow equations in the previous section by $\vr \to \infty$.
 As a result, we obtain the classical equations
 $$\begin{aligned}
 	\frac{d\zeta}{d\ell} &= \zeta \tilde{\lambda}_l^2 - \frac{7}{15} \zeta (1 - \frac43\zeta^2) \tilde{\lambda}_t^2 \\

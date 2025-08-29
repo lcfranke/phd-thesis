@@ -75,7 +75,7 @@ I would like to thank all the people who have made this thesis possible.
 First of all Markus Garst for giving me the opportunity to do this research in such a stimulating research environment.
 I would also like to thank Indranil Paul who hosted me during my research stay in Paris,
 where we worked together on the ferroelectric quantum criticality project.
-Thanks go also to my co-authors Saheli Sarkar and Nikolas Grivas on the quantum criticality on a compressible lattice [@Sarkar_2023],
+Thanks go also to my co-authors Saheli Sarkar and Nikolas Grivas on the quantum criticality on a compressible lattice [@Sarkar2023],
 especially Saheli, who also helped me understand some of the older works on ferroelectric criticality.
 Also thanks to Jan Masell for the discussions on the skyrmion surface twist.
 

@@ -28,7 +28,17 @@
 
 \def\DiagramScale{0.5}
 
-% make math in headers bold if herder font is bold, without affecting the ToC
+% make tables wider
+\setlength{\tabcolsep}{0.75em}
+\setlength{\extrarowheight}{0.2em}
+%\renewcommand{\arraystretch}{1.2}
+
+%\renewcommand*{\titlepagestyle}{empty}
+%\renewcommand*{\pagemark}{}
+%\pagenumbering{gobble}
+\pagestyle{empty}
+
+% make math in headers bold if header font is bold, without affecting the ToC
 \makeatletter
 \g@addto@macro\bfseries{\boldmath}
 \makeatother
@@ -45,9 +55,8 @@
   %{\small von der KIT-Fakultät für Physik des} \\[1em]
   {\small bei der KIT-Fakultät für Physik des} \\[1em]
   {\small Karlsruher Instituts für Technologie (KIT)}\\[1em]
-  %{\small angnommene Dissertation von} \\
-  %{\small vorgelegte Dissertation von} \\
-  {\small eingereichte Dissertation von} \\[2em]
+  {\small angnommene Dissertation von} \\[2em]
+  %{\small eingereichte Dissertation von} \\[2em]
   \textbf{Lars Franke} \\[2em]
   \pgfornament[width=2.5em]{80} \\[1em]
   {\small Datum der Prüfung: \textit{01.08.2025}} \\[1em]

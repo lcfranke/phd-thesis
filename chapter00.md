@@ -11,7 +11,7 @@ in others, the inclusion of elastic coupling drastically changes the outcomes.
 The most interesting cases are of course the latter,
 where elastic coupling does not just lead to purely quantitative change,
 which may be absorbed into macroscopic model parameters,
-but instead leads to a quantitative change 
+but instead leads to a qualitative change 
 through the breaking of a symmetry or the introduction of a new length- or energy scale.
 In this work, we explore two topics in which
 elastic coupling to microscopic degrees of freedom changes the physics at large scales:
@@ -37,10 +37,10 @@ i.e. does the inclusion of lattice coupling change the universality class of a p
 
 For classical phase transitions this question was answered in the 60s and 70s [@Fisher1968;@LarkinPikin1969;@Sak1974;@BergmanHalperin1976;@de_Moura_1976;@Nattermann_1977],
 but how this applies to quantum phase transitions has only recently become a focus of interest [@Chandra2020;@Han_2021;@Samanta2022;@Sarkar2023].
-We will attempt to address this question in this work for the case of the case of high symmetry,
+We will attempt to address this question in this work for the case of high symmetry,
 where the leading coupling is quadratic in the order parameter.
 This case is relevant in quantum paraelectrics,
-which are close the a ferroelectric quantum critical point [@Rowley_2014;@Coak_2020] and antiferromagnetic quantum phase transitions [@Ruegg_2008].
+which are close to a ferroelectric quantum critical point [@Rowley_2014;@Coak_2020] and antiferromagnetic quantum phase transitions [@Ruegg_2008].
 In the less symmetric case, a bilinear coupling is present,
 the order parameter strongly hybridizes with elastic excitations and critical elasticity is an effective description of the transition [@Cowley_1976;@Zacharias_2015],
 such is the case in piezoelectric ferroelectrics [@Levanyuk_1970;@Villain_1970], Mott metal-insulator transitions [@Zacharias_2012;@Gati_2016]
@@ -55,11 +55,10 @@ As a consequence, chiral magnets host a diverse set of modulated spin textures,
 such as magnetic helices, cycloids, and skyrmions [@Bogdanov1989;@Muhlbauer_2009].
 Through magnetoelastic coupling, chiral magnets also host modulated strain textures.
 The low symmetry of the crystal structure of chiral magnets with tetrahedral point group allows for chiral magnetoelastic coupling contributions
-<!--which can cause the strain texture to be of lower symmetry than the magnetic texture.-->
-which can cause strain textures of a similarly chiral nature. <!--TODO-->
+which can cause strain textures of a similarly chiral nature.
 
 At the boundaries of bulk chiral magnets, uncompensated DMI leads to phenomena known as chiral surface twists.
-Most phases in chiral show a surface twist such as the full polarized state [@Rybakov_2013]
+Most phases in chiral magnets show a surface twist such as the fully polarized state [@Rybakov_2013]
 and the skyrmion lattice [@Zhang_2018].
 However, experimental observations show that the length scale on which the skyrmion surface twist
 extends into the bulk is an order of magnitude larger than theory predicts [@Zhang_2018;@Schneider_2018;@Tan_2024].
@@ -99,8 +98,8 @@ coupled to a compressible lattice, which is the topic of [@sec:quantum-criticali
 Specifically, it is important to understand how some of the approaches to the classical theory fail,
 because the breaking of Lorentz invariance by the elastic coupling introduces a non-analyticity
 that breaks some of the assumptions that lead to Fisher-renormalization.
-In the RG analysis, the quantum theory turns out to be quite different than the classical counterpart.
-As one usually expects, it is more singular, which leads to additional instabilities.
+In the RG analysis, the quantum theory turns out to be quite different from the classical counterpart,
+exhibiting additional instabilities.
 Finally, in [@sec:ferroelectric-qc] we discuss the ferroelectric quantum phase transition with lattice coupling,
 where the order parameter represents an optical phonon, which couples to the acoustic phonons in ways that go beyond a purely compressive interaction, by also allowing for coupling to shear modes.
 Additionally, in a ferroelectric long-range dipolar interaction becomes important,

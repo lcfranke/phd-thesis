@@ -265,7 +265,7 @@ $$
 $$
 Assuming for example a constant magnetization $\m = (0, 0, 1)$
 as a result of a magnetic field applied in $[001]$ direction,
-we obtain in the following strain
+we obtain the following strain
 $$
 \begin{aligned}
     E_{11} &= \frac{C_{12} \lambda_{11} + (C_{11} + 2C_{12}) \lambda_{12}}{C_{11}^2 + C_{11} C_{12} - 2 C_{12}^2} \\
@@ -275,7 +275,7 @@ $$
 while the three shear strain components vanish.
 Notice that the strains in $x$ and $y$ direction differ by the sign of the $\lambda_{12}$ term.
 The effect of magnetostriction is thus not only a tetragonal distortion,
-as would be excepted for a centrosymmetric cubic magnet
+as would be expected for a centrosymmetric cubic magnet
 but an orthorhombic distortion (see [@fig:chiral-magnetostriction]).
 Note that this effect requires not only inversion symmetry breaking
 but also rotational symmetry breaking
@@ -318,7 +318,8 @@ $$
     \mathcal{V}(\psi, \chi) = \int d^3r \; \ed\left(\m(\psi, \chi)\right)
 $$
 The result is shown graphically in [@fig:helix-potential].
-We see two anisotropic contributions one from the introduced cubic anisotropy with goes with $\lambda_a = \lambda_{11} - 2\lambda_{44}$
+We see two anisotropic contributions one from the introduced cubic anisotropy,
+which goes with $\lambda_a = \lambda_{11} - 2\lambda_{44}$
 and one chiral term from $\lambda_{12}$.
 Since the overall strength of the coupling is not relevant to the helix orientation we can parametrize the two effects such that
 $$\begin{aligned}
@@ -445,4 +446,4 @@ obtaining the eigenfrequencies, see [@fig:magnetochiral-spectrum].
 <!--TODO: compare with newer notes on overleaf-->
 
 ![Spectrum of magnon-phonon hybrid for momentum along the magnetic field.
-  One of the transversal acoustic phonon branches hybridizes with the magnon, and the other phonon branches are unaffected.](figures/magnetochiral_phonon_spectrum.pdf){#fig:magnetochiral-spectrum width=90%}
+  One of the transversal acoustic phonon branches hybridizes with the magnon, and the other phonon branches are unaffected.](figures/magnetochiral_phonon_spectrum.pdf){#fig:magnetochiral-spectrum width=80%}

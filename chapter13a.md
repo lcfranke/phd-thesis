@@ -1,9 +1,9 @@
-classical-criticality-review\def\E{\mathcal{E}}
+\def\E{\mathcal{E}}
 
 
 # Tricritical elasticity
 
-Usually, phase transitions can be reached by tuning a single exponential knob, 
+Usually, phase transitions can be reached by tuning a single experimental knob, 
 such as temperature $T$ or pressure $P$, which is connected to the tuning parameter $r$.
 The dependence of the other parameters on the knobs is, in general, not important,
 since at the critical point $r(T_c) = 0$ the other parameters will remain finite
@@ -53,15 +53,15 @@ With the inclusion of the linear term in the free energy $h \phi_0$,
 the second-order line splits into two second-order lines, see [@fig:tricritical-phase-diagram],
 which is where the tricritical point gets its name.
 
-<div id="fig:tricritical-phase-diagram">
+::: {#fig:tricritical-phase-diagram}
 ![](figures/tricritical_landau_potential.pdf){#fig:tricritical-phase-diagram-a width=44%}
 ![](figures/tricritical_phase_diagram_3d.pdf){#fig:tricritical-phase-diagram-b width=50%}
 
-(a) Landau potential for the order parameter $\phi_0$ at $h = 0$.
+Landau potential for the order parameter $\phi_0$ at $h = 0$ in (a).
 The upper panel shows the case $u > 0$, where as a function of $r$ the minimum splits continuously,
 while in the lower panel, where $u > 0$, a local minimum at finite $\phi_0$ becomes the global minimum at the transition, causing a jump in the order parameter.
-(b) Phase diagram near the tricritical point as a function of $u$, $r$ and $h$.
-</div>
+Panel (b) shows the phase diagram near the tricritical point as a function of $u$, $r$ and $h$.
+:::
 
 We calculate the exponent $\alpha_t$ at the tricritical point.
 In the ordered phase $\psi_0$ is given by
@@ -114,11 +114,11 @@ $$
 Note that the renormalization of $u$ does not depend on $\E$,
 thus $u$ is simply shifted by the elastic coupling.
 The reasoning from [@sec:larkin-pikin-mechanism] applies without modification.
-Assuming $\alpha > 0$, at constant pressure
-the second order transition becomes first order.
-The phase diagram in [@fig:tricritical-phase-diagram] is now modified such that
-there are two disconnected second-order lines at finite field $h$
-and there is no tricritical point.
+As a consequence, assuming $\alpha > 0$, at constant pressure
+the second order transition at positive $u$ and zero field becomes first order.
+Considering also finite field the phase diagram in [@fig:tricritical-phase-diagram-b] is then modified
+such that there are two disconnected second-order lines at finite $h$,
+hence there is no tricritical point.
 
 For pinned boundary conditions (constant volume) we have Fisher renormalized exponents
 for both $\alpha$ and $\alpha_t$, meaning
@@ -126,12 +126,3 @@ $$
 	\alpha_t' = - \frac{\alpha_t}{1-\alpha_t} = -1 \;.
 $$
 The singularity in the specific heat at the tricritical point is thus completely suppressed.
-
-<!--
-   -TODO: phase diagram with two disconnected lines
-   -
-   -for $\alpha < 0$ (Heisenberg)
-   -however, $\alpha_t$ is still positive
-   -If the TCP was still there then Larkin-Pikin would kick in and shift it, but same goes for the shifted TCP,
-   -thus TCP must also disappear at constant pressure
-   -->
