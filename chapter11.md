@@ -51,8 +51,8 @@ For details on the mathematical subtleties of the renormalization group method, 
 In statistical mechanics, the thermal expectation value of an observable is given by the sum over all states
 weighted with the probability of the particular state being realized.
 In field theory, where states are described by a function $\phi$ of space and,
-depending on context, also of time.
-The "sum over states" is then given by a path integral
+depending on context, also of time,
+the "sum over states" is then given by a path integral
 $$
     \langle O \rangle = \frac{1}{\mathcal{Z}} \int \mathcal{D}\phi\; O(\phi)\; e^{-\mathcal{S}[\phi]} \;,
 $$ {#eq:observable-path-integral}
@@ -585,11 +585,14 @@ Additionally, the scaling relations are modified, such as the hyperscaling relat
 $$
 	\alpha_q = 2 - (d + z) \nu \;.
 $$
-Since by assumption the correlation length diverges, meaning $\nu > 0$, and for obvious reasons $z > 0$,
-the classical exponent $\alpha$ is always larger than the quantum exponent $\alpha_q$.
-In this sense, quantum fluctuations are generally more singular than thermal ones.
+<!--
+   -Since by assumption the correlation length diverges, meaning $\nu > 0$, and for obvious reasons $z > 0$,
+   -the classical exponent $\alpha$ is always larger than the quantum exponent $\alpha_q$.
+   -In this sense, quantum fluctuations are generally more singular than thermal ones.
+   -->
 <!--TODO: this does not make sense at all-->
 
+\newpage
 
 ## Example: Lorentz-invariant $\phi^4$-theory {#sec:example-phi4}
 

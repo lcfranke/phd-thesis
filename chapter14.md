@@ -115,7 +115,10 @@ $$\begin{aligned}
     \Sigma^\mathrm{(1L)}_{ij} &= 2 (2V_{ijkl} + 4V_{iklj})\int_q G_{kl} \\
         &= 4 I_1 \int_{\hat{q}}\big[(u\delta_{ij}\delta_{kl} + vg_{ijkl})(\delta_{kl} - \hat{q}_k \hat{q}_l) + 2(u\delta_{ik}\delta_{jl} + vg_{iklj})(\delta_{kl} - \hat{q}_k \hat{q}_l) \big] \\
         &= 4 I_1 \Big[u\delta_{ij}(d-1) + v\delta_{ij} - \frac1d vg_{ijkl}\delta_{kl} \\
-			&\qquad\quad+ 2\left(u\delta_{ij} + v\delta_{ij} - \frac1d u\delta_{ij} - \frac1d vg_{iklj}\delta_{kl}\right)\Big] \\
+			&\qquad\quad+ 2\left(u\delta_{ij} + v\delta_{ij} - \frac1d u\delta_{ij} - \frac1d vg_{iklj}\delta_{kl}\right)\Big]
+\end{aligned}$$
+
+$$\begin{aligned}
         &= 4 I_1 \left[\left(d+1-\frac2d\right)u + \left(3 - \frac3d\right)v\right] \delta_{ij} \;,
 \end{aligned}$$
 where the integral $I_n$ is known from [@eq:integral-n-definition].
@@ -138,8 +141,8 @@ We skip the algebra and give the result for the overall vertex correction
 $$\begin{aligned}
     \Gamma^\mathrm{(1L)}_{ijkl} &= 4\Bigg[\left(d + 2 - \frac8d + \frac{12}{d(d+2)} + \frac{d}{d+2} + \frac{6}{d+2}\right) u^2 \\
             &\qquad+ 6\left(1 - \frac2d + \frac{1}{d+2} + \frac{4}{d(d+2)}\right) u v + \frac{9}{d(d+2)} v^2\Bigg] \delta_{ij}\delta_{kl} \\
-            &\qquad+ 16\left(1 - \frac2d + \frac{1}{d(d+2)}\right) u^2 \delta_{ik}\delta_{jl} \\
-            &\qquad+ \frac{16}{d(d+2)} u^2 \delta_{il}\delta_{jk} \\
+            &\qquad+ 16\left(1 - \frac2d + \frac{1}{d(d+2)}\right) u^2 \delta_{ik}\delta_{jl} %\\ &\qquad
+			+ \frac{16}{d(d+2)} u^2 \delta_{il}\delta_{jk} \\
         &\qquad+ \Bigg[36\left(1 - \frac{2}{d} + \frac{2}{d(d+2)}\right) v^2 + 48\left(1 - \frac{2}{d} + \frac{2}{d(d+2)}\right) uv\Bigg] g_{ijkl} \;.
 \end{aligned}$$
 We have left the dimension $d$ arbitrary as a way of bookkeeping,
@@ -536,6 +539,8 @@ $$\begin{aligned}
                 \frac{2 c + c_l}{c_l (c+c_l)^2} \lambda_1^2
                 + 2 \frac{2 c + c_t}{c_t (c+c_t)^2} \lambda_2^2
             \right) \lambda_2 \\
+\end{aligned}$$
+$$\begin{aligned}
     \frac{d\lambda_2}{d\ell} &= \frac\epsilon2 \lambda_2
         - \frac{7}{15\pi^2c^3} \lambda_2 u \\
         &\qquad+ \frac{1}{30\pi^2\rho c^3} \bigg(
@@ -683,28 +688,20 @@ $$\begin{aligned}
 		- \frac{8(243 + 72\zeta^2 + 64\zeta^4)}{1215} \tilde{\lambda}_t^4 \;.
 \end{aligned}$$
 
-
-
-
-  Fixed point   $\zeta$             $\tilde{u}$                     $\tilde{\lambda}_l^2$                    $\tilde{\lambda}_t^2$              $\nu$                              $\alpha$
-  ------------ ------------------- ------------------------------- ---------------------------------------- ---------------------------------- ---------------------------------- -------------------------
-  G             $\mathbb{R}_{>0}$   $0$                             $0$                                      $0$                                $\frac12$                          $\frac\epsilon2$
-  KS            $\mathbb{R}_{>0}$   $\frac{5\epsilon}{34}$          $0$                                      $0$                                $\frac12+\frac{25\epsilon}{204}$   $\frac{\epsilon}{102}$
-  Fr-G          $\mathbb{R}_{>0}$   $\frac\epsilon2$                $\frac\epsilon2$                         $0$                                $\frac12 + \frac\epsilon4$         $-\frac\epsilon2$
-  Fr-KS         $\mathbb{R}_{>0}$   $\frac{8\epsilon}{51}$          $\frac{\epsilon}{102}$                   $0$                                $\frac12+\frac{13\epsilon}{102}$   $-\frac{\epsilon}{102}$
-  L             0                   $\approx 0.37\epsilon$          $0$                                      $\approx 0.37\epsilon$             $\approx \frac12 + 0.29\epsilon$   $\approx -0.66\epsilon$ 
-  L${}^*$       0                   $\approx 0.14\epsilon$          $0$                                      $\approx 0.61\epsilon$             $\approx \frac12 + 0.08\epsilon$   $\approx 0.20\epsilon$ 
-  S            $\approx 0.84$      $\approx 4.00\epsilon$          $\approx 0.08\epsilon$                   $\approx 2.56\epsilon$             $\approx \frac12 + 1.56\epsilon$   $\approx -5.75\epsilon$
-
-  Table: Fixed points of the classical ferroelectric transition coupled to an isotropic elastic medium, with values of the dimensionless couplings,
-  as well as critical exponents $\nu$ and $\alpha$. {#tbl:classical-ferroelectric-fixed-points}
-
-
 In the case $\tilde{\lambda}_t = 0$ the equations for the couplings become independent of $\zeta$,
 we can define
 $$
 	\bar{u} = \tilde{u} - \tilde{\lambda}_l^2
 $$
+
+![RG flow of the classical elastic ferroelectric for small shear modulus, $\zeta << 1$.
+  Shown are the $\tilde{\lambda}_l = 0$ plane and the $\tilde{\lambda}_t = 0$ plane, both of which have no out-of-plane flow.
+  The G and WF fixed points are marked on the axis of vanishing coupling.
+  The Fisher-renormalized fixed points exist in the plane of vanishing shear coupling
+  but are both unstable with respect to infinitesimal $\tilde{\lambda}_t$.
+  The L and L${}^*$ fixed points are shown in the plane of vanishing $\lambda_l$,
+  L${}^*$ is stable in all directions. S is not shown since it is at finite $\zeta$.](figures/classical_fe_rg_flow_3d_mod.png){#fig:rg_flow_classical_fe_3d width=75%}
+
 and obtain equations
 $$\begin{aligned}
 	%\frac{d\zeta}{d\ell} &= \zeta \tilde{\lambda}_l^2 \\
@@ -718,21 +715,12 @@ which have the Fisher-renormalized Gaussian (Fr-G)
 and Fisher-renormalized Khmelnitskii-Shneerson (Fr-KS) fixed points,
 each with the corresponding renormalized critical exponents.
 
-![RG flow of the classical elastic ferroelectric for small shear modulus, $\zeta << 1$.
-  Shown are the $\tilde{\lambda}_l = 0$ plane and the $\tilde{\lambda}_t = 0$ plane, both of which have no out-of-plane flow.
-  The G and WF fixed points are marked on the axis of vanishing coupling.
-  The Fisher-renormalized fixed points exist in the plane of vanishing shear coupling
-  but are both unstable with respect to infinitesimal $\tilde{\lambda}_t$.
-  The L and L${}^*$ fixed points are shown in the plane of vanishing $\lambda_l$,
-  L${}^*$ is stable in all directions. S is not shown since it is at finite $\zeta$](figures/classical_fe_rg_flow_3d_mod.png){#fig:rg_flow_classical_fe_3d width=90%}
-
 Note that the converse case of finite $\tilde{\lambda}_t$ with vanishing longitudinal coupling $\tilde{\lambda}_l = 0$ is in general not stable,
 since $d\tilde{\lambda}_l/d\ell$ remains in general non-zero, with its sign depending on the sign of $\tilde{u} - \tilde{\lambda}_t^2$.
 $$
 	\frac{d\tilde{\lambda}_l}{d\ell}\big|_{\lambda_l = 0} = \frac45 \zeta \tilde{\lambda}_t (\tilde{u} - \tilde{\lambda}_t^2) \;.
 $$
 However, the flow in $\lambda_l$ is small for small values of $\zeta$.
-
 In the limit $\zeta \ll 1$ we can reframe the equations in the variable
 $$
 	\bar{\bar{u}} = \tilde{u} - \tilde{\lambda}_l^2 - \frac{61 - \sqrt{1945}}{74} \tilde{\lambda}_t^2
@@ -753,6 +741,22 @@ These fixed points exist only at $\zeta = 0$, a vanishing shear modulus,
 which corresponds to a liquid state,
 and we call them the L and L${}^*$.
 
+![Numerical solutions of the classical RG equations for small perturbations around the Fr-KS fixed point with a shear coupling $\tilde{\lambda}_{t,0} = 0.01$.
+  The upper panel has $\zeta_0 = 0.4$ in which case the system quickly approaches L${}^*$, and the lower panel has $\zeta_0 = 0.7$ for which the system becomes unstable at a finite RG scale because $\tilde{u}$ diverges.](figures/fe_rg_example_FrKS_shear.pdf){#fig:classical-fe-frks-shear width=77%}
+
+  Fixed point   $\zeta$             $\tilde{u}$                     $\tilde{\lambda}_l^2$                    $\tilde{\lambda}_t^2$              $\nu$                              $\alpha$
+  ------------ ------------------- ------------------------------- ---------------------------------------- ---------------------------------- ---------------------------------- -------------------------
+  G             $\mathbb{R}_{>0}$   $0$                             $0$                                      $0$                                $\frac12$                          $\frac\epsilon2$
+  KS            $\mathbb{R}_{>0}$   $\frac{5\epsilon}{34}$          $0$                                      $0$                                $\frac12+\frac{25\epsilon}{204}$   $\frac{\epsilon}{102}$
+  Fr-G          $\mathbb{R}_{>0}$   $\frac\epsilon2$                $\frac\epsilon2$                         $0$                                $\frac12 + \frac\epsilon4$         $-\frac\epsilon2$
+  Fr-KS         $\mathbb{R}_{>0}$   $\frac{8\epsilon}{51}$          $\frac{\epsilon}{102}$                   $0$                                $\frac12+\frac{13\epsilon}{102}$   $-\frac{\epsilon}{102}$
+  L             0                   $\approx 0.37\epsilon$          $0$                                      $\approx 0.37\epsilon$             $\approx \frac12 + 0.29\epsilon$   $\approx -0.66\epsilon$ 
+  L${}^*$       0                   $\approx 0.14\epsilon$          $0$                                      $\approx 0.61\epsilon$             $\approx \frac12 + 0.08\epsilon$   $\approx 0.20\epsilon$ 
+  S            $\approx 0.84$      $\approx 4.00\epsilon$          $\approx 0.08\epsilon$                   $\approx 2.56\epsilon$             $\approx \frac12 + 1.56\epsilon$   $\approx -5.75\epsilon$
+
+  Table: Fixed points of the classical ferroelectric transition coupled to an isotropic elastic medium, with values of the dimensionless couplings,
+  as well as critical exponents $\nu$ and $\alpha$. {#tbl:classical-ferroelectric-fixed-points}
+
 Additionally, we find a fixed point at finite $\zeta$ and finite shear coupling,
 which we call the S fixed point.
 
@@ -762,6 +766,7 @@ is unstable with respect to shear coupling.
 This can be seen in the form of a negative eigenvalue in the linearized equations,
 but we can also solve the non-linear problem numerically.
 In [@fig:classical-fe-frks-shear] the RG trajectory for initial values at the KS fixed point plus a small shear coupling is shown.
+
 The asymptotic flow depends on the initial value of $\zeta$.
 If $\zeta_0$ is small the flow is towards the L${}^*$ fixed point.
 In this scenario, the longitudinal coupling $\tilde{\lambda}_l$ quickly goes to zero,
@@ -779,12 +784,10 @@ which is the only one that exits at both finite shear coupling and finite $\zeta
 If $\zeta_0$ is slightly smaller than the fixed point value at S, the flow is again towards L${}^*$,
 while for slightly larger $\zeta_0$ we encounter an instability at a finite RG scale.
 
-![Numerical solutions of the classical RG equations for small perturbations around the Fr-KS fixed point with a shear coupling $\tilde{\lambda}_{t,0} = 0.01$.
-  The upper panel has $\zeta_0 = 0.4$ in which case the system quickly approaches L${}^*$, and the lower panel has $\zeta_0 = 0.7$ for which the system becomes unstable at a finite RG scale because $\tilde{u}$ diverges.](figures/fe_rg_example_FrKS_shear.pdf){#fig:classical-fe-frks-shear width=77%}
-
 ![Numerical solutions of the classical RG equations for small perturbations around the S fixed point in $\zeta$ direction.
   Initial values are $\zeta_0 = \zeta^* - 0.01$ in the upper panel and $\zeta_0 = \zeta^* - 0.01$ in the lower one.](figures/fe_rg_example_EE_zeta.pdf){#fig:classical-fe-ee-zeta width=77%}
 
+\clearpage
 
 ## Isotropic elastic ferroelectric quantum phase transition {#sec:quantum-ferroelectric}
 

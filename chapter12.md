@@ -695,7 +695,7 @@ $$\begin{aligned}
     u &= u'/b^{4-d}, &
     \lambda &= \lambda'/b^{(4-d)/2}.
 \end{aligned}$$
-RG flow equations are then calculated by differentiating with respect to $\ell = \log b$.
+The RG flow equations are then calculated by differentiating with respect to $\ell = \log b$.
 For the tuning parameter $r$ we obtain
 $$
     \frac{dr}{d\ell} = 2r - \frac{N + 2}{2\pi^2 c^3} u r

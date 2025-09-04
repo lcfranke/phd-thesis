@@ -49,9 +49,8 @@ and our expectation for the non-perturbative nature of elastic coupling from the
   $O(N)$ with $N \geq 2$        3                  $<0$                                 no
   $O(N)$                        4                  $0$                         logarithmic
 
-  Table: Selected universality classes and their specific heat exponent. {#tbl:universality-classes-alpha}
+  Table: Selected universality classes and their specific heat exponent [@Pelissetto_2002;@Riedel_1972;@Di_Francesco_1997]. {#tbl:universality-classes-alpha}
 
-<!--(TODO: citations)-->
 The theory investigated here is directly relevant to a type of antiferromagnetic quantum phase transition,
 which is well described by the $O(N)$ model,
 and is realized for example in the material \ch{TlCuCl_3},
@@ -340,8 +339,13 @@ make the inclusion of lattice anisotropy unfeasible.
 The non-trivial dependence on the velocities of both critical and elastic modes is yet another consequence of Lorentz symmetry breaking.
 
 ### RG flow equations
-These results can be used to integrate out a momentum shell $q \in [\Lambda/b, \Lambda]$
-with $b > 1$ and $\ell = \log b \ll 1$.
+<!--TODO: add a few filler sentenses-->
+With the corrections calculated in the previous section we can derive the RG flow equations.
+The procedure has already been discussed in [@sec:example-phi4] for the quantum $O(N)$ model with $z = 1$.
+The inclusion of the displacement field in the RG procedure has been discussed in [@sec:rg-anisotropic]
+in the context of a classical model, therefore we keep the discussion here brief.
+
+We integrate out a momentum shell $q \in [\Lambda/b, \Lambda]$ with $b > 1$ and $\ell = \log b \ll 1$.
 We then rescale momentum and frequencies according to
 $$
      \q = \q'/b, \quad \omega = \omega'/ b^z\;.

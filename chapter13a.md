@@ -54,8 +54,8 @@ the second-order line splits into two second-order lines, see [@fig:tricritical-
 which is where the tricritical point gets its name.
 
 ::: {#fig:tricritical-phase-diagram}
-![](figures/tricritical_landau_potential.pdf){#fig:tricritical-phase-diagram-a width=44%}
-![](figures/tricritical_phase_diagram_3d.pdf){#fig:tricritical-phase-diagram-b width=50%}
+![](figures/tricritical_landau_potential.pdf){#fig:tricritical-phase-diagram-a width=46%}
+![](figures/tricritical_phase_diagram_3d.pdf){#fig:tricritical-phase-diagram-b width=52%}
 
 Landau potential for the order parameter $\phi_0$ at $h = 0$ in (a).
 The upper panel shows the case $u > 0$, where as a function of $r$ the minimum splits continuously,
@@ -103,7 +103,6 @@ $$
 $$
 and integrate out strain.
 As we have discussed in [@sec:classical-criticality-review] the result depends on boundary conditions.
-
 For open boundary conditions (constant pressure)
 we obtain after performing the Hubbard-Stratonovich transformation
 the effective Landau potential of the strain variable $\E$
@@ -119,7 +118,6 @@ the second order transition at positive $u$ and zero field becomes first order.
 Considering also finite field the phase diagram in [@fig:tricritical-phase-diagram-b] is then modified
 such that there are two disconnected second-order lines at finite $h$,
 hence there is no tricritical point.
-
 For pinned boundary conditions (constant volume) we have Fisher renormalized exponents
 for both $\alpha$ and $\alpha_t$, meaning
 $$

@@ -181,6 +181,8 @@ The extra term is effectively an isotropic stress that causes a volume change pr
 The effect of this volume change can be absorbed into the existing model parameters.
 Thus, we can reduce the number of independent components to three and write $\lambda_{12} \to \lambda_{12} - (\lambda_{12} + \lambda_{21})/2$
 $$
+	\setlength{\tabcolsep}{0em}
+	\setlength{\extrarowheight}{0em}
     \lambda^{V} = \begin{pmatrix}
         \lambda_{11} & \lambda_{12} & -\lambda_{12} & 0 & 0 & 0 \\
         -\lambda_{12} & \lambda_{11} & \lambda_{12} & 0 & 0 & 0 \\
@@ -190,7 +192,6 @@ $$
         0 & 0 & 0 & 0 & 0 & \lambda_{44}
     \end{pmatrix} \;.
 $$ {#eq:chiral-me-coupling-tensor-unit-magnetization}
-
 One order higher in the gradient expansion the coupling is most naturally expressed in the Lifshitz invariants
 $w_{ij} = \epsilon_{ikl} m_k \partial_j m_l$,
 which allows us to write all five independent couplings [@Kitchaev_2018].
@@ -272,7 +273,7 @@ $$
 while the three shear strain components vanish.
 Notice that the strains in $x$ and $y$ direction differ by the sign of the $\lambda_{12}$ term.
 The effect of magnetostriction is thus not only a tetragonal distortion,
-as would be expected for a centrosymmetric cubic magnet
+as would be expected for a centrosymmetric cubic magnet,
 but an orthorhombic distortion (see [@fig:chiral-magnetostriction]).
 Note that this effect requires not only inversion symmetry breaking
 but also rotational symmetry breaking

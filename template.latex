@@ -41,6 +41,11 @@ $endfor$
 $after-header-includes.latex()$
 $hypersetup.latex()$
 
+\makeatletter
+% Set default figure placement to htbp
+\def\fps@figure{tbp}
+\makeatother
+
 $if(title)$
 \title{$title$$if(thanks)$\thanks{$thanks$}$endif$}
 $endif$

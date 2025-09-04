@@ -248,11 +248,6 @@ Since helicity characterizes an in-plane magnetization angle,
 the twist angle of the skyrmion surface twist does not directly depend on the out-of-plane applied magnetic field,
 but instead is determined only by intrinsic material parameters.
 
-![Helicity profile from X-ray scattering experiments in \ch{Cu_2OSeO_3}
-  and theoretical predictions from micromagnetic simulations [@Zhang_2018].
-  In the theoretical model, the skyrmions twist has a length scale of $L_\text{th} = 5.4\inu{nm}$.
-  Experimentally, a length scale of $L_\text{exp} = 62.5\inu{nm}$ was observed.](figures/zhang_et_al_helicity_plot.pdf){width=80% #fig:helicity-profile-experiment}
-
 
 ### Minimal analytical model
 At first, we need to understand the prediction of the purely magnetic model.
@@ -335,12 +330,17 @@ by a factor of $1/\sqrt{2}$.
 This makes the discrepancy between theory and experiment even more striking,
 since the experimental value is several times larger than the theoretical estimate.
 
+![Helicity profile from X-ray scattering experiments in \ch{Cu_2OSeO_3}
+  and theoretical predictions from micromagnetic simulations [@Zhang_2018].
+  In the theoretical model, the skyrmions twist has a length scale of $L_\text{th} = 5.4\inu{nm}$.
+  Experimentally, a length scale of $L_\text{exp} = 62.5\inu{nm}$ was observed.](figures/zhang_et_al_helicity_plot.pdf){width=80% #fig:helicity-profile-experiment}
+
 In the bulk chiral magnet \ch{Cu_2OSeO_3} the magnetic modulation length is approximately $\lambda = 62\inu{nm}$ [@Adams_2012;@Zhang_2018].
 The prediction of the minimal model is thus $L_\mathrm{twist} \approx 7\inu{nm}$,
 which agrees well with micromagnetic modeling [@Zhang_2018].
 However, experimental observation of the twist length in the stable skyrmion lattice phase
 using depth-dependent circular dichroic resonant elastic X-ray scattering
-are in the range of $50 - 60\inu{nm}$ [@Zhang_2018;@Tan_2024].
+are in the range of $50 - 60\inu{nm}$ [@Zhang_2018;@Tan_2024], see [@fig:helicity-profile-experiment].
 The reason for this strong discrepancy is unknown, which motivates us
 to explore the effect of extending the model with magnetoelastic coupling on the surface twist.
 

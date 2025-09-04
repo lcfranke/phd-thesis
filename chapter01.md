@@ -240,10 +240,12 @@ $$
 		- \sigma_{ij} \strain_{ij}\right) \;,
 $$ {#eq:continuum-lattice-energy}
 where $\ed$ is the energy density.
-For the strain field that minimizes the energy the functional derivative of the energy density has to vanish
-$$
-    \frac{\delta \ed}{\delta \strain_{ij}} = 0 \;.
-$$
+<!--
+   -For the strain field that minimizes the energy the functional derivative of the energy density has to vanish
+   -$$
+   -    \frac{\delta \ed}{\delta \strain_{ij}} = 0 \;.
+   -$$
+   -->
 For more compact notation and to avoid the introduction of an overwhelming amount of indices,
 we can use the $:$-product that contracts two indices of the involved tensors
 $$
@@ -285,11 +287,9 @@ $$
     \strain^V = (\strain_{11}, \strain_{22}, \strain_{33}, 2\strain_{23}, 2\strain_{13}, 2\strain_{12})
 $$ {#eq:voigt-vector}
 effectively traversing the matrix in the pattern
-
 \begin{center}
 \input{inc/matrix_mnemonic} \;.
 \end{center}
-
 Consequently, fourth-rank tensors can then be written as $6 \times 6$-matrices
 $$
     C^V = \begin{pmatrix}

@@ -1,3 +1,7 @@
+\clearpage
+\phantom{~}
+\clearpage
+
 \part{Chiral Magnetoelasticity}
 
 # Chiral magnets in the micromagnetic framework
@@ -209,10 +213,9 @@ $$
 $$
 
 <div id="fig:helix_cone">
-![](figures/helix_3d.png){width=40% #fig:helix_cone_a_hel}
-![](figures/cone_3d.png){width=40% #fig:helix_cone_b_con}
+![](figures/helix_3d.png){height=30% #fig:helix_cone_a_hel}\ \ \ 
+![](figures/cone_3d.png){height=30% #fig:helix_cone_b_con}
 
-<!--TODO: redo figures with mumax color scheme.-->
 3D representation of the magnetization in the conical state conical state
 with (a) $\theta = \frac{\pi}{2}$ (Helix) and (b) $\theta = \frac{\pi}{4}$.
 </div>
@@ -253,6 +256,10 @@ Thus DMI stabilizes finite-size skyrmions,
 in the sense that in the absence of any other mechanism for skyrmion annihilation such as surfaces or defects,
 there is no continuous path in configuration space that connects the skyrmion to the homogeneously polarized state.
 
+![Bloch-type skyrmion lattice](./figures/bloch_skyrmion_lattice.png){#fig:bloch_skyrmion_lattice width=95%}
+
+![Néel-type skyrmion lattice](figures/neel_skyrmion_lattice.png){#fig:neel_skyrmion_lattice width=95%}
+
 Of course, this is different from the question of the ground state,
 i.e. which field configuration has the lowest energy.
 If the creation of a single skyrmion is energetically favorable,
@@ -291,10 +298,6 @@ For Bloch-type DMI the energy minimum is localized at a helicity of $\pm\pi/2$, 
 and the corresponding configuration is known as *Bloch skyrmions*.
 For Néel-type DMI on the other hand, the minimum is at $0$ or $\pi$, which are called *Néel skyrmions*.
 Lattices of Bloch and Néel skyrmions are shown in [@fig:bloch_skyrmion_lattice;@fig:neel_skyrmion_lattice]
-
-![Bloch-type skyrmion lattice](./figures/bloch_skyrmion_lattice.png){#fig:bloch_skyrmion_lattice width=95%}
-
-![Néel-type skyrmion lattice](figures/neel_skyrmion_lattice.png){#fig:neel_skyrmion_lattice width=95%}
 
 Concerning the skyrmion lattice constant,
 although for the triple-$\q$ state, the energy is minimal for $Q_\mathrm{SkL} = 1$ in natural units, meaning it is equal to the pitch in the helical state,
