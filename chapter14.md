@@ -386,7 +386,7 @@ while $\rho = \rho_0$ is not renormalized (there is no non-trivial $Z$ factor as
 A similar procedure is used for the corrections on $u$, $\lambda_1$ and $\lambda_2$.
 Here we have to be careful with the different contractions again,
 for example
-\def\DiagramScale{0.45}
+<!--\def\DiagramScale{0.45}-->
 $$\begin{aligned}
     &\diagramVCorrectionVV{i}{j}{k}{l}
         \!\!=\!\! \diagramVCorrectionVVLoop{i}{j}{k}{l}{i'}{j'}{k'}{l'}
@@ -408,7 +408,7 @@ $$\begin{aligned}
                 + 2^5 G^{(0)}_{ik'} G^{(0)}_{jl'}\right) q_m D^0_{m'n} q_{n'} % \,.
 \end{aligned}$$
 So in total for the dressed $u$-vertex we get
-\def\DiagramScale{0.6}
+<!--\def\DiagramScale{0.6}-->
 $$\begin{aligned}
     \diagramVDressed{}{}{}{} &=
         \diagramVCorrectionVV{}{}{}{}
@@ -429,7 +429,7 @@ $$
 $$
 where $c_i$ can be $c_l$ or $c_t$.
 Now for the corrections to the $\lambda$-vertex we need
-\def\DiagramScale{0.45}
+<!--\def\DiagramScale{0.45}-->
 $$\begin{aligned}
     \diagramLCorrectionVL{i}{j}{k}{l}
         &= \diagramLCorrectionVLLoop{i}{j}{k}{l}{}{}{}{}
@@ -438,7 +438,7 @@ $$\begin{aligned}
             \int_{q,\omega} \left(4 \delta_{kl} G^{(0)}_{i'k'} G^{(0)}_{j'k'} + 8 G^{(0)}_{i'k} G^{(0)}_{j'l}\right) \;.
 \end{aligned}$$
 The dressed vertex is then given by
-\def\DiagramScale{0.6}
+<!--\def\DiagramScale{0.6}-->
 $$\begin{aligned}
     \diagramLDressed{}{}{}{} &~=~ \diagramLBare{}{}{}{}
         + \diagramLCorrectionVL{}{}{}{}

@@ -11,6 +11,8 @@ fontsize: 12pt
 # fontfamily: CormorantGaramond
 documentclass: scrreprt
 classoption:
+  - 10pt
+  - a5paper
   - twoside
   - BCOR=12mm
 top-level-division: chapter

@@ -26,12 +26,7 @@
 \DeclareMathOperator\acoth{Arcoth}
 \DeclareMathOperator\tr{tr}
 
-\def\DiagramScale{0.5}
-
-% make tables wider
-\setlength{\tabcolsep}{0.75em}
-\setlength{\extrarowheight}{0.2em}
-%\renewcommand{\arraystretch}{1.2}
+\def\DiagramScale{0.4}
 
 %\renewcommand*{\titlepagestyle}{empty}
 %\renewcommand*{\pagemark}{}
@@ -52,24 +47,30 @@
 
   {\small Zur Erlangung des akademischen Grades eines} \\[2em]
   \textbf{Doktors der Naturwissenschaften (Dr.\ rer.\ nat.)} \\[2em]
-  %{\small von der KIT-Fakultät für Physik des} \\[1em]
-  {\small bei der KIT-Fakultät für Physik des} \\[1em]
+  {\small von der KIT-Fakultät für Physik des} \\[1em]
   {\small Karlsruher Instituts für Technologie (KIT)}\\[1em]
   {\small angnommene Dissertation von} \\[2em]
   %{\small eingereichte Dissertation von} \\[2em]
   \textbf{Lars Franke} \\[2em]
   \pgfornament[width=2.5em]{80} \\[1em]
-  {\small Datum der Prüfung: \textit{01.08.2025}} \\[1em]
+  {\small Tag der mündlichen Prüfung: \textit{01.08.2025}} \\[1em]
   {\small Referent: \textit{Prof.\ Dr.\ Markus Garst} (TFP)} \\[1em]
   {\small Koreferent: \textit{Prof.\ Dr.\ Jörg Schmalian} (TKM)} \\[0.5em]
   \pgfornament[width=2.5em]{80}
 }
 
 % pandoc-crossref header-includes
+% generated with tmp.template with the content
+% ```
+% \$for(header-includes)\$
+% \$header-includes\$
+% \$endfor\$
+% ```
+% and then running `echo | pandoc --metadata-file config.yaml -F pandoc-crossref --template tmp.template -t latex -s >> inc/header.tex`
 \makeatletter
-\@ifpackageloaded{subfig}{}{\usepackage{subfig}}
+\@ifpackageloaded{subcaption}{}{\usepackage{subcaption}}
 \@ifpackageloaded{caption}{}{\usepackage{caption}}
-\captionsetup[subfloat]{margin=0.5em}
+\captionsetup[subfigure]{margin=0.5em}
 \AtBeginDocument{%
 \renewcommand*\figurename{Figure}
 \renewcommand*\tablename{Table}
@@ -99,4 +100,19 @@
 \@ifundefined{c@chapter}{\newfloat{codelisting}{h}{lop}}{\newfloat{codelisting}{h}{lop}[chapter]}
 \floatname{codelisting}{Listing}
 \newcommand*\listoflistings{\listof{codelisting}{List of Listings}}
+\AtEndPreamble{%
+\@ifpackageloaded{cleveref}{}{\usepackage[nameinlink]{cleveref}}
+\crefname{figure}{fig.}{figs.}
+\Crefname{figure}{Fig.}{Figs.}
+\crefname{table}{tbl.}{tbls.}
+\Crefname{table}{Tbl.}{Tbls.}
+\crefname{equation}{eq.}{eqns.}
+\Crefname{equation}{Eq.}{Eqns.}
+\crefname{listing}{lst.}{lsts.}
+\Crefname{listing}{Lst.}{Lsts.}
+\crefname{section}{sec.}{secs.}
+\Crefname{section}{Sec.}{Secs.}
+\crefname{codelisting}{\cref@listing@name}{\cref@listing@name@plural}
+\Crefname{codelisting}{\Cref@listing@name}{\Cref@listing@name@plural}
+}
 \makeatother

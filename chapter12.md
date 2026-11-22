@@ -384,8 +384,8 @@ $$
         \left(\frac{\lambda^2}{2K} - \frac{\lambda^2}{2\rho c_l^2}\right) > 0 & \sigma = \text{const.}
     \end{dcases}
 $$ {#eq:non-local-interaction-constant}
-Note that the sign of $v$ depends on the ensemble,
-since $\rho c_l^2 = K + \frac43 \mu > K$ and therefore in the constant $\E$ case $v>0$.
+Note that the sign of $w$ depends on the ensemble,
+since $\rho c_l^2 = K + \frac43 \mu > K$ and therefore in the constant $\E$ case $w>0$.
 
 The first term in [@eq:larkin-pikin-effective-action] differs from the original $\phi^4$-theory
 only by a modified bare value of the coupling constant and hence contributes to the free energy
@@ -468,7 +468,7 @@ This was done in @Sak1974 and @BrunoSak1980,
 obtaining an RG flow that is consistent with the results of @LarkinPikin1969.
 Although the expressions given only match the constant pressure case,
 a new stable fixed point with Fisher-renormalized exponents can be identified,
-but seems inaccessible because it is at a value of $v$ with the opposite sign.
+but seems inaccessible because it is at a value of $w$ with the opposite sign.
 We do not go into their calculation in detail and instead focus on the more general analysis in the next section.
 However, readers trying to follow @Sak1974 should be advised of the typo in eq. (7),
 which corresponds to the second case in [@eq:non-local-interaction-constant] of this work after exchanging $-$ with $\times$.
@@ -535,7 +535,6 @@ The diagrams in the perturbation series now have phonon lines, which we represen
 in addition to the critical modes, which still have solid lines.
 For example for the self-energy correction of the critical field $\vphi$ we get the additional diagram
 $$
-\def\DiagramScale{0.8}
     \diagramPhiSelfEnergyLLlabeled{i}{j}{}{}{}{}{q}{q'} \quad
         = \frac{\lambda^2}{2} \int_{q'} \langle \phi_{q',i} \phi_{-q',j} \rangle_0
             \langle \tr\strain_{q-q'} \tr\strain_{-q+q'} \rangle_0 \;.
@@ -645,9 +644,7 @@ but the fate of the lattice depends on the flow of the elastic coupling $\lambda
 
 Moving on to the vertex corrections, there are now two new diagrams with phonon lines
 contributing to the vertex function of $u$
-\def\DiagramScale{0.6}
-$$
-\begin{aligned}
+$$\begin{aligned}
     \diagramVDressed{}{}{}{} ~&=~
         \diagramVCorrectionVV{}{}{}{}
         ~+~ \diagramVCorrectionVLL{}{}{}{}
@@ -655,8 +652,7 @@ $$
     u - u_0 &= - 4 (N+8) u_0^2 I_2
         + \frac{24}{\rho \clav} u_0 \lambda_0^2 I_2
         - \frac{4}{\rho^2 \left\langle c_l^4 \right\rangle} \lambda_0^4 I_2 \;,
-\end{aligned}
-$$
+\end{aligned}$$
 where the definition of $I_2$ is the same as in [@eq:integral-2].
 In the last term (the 'box' diagram) we have to average over the fourth power in the sound velocity,
 which complicates things somewhat
@@ -915,7 +911,7 @@ Another question that this approach leaves open is the nature of the structural 
 To see how this plays in detail @LarkinPikin1969 looked at a concrete, microscopic model,
 of an Ising-type model coupled to an isotropic medium.
 They integrate out the elastic degrees of freedom at constant pressure, taking into account the singularity at $q = 0$,
-which allows them to express the problem in terms of a reparametrized version of the free energy of original Ising criticality.
+which allows them to express the problem in terms of a reparametrized version of the free energy of the original Ising criticality.
 The reparametrization gives a clear picture of how the first-order transition that was predicted at constant pressure arises.
 At the same time, it validates assumptions proposed in @Fisher1968.
 
@@ -932,7 +928,7 @@ A later publication by the same authors [@Baker_1971] includes a finite shear mo
 
 The appearance of Fisher-renormalized exponents becomes more transparent in the renormalization group formalism.
 The Larkin-Pikin action ([@eq:larkin-pikin-effective-action]) has been analyzed in this framework in @Sak1974 (also see [@BrunoSak1980]).
-They find a Fisher-renormalized fixed point that is accessible at constant volume ($v > 0$) and inaccessible at constant pressure ($v < 0$).
+They find a Fisher-renormalized fixed point that is accessible at constant volume ($w > 0$) and inaccessible at constant pressure ($w < 0$).
 
 The question of the nature of the elastic transition was addressed by @BergmanHalperin1976.
 They simply take the original action, including elastic degrees of freedom,

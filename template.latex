@@ -63,7 +63,7 @@ $endif$
 
 \begin{document}
 % This has to be on the same line, otherwise includepdf adds another unwanted blank page
-\includepdf[pages=1]{thesis_titlepage.pdf} {\let\newpage\relax\maketitle}
+\includepdf{thesis_titlepage.pdf}\includepdf{CC-BY_Vermerk_A4_2017_4.0_EN.pdf} {\let\newpage\relax\maketitle}
 \clearpage
 \setcounter{page}{5}
 \pagestyle{plain}
